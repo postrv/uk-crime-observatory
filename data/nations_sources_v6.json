@@ -1,0 +1,97 @@
+{
+  "vintage": "2026-12-27.1",
+  "retrieved": "2026-12-27",
+  "landing": {
+    "gmp": "https://www.gmp.police.uk/police-forces/greater-manchester-police/areas/greater-manchester-force-content/sd/stats-and-data/neighbourhood-crime/",
+    "psni": "https://www.psni.police.uk/about-us/our-publications-and-reports/official-statistics/police-recorded-crime-statistics",
+    "scot": "https://data.gov.scot/dataset/recorded_crimes_and_offences",
+    "ward": "https://www.scotland.police.uk/about-us/how-we-do-it/crime-data/"
+  },
+  "files": {
+    "annual": {
+      "url": "https://data.gov.scot/dataset/recorded_crimes_and_offences/resource/3716a560-80b0-4860-b11f-6a53d24deb21/download",
+      "bytes": 11911296,
+      "sha256": "4d030a937e411d619d0105233132fc563e4efca266eb7b530520cac70a8bb6f4"
+    },
+    "gmp.xlsx": {
+      "url": "https://www.gmp.police.uk/SysSiteAssets/media/downloads/greater-manchester/stats-and-data/neighbourhood-crime/gmp-neighbourhood-crime-data---greater-manchester-police---aug-19-to-sep-26.xlsx",
+      "bytes": 3370526,
+      "sha256": "86ae31a6e0182e71a958c95f311a236ae676f6cc1cc2a8626db339f28977517e"
+    },
+    "psni.xlsx": {
+      "url": "https://www.psni.police.uk/system/files/2026-12/1418108752/Police%20Recorded%20Crime%20Tables%20Period%20Ending%2030th%20November%202026.xlsx",
+      "bytes": 558487,
+      "sha256": "df8ff1b1d5273aef35114579452781450da8b18a5744cf421590aad6ab3d0e27"
+    },
+    "mmw_detected_2019_20.xlsx": {
+      "url": "https://www.scotland.police.uk/spa-media/5xmjuojl/mmw_detected_2019_20.xlsx",
+      "bytes": 5283419,
+      "sha256": "3f49c3728e980a47e96397d9d1fa421634e2586a6c46b0cbf013d816ee538251"
+    },
+    "mmw_detected_2020_21.xlsx": {
+      "url": "https://www.scotland.police.uk/spa-media/3kmei440/mmw_detected_2020_21.xlsx",
+      "bytes": 4141475,
+      "sha256": "4b3a4aae18a237378c526e5ef4147529637064f7b94041750bf27f441c81f690"
+    },
+    "mmw_detected_2021_22.xlsx": {
+      "url": "https://www.scotland.police.uk/spa-media/afhcpmtn/mmw_detected_2021_22.xlsx",
+      "bytes": 3993128,
+      "sha256": "cb9dfd2bc370a2a211ba3e84832b182d4ee4e379a5de876b33ebdc0ad69fdf00"
+    },
+    "mmw_detected_2022_23.xlsx": {
+      "url": "https://www.scotland.police.uk/spa-media/5qpl4hbo/mmw_detected_2022_23.xlsx",
+      "bytes": 3958764,
+      "sha256": "2f1ed0fb20baf3fd9635626cd215069431b4cb0bf1b411a062d5f282db4a8587"
+    },
+    "mmw_detected_2023_24.xlsx": {
+      "url": "https://www.scotland.police.uk/spa-media/en2jputj/mmw_detected_2023_24.xlsx",
+      "bytes": 4054681,
+      "sha256": "545e13f501935cc707a4fc288e56bfbe3b3be26beadc423981bb6213c989b6e1"
+    },
+    "mmw_detected_2024_25.xlsx": {
+      "url": "https://www.scotland.police.uk/spa-media/lcwetnx0/mmw_detected_2024_25.xlsx",
+      "bytes": 4703464,
+      "sha256": "262c36d313011f01477487e15922061ef1df05b2aebadb5dfd4c64143d9e1d70"
+    },
+    "mmw_detected_2025_26_quarter_3.xlsx": {
+      "url": "https://www.scotland.police.uk/spa-media/momhkulf/mmw_detected_2025_26_quarter_3.xlsx",
+      "bytes": 3635786,
+      "sha256": "ca5925f558101faed0e2978057720f88210698928a85773e9ab5fc1e839ec730"
+    },
+    "mmw_recorded_2019_20.xlsx": {
+      "url": "https://www.scotland.police.uk/spa-media/1eybksnz/mmw_recorded_2019_20.xlsx",
+      "bytes": 5947402,
+      "sha256": "1c4eaddb7d5dc9d3403cf0dc65408dbfa8a9bd637daebace0a95ee0b23e81e1e"
+    },
+    "mmw_recorded_2020_21.xlsx": {
+      "url": "https://www.scotland.police.uk/spa-media/whihvrco/mmw_recorded_2020_21.xlsx",
+      "bytes": 5154732,
+      "sha256": "7595e5e5ce30ba7baa858b77b7c41a38888a0dd1e913fe86439aef15f01a8faa"
+    },
+    "mmw_recorded_2021_22.xlsx": {
+      "url": "https://www.scotland.police.uk/spa-media/kcop2ldq/mmw_recorded_2021_22.xlsx",
+      "bytes": 5102116,
+      "sha256": "6601a1cad80cd1ec37e2b554c0a9f7aaa389bc32cef78e4c7d93be92c905a489"
+    },
+    "mmw_recorded_2022_23.xlsx": {
+      "url": "https://www.scotland.police.uk/spa-media/0cudm1vy/mmw_recorded_2022_23.xlsx",
+      "bytes": 5122907,
+      "sha256": "a242d75f0f966fe9dd8efea915e09e832738f5028ed6308eee6284135c90ca1f"
+    },
+    "mmw_recorded_2023_24.xlsx": {
+      "url": "https://www.scotland.police.uk/spa-media/wbekzz4n/mmw_recorded_2023_24.xlsx",
+      "bytes": 5206063,
+      "sha256": "e593af9052f800be1356444bdaf499356981f42ad224a1705d481014c7b5b3eb"
+    },
+    "mmw_recorded_2024_25.xlsx": {
+      "url": "https://www.scotland.police.uk/spa-media/odsdgks2/mmw_recorded_2024_25.xlsx",
+      "bytes": 5831646,
+      "sha256": "b89dd46576bdc559086f35f16c6daae864f2374910513d0289f7392d7d82cc7e"
+    },
+    "mmw_recorded_2025_26_quarter_3.xlsx": {
+      "url": "https://www.scotland.police.uk/spa-media/xiaf4ya2/mmw_recorded_2025_26_quarter_3.xlsx",
+      "bytes": 4520626,
+      "sha256": "3903ef3e580cbe14b01716c0d90090a8bdce82f363aace19ee0769b8d05bd802"
+    }
+  }
+}

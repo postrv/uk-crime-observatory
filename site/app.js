@@ -1,4 +1,4 @@
-/* UK Crime & Justice Open Observatory (v0.5.0) — Zero-Build Static Civic Web App
+/* UK Crime & Justice Open Observatory (v0.6.0) — Zero-Build Static Civic Web App
  * Self-hosted Leaflet 1.9.4 + Universal Arbitrary-Crime Interrogation Engine
  * Runs offline via local HTTP server or on Cloudflare Workers Static Assets (<£100/mo).
  * The national map is local. Street searches use third-party services.
@@ -166,7 +166,7 @@
   }
 
   function setActiveTab(tabId, updateHash = true) {
-    const valid = ["map", "outcomes", "health", "foi", "accountability", "evaluation", "experiments", "interventions", "architecture"];
+    const valid = ["map", "outcomes", "nations", "research", "health", "foi", "accountability", "evaluation", "experiments", "interventions", "architecture"];
     const target = valid.includes(tabId) ? tabId : "map";
     STATE.activeTab = target;
     $$(".nav-tab").forEach((btn) => {
@@ -254,9 +254,10 @@
       let raw = null, asg = null, cl = null, shrunk = null, ciLo = null, ciHi = null;
       let exp = null, msfExp = null, pMin = null, pMax = null, flag = 0;
 
-      if(Array.isArray(cell)) [shrunk,ciLo,ciHi,exp,msfExp,pMin,pMax,flag]=cell;
+      const displayable=qa==="OK" && source?.[0]>=20;
+      if(displayable && Array.isArray(cell)) [shrunk,ciLo,ciHi,exp,msfExp,pMin,pMax,flag]=cell;
       const pos={charge:2,no_suspect:6,victim_attrition:4,evidential_suspect_id:5}[metric];
-      if(source) {
+      if(displayable) {
         raw=source[0]>0 ? 100*source[pos]/source[0] : null;
         asg=source[0]>source[1]&&!source.at(-1).startsWith("Negative")?100*source[pos]/(source[0]-source[1]):null;
         cl=source[8]>0?100*source[pos+7]/source[8]:null;
@@ -272,10 +273,10 @@
       return {
         force: fname,
         qa,
-        qa_ok: !source?.at(-1)?.startsWith("Negative"),
+        qa_ok: qa==="OK",
         recorded: b[0],
-        pending_pct: source?.[0]&&!source.at(-1).startsWith("Negative")?100*source[1]/source[0]:null,
-        rate_per_100k: prof.suppress_pc||!prof.pop ? null : source?.[0]*100000/prof.pop,
+        pending_pct: displayable?100*source[1]/source[0]:null,
+        rate_per_100k: !displayable||prof.suppress_pc||!prof.pop ? null : source?.[0]*100000/prof.pop,
         suppress_pc: Boolean(prof.suppress_pc),
         raw_pct: raw,
         assigned_pct: asg,
@@ -285,8 +286,8 @@
         cri_high: ciHi,
         expected_pct: exp,
         gap_pp: gap,
-        shrunk_gap_pp: cell?.[10]??shrunkGap,
-        family_q:cell?.[8], fallback_n:cell?.[9],
+        shrunk_gap_pp: displayable?(cell?.[10]??shrunkGap):null,
+        family_q:displayable?cell?.[8]:null, fallback_n:displayable?cell?.[9]:null,
         msf_expected_pct: msfExp,
         msf_gap_pp: msfGap,
         pending_min_pp: pMin,
@@ -341,8 +342,8 @@
   function rawRow(period,oid,force) {
     return STATE.data.allCrimeRaw.periods[period]?.[getTaxonomyById(oid)?.name]?.[force];
   }
-  function getCounts(force,period=STATE.mapPeriod) {
-    const code=chosenCode();
+  function getCounts(force,period=STATE.mapPeriod,offence=STATE.mapOffence,useCode=true) {
+    const code=useCode ? chosenCode() : null;
     if(code) {
       const y=STATE.codes.periods.indexOf(period), f=STATE.codes.forces.indexOf(force);
       const v=force===NATIONAL ? code.totals[y] : code.rows[y]?.[f];
@@ -350,7 +351,7 @@
       return {n:v[0], counts:[v[2],v[3],v[4]+v[6],v[5],v[7],v[8],v[1]],ok:!code.qa[y].includes(f)};
     }
     const forces=force===NATIONAL?STATE.data.allCrime.forces:[force];
-    const rows=forces.map(f=>rawRow(period,STATE.mapOffence,f));
+    const rows=forces.map(f=>rawRow(period,offence,f));
     if(rows.some(r=>!r))return null;
     const sum=i=>rows.reduce((n,r)=>n+r[i],0);
     return {n:sum(0),counts:[2,3,4,5,6,7,1].map(sum),ok:force===NATIONAL||!rows[0].at(-1).startsWith("Negative")};
@@ -455,6 +456,7 @@
     renderChoroplethLayer();renderForceScorecardDrawer(force);
   }
   function renderDevolvedDrawer(props) {
+    $("#read-map").innerHTML='<p>Scotland and Northern Ireland use separate recording systems. <a href="#nations">Explore their local figures in UK trends →</a></p>';
     const isScot = props.jurisdiction === "Scotland";
     $("#map-force-drawer").innerHTML = `
       <div class="drawer-head">
@@ -524,6 +526,9 @@
       STATE.mapMetric==="rate_per_100k"?"Mid-2025 population · "+fmtInt(isNat?62010000:pop):
       "Smoothed rate less expected rate";
     const previous=period==="June 2026"?getCounts(fname,"June 2025"):null;
+    window.ChartReading.mount("read-map",{area:fname,period,offence:title,metric:STATE.mapMetric,
+      raw,value,model:STATE.mapMetric==="shrunk_gap" ? row : null,ref:reference,i:metric,prior:previous,
+      pop:isNat?62010000:pop,code:code?.code,group:tax.id});
     const volume=previous?.n&&raw?100*(raw.n-previous.n)/previous.n:null;
     const caption=STATE.mapMetric==="shrunk_gap"?(isNat?"Choose a force to compare with its expected charge rate.":value==null?"Adjusted charge comparison unavailable for this selection.":"Gap in percentage points against the expected rate for this force’s mix of offences."):
       !raw?.ok?"Negative pending count in source data. Rates withheld.":
@@ -664,6 +669,7 @@
     $("#btn-mode-interrogate").classList.toggle("is-active", isInt);
     $("#btn-mode-interrogate").setAttribute("aria-pressed", String(isInt));
 
+    $("#read-map").hidden=isInt;
     $("#map-controls-choropleth").hidden = isInt;
     $("#map-controls-interrogate").hidden = !isInt;
     $("#map-overlay-toggles").hidden = !isInt;
@@ -709,6 +715,7 @@
     $("#interrogate-dossier").replaceChildren();
     STATE.intAbort?.abort(); STATE.activeFixtureId=null; STATE.intAnchor=null;
     STATE.intDossier=null;STATE.intQueryMeta=null;STATE.intRawIncidents=[];STATE.intAllIncidents=null;
+    STATE.intAbort=null;STATE.intOtherSummary=null;STATE.intNeighbourhood=null;
     $("#interrogate-dossier").hidden=true;
     $("#map-progress").hidden=true;
     OVERLAY_GROUP?.clearLayers();MARKER_GROUP?.clearLayers();
@@ -940,8 +947,13 @@
     const lng = Number(inc.lng ?? inc.location?.longitude);
     if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
 
+    if ((inc.id == null && !inc.persistent_id) || !STATE.intRawIncidents.includes(inc)) {
+      $("#map-progress").hidden=false;
+      $("#map-progress").textContent="This report lacks a current identifier. Choose a different record.";
+      return;
+    }
     const normAnchor = {
-      id: inc.id,
+      id: inc.id, persistent_id: inc.persistent_id,
       lat,
       lng,
       month: inc.month || STATE.intQueryMeta?.targetMonth,
@@ -959,9 +971,10 @@
     STATE.intAnchor = {
       lat,
       lng,
-      label: `Incident #${inc.id} (${normAnchor.street_name || normAnchor.month})`,
+      label: `Selected report (${normAnchor.street_name || normAnchor.month})`,
       incidentId: inc.id,
     };
+    renderInterrogateMapOverlays();
     renderInterrogateAnchorDrawer();
     renderInterrogateDossier();
   }
@@ -1051,7 +1064,7 @@
     }
 
     // Anchor pin
-    L.circleMarker([lat, lng], {
+    L.circleMarker([STATE.intAnchor?.lat ?? lat, STATE.intAnchor?.lng ?? lng], {
       radius: 9,
       color: "#ffffff",
       weight: 2.5,
@@ -1272,7 +1285,7 @@
           <td><strong>${esc(n.street_name || "Anonymised street")}</strong><br><span class="muted-note">${esc(n.month)} · ${esc(n.outcome_bucket)}</span></td>
           <td class="num">${n.distance_m != null ? `${n.distance_m.toFixed(0)}m` : "—"}</td>
           <td class="num">${n.delta_months}m</td>
-          <td class="num"><strong>${esc(n.top5_stability_label)}</strong> (${fmtPct(n.top5_stability_pct, 0)})</td>
+          <td class="num"><strong>${esc(n.top5_stability_label)}</strong> ${n.top5_stability_pct==null?"":"("+fmtPct(n.top5_stability_pct,0)+")"}</td>
           <td class="num">#${n.median_rank} [${n.min_rank}–${n.max_rank}]</td>
         </tr>`
       )
@@ -1422,10 +1435,13 @@
           <div class="card-head">
             <div>
               <p class="section-kicker">Proximity sensitivity</p>
-              <h3>Nearby Incident Rank Stability Across Model Specifications</h3>
+              <h3>How sensitive are nearby rankings?</h3>
             </div>
           </div>
-          <div class="guardrail-strip"><strong>Guardrail:</strong> ${esc(pr.guardrail_notice || "")}</div>
+          <div class="guardrail-strip">${esc(pr.guardrail_notice || "")} ${pr.n_candidates<=5?"With five candidates or fewer a top-five position is automatic.":""}</div>
+          <details class="pick-list"><summary>Browse all ${STATE.intRawIncidents.length} rows · the map shows up to 350 markers</summary>
+          <p>Grouped by month, category and published place. Several reports may share a point. Selecting a report changes the proximity calculation only.</p>
+          <input type="search" id="pick-filter" aria-label="Filter published groups" placeholder="Filter by place or month"><select id="public-picks" aria-label="Published group"></select><select id="pick-rows" aria-label="Choose a report to anchor"></select></details>
           ${
             proxRows
               ? `<div class="table-scroll"><table class="data-table"><thead><tr><th>Nearby Snapped Incident</th><th class="num">Dist</th><th class="num">ΔMo</th><th class="num">Top-5 Stability</th><th class="num">Rank</th></tr></thead><tbody>${proxRows}</tbody></table></div>`
@@ -1452,12 +1468,34 @@
             <button type="button" class="btn btn-outline" id="btn-dos-md">↓ Markdown Dossier</button>
             <button type="button" class="btn btn-outline" id="btn-dos-json">↓ JSON Dossier</button>
             <button type="button" class="btn btn-outline" id="btn-dos-print">Print / PDF</button>
-            <button type="button" class="btn btn-outline" id="btn-dos-link">Copy Permalink</button>
+            <button type="button" class="btn btn-outline" id="btn-dos-link">Copy safe link</button>
           </div>
         </article>
       </div>
     `;
 
+    const picks = $("#public-picks");
+    if (picks) {
+      const groups = new Map();
+      for (const raw of STATE.intRawIncidents) {
+        const title = [raw.month,raw.category,raw.street_name||raw.location?.street?.name||"Place unavailable"].join(" · ");
+        if(!groups.has(title))groups.set(title,[]);
+        groups.get(title).push(raw);
+      }
+      const browse=()=> {
+        const options=[new Option("Choose a published group","")];
+        groups.forEach((rows,k)=>{if(k.toLowerCase().includes($("#pick-filter").value.toLowerCase()))options.push(new Option(k+" · "+rows.length+" rows",k))});
+        picks.replaceChildren(...options);
+        $("#pick-rows").replaceChildren();
+      };
+      $("#pick-filter").oninput=browse;
+      picks.onchange=()=>{
+        const rows=groups.get(picks.value)||[];
+        $("#pick-rows").replaceChildren(new Option("Choose a record",""),...rows.map((r,i)=>new Option("Report "+(i+1)+" · "+(r.id??r.persistent_id?.slice(0,10)??"no identifier"),i)));
+        $("#pick-rows").onchange=ev=>{if(ev.target.value!=="")reanchorOnIncident(rows[Number(ev.target.value)])};
+      };
+      browse();
+    }
     const panel = $("#pattern-review");
     try {
       STATE.review ??= window.PatternReview.create({
@@ -1478,35 +1516,33 @@
     $("#btn-dos-foi")?.addEventListener("click", () => {
       jumpToFoi(foiRec.wdtk_slug || jf.wdtk_slug, foiRec.campaign_id || "CAMP-01");
     });
+    function approveFullExport(){
+      return STATE.activeFixtureId || window.confirm("This local export includes precise coordinates, dates, times and public identifiers. Keep it private. Continue?");
+    }
     $("#btn-dos-md")?.addEventListener("click", () => {
+      if(!approveFullExport())return;
       const md = window.UKCrimeInterrogator.dossierToMarkdown(STATE.intDossier) +
         (d.pattern_review ? "\n\n"+window.PatternReview.brief(d.pattern_review) : "");
       downloadBlob(md, `uk-crime-dossier-${d.query.category}-${d.query.target_month}.md`, "text/markdown");
     });
     $("#btn-dos-json")?.addEventListener("click", () => {
+      if(!approveFullExport())return;
       downloadBlob(JSON.stringify(STATE.intDossier, null, 2), `uk-crime-dossier-${d.query.category}-${d.query.target_month}.json`, "application/json");
     });
-    $("#btn-dos-print")?.addEventListener("click", () => window.print());
+    $("#btn-dos-print")?.addEventListener("click", () => {if(approveFullExport())window.print()});
     $("#btn-dos-link")?.addEventListener("click", async () => {
       const u = new URL(window.location.href);
       u.search="";u.hash = "#map";
       u.searchParams.set("mode", "interrogate");
       if (STATE.activeFixtureId) {
         u.searchParams.set("fx", STATE.activeFixtureId);
-      } else {
-        u.searchParams.set("lat", d.query.lat.toFixed(5));
-        u.searchParams.set("lng", d.query.lng.toFixed(5));
-        u.searchParams.set("cat", d.query.category);
-        u.searchParams.set("month",d.query.target_month);
-        u.searchParams.set("window",String(STATE.intQueryMeta.months.length));
-        u.searchParams.set("radius",String(STATE.intQueryMeta.radiusKm));
       }
       try {
         await navigator.clipboard.writeText(u.toString());
         $("#btn-dos-link").textContent = "Permalink Copied ✓";
-        setTimeout(() => { $("#btn-dos-link").textContent = "Copy Permalink"; }, 1800);
+        setTimeout(() => { $("#btn-dos-link").textContent = "Copy safe link"; }, 1800);
       } catch (_e) {
-        window.prompt("Copy this link. It includes the selected location.",u.toString());
+        window.prompt("Copy this link. Private locations are omitted.",u.toString());
       }
     });
   }
@@ -1802,7 +1838,7 @@
     const x0 = xScale(0);
 
     const isCharge = STATE.metric === "charge";
-    $("#bar-title").textContent = `${useMsf ? "MSF Peer Gap (pp)" : usePending ? "Gap with Worst-Case Pending Bounds" : "Case-Mix Gap vs 41 Forces (pp)"} — Extremes`;
+    $("#bar-title").textContent = `${useMsf ? "MSF Peer Gap (pp)" : usePending ? "Gap with Worst-Case Pending Bounds" : "Case-mix gap against eligible forces (pp)"} — Extremes`;
     $("#bar-sub").textContent = isCharge
       ? "Positive values indicate higher charge rates than the comparison group."
       : "Positive values indicate a higher share of this outcome than the comparison group.";
@@ -1851,7 +1887,13 @@
     const r = rows.find((x) => x.force === STATE.selectedForce) || rows[0];
     const tax = getTaxonomyById(STATE.offence);
     const meta = METRIC_META[STATE.metric] || METRIC_META.charge;
-    const qaNote = !r.qa_ok
+    const dataFor=(area,period=STATE.period)=>getCounts(area,period,STATE.offence,false);
+    window.ChartReading.mount("read-outcomes",{
+      area:r.force,period:STATE.period,offence:displayOffence(tax),metric:STATE.metric,
+      raw:dataFor(r.force),ref:dataFor(NATIONAL),i:BUCKETS.findIndex(([id])=>id===STATE.metric),
+      prior:STATE.period==="June 2026"?dataFor(r.force,"June 2025"):null,
+      model:r,view:STATE.view,value:r.raw_pct,group:tax.id});
+    const qaNote = r.recorded<20 ? '<span class="pill pill-amber">Below 20 · rates withheld</span>' : !r.qa_ok
       ? `<span class="pill pill-amber">QA Flag: ${esc(r.qa)}</span>`
       : r.persistent_2yr
       ? `<span class="pill">Flagged · two years</span>`
@@ -1936,6 +1978,7 @@
         const msfCls = r.msf_gap_pp === null ? "" : (isCharge ? r.msf_gap_pp > 0 : r.msf_gap_pp < 0) ? "num-pos" : "num-neg";
         let badge = `<span class="pill pill-slate">${r.family_q==null?"Unscreened":r.family_q<.05?"Pending sensitive":"No flag"}</span>`;
         if (!r.qa_ok) badge = `<span class="pill pill-amber">QA withheld</span>`;
+        else if(r.recorded<20) badge=`<span class="pill pill-slate">Below 20</span>`;
         else if (r.flag === 1) badge = `<span class="pill pill-crimson">2-year flag</span>`;
         else if (r.flag === 2) badge = `<span class="pill pill-emerald">2-year flag</span>`;
         else if (r.flag === 3) badge = `<span class="pill pill-amber">1-year flag</span>`;
@@ -2545,7 +2588,7 @@
     $("#int-month").value = months[0];
 
     $("#badge-vintage").textContent = ac?.meta?.release_label || "Home Office 22 Oct 2026";
-    $("#footer-build-meta").textContent = `v0.5.0 · Compiled ${ac?.meta?.built_at || "2026-12-27"} · ${ac.meta.n_models} models`;
+    $("#footer-build-meta").textContent = `v0.6.0 · Compiled ${ac?.meta?.built_at || "2026-12-27"} · ${ac.meta.n_models} models`;
   }
 
   function bindEvents() {
@@ -2631,7 +2674,13 @@
     $("#btn-int-clear-window").addEventListener("click", () => {
       $("#int-start").value = "";
       $("#int-end").value = "";
+      clearLocal();renderInterrogateWelcomeDrawer();syncLink();
     });
+    for(const id of ["int-start","int-end","int-postcode","int-month","int-window","int-category","int-radius"]){
+      $("#"+id).addEventListener("input",()=>{
+        if(STATE.intDossier || STATE.intAbort){clearLocal();renderInterrogateWelcomeDrawer();syncLink()}
+      });
+    }
 
     // Tab 2 Outcomes controls
     $("#sel-force").addEventListener("change", (e) => { STATE.selectedForce = e.target.value; renderOutcomesTab(); });
@@ -2740,7 +2789,9 @@
             const el=$("#int-"+id);
             if(Array.from(el.options).some(o=>o.value===q.get(k)))el.value=q.get(k);
           }
-          await runLiveInterrogationAt(Number(q.get("lat")), Number(q.get("lng")), null);
+          syncLink();
+          $("#map-progress").hidden=false;
+          $("#map-progress").textContent="Old shared coordinates were removed. Choose a point yourself to run a new search.";
         }
       }
       STATE.initialized = true;

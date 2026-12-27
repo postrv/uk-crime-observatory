@@ -1596,6 +1596,9 @@ async function api(request, env, url, path) {
   if (path === "/v1/historical") return historical(request, env, url.searchParams);
   if (path === "/v1/validation") return validation(request, env, url.searchParams);
   const evaluationAssets = new Map([
+    ["/v1/nations", "nations"],
+    ["/v1/research", "research6"],
+    ["/v1/appeals", "appeals"],
     ["/v1/evaluation", "seasonal_benchmark"],
     ["/v1/experiments", "experiments"],
     ["/v1/prospective", "prospective_events_v4"],
@@ -1607,7 +1610,7 @@ async function api(request, env, url, path) {
     const { data, raw } = await dataset(env, name);
     return jsonResponse(request, env, {
       ...data,
-      lineage: { object_key: "/data/" + name + ".json", sha256_digest: await sha256Hex(raw), release: "v0.5.0" },
+      lineage: { object_key: "/data/" + name + ".json", sha256_digest: await sha256Hex(raw), release: "v0.6.0" },
     }, { cacheControl: "public, max-age=300, must-revalidate" });
   }
   if (path === "/v1/taxonomy") {

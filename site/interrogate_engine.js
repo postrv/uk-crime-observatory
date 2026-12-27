@@ -1,6 +1,6 @@
 /* UK Crime & Justice Open Observatory — Interactive UK Map & Arbitrary-Crime Statistical Deep-Dive Engine
  * Universal Pure-JS Module (Browser window.UKCrimeInterrogator + Node ESM/CJS exports)
- * Version: 0.2.0 · Zero paid API keys · Zero PII · UK GDPR Art. 10 compliant
+ * Engine schema 0.2.0 · See the release documentation for data handling
  */
 (function (root, factory) {
   "use strict";
@@ -1958,8 +1958,7 @@
      */
     function analyzeSpatial(incidents, anchor, options = {}) {
       const list = Array.isArray(incidents) ? incidents : [];
-      const aLat = Number(anchor?.lat);
-      const aLng = Number(anchor?.lng);
+      const {lat:aLat, lng:aLng} = extractCoords(anchor) || {};
       const hasAnchor = Number.isFinite(aLat) && Number.isFinite(aLng);
 
       let studyAreaKm2 = Number(options.studyAreaKm2);
@@ -3009,8 +3008,7 @@
      * (callers may also pass custom options.configs / options.sigmaT for any 12-config or custom slice).
      */
     function analyzeProximityAndSensitivity(anchor, incidents, options = {}) {
-      const aLat = Number(anchor?.lat);
-      const aLng = Number(anchor?.lng);
+      const {lat:aLat, lng:aLng} = extractCoords(anchor) || {};
       const aMonth = anchor?.month || anchor?.targetMonth || null;
       const aStreetId = anchor?.street_id ?? anchor?.location?.street?.id ?? null;
       const aStreetName = (anchor?.street_name || anchor?.location?.street?.name || "").trim().toLowerCase();
@@ -3039,6 +3037,8 @@
       for (let i = 0; i < list.length; i++) {
         const inc = list[i];
         if (!inc) continue;
+        if (anchor?.category && anchor.category !== "all-crime" && anchor.category !== inc.category) continue;
+        if (inc === anchor) continue;
         // Exclude the exact anchor incident itself when anchoring on an incident
         if (anchorId !== null && inc.id !== null && String(inc.id) === String(anchorId)) continue;
         if (anchorPid && inc.persistent_id && inc.persistent_id === anchorPid) continue;
@@ -3169,6 +3169,13 @@
         return b.baseline_score - a.baseline_score;
       });
 
+      const informative = candidates.length > 5;
+      if (!informative) {
+        for (const row of summarized) {
+          row.top5_count = row.top5_stability_pct = row.top5_stability_frac = null;
+          row.top5_stability_label = "Too few candidates";
+        }
+      }
       const topNeighbours = summarized.slice(0, topN);
       const robustCount = summarized.filter((x) => x.top5_count >= Math.ceil(nConfigs * 0.75)).length;
       const fullAgreeCount = summarized.filter((x) => x.top5_count === nConfigs).length;
@@ -3190,7 +3197,7 @@
         top_neighbours: topNeighbours,
         stability_summary: {
           n_configs: nConfigs,
-          full_agreement_top5_count: fullAgreeCount,
+          informative, full_agreement_top5_count: fullAgreeCount,
           robust_ge75pct_top5_count: robustCount,
           any_top5_count: summarized.filter((x) => x.top5_count > 0).length,
         },
@@ -3948,7 +3955,8 @@
       };
       if (query.anchorIncidentId !== undefined && query.anchorIncidentId !== null) {
         const found = normTarget.find((x) => String(x.id) === String(query.anchorIncidentId));
-        if (found) anchorObj = found;
+        if (!found) throw new Error("Selected record unavailable for this period or category. Choose a current record.");
+        anchorObj = found;
       }
       const proximitySensitivity = analyzeProximityAndSensitivity(anchorObj, normTarget, {
         configs: query.specConfigs,
@@ -4234,7 +4242,7 @@
         lines.push("|---|---|---:|---:|---:|---:|---|");
         for (const nb of pr.top_neighbours.slice(0, 8)) {
           lines.push(
-            `| ${nb.street_name} | ${nb.month} | ${fmt(nb.distance_m)} | ${nb.delta_months} | ${nb.top5_stability_label} (${nb.top5_stability_pct}%) | ${nb.median_rank} | [${nb.rank_range[0]}, ${nb.rank_range[1]}] |`
+            `| ${nb.street_name} | ${nb.month} | ${fmt(nb.distance_m)} | ${nb.delta_months} | ${nb.top5_stability_pct == null ? "Too few candidates" : nb.top5_stability_label+" ("+nb.top5_stability_pct+"%)"} | ${nb.median_rank} | [${nb.rank_range[0]}, ${nb.rank_range[1]}] |`
           );
         }
         lines.push("");

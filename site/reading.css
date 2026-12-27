@@ -1,0 +1,33 @@
+/* Navigation and the shared view reader */
+.masthead-inner{flex-wrap:wrap;gap:0;padding-top:12px}
+.masthead-inner .primary-nav{order:3;flex:0 0 100%;min-width:0}
+.primary-nav .nav-tabs{display:flex;gap:19px;justify-content:space-between;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin;scrollbar-color:#56727c transparent}
+.primary-nav .nav-tab,.primary-nav .nav-tab.is-active{flex:none;padding:13px 1px 11px}
+.masthead .header-links{gap:17px;align-items:center;margin-left:auto}
+.header-links .find-link{background:#96ebd4;color:#102d3c;padding:7px 13px;border-radius:7px;font-weight:700}
+.header-links .find-link span{color:#102d3c}
+.reading{background:#e7f4f1;border:1px solid #c4e1dc;border-radius:10px;padding:12px 16px;color:#163e46;margin:0 0 16px;font-size:14px;line-height:1.55}
+.reading:empty{display:none}
+.reading summary{cursor:pointer;color:#075a56}
+.reading summary span{color:#183c48;padding-left:13px;font-weight:470}
+.reading p{margin:0}
+.reading-detail{padding:12px 0 2px}
+.reading-actions,.reading-question{display:flex;flex-wrap:wrap;gap:7px;margin:10px 0}
+.reading button,.reading input{appearance:none;min-height:36px;font:inherit;border:1px solid #b6cfcb;background:white;border-radius:7px;color:#13545a;padding:6px 11px}
+.reading button{font-size:13px;font-weight:620;cursor:pointer}
+.reading button[aria-pressed="true"],.reading button:hover,.reading-question button{background:#115e5a;color:white}
+.reading input{min-width:100px;flex:1 1 180px}
+.reading-question{max-width:650px}
+.reading-context,.reading small{font-size:13px;color:#46636a}
+.pick-list{margin:12px 0}.pick-list summary{cursor:pointer;font-weight:650}
+.pick-list select,.pick-list input{display:block;width:100%;max-width:100%;margin:8px 0;min-height:32px}
+@media(max-width:740px){
+ .masthead .header-links a:not(.find-link){display:none}
+ .masthead .header-links .find-link{display:block;font-size:12px;padding:7px 9px}
+ .masthead .header-links .find-link span{display:none}
+ .masthead .brand h1{font-size:16px}
+ .reading summary span{display:block;padding:5px 0 0}
+ .primary-nav .nav-tabs{gap:17px}
+}
+@media(max-width:420px){.masthead .brand svg{display:none}.masthead .brand h1{font-size:15px}}
+@media(max-width:335px){.masthead .header-links{margin:6px 0 0}}

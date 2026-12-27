@@ -12,6 +12,9 @@
   <link rel="stylesheet" href="./pattern_review.css">
   <link rel="stylesheet" href="./evaluation.css">
   <link rel="stylesheet" href="./experiments.css">
+  <link rel="stylesheet" href="./nations.css">
+  <link rel="stylesheet" href="./research6.css">
+  <link rel="stylesheet" href="./reading.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -34,6 +37,8 @@
         <button class="nav-tab" role="tab" aria-selected="false" data-tab="outcomes" id="tab-btn-outcomes">
           Outcomes
         </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="nations" id="tab-btn-nations">UK trends</button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="research" id="tab-btn-research">Research</button>
         <button class="nav-tab" role="tab" aria-selected="false" data-tab="evaluation" id="tab-btn-evaluation">Evaluation</button>
         <button class="nav-tab" role="tab" aria-selected="false" data-tab="experiments" id="tab-btn-experiments">Experiments</button>
         <button class="nav-tab" role="tab" aria-selected="false" data-tab="health" id="tab-btn-health">
@@ -54,6 +59,7 @@
       </div>
     </nav>
       <div class="header-links">
+        <a class="find-link" href="/find/">Find similar reports <span aria-hidden="true">→</span></a>
         <a href="/about/">Methods <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/postrv/uk-crime-observatory" aria-label="GitHub repository">GitHub <span aria-hidden="true">↗</span></a>
       </div>
@@ -187,6 +193,7 @@
       </div>
 
       <!-- Main Split Workspace: Leaflet Map + Side Scorecard / Status -->
+      <div id="read-map" class="reading"></div>
       <div class="map-workspace" id="map-workspace">
         <div class="card map-stage-card">
           <div id="map-key">
@@ -275,6 +282,7 @@
         </div>
       </div>
 
+      <div class="reading" id="read-outcomes"></div>
       <article class="card force-inspector" id="force-inspector" aria-live="polite"></article>
       <div class="alert-strip" id="offence-caveat-strip"></div>
 
@@ -371,6 +379,8 @@
     <!-- ================================================================ -->
     <!-- TAB 3: DATA QUALITY & MISSING-UPLOADS MONITOR                    -->
     <!-- ================================================================ -->
+    <section class="tab-panel" id="panel-nations" role="tabpanel" aria-labelledby="tab-btn-nations"><div id="nations-root"></div></section>
+    <section class="tab-panel" id="panel-research" role="tabpanel" aria-labelledby="tab-btn-research"><div id="research6"></div></section>
     <section class="tab-panel" id="panel-health" role="tabpanel" aria-labelledby="tab-btn-health">
       <div class="section-header">
         <div>
@@ -871,7 +881,7 @@
           <div>
             <p class="section-kicker">Offline tools for authorised analysts</p>
             <h3>Review cases in an approved environment</h3>
-            <p class="card-sub"><a href="https://github.com/postrv/uk-crime-observatory/releases/download/v0.5.0/observatory-analyst-kit.zip">Download the offline analyst kit</a> to try these commands on synthetic examples. Keep case material inside authorised systems.</p>
+            <p class="card-sub"><a href="https://github.com/postrv/uk-crime-observatory/releases/download/v0.6.0/observatory-analyst-kit.zip">Download the offline analyst kit</a> to try these commands on synthetic examples. Keep case material inside authorised systems.</p>
           </div>
         </div>
 
@@ -918,7 +928,7 @@
         </details>
 
         <p class="card-sub" style="margin-top:12px">
-          <a href="https://github.com/postrv/uk-crime-observatory/releases/download/v0.5.0/observatory-analyst-kit.zip">Offline analyst kit</a> · Documentation:
+          <a href="https://github.com/postrv/uk-crime-observatory/releases/download/v0.6.0/observatory-analyst-kit.zip">Offline analyst kit</a> · Documentation:
           <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/INTERVENTION_REGISTER.md" target="_blank" rel="noopener">Intervention Register ↗</a> ·
           <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/RETROSPECTIVE_VALIDATION.md" target="_blank" rel="noopener">Retrospective Validation ↗</a> ·
           <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/INVESTIGATIVE_VALUE.md" target="_blank" rel="noopener">Investigative Value ↗</a> ·
@@ -1033,6 +1043,9 @@
   <script src="./causal_validation_ui.js" defer></script>
   <script src="./evaluation.js" defer></script>
   <script src="./experiments.js" defer></script>
+  <script src="./nations.js" defer></script>
+  <script src="./research6.js" defer></script>
+  <script src="./reading.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>

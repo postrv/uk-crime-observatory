@@ -1,0 +1,49 @@
+/* v0.6 research · scoped to the public research panel */
+#research6{--teal:#07685e;--line:#d2dfe4;--note:#435e6d;color:var(--ink);min-height:8rem;font:15px/1.55 var(--font-sans);font-variant-numeric:tabular-nums}
+#research6 :is(h2,h3,p){margin:0;font-family:inherit}
+#research6 :is(h2,h3){letter-spacing:-.035em;line-height:1.15;color:inherit;font-weight:670}
+#research6 h2{font-size:clamp(27px,3vw,38px);margin-top:4px}
+#research6 h3{font-size:clamp(20px,2vw,25px);margin-bottom:10px}
+#research6 p{color:var(--note);max-width:99ch}
+#research6 p+p{margin-top:10px}
+.r6-top,.r6-nav,.r6-links{display:flex;flex-wrap:wrap;align-items:center;gap:12px 23px}
+.r6-top{justify-content:space-between}
+.r6-tag,.r6-hero>span{font-weight:750;color:var(--teal);font-size:11px;letter-spacing:.11em;text-transform:uppercase}
+#research6 a{font-size:14px;color:var(--teal);text-underline-offset:4px;text-decoration-thickness:1px;font-weight:630}
+.r6-nav{gap:0 23px;border-bottom:1px solid #b8ccd4;margin:15px 0 17px}
+#research6 button{cursor:pointer;background:transparent;border:0;color:var(--note);font:620 14px/1.5 var(--font-sans);border-radius:0;border-bottom:3px solid transparent;padding:11px 0}
+#research6 button:is(:hover,[aria-pressed=true]){border-color:var(--teal);color:var(--teal)}
+#research6 :focus-visible{outline:3px solid #277b9d;outline-offset:2px}
+#r6-controls{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(192px,100%),1fr));gap:12px 18px;margin:18px 0}
+#r6-controls label{display:grid;gap:5px;min-width:0;font-size:13px;color:var(--ink);font-weight:640}
+#r6-controls select{background:white;border:1px solid #b4c9d2;min-width:0;max-width:100%;border-radius:7px;padding:10px 12px;font:500 14px/1.35 var(--font-sans);color:var(--ink);min-height:44px;width:100%}
+#r6-output,.r6-pair{display:grid;gap:17px;grid-template-columns:minmax(0,1fr)}
+.r6-pair{grid-template-columns:minmax(0,1.8fr) minmax(282px,1fr)}
+#r6-output article,.r6-hero{min-width:0;background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(15px,2vw,25px);box-shadow:var(--shadow)}
+#r6-output .r6-hero{background:#123646;color:white;display:flex;flex-direction:column;justify-content:center;gap:16px;border-color:transparent}
+.r6-hero>span{color:#91e8d0}
+.r6-hero>strong{font-size:clamp(38px,4.5vw,59px);font-weight:650;letter-spacing:-.05em;line-height:1}
+#research6 .r6-hero p{color:#fbfeff;font-size:17px}
+.r6-hero small{font-size:14px;color:#d5e8ef;border-top:1px solid #396470;padding-top:13px}
+.r6-bars{display:grid;gap:12px;margin:20px 0}
+.r6-bars>div{display:grid;grid-template-columns:minmax(167px,27%) minmax(10px,1fr) 70px;align-items:center;gap:9px;font-size:14px}
+.r6-bars b{text-align:right;font-weight:660}
+.r6-track{display:block;background:#e8eef1;height:15px;border-radius:4px;overflow:hidden}
+.r6-track i{display:block;height:100%;background:#147c6d}
+.r6-track .r6-grey{background:#6788a0}
+.r6-track .r6-ochre{background:#b26632}
+#research6 .r6-hint{color:#18584f;font-size:14px;background:#e9f5f1;border-left:3px solid #147c6d;padding:10px 13px;max-width:none}
+#research6 details{margin-top:16px;border-top:1px solid var(--line);padding-top:13px}
+#research6 summary{font-size:15px;color:var(--teal);font-weight:650;cursor:pointer}
+#research6 details[open] summary{margin-bottom:12px}
+.r6-scroll{overflow-x:auto;margin-top:16px;padding-bottom:3px}
+#research6 table{width:100%;border-collapse:collapse;white-space:nowrap}
+#research6 caption{text-align:left;font-size:13px;color:var(--note);margin:0 0 5px;white-space:normal}
+#research6 :is(th,td){text-align:right;background:transparent;color:var(--ink);font-size:14px;padding:10px 12px;letter-spacing:0;border:0;border-bottom:1px solid #e2eaee;text-transform:none}
+#research6 th{font-weight:610}
+#research6 th:first-child{text-align:left}
+#research6 thead th{background:#eef4f6;color:#385566;font-size:13px}
+#research6 tbody tr:hover{background:#f2f9f7}
+#research6 .r6-foot{font-size:13px;margin:16px 0}
+@media(max-width:880px){.r6-pair{grid-template-columns:minmax(0,1fr)}#r6-output .r6-hero{gap:11px}#r6-controls{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:580px){.r6-nav{gap:0 16px}.r6-bars>div{grid-template-columns:minmax(0,1fr) 70px;gap:4px}.r6-track{grid-column:1/-1;grid-row:2;height:12px}#r6-controls{gap:9px}#r6-controls select{font-size:13px;padding:8px}#r6-controls label:only-child{grid-column:1/-1}#research6 .r6-nav button{font-size:13px}#r6-output{gap:13px}#r6-controls label{font-size:12px;display:flex;flex-direction:column;justify-content:space-between}}

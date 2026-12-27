@@ -1,0 +1,83 @@
+{
+  "schema": 1,
+  "source_sha256": "ecdc0d17ac4b191d79a82bf01c1db6e18768154557e87db816e562a9b2139d66",
+  "checked": "2026-12-27",
+  "estimand": "Fraction of held-out descriptions retrieving another entry from the same police grouping in the first k positive-scoring entries, averaging over uniform ties.",
+  "scope": "Retrospective, hand-coded, same-article test. No dates, location, source references or shared prose enter ranking. Unknown pairs remain unlabelled.",
+  "limitation": "A force-stated belief may be mistaken. Small, selected and dependent groups cannot estimate real case linkage or prospective performance.",
+  "methods": [
+    "Literal token BM25",
+    "Controlled concept BM25"
+  ],
+  "k": [
+    1,
+    3,
+    5
+  ],
+  "queries": 7,
+  "burglary_entries": 44,
+  "groups": [
+    {
+      "entries": [
+        "A109",
+        "A110"
+      ],
+      "queries": 2,
+      "literal": [
+        1,
+        1,
+        1
+      ],
+      "concepts": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "entries": [
+        "A113",
+        "A114",
+        "A115"
+      ],
+      "queries": 3,
+      "literal": [
+        0.333333,
+        1,
+        1
+      ],
+      "concepts": [
+        1,
+        1,
+        1
+      ]
+    },
+    {
+      "entries": [
+        "A146",
+        "A147"
+      ],
+      "queries": 2,
+      "literal": [
+        0,
+        0,
+        0
+      ],
+      "concepts": [
+        0,
+        0,
+        0
+      ]
+    }
+  ],
+  "literal": [
+    0.428571,
+    0.714286,
+    0.714286
+  ],
+  "concepts": [
+    0.714286,
+    0.714286,
+    0.714286
+  ]
+}

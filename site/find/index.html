@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Find public reports | UK Crime Observatory</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/find/workspace.css">
+<script src="/appeals.js" defer></script>
+<script src="/find/compare.js" defer></script>
+<script src="/find/workspace.js" defer></script>
+</head>
+<body>
+<header><div class="shell"><a href="/" class="brand"><svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true"><path d="M3 8 13 4v24L3 32Z" fill="#85e6ce"/><path d="M15 4 24 8v24l-9-4Z" fill="#42b3b2"/><path d="M26 8 34 4v24l-8 4Z" fill="#d4f7eb"/><path d="M2 24 12 14l9 5L35 9" fill="none" stroke="#102d3c" stroke-width="2.4"/></svg>UK Crime Observatory</a><a href="/">← Back to the map</a></div></header>
+<main class="shell">
+<div class="intro"><div><span class="k">Property crime · Public sources · Beta</span>
+<h1>Find public reports like yours</h1>
+<p>Check for a police appeal with similar details, see what else was recorded locally and prepare a short note for the officer handling your report.</p></div>
+<aside><b>Already reported your crime?</b><p><a href="https://www.police.uk/pu/contact-us/" rel="noreferrer" target="_blank">Report or update a crime ↗</a> through the police. Don’t wait for a comparison. This independent service sends nothing to police.</p></aside></div>
+<noscript>JavaScript is required to compare records locally.</noscript>
+<div id="boot" role="status">Opening the public source index…</div>
+<div class="grid" hidden id="grid">
+<section id="inputs" class="paper">
+<div class="line"><h2>What happened?</h2><button class="link" id="clear">Clear all</button></div>
+<p class="muted">No sign-in. Your account of events stays in this tab. Leave out names, addresses, identifying numbers and allegations.</p>
+<label for="force">Police force or nation</label><select autocomplete="off" id="force"></select>
+<label for="category">Offence</label><select autocomplete="off" id="category"></select>
+<div class="pair"><div><label for="start">Incident date</label><input autocomplete="off" id="start" type="date"></div><div><label for="end">End date · optional</label><input autocomplete="off" id="end" type="date"></div></div>
+<label for="days">Check either side of this period</label><select id="days" autocomplete="off"><option value="31">31 days</option><option selected value="90">90 days</option><option value="180">180 days</option></select>
+<label for="place">Limit appeals to a published place</label><select id="place" autocomplete="off"></select>
+<label for="story">Property or method <small>· optional</small></label>
+<textarea id="story" rows="3" maxlength="700" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="For example, a window was damaged and tools were taken"></textarea>
+<p class="muted">Confirm only details that apply. A suggested word can appear in a negative statement. Only checked details affect appeal results.</p>
+<div id="suggestions" class="tags"></div>
+<details id="catalogue"><summary>Choose details from the full list</summary><div class="tags" id="more"></div></details>
+<hr><div class="line"><b>Monthly context</b><span class="k">Optional</span></div>
+<div id="availability"></div>
+<button id="load" class="secondary" disabled>Load public area data</button>
+<div id="dataset" hidden>
+<label for="district">District for monthly records</label><select id="district" autocomplete="off"></select>
+<label for="street">Published place contains <small>· optional</small></label><input id="street" autocomplete="off" spellcheck="false" maxlength="65" placeholder="Street name only">
+</div>
+<div class="actions"><button id="search">Compare reports →</button><button class="secondary" id="example">Try an example</button></div>
+<p id="message" role="alert"></p>
+</section>
+<div id="output"><div id="results" tabindex="-1" aria-live="polite"></div>
+<section id="handoff" hidden class="paper"><span class="k">For your existing police report</span><h2>Review your note</h2>
+<p>You choose the sources. Check each link before quoting a reference. Edit the note here and share it through an official police channel. Nothing is submitted automatically.</p>
+<textarea id="note" rows="10" spellcheck="false" autocomplete="off" aria-label="Edit your note"></textarea>
+<div class="actions"><button id="save">Download note</button><button class="secondary" id="print">Print</button><button class="secondary" id="copy">Copy</button></div><p id="saved" role="status"></p></section>
+<section class="paper" id="revisit"><h3>Check again after the next release</h3>
+<p>New appeals and monthly records can arrive later. Set a monthly reminder without including any search details.</p>
+<div class="actions"><button id="calendar" class="secondary">Add calendar reminder</button><button id="remember" class="link">Save filters locally</button></div>
+<p class="muted">Saving keeps force, offence, dates, appeal place, confirmed details and window on this browser for up to 30 days. Anyone using it could see them. The written description, street, monthly records and note are never saved.</p>
+<p id="returning" role="status"></p><button class="link" hidden id="forget">Forget saved search</button></section></div>
+</div>
+<footer><a href="https://github.com/postrv/uk-crime-observatory/blob/v0.6.0/docs/PUBLIC_REPORTS.md">How comparison works</a> · <a href="/#research">Test the evidence</a> · <a href="https://data.police.uk/about/">Police.uk data</a> under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Police appeals remain the responsibility of the publishing force.</footer>
+</main><pre id="printed"></pre>
+</body></html>

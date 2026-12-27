@@ -2,6 +2,15 @@
 
 [Public site](https://uk-crime-observatory.laurence-avent.workers.dev/) · [Coverage](docs/COVERAGE.md) · [Statistical methods](docs/STATISTICAL_METHODOLOGY.md) · [Source checks](https://github.com/postrv/uk-crime-observatory/tree/public-data)
 
+## [Version 0.6.0](https://github.com/postrv/uk-crime-observatory/releases/tag/v0.6.0)
+
+- [Find public reports](https://uk-crime-observatory.laurence-avent.workers.dev/find/) with confirmed details from 53 reviewed entries on 43 force pages. Compare seven categories of monthly records separately and prepare an editable police update. [Privacy and scope](docs/PUBLIC_REPORTS.md) · [Appeal review and withdrawal](docs/APPEALS.md)
+- [Explore local UK trends](https://uk-crime-observatory.laurence-avent.workers.dev/#nations) across seven source panels with source-specific definitions and exportable series. [Coverage and quality checks](docs/NATIONS.md)
+- [Test the evidence](https://uk-crime-observatory.laurence-avent.workers.dev/#research) with publication delays, isolated cases, five annual evaluation periods and correlated alerts. [Design and results](docs/RESEARCH6.md)
+- Open **Explain this view** on the [map](https://uk-crime-observatory.laurence-avent.workers.dev/#map) and outcomes explorer. All chart figures come from the selected data. Questions stay in the browser.
+
+The appeal collection is a dated sample across 17 forces. Read the publishing force’s current page before using a reference. Monthly records can share a location label and cannot establish exact dates, suspects or links. The original 2027 follow-up is still pending.
+
 [Version 0.5.0](https://github.com/postrv/uk-crime-observatory/releases/tag/v0.5.0) adds [interactive experiments](https://uk-crime-observatory.laurence-avent.workers.dev/#experiments) on monthly review, search radius, trend detection, source revisions and analyst workload. [Study designs and limitations](docs/EXPERIMENTS.md) · [Results JSON](site/downloads/experiments.json) · [Metrics CSV](site/downloads/experiment_metrics.csv)
 
 At the same monthly limit on report openings, a multiscale search found more simulated series in the first month but fewer by month three. Across 3,106 complete district–offence years, delaying some reporting alone triggered new trend alerts in 6.25% of comparisons. These results describe simulations on public backgrounds. They cannot establish real links or causes.
@@ -30,7 +39,7 @@ Open **Interventions** for 48 exploratory comparisons across nine public [regist
 
 The earlier [four-city simulation](docs/RETROSPECTIVE_VALIDATION.md) added synthetic series to backgrounds drawn from 37,311 Police.uk reports across four cities. It excluded the busiest 15% of locations when choosing anchors. That choice can favour recurrence ranking over the busy-location baseline. The [workload model](docs/INVESTIGATIVE_VALUE.md) uses assumed review times. The [benchmark](figures/fig8_validation_and_investigative_value.png) does not measure confirmed links or actual police time saved.
 
-For authorised analysts, the [standalone offline kit](https://github.com/postrv/uk-crime-observatory/releases/download/v0.5.0/observatory-analyst-kit.zip) bundles [aggregate feature review](docs/REVIEW_FEATURES.md), [synthetic-control area comparisons](docs/COMPARE_AREAS.md), partner-series validation (`stats/validate_partner_series.py`) and prospective review-ledger accounting (`stats/review_ledger.py`). Preserve identifiers and operational material within approved systems.
+For authorised analysts, the [standalone offline kit](https://github.com/postrv/uk-crime-observatory/releases/download/v0.6.0/observatory-analyst-kit.zip) bundles [aggregate feature review](docs/REVIEW_FEATURES.md), [synthetic-control area comparisons](docs/COMPARE_AREAS.md), partner-series validation (`stats/validate_partner_series.py`) and prospective review-ledger accounting (`stats/review_ledger.py`). Preserve identifiers and operational material within approved systems.
 
 ## Scope
 
@@ -77,6 +86,9 @@ wrangler dev --local --config infra/wrangler.toml --test-scheduled
 | /v1/outcomes?scope=all_crime&offence=shoplifting&area=cheshire | Recorded cohort, three denominators and source lineage |
 | /v1/codes?q=stalking | Workbook descriptions and force counts. Use ?code=46 for an exact match |
 | /v1/taxonomy · /v1/boundaries · /v1/forces | Group definitions, map and geography |
+| /v1/appeals | Dated appeal facts, source URLs and review expiries |
+| /v1/nations | UK series register with scopes and versioned data hashes |
+| /v1/research | Publication lag, ambiguity, forecast evaluation and alert sensitivity |
 | /v1/experiments | Eight aggregate studies with a release identifier and content digest |
 | /v1/evaluation | Five-method benchmark, results by setting, offence, series and area, paired uncertainty |
 | /v1/prospective | Registered studies, historical replays, decision rules and sensitivity checks |
