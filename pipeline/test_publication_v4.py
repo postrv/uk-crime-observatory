@@ -21,6 +21,15 @@ class ReleaseTests(unittest.TestCase):
         check({"metadata":{"runtime_seconds":82},"weight":1.0},
               {"metadata":{"runtime_seconds":70},"weight":1.00001},tol=.01)
 
+    def test_plot_bands_have_separate_local_and_average_bounds(self):
+        path = "local.in_space_placebo.fan_envelope.p90"
+        check([2.4155]+[0.0]*20, [2.4288]+[0.0]*20, path, .01)
+        for new in ([.06]+[0.0]*20, [.006]*21, [None]+[0.0]*20):
+            with self.assertRaises(AssertionError):
+                check([0.0]*21, new, path, .01)
+        with self.assertRaises(AssertionError):
+            check([2.4155], [2.4288], "local.series.synthetic", .01)
+
     def test_historical_differences(self):
         report, months = reconcile()
         self.assertEqual(report,read(SITE/"coverage_audit.json"))
