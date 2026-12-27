@@ -1,0 +1,533 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-27T01:45:00Z",
+  "observatory": "UK Crime & Justice Open Observatory",
+  "licence": "CC-BY-4.0 (templates); OGL v3.0 (returned UK public sector disclosures where applicable)",
+  "legal_guardrails": {
+    "statutes_supported": [
+      {
+        "code": "FOIA_2000",
+        "name": "Freedom of Information Act 2000",
+        "jurisdictions": ["E&W", "NI", "UK-Central"],
+        "cost_limits_gbp": {
+          "central_government": 600,
+          "other_public_authorities": 450
+        },
+        "statutory_deadline_working_days": 20,
+        "advice_and_assistance_section": "Section 16",
+        "vexatious_section": "Section 14(1)",
+        "cost_limit_section": "Section 12",
+        "regulator": "Information Commissioner's Office (ICO)",
+        "regulator_url": "https://ico.org.uk/make-a-complaint/foi-and-eir-complaints/"
+      },
+      {
+        "code": "FOISA_2002",
+        "name": "Freedom of Information (Scotland) Act 2002",
+        "jurisdictions": ["Scotland"],
+        "cost_limits_gbp": {
+          "scottish_public_authorities": 600,
+          "free_threshold_gbp": 100,
+          "regulations": "SSI 2004/467"
+        },
+        "statutory_deadline_working_days": 20,
+        "advice_and_assistance_section": "Section 15",
+        "vexatious_section": "Section 14(1)",
+        "cost_limit_section": "Section 12",
+        "review_requirement_section": "Section 20 (mandatory requirement for review within 40 working days before OSIC appeal)",
+        "regulator": "Scottish Information Commissioner (OSIC)",
+        "regulator_url": "https://www.foi.scot/appeal"
+      }
+    ],
+    "section14_dedup_policy": {
+      "max_coordinated_requests_per_authority_per_cycle": 1,
+      "cycle_months": 12,
+      "mandatory_precheck": "Search WhatDoTheyKnow and the authority's disclosure log before unlocking a claim slot.",
+      "claim_lock_ttl_hours": 72,
+      "pii_stored_for_claims": "A claim token hash and ephemeral rate-limit keys are used. See the privacy notice."
+    },
+    "uk_gdpr_art10_boundary": "Strictly aggregate institutional statistics only. Zero personal data, zero victim/suspect/offender identifiers, zero case reference numbers, zero nationality or ethnicity profiling, zero active operational tactics."
+  },
+  "campaigns": [
+    {
+      "id": "CAMP-01",
+      "slug": "burglary-evidence-attrition",
+      "title": "Burglary Evidence Attrition & Reporting Delay",
+      "module": "crime_observatory",
+      "priority_voi": "HIGH",
+      "machine_tag": "ukcrimeobs camp01",
+      "cycle_year": "2026-2027",
+      "why_it_matters": "Published Home Office crime outcomes show headline 'investigation complete — no suspect identified' (Outcome 18) rates (e.g. 92.3% for unconnected residential buildings in Dorset vs 85.0% for MSF peers), but cannot distinguish long victim reporting delays from missed CCTV/forensic collection opportunities after reporting. Existing force reporting-delay tables unlock that diagnosis across all 45 UK territorial forces.",
+      "target_scope_description": "All 45 UK territorial police forces (43 England & Wales + Police Scotland + PSNI).",
+      "target_authority_ids": [
+        "avon_and_somerset_police", "bedfordshire_police", "cambridgeshire_police",
+        "cheshire_police", "city_of_london_police", "cleveland_police",
+        "cumbria_police", "derbyshire_police", "devon_and_cornwall_police",
+        "dorset_police", "durham_police", "dyfed_powys_police",
+        "essex_police", "gloucestershire_police", "gmp",
+        "gwent_police", "hampshire_police", "hertfordshire_police",
+        "humberside_police", "kent_police", "lancashire_police",
+        "leicestershire_police", "lincolnshire_police", "merseyside_police",
+        "norfolk_police", "north_wales_police", "northamptonshire_police",
+        "northumbria_police", "nottinghamshire_police", "nyp",
+        "police_scotland", "psni", "south_wales_police",
+        "staffordshire_police", "suffolk_police", "surrey_police",
+        "sussex_police", "syp", "thames_valley_police",
+        "the_met", "warwickshire_police", "west_mercia_police",
+        "west_yorkshire_police", "wiltshire_police", "wmp"
+      ],
+      "exempt_authorities_noted": [],
+      "subject_template": "Burglary reporting delay & outcomes by premises type (YE Jun 2026)",
+      "body_template": "Under the Freedom of Information Act 2000, please provide any existing aggregate table or routine management extract for the year ending 30 June 2026 (or latest completed 12-month reporting year) showing police-recorded burglaries split by:\n1) Residential home (Home Office codes 28I, 28J, 28K, 28L, 29B)\n2) Unconnected residential building (codes 28M, 28N, 28O, 28P, 29C)\n\nBroken down by any reporting-delay bands already held (interval between offence end/discovery and report to police, retaining an unknown category). Where held within the same extract, please include totals for Outcome 1 (charge/summons), Outcome 18 (no suspect), and unassigned/pending outcomes, plus the extraction date and timestamp definitions.\n\nSection 12 safeguard: I seek anonymised aggregate totals only in CSV/XLSX format. No manual case-file review, free-text searching, addresses, or personal data are requested. If exact splits exceed cost limits, please supply the closest existing summary or advise under s.16.",
+      "statute_variants": {
+        "FOIA_2000_EW": {
+          "statute": "FOIA 2000",
+          "jurisdictions": ["E&W"],
+          "subject_template": "Burglary reporting delay & outcomes by premises type (YE Jun 2026)",
+          "body_template": "Under the Freedom of Information Act 2000, please provide any existing aggregate table or routine management extract for the year ending 30 June 2026 (or latest completed 12-month reporting year) showing police-recorded burglaries split by:\n1) Residential home (Home Office codes 28I, 28J, 28K, 28L, 29B)\n2) Unconnected residential building (codes 28M, 28N, 28O, 28P, 29C)\n\nBroken down by any reporting-delay bands already held (interval between offence end/discovery and report to police, retaining an unknown category). Where held within the same extract, please include totals for Outcome 1 (charge/summons), Outcome 18 (no suspect), and unassigned/pending outcomes, plus the extraction date and timestamp definitions.\n\nSection 12 safeguard: I seek anonymised aggregate totals only in CSV/XLSX format. No manual case-file review, free-text searching, addresses, or personal data are requested. If exact splits exceed cost limits, please supply the closest existing summary or advise under s.16."
+        },
+        "FOISA_2002_SCOTLAND": {
+          "statute": "FOISA 2002",
+          "jurisdictions": ["Scotland"],
+          "subject_template": "Domestic housebreaking reporting delay & clear-ups by building type",
+          "body_template": "Under the Freedom of Information (Scotland) Act 2002, please provide any existing aggregate table or routine management extract for the latest completed 12-month reporting year showing police-recorded domestic housebreaking (Scottish Crime Recording Standard) split, where recorded, by:\n1) Dwelling house\n2) Non-dwelling domestic building / outbuilding\n\nBroken down by any reporting-delay bands already held (interval between incident end/discovery and report to Police Scotland, retaining an unknown category). Where held within the same extract, please include total detected/cleared-up offences, undetected offences, and enquiries ongoing, plus the extraction date and timestamp definitions.\n\nCost-limit safeguard (s.12 FOISA): I seek anonymised aggregate totals only in CSV/XLSX format. No manual case-file review, free-text searching, addresses, or personal data are requested. If the split exceeds the cost threshold, please supply the closest existing summary or advise under s.15 FOISA."
+        },
+        "FOIA_2000_NI": {
+          "statute": "FOIA 2000",
+          "jurisdictions": ["NI"],
+          "subject_template": "Residential burglary reporting delay & outcomes by premises type",
+          "body_template": "Under the Freedom of Information Act 2000, please provide any existing aggregate table or routine management extract for the latest completed 12-month reporting year showing police-recorded residential burglaries split, where recorded under PSNI counting rules, by:\n1) Domestic dwelling / home\n2) Unconnected residential building / outbuilding\n\nBroken down by any reporting-delay bands already held (interval between offence end/discovery and report to PSNI, retaining an unknown category). Where held within the same extract, please include totals by sanction detection / charge-summons, closed no suspect, and pending, plus the extraction date and timestamp definitions.\n\nSection 12 safeguard: I seek anonymised aggregate totals only in CSV/XLSX format. No manual case-file review, free-text searching, addresses, or personal data are requested. If exact splits exceed cost limits, please supply the closest existing summary or advise under s.16."
+        }
+      },
+      "section12_safeguards": [
+        "Requests existing aggregate tables / routine management extracts only.",
+        "Accepts any reporting-delay bands already held by the force rather than requiring custom date arithmetic.",
+        "Explicitly excludes manual case-file review, free-text parsing, addresses, names, and reference numbers.",
+        "Accepts small-cell suppression (<5), coarser bands, or closest existing report under s.16 FOIA / s.15 FOISA."
+      ],
+      "expected_schema": {
+        "table_name": "foi_camp01_burglary_delay",
+        "required_columns": [
+          "authority_slug",
+          "reporting_period",
+          "premises_category",
+          "delay_band",
+          "recorded_count"
+        ],
+        "optional_columns": [
+          "extract_date",
+          "offence_code_group",
+          "outcome_charge_summons",
+          "outcome_no_suspect",
+          "outcome_pending",
+          "timestamp_basis",
+          "suppressed_flag"
+        ],
+        "column_aliases": {
+          "premises_category": ["premises_type", "building_type", "category", "offence_subgroup", "burglary_type"],
+          "delay_band": ["reporting_delay", "delay", "time_to_report", "interval_band", "delay_group"],
+          "recorded_count": ["offences", "count", "total", "recorded", "crimes", "total_offences"],
+          "outcome_charge_summons": ["outcome_1", "charge_summons", "charged", "detected", "sanction_detections"],
+          "outcome_no_suspect": ["outcome_18", "no_suspect", "undetected", "closed_no_suspect"],
+          "outcome_pending": ["pending", "unassigned", "under_investigation", "ongoing"]
+        }
+      },
+      "refusal_playbooks": {
+        "s12_cost_limit": "Invoke s.16 FOIA (s.15 FOISA) duty to advise and assist. Ask the authority to specify which single query step exceeds 18 hours (£450) / £600, and refine to: (a) recorded burglary totals by premises code only, OR (b) top-level delay bands without outcome cross-tabulation, OR (c) a single quarter (Apr–Jun 2026) routine extract.",
+        "s21_already_accessible": "Thank the authority and ask for the exact URL, table number, and release date of the published document (s.21 FOIA / s.25 FOISA requires the information to be *reasonably accessible*, not merely vaguely referenced). Verify whether reporting-delay bands actually appear in the cited publication; if not, request internal review.",
+        "s31_law_enforcement": "Reiterate that historical 12-month force-level aggregate counts contain zero operational tactics, patrol patterns, or active investigation details; cite ICO guidance requiring a specific, causal prejudice test rather than generic speculation.",
+        "s40_personal_data": "Confirm zero personal data is sought and explicitly accept standard small-cell suppression (e.g. counts <5 replaced with '<5' or '*'). Under ICO anonymisation guidance, force-wide aggregate tables with low-count suppression do not identify living individuals."
+      }
+    },
+    {
+      "id": "CAMP-02",
+      "slug": "shoplifting-attendance-cctv-use",
+      "title": "Shoplifting Attendance, Value Thresholds & CCTV Evidence Use",
+      "module": "crime_observatory",
+      "priority_voi": "HIGH",
+      "machine_tag": "ukcrimeobs camp02",
+      "cycle_year": "2026-2027",
+      "why_it_matters": "Shoplifting charge rates vary widely across forces while retailers report high non-attendance and unviewed CCTV uploads. Existing aggregate counts on digital-evidence portal uploads vs views, repeat-offender tagging, and published retail-crime screening policies separate resource bottlenecks from recording differences without exposing operational tactics.",
+      "target_scope_description": "All 45 UK territorial police forces plus British Transport Police (46 authorities).",
+      "target_authority_ids": [
+        "avon_and_somerset_police", "bedfordshire_police", "btp",
+        "cambridgeshire_police", "cheshire_police", "city_of_london_police",
+        "cleveland_police", "cumbria_police", "derbyshire_police",
+        "devon_and_cornwall_police", "dorset_police", "durham_police",
+        "dyfed_powys_police", "essex_police", "gloucestershire_police",
+        "gmp", "gwent_police", "hampshire_police",
+        "hertfordshire_police", "humberside_police", "kent_police",
+        "lancashire_police", "leicestershire_police", "lincolnshire_police",
+        "merseyside_police", "norfolk_police", "north_wales_police",
+        "northamptonshire_police", "northumbria_police", "nottinghamshire_police",
+        "nyp", "police_scotland", "psni",
+        "south_wales_police", "staffordshire_police", "suffolk_police",
+        "surrey_police", "sussex_police", "syp",
+        "thames_valley_police", "the_met", "warwickshire_police",
+        "west_mercia_police", "west_yorkshire_police", "wiltshire_police",
+        "wmp"
+      ],
+      "exempt_authorities_noted": [],
+      "subject_template": "Shoplifting attendance policy, CCTV submissions & repeat tags (FY 25/26)",
+      "body_template": "Under the Freedom of Information Act 2000, please provide the following existing records/aggregate statistics for financial year 2025/26 (or latest completed 12-month period) regarding shoplifting offences:\n1) Any current published/non-restricted policy or screening guidance stating whether a financial-value threshold applies to attendance or investigation (excluding operational patrol tactics).\n2) From existing management reports or structured system fields only: total recorded shoplifting offences; total where police attendance was logged; total where retail CCTV/digital evidence was uploaded via an evidence portal (and, if routinely logged as a structured metric, how many uploads were viewed/downloaded); and total flagged as linked to a repeat/prolific offender.\n\nSection 12 safeguard: Structured aggregate counts only in CSV/XLSX. Please state 'not held as structured field' rather than conducting manual file reviews or free-text searches. Zero store names, officer names, or personal data are requested.",
+      "statute_variants": {
+        "FOIA_2000": {
+          "statute": "FOIA 2000",
+          "jurisdictions": ["E&W", "NI", "UK-Central"],
+          "subject_template": "Shoplifting attendance policy, CCTV submissions & repeat tags (FY 25/26)",
+          "body_template": "Under the Freedom of Information Act 2000, please provide the following existing records/aggregate statistics for financial year 2025/26 (or latest completed 12-month period) regarding shoplifting offences:\n1) Any current published/non-restricted policy or screening guidance stating whether a financial-value threshold applies to attendance or investigation (excluding operational patrol tactics).\n2) From existing management reports or structured system fields only: total recorded shoplifting offences; total where police attendance was logged; total where retail CCTV/digital evidence was uploaded via an evidence portal (and, if routinely logged as a structured metric, how many uploads were viewed/downloaded); and total flagged as linked to a repeat/prolific offender.\n\nSection 12 safeguard: Structured aggregate counts only in CSV/XLSX. Please state 'not held as structured field' rather than conducting manual file reviews or free-text searches. Zero store names, officer names, or personal data are requested."
+        },
+        "FOISA_2002": {
+          "statute": "FOISA 2002",
+          "jurisdictions": ["Scotland"],
+          "subject_template": "Shoplifting attendance policy, CCTV uploads & repeat tags (FY 25/26)",
+          "body_template": "Under the Freedom of Information (Scotland) Act 2002, please provide the following existing records/aggregate statistics for financial year 2025/26 (or latest completed 12-month period) regarding shoplifting (theft by shoplifting):\n1) Any current non-restricted policy or proportionate-response guidance stating whether a financial-value threshold applies to attendance or investigation (excluding operational patrol tactics).\n2) From existing management reports or structured system fields only: total recorded shoplifting offences; total where police attendance was logged; total where retail CCTV/digital evidence was uploaded via a digital evidence sharing portal (and, if routinely logged, total viewed/downloaded); and total flagged as linked to a repeat offender.\n\nCost-limit safeguard (s.12 FOISA): Structured aggregate counts only in CSV/XLSX. Please state 'not held as structured field' rather than conducting manual case-file reviews. Zero store names or personal data are requested."
+        }
+      },
+      "section12_safeguards": [
+        "Explicitly allows 'not held as structured field' for any metric requiring manual file review or free-text mining.",
+        "Separates policy document request (item 1) from routine structured counts (item 2) so partial disclosure succeeds even if one item is not held.",
+        "Explicitly excludes operational patrol tactics to prevent Section 31 / FOISA Section 35 prejudice.",
+        "Requests zero store names, retail chains, officer identities, or offender personal data."
+      ],
+      "expected_schema": {
+        "table_name": "foi_camp02_shoplifting_ops",
+        "required_columns": [
+          "authority_slug",
+          "reporting_period",
+          "recorded_shoplifting"
+        ],
+        "optional_columns": [
+          "attendance_recorded_count",
+          "cctv_portal_submissions",
+          "cctv_reviewed_count",
+          "repeat_offender_flagged_count",
+          "formal_value_threshold_policy",
+          "charge_summons_count",
+          "no_suspect_count"
+        ],
+        "column_aliases": {
+          "recorded_shoplifting": ["shoplifting_offences", "total_shoplifting", "recorded", "offences"],
+          "attendance_recorded_count": ["attended", "police_attended", "scene_attendance"],
+          "cctv_portal_submissions": ["cctv_uploaded", "digital_evidence_uploads", "evidence_submissions"],
+          "cctv_reviewed_count": ["cctv_viewed", "uploads_viewed", "evidence_reviewed"],
+          "repeat_offender_flagged_count": ["repeat_offender", "prolific_offender_flagged"]
+        }
+      },
+      "refusal_playbooks": {
+        "s12_cost_limit": "Drop whichever sub-metric triggered manual lookup (typically attendance or CCTV view logs) and re-submit narrowed request under s.16 FOIA / s.15 FOISA for item 1 (policy document) + structured portal upload counts only.",
+        "s21_already_accessible": "Request the direct URL to the NPCC Retail Crime Action Plan implementation or local published retail-crime policy, while confirming whether quantitative portal-upload/review totals are actually published there.",
+        "s31_law_enforcement": "Clarify you are NOT asking for exact staffing levels, response-time targets by beat, or covert thresholds that could assist offenders — request only confirmation of whether any monetary screening threshold exists and historical annual aggregate counts.",
+        "s40_personal_data": "Confirm zero retailer, store-branch, victim, or suspect identifiers are requested; force-wide annual counts carry zero re-identification risk."
+      }
+    },
+    {
+      "id": "CAMP-03",
+      "slug": "mobile-phone-theft-property-flags",
+      "title": "True Mobile Phone Theft Counts via Property Flags",
+      "module": "recovery_intelligence",
+      "priority_voi": "HIGH",
+      "machine_tag": "ukcrimeobs camp03",
+      "cycle_year": "2026-2027",
+      "why_it_matters": "Home Office 'Theft from the person' mixes wallets, bags, and phones while omitting phones stolen during robberies, burglaries, and other thefts. Cross-offence stolen-property flags (following the Met's May 2025 methodology) plus structured checks on IMEI/Find-My evidence recording establish the true national phone-theft baseline.",
+      "target_scope_description": "All 45 UK territorial police forces plus British Transport Police (46 authorities).",
+      "target_authority_ids": [
+        "avon_and_somerset_police", "bedfordshire_police", "btp",
+        "cambridgeshire_police", "cheshire_police", "city_of_london_police",
+        "cleveland_police", "cumbria_police", "derbyshire_police",
+        "devon_and_cornwall_police", "dorset_police", "durham_police",
+        "dyfed_powys_police", "essex_police", "gloucestershire_police",
+        "gmp", "gwent_police", "hampshire_police",
+        "hertfordshire_police", "humberside_police", "kent_police",
+        "lancashire_police", "leicestershire_police", "lincolnshire_police",
+        "merseyside_police", "norfolk_police", "north_wales_police",
+        "northamptonshire_police", "northumbria_police", "nottinghamshire_police",
+        "nyp", "police_scotland", "psni",
+        "south_wales_police", "staffordshire_police", "suffolk_police",
+        "surrey_police", "sussex_police", "syp",
+        "thames_valley_police", "the_met", "warwickshire_police",
+        "west_mercia_police", "west_yorkshire_police", "wiltshire_police",
+        "wmp"
+      ],
+      "exempt_authorities_noted": [],
+      "subject_template": "Mobile phone thefts via property flags across offence groups (FY 25/26)",
+      "body_template": "Under the Freedom of Information Act 2000, please provide existing structured property-flag aggregate totals for FY 2025/26 (or latest completed 12-month period) for offences where a 'mobile phone' / 'handset' is recorded as stolen property, broken down by parent offence group:\n- Theft from the person\n- Robbery of personal property\n- Burglary\n- Other theft\n\nPlease state whether counts measure unique offences involving >=1 phone or total stolen devices (or both if routinely extracted). Where held in the same structured extract, please include Outcome 1 (charge/summons), Outcome 18 (no suspect), pending totals, and property-recovered counts. Finally, please confirm (yes/no) whether structured fields exist for IMEI recorded or victim location-tracking ('Find My') supplied, and provide totals only if routinely reportable.\n\nSection 12 safeguard: Structured property-flag extracts only (CSV/XLSX); zero free-text MO searches, manual file checks, or personal data.",
+      "statute_variants": {
+        "FOIA_2000": {
+          "statute": "FOIA 2000",
+          "jurisdictions": ["E&W", "NI", "UK-Central"],
+          "subject_template": "Mobile phone thefts via property flags across offence groups (FY 25/26)",
+          "body_template": "Under the Freedom of Information Act 2000, please provide existing structured property-flag aggregate totals for FY 2025/26 (or latest completed 12-month period) for offences where a 'mobile phone' / 'handset' is recorded as stolen property, broken down by parent offence group:\n- Theft from the person\n- Robbery of personal property\n- Burglary\n- Other theft\n\nPlease state whether counts measure unique offences involving >=1 phone or total stolen devices (or both if routinely extracted). Where held in the same structured extract, please include Outcome 1 (charge/summons), Outcome 18 (no suspect), pending totals, and property-recovered counts. Finally, please confirm (yes/no) whether structured fields exist for IMEI recorded or victim location-tracking ('Find My') supplied, and provide totals only if routinely reportable.\n\nSection 12 safeguard: Structured property-flag extracts only (CSV/XLSX); zero free-text MO searches, manual file checks, or personal data."
+        },
+        "FOISA_2002": {
+          "statute": "FOISA 2002",
+          "jurisdictions": ["Scotland"],
+          "subject_template": "Mobile phone thefts via property markers across crime groups (FY 25/26)",
+          "body_template": "Under the Freedom of Information (Scotland) Act 2002, please provide existing structured property-marker aggregate totals for FY 2025/26 (or latest completed 12-month period) for crimes where a 'mobile phone' / 'handset' is recorded as stolen property, broken down by parent crime group:\n- Theft from person / opening lockfast places\n- Robbery\n- Housebreaking\n- Other theft\n\nPlease state whether counts measure unique crimes involving >=1 phone or total stolen devices. Where held in the same structured extract, please include detected/cleared-up, undetected, and property-recovered counts. Please also confirm (yes/no) whether structured fields exist for IMEI or victim tracking ('Find My') data supplied.\n\nCost-limit safeguard (s.12 FOISA): Structured property-marker extracts only (CSV/XLSX); zero free-text searches, manual file checks, or personal data."
+        }
+      },
+      "section12_safeguards": [
+        "Requests structured stolen-property flag queries only (explicitly zero free-text MO keyword searches).",
+        "Frames IMEI and Find-My tracking as a binary yes/no schema question first, requesting counts only if routinely reportable.",
+        "Explicitly distinguishes device counts vs offence counts to prevent double-counting or costly de-duplication.",
+        "Zero personal data, IMEI values, or victim identifiers requested."
+      ],
+      "expected_schema": {
+        "table_name": "foi_camp03_phone_theft",
+        "required_columns": [
+          "authority_slug",
+          "reporting_period",
+          "parent_offence_group",
+          "unit_type",
+          "phone_involved_count"
+        ],
+        "optional_columns": [
+          "charge_summons_count",
+          "no_suspect_count",
+          "pending_count",
+          "imei_field_held",
+          "tracking_flag_held",
+          "recovered_or_returned_count"
+        ],
+        "column_aliases": {
+          "parent_offence_group": ["offence_group", "crime_group", "offence_type", "offence"],
+          "unit_type": ["unit", "counting_unit", "basis"],
+          "phone_involved_count": ["count", "offences", "devices", "total", "mobile_phones_stolen"],
+          "recovered_or_returned_count": ["recovered", "returned", "phones_recovered"]
+        }
+      },
+      "refusal_playbooks": {
+        "s12_cost_limit": "Ask under s.16 FOIA (s.15 FOISA) which table join causes cost overrun; narrow strictly to structured property-type='Mobile Phone' totals by parent offence group without outcome or recovery joins.",
+        "s21_already_accessible": "Verify whether the cited disclosure log covers FY 2025/26 across all four offence groups (not just Theft from the Person); cite the Met May 2025 disclosure format as benchmark.",
+        "s31_law_enforcement": "Reiterate that historical aggregate counts of stolen handsets and yes/no confirmation of whether an IMEI field exists reveal no covert technical capabilities or investigative methods.",
+        "s40_personal_data": "Reiterate zero IMEI numbers, victim details, or street-level locations are requested; small-cell suppression (<5) is welcomed."
+      }
+    },
+    {
+      "id": "CAMP-04",
+      "slug": "offence-to-conviction-cohort-attrition",
+      "title": "Offence-to-Conviction Cohort Attrition & Court/Prison Bottlenecks",
+      "module": "justice_observatory",
+      "priority_voi": "HIGH",
+      "machine_tag": "ukcrimeobs camp04",
+      "cycle_year": "2026-2027",
+      "why_it_matters": "Citizens cannot validly compute conviction probability by dividing annual MoJ prosecutions by Home Office recorded offences. Existing linked cohort tables (e.g. Data First), CPS discontinuance/ineffective-trial breakdowns, HMPPS recall/capacity cohorts, and COPFS Scottish prosecution tables reveal exactly where cases drop out between charge and custody.",
+      "target_scope_description": "Ministry of Justice (MoJ), Crown Prosecution Service (CPS), HM Prison & Probation Service (HMPPS), plus Crown Office & Procurator Fiscal Service (COPFS, Scotland FOISA 2002).",
+      "target_authority_ids": [
+        "moj",
+        "cps",
+        "hmpps",
+        "copfs"
+      ],
+      "exempt_authorities_noted": [],
+      "subject_template": "Existing offence-to-conviction cohort tables & attrition statistics",
+      "body_template": "Under the Freedom of Information Act 2000, please provide any existing published or routine aggregate cohort statistics (or links/catalogues if published) covering burglary, shoplifting, and personal robbery for the latest completed reporting year:\n1) Any existing aggregate linked-cohort series following recorded/charged offences through prosecution, final court disposal, and sentence (including linkage rate, follow-up window, and treatment of multi-defendant/pending cases).\n2) Existing aggregate breakdowns of prosecution discontinuances, ineffective/cracked trial reasons, or post-release recall cohorts (where held by your agency).\n\nSection 12 safeguard (£600 central limit): I seek existing aggregate tables, management statistics, or research-catalogue references (e.g. Data First) only. No new record linkage, manual file review, or personal/defendant data are requested. CSV/XLSX format preferred.",
+      "statute_variants": {
+        "FOIA_2000": {
+          "statute": "FOIA 2000",
+          "jurisdictions": ["E&W", "UK-Central"],
+          "subject_template": "Existing offence-to-conviction cohort tables & attrition statistics",
+          "body_template": "Under the Freedom of Information Act 2000, please provide any existing published or routine aggregate cohort statistics (or links/catalogues if published) covering burglary, shoplifting, and personal robbery for the latest completed reporting year:\n1) Any existing aggregate linked-cohort series following recorded/charged offences through prosecution, final court disposal, and sentence (including linkage rate, follow-up window, and treatment of multi-defendant/pending cases).\n2) Existing aggregate breakdowns of prosecution discontinuances, ineffective/cracked trial reasons, or post-release recall cohorts (where held by your agency).\n\nSection 12 safeguard (£600 central limit): I seek existing aggregate tables, management statistics, or research-catalogue references (e.g. Data First) only. No new record linkage, manual file review, or personal/defendant data are requested. CSV/XLSX format preferred."
+        },
+        "FOISA_2002": {
+          "statute": "FOISA 2002",
+          "jurisdictions": ["Scotland"],
+          "subject_template": "Existing housebreaking & shoplifting prosecution attrition statistics",
+          "body_template": "Under the Freedom of Information (Scotland) Act 2002, please provide any existing aggregate management statistics or cohort tables held by COPFS for the latest completed reporting year covering housebreaking, shoplifting, and robbery:\n1) Aggregate counts of police reports received by COPFS, decisions to take no proceedings (by broad reason band), direct measures/alternatives to prosecution, court proceedings raised, and convictions/acquittals where held in routine tables.\n2) Definitions of counting units (accused, charges, or cases) and any published linkage guidance.\n\nCost-limit safeguard (s.12 FOISA): Existing aggregate tables only in CSV/XLSX format. No new record linkage, manual file review, or personal/accused data are requested."
+        }
+      },
+      "section12_safeguards": [
+        "Explicitly requests existing aggregate tables or published research-catalogue references only — ZERO new record linkage.",
+        "Central UK departments (MoJ, CPS, HMPPS) benefit from the higher £600 (24-hour) FOIA 2000 cost limit; COPFS has £600 under FOISA 2002.",
+        "Explicitly scopes to three high-volume offence groups (burglary, shoplifting, robbery) and welcomes links to published tables.",
+        "Zero defendant, victim, witness, or court-case personal data requested."
+      ],
+      "expected_schema": {
+        "table_name": "foi_camp04_justice_cohort",
+        "required_columns": [
+          "authority_slug",
+          "reporting_period",
+          "offence_group",
+          "stage_name",
+          "count_units",
+          "unit_type"
+        ],
+        "optional_columns": [
+          "cohort_definition",
+          "follow_up_days",
+          "unresolved_count",
+          "discontinuance_or_recall_reason_band",
+          "linkage_rate_pct"
+        ],
+        "column_aliases": {
+          "stage_name": ["stage", "outcome_stage", "disposal_type", "decision_type"],
+          "count_units": ["count", "total", "cases", "defendants", "offences"],
+          "unit_type": ["unit", "counting_basis"]
+        }
+      },
+      "refusal_playbooks": {
+        "s12_cost_limit": "Invoke s.16 FOIA / s.15 FOISA and request ONLY the existing management-information table for one offence group (e.g. burglary) or confirmation of which linked datasets exist in ADR UK / Data First.",
+        "s21_already_accessible": "Check whether the cited Criminal Justice Statistics Quarterly / CPS Quarterly Data Summary actually contains *linked* cohort rates (most publish unlinked cross-sectional flows!). If unlinked, politely reply clarifying the distinction and asking for any existing linked MI or confirmation that none is held.",
+        "s31_law_enforcement": "Historical aggregate court/prosecution attrition statistics do not prejudice live proceedings (s.30/s.31); confirm zero active-case details are requested.",
+        "s40_personal_data": "Confirm strictly national aggregate tables with standard MoJ/ONS suppression (counts <5 suppressed)."
+      }
+    },
+    {
+      "id": "CAMP-05",
+      "slug": "fno-deportation-administrative-funnel",
+      "title": "FNO Deportation Administrative Funnel & Post-Barrier Latency",
+      "module": "immigration_enforcement",
+      "priority_voi": "HIGH",
+      "machine_tag": "ukcrimeobs camp05",
+      "cycle_year": "2026-2027",
+      "why_it_matters": "Home Office published figures report annual Foreign National Offender (FNO) return flows (5,995 in YE Sept 2026 across mixed routes), which cannot measure what share of an eligible referral cohort is ultimately deported or how long removal takes *after* all legal barriers have cleared. An aggregate institutional funnel separates lawful statutory barriers from avoidable administrative delay.",
+      "target_scope_description": "Home Office (UK-wide immigration and deportation administrative authority).",
+      "target_authority_ids": [
+        "home_office"
+      ],
+      "exempt_authorities_noted": [],
+      "subject_template": "Aggregate FNO deportation referral cohort funnel & post-barrier latency",
+      "body_template": "Under the Freedom of Information Act 2000, please provide any existing aggregate management table for Foreign National Offender (FNO) deportation referrals received in FY 2024/25, followed to the latest available reporting date, showing:\n1) Total referrals received; decisions not applicable/not to proceed; decisions to pursue deportation; unresolved cases; appeals allowed/reversed; deportation orders in force; and completed departures.\n2) Any existing aggregate elapsed-time breakdown (median/bands) separating time in custody, outstanding legal/appeal proceedings, travel-documentation delay, and latency between all statutory barriers clearing and departure.\n\nIf a referral-cohort table is not held, please cite existing management statistics, units, and barrier definitions.\n\nSection 12 & GDPR safeguard: National aggregate institutional totals only in CSV/XLSX. I do NOT request individual records, case IDs, or nationality/ethnicity breakdowns.",
+      "statute_variants": {
+        "FOIA_2000": {
+          "statute": "FOIA 2000",
+          "jurisdictions": ["UK-Central"],
+          "subject_template": "Aggregate FNO deportation referral cohort funnel & post-barrier latency",
+          "body_template": "Under the Freedom of Information Act 2000, please provide any existing aggregate management table for Foreign National Offender (FNO) deportation referrals received in FY 2024/25, followed to the latest available reporting date, showing:\n1) Total referrals received; decisions not applicable/not to proceed; decisions to pursue deportation; unresolved cases; appeals allowed/reversed; deportation orders in force; and completed departures.\n2) Any existing aggregate elapsed-time breakdown (median/bands) separating time in custody, outstanding legal/appeal proceedings, travel-documentation delay, and latency between all statutory barriers clearing and departure.\n\nIf a referral-cohort table is not held, please cite existing management statistics, units, and barrier definitions.\n\nSection 12 & GDPR safeguard: National aggregate institutional totals only in CSV/XLSX. I do NOT request individual records, case IDs, or nationality/ethnicity breakdowns."
+        }
+      },
+      "section12_safeguards": [
+        "Explicitly scopes to a single recent cohort year (FY 2024/25) and existing management tables only (£600 central department limit).",
+        "Provides clean fallback: if cohort table is not held, requests definitions of existing management statistics and statutory barrier categories.",
+        "Explicitly prohibits individual records, case IDs, and nationality/ethnicity breakdowns (strict UK GDPR Art. 10 & non-profiling boundary)."
+      ],
+      "expected_schema": {
+        "table_name": "foi_camp05_fno_funnel",
+        "required_columns": [
+          "authority_slug",
+          "referral_cohort_fy",
+          "observation_date",
+          "funnel_stage",
+          "count_cases"
+        ],
+        "optional_columns": [
+          "median_or_band_days",
+          "barrier_category",
+          "post_barrier_cleared_latency_band",
+          "notes"
+        ],
+        "column_aliases": {
+          "funnel_stage": ["stage", "status", "outcome", "cohort_stage"],
+          "count_cases": ["count", "cases", "individuals", "total"],
+          "median_or_band_days": ["median_days", "elapsed_days_band", "duration_band"]
+        }
+      },
+      "refusal_playbooks": {
+        "s12_cost_limit": "Invoke s.16 FOIA: ask the Home Office to provide solely item 1 (existing quarterly/annual FNO caseload & barrier-category summary counts already compiled for parliamentary questions / Home Affairs Select Committee briefs) without custom cohort tracking.",
+        "s21_already_accessible": "Check whether cited Immigration System Statistics tables distinguish *referral cohorts* and *post-barrier latency* from annual cross-sectional returns; if not, request internal review clarifying that annual returns cannot supply cohort proportions.",
+        "s31_law_enforcement": "National aggregate stage counts and barrier categories contain zero diplomatic/country-specific negotiations (explicitly no nationality breakdown!) and zero enforcement-operation details; cite ICO guidance on generic s.31/s.27 claims.",
+        "s40_personal_data": "Explicitly confirm zero personal data and zero nationality breakdowns are sought; standard Home Office statistical rounding (to nearest 5) is welcomed."
+      }
+    },
+    {
+      "id": "CAMP-06",
+      "slug": "cash-business-enforcement-and-poca-recovery",
+      "title": "High-Street Cash-Business Enforcement Yield & POCA Cash Recovery",
+      "module": "economic_crime",
+      "priority_voi": "HIGH",
+      "machine_tag": "ukcrimeobs camp06",
+      "cycle_year": "2026-2027",
+      "why_it_matters": "Public announcements around cash-intensive high-street enforcement (e.g. Operation Machinize) and Proceeds of Crime Act (POCA) asset freezes often conflate assets *frozen* with actual *cash collected*, and cannot be read as sector-wide prevalence. Existing aggregate inspection-to-order yields and confiscation-vs-receipt tables establish real enforcement effectiveness cleanly.",
+      "target_scope_description": "Home Office (national ARIS/POCA aggregates), HMRC (strictly aggregate s.44-compliant compliance yields), all 45 UK territorial police forces, plus 4 sample statutory Trading Standards host local authorities (Westminster, Birmingham, Manchester, Kent). NOTE: National Crime Agency (NCA) is statutorily exempt from FOIA 2000 (Crime and Courts Act 2013 / FOIA s.23) and is therefore excluded from FOIA link generation with lawful routing to Home Office, HMRC, and territorial forces.",
+      "target_authority_ids": [
+        "home_office", "hmrc",
+        "avon_and_somerset_police", "bedfordshire_police", "cambridgeshire_police",
+        "cheshire_police", "city_of_london_police", "cleveland_police",
+        "cumbria_police", "derbyshire_police", "devon_and_cornwall_police",
+        "dorset_police", "durham_police", "dyfed_powys_police",
+        "essex_police", "gloucestershire_police", "gmp",
+        "gwent_police", "hampshire_police", "hertfordshire_police",
+        "humberside_police", "kent_police", "lancashire_police",
+        "leicestershire_police", "lincolnshire_police", "merseyside_police",
+        "norfolk_police", "north_wales_police", "northamptonshire_police",
+        "northumbria_police", "nottinghamshire_police", "nyp",
+        "police_scotland", "psni", "south_wales_police",
+        "staffordshire_police", "suffolk_police", "surrey_police",
+        "sussex_police", "syp", "thames_valley_police",
+        "the_met", "warwickshire_police", "west_mercia_police",
+        "west_yorkshire_police", "wiltshire_police", "wmp",
+        "westminster_city_council", "birmingham_city_council", "mcc",
+        "kent_county_council"
+      ],
+      "exempt_authorities_noted": [
+        {
+          "authority_id": "nca",
+          "official_name": "National Crime Agency",
+          "reason": "The NCA is not listed in Schedule 1 FOIA 2000 and NCA-sourced information is subject to an absolute exemption under Section 23 FOIA 2000 (Crime and Courts Act 2013). WhatDoTheyKnow marks 'nca' as foi_no / eir_only.",
+          "lawful_alternative_routes": [
+            "home_office (national ARIS / POCA Asset Recovery Statistics aggregates not subject to s.23)",
+            "hmrc (strictly aggregate compliance & cash-forfeiture counts within CRCA 2005 s.44 boundaries)",
+            "45 territorial police forces (local POCA confiscation orders vs cash collected & local Op Machinize aggregates)",
+            "Local authority Trading Standards hosts (Westminster, Birmingham, Manchester, Kent, etc.)"
+          ]
+        }
+      ],
+      "subject_template": "Cash-business enforcement yields & POCA cash recovery (FY 25/26)",
+      "body_template": "Under the Freedom of Information Act 2000, please provide existing aggregate management totals for FY 2025/26 (or latest completed financial year) covering:\n1) High-street / cash-intensive premises compliance or multi-agency enforcement visits (where routinely tracked): total premises inspected/visited, confirmed statutory breaches, and closure or forfeiture orders obtained.\n2) Proceeds of Crime Act (POCA) asset recovery (where held by your authority): total confiscation orders granted (count and GBP value), actual cash receipts collected in-year (kept strictly separate from assets frozen/restrained), and victim compensation paid.\n\nSection 12, s.31 & GDPR safeguard: Existing aggregate institutional totals only in CSV/XLSX. Zero named businesses, addresses, active investigation details, intelligence selection criteria, taxpayer-identifying data, or owner nationality/ethnicity breakdowns are requested.",
+      "statute_variants": {
+        "FOIA_2000_POLICE_LA": {
+          "statute": "FOIA 2000",
+          "jurisdictions": ["E&W", "NI"],
+          "subject_template": "Cash-business enforcement yields & POCA cash recovery (FY 25/26)",
+          "body_template": "Under the Freedom of Information Act 2000, please provide existing aggregate management totals for FY 2025/26 (or latest completed financial year) covering:\n1) High-street / cash-intensive premises compliance or multi-agency enforcement visits (where routinely tracked): total premises inspected/visited, confirmed statutory breaches, and closure or forfeiture orders obtained.\n2) Proceeds of Crime Act (POCA) asset recovery (where held by your authority): total confiscation orders granted (count and GBP value), actual cash receipts collected in-year (kept strictly separate from assets frozen/restrained), and victim compensation paid.\n\nSection 12, s.31 & GDPR safeguard: Existing aggregate institutional totals only in CSV/XLSX. Zero named businesses, addresses, active investigation details, intelligence selection criteria, or owner nationality/ethnicity breakdowns are requested."
+        },
+        "FOIA_2000_CENTRAL_HMRC_HO": {
+          "statute": "FOIA 2000",
+          "jurisdictions": ["UK-Central"],
+          "subject_template": "Aggregate POCA recovery & cash-business compliance yields (FY 25/26)",
+          "body_template": "Under the Freedom of Information Act 2000, please provide existing national aggregate management totals for FY 2025/26 (or latest completed financial year) covering:\n1) Multi-agency or compliance enforcement outcomes in cash-intensive high-street sectors (where held in routine aggregate tables): total inspections/interventions, confirmed statutory breaches, and civil/criminal sanctions.\n2) Proceeds of Crime Act (POCA) asset recovery (where held by your department, excluding any s.23 exempt material): confiscation orders granted (count and GBP value), actual cash receipts collected (kept strictly separate from frozen/restrained sums), and victim compensation paid.\n\nLegal safeguard (s.12 / s.44 CRCA 2005 / GDPR): Strictly national aggregate figures only in CSV/XLSX. Zero taxpayer-identifiable details, named businesses, active investigations, or nationality/ethnicity data are requested."
+        },
+        "FOISA_2002_SCOTLAND": {
+          "statute": "FOISA 2002",
+          "jurisdictions": ["Scotland"],
+          "subject_template": "Cash-business enforcement yields & POCA cash recovery (FY 25/26)",
+          "body_template": "Under the Freedom of Information (Scotland) Act 2002, please provide existing aggregate management totals for FY 2025/26 (or latest completed financial year) covering:\n1) High-street / cash-intensive premises compliance or multi-agency enforcement visits (where routinely tracked): total premises visited, confirmed breaches, and closure/forfeiture actions.\n2) Proceeds of Crime Act (POCA) asset recovery figures held by Police Scotland: total confiscation/civil-recovery referrals or orders (count and GBP value) and actual cash sums recovered (kept strictly separate from restrained/frozen sums).\n\nCost-limit & GDPR safeguard (s.12 / s.35 FOISA): Existing aggregate totals only in CSV/XLSX. Zero named businesses, active investigation details, intelligence criteria, or personal/nationality data are requested."
+        }
+      },
+      "section12_safeguards": [
+        "Requests existing annual aggregate management totals only (no manual reconciliation across local inspection spreadsheets).",
+        "Explicitly separates assets frozen/restrained from actual cash collected to match Home Office ARIS reporting.",
+        "HMRC variant explicitly respects s.44 FOIA + s.18/23 CRCA 2005 taxpayer-confidentiality prohibition.",
+        "NCA is explicitly excluded from FOIA deep-links (s.23 FOIA / Crime and Courts Act 2013) with lawful redirect to Home Office, HMRC, forces, and Trading Standards."
+      ],
+      "expected_schema": {
+        "table_name": "foi_camp06_economic_poca",
+        "required_columns": [
+          "authority_slug",
+          "reporting_period",
+          "enforcement_stream"
+        ],
+        "optional_columns": [
+          "premises_inspected",
+          "confirmed_breaches",
+          "closure_or_forfeiture_orders",
+          "poca_confiscation_orders_count",
+          "poca_orders_value_gbp",
+          "poca_actual_cash_collected_gbp",
+          "victim_compensation_gbp"
+        ],
+        "column_aliases": {
+          "premises_inspected": ["inspections", "visits", "premises_visited", "interventions"],
+          "confirmed_breaches": ["breaches", "violations", "offences_identified"],
+          "poca_actual_cash_collected_gbp": ["cash_recovered_gbp", "receipts_gbp", "poca_receipts", "collected_gbp"],
+          "poca_orders_value_gbp": ["confiscation_orders_gbp", "orders_granted_gbp"]
+        }
+      },
+      "refusal_playbooks": {
+        "s12_cost_limit": "Narrow to item 2 (routine annual POCA confiscation vs actual cash collected totals, which every force reports to the Home Office ARIS system) OR item 1 (annual Trading Standards premises-inspection summary) independently.",
+        "s21_already_accessible": "For Home Office, check whether force-level POCA orders vs actual receipts are already published in the annual Asset Recovery Statistics ODS tables; if yes, cite and ingest that official table instead of filing a duplicate FOI!",
+        "s31_law_enforcement": "Reiterate zero operational targeting criteria, inspection schedules, or live investigations are sought — historical annual aggregate counts do not reveal enforcement tactics.",
+        "s40_personal_data": "For HMRC (s.44 CRCA 2005) and councils/forces (s.40), reiterate strictly aggregate figures with small-cell suppression (<5) and zero named businesses or individuals."
+      }
+    }
+  ]
+}

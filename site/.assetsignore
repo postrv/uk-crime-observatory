@@ -1,0 +1,4 @@
+build_site_data.py
+**/*.py
+**/*.pyc
+.DS_Store

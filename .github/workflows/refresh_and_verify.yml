@@ -1,0 +1,105 @@
+name: Verify observatory and refresh public data
+
+'on':
+  push:
+    branches: [main]
+  pull_request:
+  schedule:
+    - cron: '23 6 * * *'
+  workflow_dispatch:
+    inputs:
+      publish:
+        description: 'Refresh public aggregate counts on the public-data branch after validation'
+        type: boolean
+        required: true
+        default: true
+
+permissions:
+  contents: read
+
+concurrency:
+  group: observatory-${{ github.ref }}
+  cancel-in-progress: false
+
+env:
+  PYTHONUNBUFFERED: '1'
+  OPENBLAS_NUM_THREADS: '1'
+  OMP_NUM_THREADS: '1'
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+          cache: pip
+          cache-dependency-path: requirements.txt
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - run: python -m pip install -r requirements.txt
+      - name: Replay fixture and source-failure tests
+        run: |
+          python -m unittest discover -s pipeline -p 'test_*.py'
+          python foi/wdtk_engine.py self-test
+      - name: Verify pinned release and reproduce all scorecards in isolation
+        run: python pipeline/release.py --model
+      - name: Validate application, worker and complete standalone release
+        run: |
+          node --check site/app.js
+          node --check infra/worker/src/index.js
+          node --test infra/worker/test/*.mjs
+          python audit_observatory.py
+
+  publish:
+    needs: validate
+    if: >-
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'push' || github.event_name == 'schedule' ||
+      (github.event_name == 'workflow_dispatch' && inputs.publish))
+    permissions:
+      contents: write
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v6
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Probe read-only feeds without changing the reviewed release
+        run: |
+          python -m pip install --only-binary=:all: -r pipeline/refresh-requirements.txt
+          python pipeline/refresh.py --out "$RUNNER_TEMP/aggregate"
+      - name: Advance an independent data-only history
+        shell: bash
+        run: |
+          set -euo pipefail
+          # An isolated index permits only these two aggregate files. No code,
+          # logs, fetched messages, access keys or raw donor data are published.
+          export GIT_INDEX_FILE="$RUNNER_TEMP/aggregate-index"
+          git read-tree --empty
+          for name in latest.json police_uk_matrix.json; do
+            blob=$(git hash-object -w "$RUNNER_TEMP/aggregate/$name")
+            git update-index --add --cacheinfo "100644,$blob,$name"
+          done
+          tree=$(git write-tree)
+          parents=()
+          prior=$(git ls-remote --heads origin refs/heads/public-data)
+          if [[ -n "$prior" ]]; then
+            git fetch --no-tags --depth=1 origin refs/heads/public-data
+            parents=(-p "$(git rev-parse FETCH_HEAD)")
+          fi
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          commit=$(git commit-tree "$tree" "${parents[@]}" -m "Refresh public data from $GITHUB_SHA")
+          git push origin "$commit:refs/heads/public-data"
+          printf 'Published [%s](https://github.com/%s/tree/%s)\n' "$commit" "$GITHUB_REPOSITORY" "$commit" >> "$GITHUB_STEP_SUMMARY"
+          echo '```json' >> "$GITHUB_STEP_SUMMARY"
+          cat "$RUNNER_TEMP/aggregate/latest.json" >> "$GITHUB_STEP_SUMMARY"
+          echo '```' >> "$GITHUB_STEP_SUMMARY"

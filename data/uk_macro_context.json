@@ -1,0 +1,884 @@
+{
+  "schema_version": "1.0.0",
+  "metadata": {
+    "generated_at_utc": "2026-12-27T01:48:25Z",
+    "script": "uk_crime_observatory/pipeline/ingest_uk_macro.py",
+    "observatory": "UK Crime & Justice Open Observatory",
+    "verification_policy": "All benchmarks are extracted directly from primary official UK government, statistics authority, police, CPS, MoJ, HMPPS, Home Office, NCA, and Companies House releases verified live on 2026-12-27. Zero synthetic or interpolated figures.",
+    "modules_covered": [
+      "crime_observatory",
+      "recovery_intelligence",
+      "justice_observatory",
+      "economic_crime",
+      "immigration_enforcement",
+      "policy_lab"
+    ],
+    "jurisdictions_separated": [
+      "England & Wales",
+      "Scotland",
+      "Northern Ireland",
+      "England, Wales & Northern Ireland",
+      "UK-wide"
+    ]
+  },
+  "benchmarks": {
+    "england_wales_home_office_outcomes": {
+      "module": "crime_observatory",
+      "jurisdiction": "England & Wales (43 territorial forces; excludes BTP)",
+      "comparability_tag": "exact",
+      "source_url": "https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables",
+      "local_verified_source": "uk_crime_observatory/data/astra_pilot_ref/outcomes.csv",
+      "release_date": "2026-10-22",
+      "unit": "Police-recorded offences and assigned outcomes (Home Office Counting Rules)",
+      "denominator_rules": [
+        "Recorded-cohort rates divide Outcome 1 (charge/summons) or Outcome 18 (no suspect identified) by total recorded offences in the 12-month window (including Outcome 0 pending).",
+        "Assigned-only rates divide by recorded minus pending (can overstate fast-closing outcomes).",
+        "Closed-investigation rates use Column M (investigations closed in period, including offences recorded earlier).",
+        "Do NOT sum 'All burglary' with its three sub-categories (Home, Unconnected residential building, Business & community) \u2014 they overlap."
+      ],
+      "year_ending_june_2026": {
+        "All burglary": {
+          "forces_included": 43,
+          "recorded": 221968,
+          "charge_or_summons": 13721,
+          "charge_pct_of_recorded": 6.18,
+          "no_suspect_outcome_18": 159246,
+          "no_suspect_pct_of_recorded": 71.74,
+          "no_suspect_pct_of_assigned": 77.08,
+          "pending_outcome_0": 15382,
+          "pending_pct_of_recorded": 6.93,
+          "investigations_closed_in_year": 226913,
+          "closures_charge": 18417,
+          "closures_charge_pct": 8.12,
+          "closures_no_suspect": 166815,
+          "closures_no_suspect_pct": 73.51,
+          "qa_flagged_forces_count": 3
+        },
+        "Burglary of an unconnected building": {
+          "forces_included": 43,
+          "recorded": 38638,
+          "charge_or_summons": 899,
+          "charge_pct_of_recorded": 2.33,
+          "no_suspect_outcome_18": 33477,
+          "no_suspect_pct_of_recorded": 86.64,
+          "no_suspect_pct_of_assigned": 90.22,
+          "pending_outcome_0": 1532,
+          "pending_pct_of_recorded": 3.97,
+          "investigations_closed_in_year": 39142,
+          "closures_charge": 1199,
+          "closures_charge_pct": 3.06,
+          "closures_no_suspect": 34563,
+          "closures_no_suspect_pct": 88.3,
+          "qa_flagged_forces_count": 0
+        },
+        "Business and community burglary": {
+          "forces_included": 43,
+          "recorded": 68741,
+          "charge_or_summons": 6128,
+          "charge_pct_of_recorded": 8.91,
+          "no_suspect_outcome_18": 48254,
+          "no_suspect_pct_of_recorded": 70.2,
+          "no_suspect_pct_of_assigned": 76.25,
+          "pending_outcome_0": 5458,
+          "pending_pct_of_recorded": 7.94,
+          "investigations_closed_in_year": 70736,
+          "closures_charge": 8100,
+          "closures_charge_pct": 11.45,
+          "closures_no_suspect": 50913,
+          "closures_no_suspect_pct": 71.98,
+          "qa_flagged_forces_count": 0
+        },
+        "Home burglary": {
+          "forces_included": 43,
+          "recorded": 114587,
+          "charge_or_summons": 6694,
+          "charge_pct_of_recorded": 5.84,
+          "no_suspect_outcome_18": 77515,
+          "no_suspect_pct_of_recorded": 67.65,
+          "no_suspect_pct_of_assigned": 72.99,
+          "pending_outcome_0": 8391,
+          "pending_pct_of_recorded": 7.32,
+          "investigations_closed_in_year": 116359,
+          "closures_charge": 8994,
+          "closures_charge_pct": 7.73,
+          "closures_no_suspect": 81165,
+          "closures_no_suspect_pct": 69.75,
+          "qa_flagged_forces_count": 1
+        },
+        "Robbery of personal property": {
+          "forces_included": 43,
+          "recorded": 55877,
+          "charge_or_summons": 3418,
+          "charge_pct_of_recorded": 6.12,
+          "no_suspect_outcome_18": 28552,
+          "no_suspect_pct_of_recorded": 51.1,
+          "no_suspect_pct_of_assigned": 57.76,
+          "pending_outcome_0": 6442,
+          "pending_pct_of_recorded": 11.53,
+          "investigations_closed_in_year": 57893,
+          "closures_charge": 5141,
+          "closures_charge_pct": 8.88,
+          "closures_no_suspect": 31794,
+          "closures_no_suspect_pct": 54.92,
+          "qa_flagged_forces_count": 0
+        },
+        "Shoplifting": {
+          "forces_included": 43,
+          "recorded": 514042,
+          "charge_or_summons": 125359,
+          "charge_pct_of_recorded": 24.39,
+          "no_suspect_outcome_18": 263636,
+          "no_suspect_pct_of_recorded": 51.29,
+          "no_suspect_pct_of_assigned": 53.92,
+          "pending_outcome_0": 25118,
+          "pending_pct_of_recorded": 4.89,
+          "investigations_closed_in_year": 507068,
+          "closures_charge": 132300,
+          "closures_charge_pct": 26.09,
+          "closures_no_suspect": 267154,
+          "closures_no_suspect_pct": 52.69,
+          "qa_flagged_forces_count": 0
+        },
+        "Theft from the person": {
+          "forces_included": 43,
+          "recorded": 104330,
+          "charge_or_summons": 976,
+          "charge_pct_of_recorded": 0.94,
+          "no_suspect_outcome_18": 87826,
+          "no_suspect_pct_of_recorded": 84.18,
+          "no_suspect_pct_of_assigned": 86.64,
+          "pending_outcome_0": 2963,
+          "pending_pct_of_recorded": 2.84,
+          "investigations_closed_in_year": 108363,
+          "closures_charge": 1348,
+          "closures_charge_pct": 1.24,
+          "closures_no_suspect": 93209,
+          "closures_no_suspect_pct": 86.02,
+          "qa_flagged_forces_count": 0
+        }
+      },
+      "year_ending_march_2026": {
+        "All burglary": {
+          "forces_included": 43,
+          "recorded": 222980,
+          "charge_or_summons": 15286,
+          "charge_pct_of_recorded": 6.86,
+          "no_suspect_outcome_18": 163080,
+          "no_suspect_pct_of_recorded": 73.14,
+          "no_suspect_pct_of_assigned": 75.71,
+          "pending_outcome_0": 7574,
+          "pending_pct_of_recorded": 3.4,
+          "investigations_closed_in_year": 225244,
+          "closures_charge": 18487,
+          "closures_charge_pct": 8.21,
+          "closures_no_suspect": 164885,
+          "closures_no_suspect_pct": 73.2,
+          "qa_flagged_forces_count": 2
+        },
+        "Burglary of an unconnected building": {
+          "forces_included": 43,
+          "recorded": 38689,
+          "charge_or_summons": 1012,
+          "charge_pct_of_recorded": 2.62,
+          "no_suspect_outcome_18": 33798,
+          "no_suspect_pct_of_recorded": 87.36,
+          "no_suspect_pct_of_assigned": 89.1,
+          "pending_outcome_0": 757,
+          "pending_pct_of_recorded": 1.96,
+          "investigations_closed_in_year": 38709,
+          "closures_charge": 1175,
+          "closures_charge_pct": 3.04,
+          "closures_no_suspect": 34040,
+          "closures_no_suspect_pct": 87.94,
+          "qa_flagged_forces_count": 0
+        },
+        "Business and community burglary": {
+          "forces_included": 43,
+          "recorded": 69137,
+          "charge_or_summons": 6813,
+          "charge_pct_of_recorded": 9.85,
+          "no_suspect_outcome_18": 49552,
+          "no_suspect_pct_of_recorded": 71.67,
+          "no_suspect_pct_of_assigned": 74.48,
+          "pending_outcome_0": 2609,
+          "pending_pct_of_recorded": 3.77,
+          "investigations_closed_in_year": 70187,
+          "closures_charge": 8127,
+          "closures_charge_pct": 11.58,
+          "closures_no_suspect": 50190,
+          "closures_no_suspect_pct": 71.51,
+          "qa_flagged_forces_count": 0
+        },
+        "Home burglary": {
+          "forces_included": 43,
+          "recorded": 115153,
+          "charge_or_summons": 7461,
+          "charge_pct_of_recorded": 6.48,
+          "no_suspect_outcome_18": 79730,
+          "no_suspect_pct_of_recorded": 69.24,
+          "no_suspect_pct_of_assigned": 71.86,
+          "pending_outcome_0": 4207,
+          "pending_pct_of_recorded": 3.65,
+          "investigations_closed_in_year": 115504,
+          "closures_charge": 9009,
+          "closures_charge_pct": 7.8,
+          "closures_no_suspect": 80463,
+          "closures_no_suspect_pct": 69.66,
+          "qa_flagged_forces_count": 1
+        },
+        "Robbery of personal property": {
+          "forces_included": 43,
+          "recorded": 56316,
+          "charge_or_summons": 3905,
+          "charge_pct_of_recorded": 6.93,
+          "no_suspect_outcome_18": 30175,
+          "no_suspect_pct_of_recorded": 53.58,
+          "no_suspect_pct_of_assigned": 56.99,
+          "pending_outcome_0": 3367,
+          "pending_pct_of_recorded": 5.98,
+          "investigations_closed_in_year": 57540,
+          "closures_charge": 5239,
+          "closures_charge_pct": 9.1,
+          "closures_no_suspect": 31368,
+          "closures_no_suspect_pct": 54.52,
+          "qa_flagged_forces_count": 0
+        },
+        "Shoplifting": {
+          "forces_included": 43,
+          "recorded": 501883,
+          "charge_or_summons": 122737,
+          "charge_pct_of_recorded": 24.46,
+          "no_suspect_outcome_18": 264673,
+          "no_suspect_pct_of_recorded": 52.74,
+          "no_suspect_pct_of_assigned": 53.91,
+          "pending_outcome_0": 10892,
+          "pending_pct_of_recorded": 2.17,
+          "investigations_closed_in_year": 495231,
+          "closures_charge": 123343,
+          "closures_charge_pct": 24.91,
+          "closures_no_suspect": 265451,
+          "closures_no_suspect_pct": 53.6,
+          "qa_flagged_forces_count": 0
+        },
+        "Theft from the person": {
+          "forces_included": 43,
+          "recorded": 109244,
+          "charge_or_summons": 1074,
+          "charge_pct_of_recorded": 0.98,
+          "no_suspect_outcome_18": 93777,
+          "no_suspect_pct_of_recorded": 85.84,
+          "no_suspect_pct_of_assigned": 86.94,
+          "pending_outcome_0": 1384,
+          "pending_pct_of_recorded": 1.27,
+          "investigations_closed_in_year": 110942,
+          "closures_charge": 1295,
+          "closures_charge_pct": 1.17,
+          "closures_no_suspect": 95964,
+          "closures_no_suspect_pct": 86.5,
+          "qa_flagged_forces_count": 0
+        }
+      },
+      "founding_case_study_dorset_ye_june_2026": {
+        "All burglary": {
+          "recorded": 2333,
+          "charge": 123,
+          "charge_pct": 5.27,
+          "no_suspect": 1736,
+          "no_suspect_pct": 74.41,
+          "pending": 163,
+          "pending_pct": 6.99,
+          "closures": 2438,
+          "closures_no_suspect": 1830,
+          "closures_charge": 199
+        },
+        "Home burglary": {
+          "recorded": 879,
+          "charge": 70,
+          "charge_pct": 7.96,
+          "no_suspect": 549,
+          "no_suspect_pct": 62.46,
+          "pending": 88,
+          "pending_pct": 10.01,
+          "closures": 929,
+          "closures_no_suspect": 609,
+          "closures_charge": 96
+        },
+        "Burglary of an unconnected building": {
+          "recorded": 598,
+          "charge": 5,
+          "charge_pct": 0.84,
+          "no_suspect": 552,
+          "no_suspect_pct": 92.31,
+          "pending": 17,
+          "pending_pct": 2.84,
+          "closures": 594,
+          "closures_no_suspect": 546,
+          "closures_charge": 17
+        },
+        "Business and community burglary": {
+          "recorded": 856,
+          "charge": 48,
+          "charge_pct": 5.61,
+          "no_suspect": 635,
+          "no_suspect_pct": 74.18,
+          "pending": 58,
+          "pending_pct": 6.78,
+          "closures": 907,
+          "closures_no_suspect": 670,
+          "closures_charge": 86
+        },
+        "Shoplifting": {
+          "recorded": 4902,
+          "charge": 1465,
+          "charge_pct": 29.89,
+          "no_suspect": 2521,
+          "no_suspect_pct": 51.43,
+          "pending": 202,
+          "pending_pct": 4.12,
+          "closures": 4986,
+          "closures_no_suspect": 2560,
+          "closures_charge": 1602
+        },
+        "Theft from the person": {
+          "recorded": 281,
+          "charge": 4,
+          "charge_pct": 1.42,
+          "no_suspect": 181,
+          "no_suspect_pct": 64.41,
+          "pending": 10,
+          "pending_pct": 3.56,
+          "closures": 284,
+          "closures_no_suspect": 188,
+          "closures_charge": 6
+        },
+        "Robbery of personal property": {
+          "recorded": 237,
+          "charge": 18,
+          "charge_pct": 7.59,
+          "no_suspect": 88,
+          "no_suspect_pct": 37.13,
+          "pending": 34,
+          "pending_pct": 14.35,
+          "closures": 258,
+          "closures_no_suspect": 97,
+          "closures_charge": 35
+        }
+      },
+      "qa_flags_ye_june_2026": [
+        {
+          "force": "Gloucestershire",
+          "offence": "All burglary",
+          "qa": "No comparable stratum"
+        },
+        {
+          "force": "Humberside",
+          "offence": "All burglary",
+          "qa": "Negative source cells, comparison withheld"
+        },
+        {
+          "force": "Metropolitan Police",
+          "offence": "All burglary",
+          "qa": "No comparable stratum"
+        },
+        {
+          "force": "Humberside",
+          "offence": "Home burglary",
+          "qa": "Negative source cells, comparison withheld"
+        }
+      ],
+      "caveats": [
+        "Humberside has negative Outcome 0 pending cells on home burglary code 28K in all 5 quarters; raw sums retain signed Home Office source values while force-level statistical comparisons exclude Humberside.",
+        "Excludes British Transport Police (~336 burglaries and ~5,474 shoplifting offences difference vs ONS England & Wales all-force national totals).",
+        "Theft from the person (code 39) and personal robbery (code 34B) do not isolate mobile phones; shoplifting (code 46) excludes massive unreported retail theft dark figure."
+      ]
+    },
+    "england_wales_ons_csew_and_prc": {
+      "module": "crime_observatory",
+      "jurisdiction": "England & Wales",
+      "comparability_tag": "partial",
+      "source_url": "https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/bulletins/crimeinenglandandwales/yearendingjune2026",
+      "http_verified_status": 200,
+      "release_date": "2026-10-22",
+      "period": "Year ending June 2026 (1 July 2025 - 30 June 2026)",
+      "unit": "CSEW estimated incidents (household population aged 16+) vs Police Recorded Crime (all forces incl. BTP)",
+      "denominator": "Resident household population aged 16+ (CSEW); all E&W recorded offences incl. BTP (PRC)",
+      "metrics": {
+        "csew_headline_crime_incidents": 9700000,
+        "csew_theft_incidents": 2700000,
+        "csew_other_household_theft_incidents": 833000,
+        "csew_other_household_theft_yoy_pct": 27.0,
+        "csew_fraud_incidents": 4500000,
+        "csew_fraud_yoy_pct": 11.0,
+        "csew_computer_misuse_incidents": 817000,
+        "csew_computer_misuse_yoy_pct": 23.0,
+        "prc_shoplifting_incl_btp": 519516,
+        "prc_shoplifting_prev_yr": 530336,
+        "prc_shoplifting_yoy_pct": -2.0,
+        "prc_homicides": 512,
+        "prc_homicides_prev_yr": 519
+      },
+      "caveats": [
+        "CSEW excludes commercial victims (shoplifting), under-16s, institutional residents, and homicides.",
+        "ONS national PRC totals include British Transport Police (519,516 shoplifting vs 514,042 across the 43 territorial forces in Home Office outcomes tables).",
+        "April 2025 counting clarification shifted violent retail thefts into business robbery."
+      ]
+    },
+    "police_uk_open_data_health": {
+      "module": "crime_observatory",
+      "jurisdiction": "England, Wales & Northern Ireland (excludes Scotland)",
+      "comparability_tag": "partial",
+      "source_url": "https://data.police.uk/changelog/",
+      "local_verified_source": "uk_crime_observatory/data/police_uk_health.json",
+      "http_verified_status": 200,
+      "release_date": "2026-10-01",
+      "period": "Latest 24 available months (2024-11 to 2026-10)",
+      "unit": "Force-month / provider-month submission availability",
+      "denominator": "44 /api/forces forces (1,056 force-months) and 45 total providers incl. BTP (1,080 provider-months)",
+      "metrics": {
+        "latest_available_month": "2026-10",
+        "reporting_lag_days_from_month_end": 57,
+        "court_outcomes_blackout_since": "2019-06",
+        "court_outcomes_blackout_months": 89,
+        "street_crime_initial_gaps_45_providers": 77,
+        "street_crime_still_missing_45_providers": 48,
+        "street_crime_backfilled_late_45_providers": 29,
+        "street_crime_still_missing_44_forces": 28,
+        "latest_month_missing_street_crime_providers": [
+          "btp",
+          "greater-manchester",
+          "nottinghamshire"
+        ],
+        "stop_and_search_ew43_missing_force_months": 131,
+        "stop_and_search_ew43_total_force_months": 1032,
+        "latest_month_missing_stop_and_search_ew43_count": 15
+      },
+      "caveats": [
+        "Missing uploads \u2260 falling crime: Greater Manchester Police (24/24 months) and British Transport Police (20/24 months) are chronically absent from Police.uk street crime.",
+        "Court outcomes have been permanently unavailable since June 2019 (89 months).",
+        "PSNI is included on Police.uk ('northern-ireland'); never double-count with PSNI official statistics."
+      ]
+    },
+    "scotland_recorded_crime_and_clearups": {
+      "module": "crime_observatory",
+      "jurisdiction": "Scotland",
+      "comparability_tag": "incompatible",
+      "source_url": "https://www.gov.scot/publications/recorded-crime-in-scotland-year-ending-september-2026/pages/main-findings/",
+      "annual_clearup_source_url": "https://www.gov.scot/publications/recorded-crime-scotland-2025-26/pages/official-statistics-on-clear-up-rates/",
+      "http_verified_status": 200,
+      "annual_clearup_http_status": 200,
+      "release_date": "2026-11-24",
+      "annual_release_date": "2026-06-23",
+      "period": "Year ending September 2026 (recorded crime); FY 2025-26 (clear-up rates & building split)",
+      "unit": "Scottish Crime Recording Standard (SCRS) recorded crimes (separate from 'offences')",
+      "denominator": "Police Scotland recorded crimes; clear-up rate = crimes cleared up in year / crimes recorded in year",
+      "metrics": {
+        "ye_sep2026_total_recorded_crimes": 333115,
+        "ye_sep2026_total_crimes_prev_yr": 305925,
+        "ye_sep2026_total_crimes_yoy_pct": 9.0,
+        "ye_sep2026_total_recorded_offences": 190849,
+        "ye_sep2026_crimes_of_dishonesty": 130447,
+        "ye_sep2026_crimes_of_dishonesty_yoy_pct": 16.0,
+        "ye_sep2026_housebreaking": 7533,
+        "ye_sep2026_housebreaking_prev_yr": 6997,
+        "ye_sep2026_housebreaking_yoy_pct": 8.0,
+        "ye_sep2026_shoplifting": 61107,
+        "ye_sep2026_shoplifting_prev_yr": 48564,
+        "ye_sep2026_shoplifting_yoy_pct": 26.0,
+        "fy2025_26_total_recorded_crimes": 315357,
+        "fy2025_26_housebreaking_total": 6968,
+        "fy2025_26_shoplifting_total": 53369,
+        "fy2025_26_overall_clear_up_rate_pct": 56.7,
+        "fy2025_26_dishonesty_clear_up_rate_pct": 36.7,
+        "fy2025_26_shoplifting_clear_up_rate_pct": 50.6,
+        "fy2025_26_fraud_clear_up_rate_pct": 17.3
+      },
+      "caveats": [
+        "INCOMPATIBLE WITH ENGLAND & WALES RAW COUNTS OR CHARGE RATES: Scotland uses separate criminal law, SCRS counting rules, and distinguishes 'crimes' from 'offences'.",
+        "'Housebreaking' is NOT identical to E&W 'burglary' (distinct statutory definition; separate 'theft by opening lockfast places' recorded separately at 1,214 in YE Sep 2026).",
+        "Scottish clear-up rates are period-flow ratios (can exceed 100%, e.g., 101.8% homicide in 2025-26) and cover broader disposals than E&W Outcome 1 charge/summons."
+      ]
+    },
+    "northern_ireland_psni_crime_and_outcomes": {
+      "module": "crime_observatory",
+      "jurisdiction": "Northern Ireland",
+      "comparability_tag": "partial",
+      "source_url": "https://www.psni.police.uk/about-us/our-publications-and-reports/official-statistics/police-recorded-crime-statistics",
+      "monthly_xlsx_url": "https://www.psni.police.uk/system/files/2026-12/1418108752/Police%20Recorded%20Crime%20Tables%20Period%20Ending%2030th%20November%202026.xlsx",
+      "outcomes_xlsx_url": "https://www.psni.police.uk/system/files/2026-11/1952916632/Police%20Crime%20Outcomes%20in%20Northern%20Ireland%202015-16%20to%202025-26.xlsx",
+      "http_verified_status": 200,
+      "monthly_xlsx_http_status": 200,
+      "outcomes_xlsx_http_status": 200,
+      "recorded_crime_12m": {
+        "title": "Police Recorded Crime in Northern Ireland: Update to 30 November 2026",
+        "release_date": "2026-12-17",
+        "published_label": "17 December 2026",
+        "period": "12 months ending 30 November 2026 (Dec 2025 - Nov 2026)",
+        "unit": "Police-recorded offences (Home Office Counting Rules in NI)",
+        "denominator": "All offences recorded by PSNI (99.7% validated as of 15 Dec 2026)",
+        "metrics": {
+          "robbery_total": {
+            "previous_12m": 479,
+            "latest_12m": 518,
+            "change": 39,
+            "pct_change": 8.14
+          },
+          "robbery_personal_property": {
+            "previous_12m": 345,
+            "latest_12m": 353,
+            "change": 8,
+            "pct_change": 2.32
+          },
+          "robbery_business_property": {
+            "previous_12m": 134,
+            "latest_12m": 165,
+            "change": 31,
+            "pct_change": 23.13
+          },
+          "theft_offences_total": {
+            "previous_12m": 21878,
+            "latest_12m": 22109,
+            "change": 231,
+            "pct_change": 1.06
+          },
+          "burglary": {
+            "previous_12m": 2651,
+            "latest_12m": 2690,
+            "change": 39,
+            "pct_change": 1.47
+          },
+          "theft_from_the_person": {
+            "previous_12m": 310,
+            "latest_12m": 261,
+            "change": -49,
+            "pct_change": -15.81
+          },
+          "bicycle_theft": {
+            "previous_12m": 524,
+            "latest_12m": 419,
+            "change": -105,
+            "pct_change": -20.04
+          },
+          "shoplifting": {
+            "previous_12m": 8274,
+            "latest_12m": 8508,
+            "change": 234,
+            "pct_change": 2.83
+          },
+          "total_police_recorded_crime": {
+            "previous_12m": 93965,
+            "latest_12m": 95513,
+            "change": 1548,
+            "pct_change": 1.65
+          }
+        }
+      },
+      "outcomes_fy_2025_26": {
+        "release_date": "2026-11-27",
+        "period": "Financial year 2025/26 (1 April 2025 - 31 March 2026)",
+        "unit": "Outcomes assigned to crimes recorded in 2025/26 (excluding Action Fraud)",
+        "denominator": "93,601 recorded offences (excl. Action Fraud)",
+        "all_crime": {
+          "charge_or_summons": 19265,
+          "evidential_victim_does_not_support": 26107,
+          "no_suspect_identified": 24450,
+          "pending_unassigned": 6196,
+          "total_offences_excl_action_fraud": 93601,
+          "charge_or_summons_pct": 20.6,
+          "no_suspect_pct": 26.1,
+          "pending_pct": 6.6
+        },
+        "by_offence_group_pct": {
+          "Robbery": {
+            "charge_or_summons_pct": 25.5,
+            "no_suspect_pct": 42.8,
+            "pending_pct": 8.0
+          },
+          "Burglary": {
+            "charge_or_summons_pct": 15.0,
+            "no_suspect_pct": 57.5,
+            "pending_pct": 5.7
+          },
+          "Theft": {
+            "charge_or_summons_pct": 15.6,
+            "no_suspect_pct": 52.9,
+            "pending_pct": 3.1
+          }
+        }
+      },
+      "caveats": [
+        "ANTI-DOUBLE-COUNT WARNING: PSNI street-level data is also published on Police.uk ('northern-ireland'). NEVER sum PSNI totals with Police.uk totals.",
+        "99.7% of Apr-Nov 2026 records were validated by 15 Dec 2026; 0.3% await final crime classification, so categories do not sum exactly to total.",
+        "Northern Ireland operates under separate criminal law and the Public Prosecution Service (PPS); treat comparisons with England & Wales as partial."
+      ]
+    },
+    "england_wales_hmpps_prison_capacity": {
+      "module": "justice_observatory",
+      "jurisdiction": "England & Wales",
+      "comparability_tag": "exact",
+      "source_url": "https://www.gov.uk/government/publications/prison-population-weekly-estate-figures-2026",
+      "ods_asset_url": "https://assets.publishing.service.gov.uk/media/6b29088ee5a4867a05ed29e3/PSWEBREPORT_21_12.ods",
+      "ods_asset_label": "PSWEBREPORT_21_12.ods",
+      "http_verified_status": 200,
+      "ods_http_status": 200,
+      "briefing_title": "Population and Capacity Briefing for Monday 21 December 2026",
+      "snapshot_date": "21 December 2026",
+      "release_date": "2026-12-21",
+      "period": "Point-in-time snapshot as of 21 December 2026",
+      "unit": "Prisoners held / available places (stock)",
+      "denominator": "Usable Operational Capacity (sum of establishment operational capacities minus Operating Margin)",
+      "metrics": {
+        "total_population": 86160,
+        "adult_male_population": 82462,
+        "female_population": 3452,
+        "ycs_population": 246,
+        "usable_operational_capacity": 89086,
+        "adult_male_usable_capacity": 84999,
+        "female_usable_capacity": 3703,
+        "ycs_usable_capacity": 384,
+        "headroom_places": 2926,
+        "adult_male_headroom_places": 2537,
+        "female_headroom_places": 251,
+        "ycs_headroom_places": 138,
+        "home_detention_curfew_caseload": 1979,
+        "occupancy_pct_of_usable_capacity": 96.72,
+        "operating_margin": {
+          "overall_estate": 1490,
+          "adult_male": 1310
+        }
+      },
+      "year_on_year_comparison": {
+        "comparison_label": "12 Months Ago: 22 December 2025",
+        "total_population": 86838,
+        "usable_operational_capacity": 89464,
+        "headroom_places": 2626,
+        "home_detention_curfew_caseload": 4356
+      },
+      "caveats": [
+        "England & Wales custody estate ONLY (excludes Scotland and Northern Ireland).",
+        "Point-in-time prison stock is a separate population from annual crime flows or annual FNO returns; never divide FNO returns by prison population.",
+        "Usable Operational Capacity deducts HMPPS's periodically adjusted Operating Margin (currently 1,490 overall / 1,310 adult male).",
+        "Aggregate prison occupancy pressure cannot by itself prove police non-investigation causation without linked case-level directives or cohort counterfactuals."
+      ]
+    },
+    "england_wales_moj_cjs_quarterly": {
+      "module": "justice_observatory",
+      "jurisdiction": "England & Wales",
+      "comparability_tag": "incompatible",
+      "source_url": "https://www.gov.uk/government/statistics/criminal-justice-statistics-quarterly-june-2026/criminal-justice-statistics-quarterly-june-2026-html",
+      "http_verified_status": 200,
+      "release_date": "2026-10-22",
+      "period": "Year ending June 2026 (1 July 2025 - 30 June 2026)",
+      "unit": "Individuals / defendants formally dealt with, prosecuted, convicted, or sentenced (principal offence basis)",
+      "denominator": "Defendants prosecuted / sentenced in criminal courts (NOT recorded offences)",
+      "metrics": {
+        "individuals_formally_dealt_with_millions": 1.59,
+        "crimes_resulting_in_charge_home_office_link": 568100,
+        "crimes_resulting_in_charge_yoy_pct": 17.0,
+        "offenders_sentenced_millions": 1.2,
+        "crown_court_offenders_convicted": 59000,
+        "crown_court_indictable_convicted": 56000,
+        "crown_court_offenders_sentenced": 85000,
+        "indictable_prosecutions_yoy_pct": 3.0,
+        "indictable_convictions_yoy_pct": 4.0,
+        "indictable_theft_prosecutions_yoy_pct": 9.0,
+        "indictable_custody_rate_pct": 33.0,
+        "robbery_custody_rate_pct": 61.0,
+        "sexual_offences_custody_rate_pct": 54.0,
+        "fines_share_of_all_sentences_pct": 77.0,
+        "average_custodial_sentence_length_months": 20.5,
+        "acsl_yoy_change_months": 0.6
+      },
+      "caveats": [
+        "NEVER DIVIDE MoJ CONVICTIONS BY HOME OFFICE RECORDED OFFENCES: statistical units differ (defendants at principal offence vs individual offences), and Crown Court convictions lag recording/prosecution by months or years.",
+        "True offence-to-conviction attrition requires a linked offence cohort (e.g., Data First / partner agreement), not cross-table ratios.",
+        "Summary motoring accounts for 78% of all fines issued and dominates headline volumes."
+      ]
+    },
+    "england_wales_cps_quarterly": {
+      "module": "justice_observatory",
+      "jurisdiction": "England & Wales",
+      "comparability_tag": "incompatible",
+      "source_url": "https://www.cps.gov.uk/publication/cps-data-summary-quarter-1-2026-2027",
+      "http_verified_status": 200,
+      "release_date": "2026-10-01",
+      "period": "Quarter 1 2026-27 (April - June 2026)",
+      "unit": "CPS pre-charge suspect decisions and finalised defendant prosecutions (management information)",
+      "denominator": "CPS legal charging decisions (charge rate); CPS completed prosecutions (conviction rate)",
+      "metrics": {
+        "suspects_charged": 35826,
+        "charge_rate_of_legal_decisions_pct": 80.6,
+        "completed_prosecutions": 119611,
+        "convictions": 97170,
+        "conviction_rate_pct": 81.2,
+        "prosecutions_stopped_victim_attrition": 3323,
+        "prosecutions_stopped_victim_attrition_pct": 2.8,
+        "mean_days_referral_to_charge": 46.7,
+        "median_days_referral_to_charge": 2.0,
+        "live_caseload_total": 217960,
+        "live_caseload_crown_court": 92571
+      },
+      "caveats": [
+        "CPS management information counts defendants in CPS-prosecuted finalised cases; excludes police-charged summary offences not referred to CPS.",
+        "81.2% CPS conviction rate applies ONLY to completed CPS prosecutions \u2014 NOT to all police-recorded crimes.",
+        "Mean referral-to-charge time (46.7 days) is heavily skewed by complex early-advice cases compared with the 2-day median."
+      ]
+    },
+    "uk_home_office_fno_returns": {
+      "module": "immigration_enforcement",
+      "jurisdiction": "UK-wide",
+      "comparability_tag": "incompatible",
+      "source_url": "https://www.gov.uk/government/statistics/immigration-system-statistics-year-ending-september-2026/how-many-people-are-returned-from-the-uk",
+      "http_verified_status": 200,
+      "release_date": "2026-11-26",
+      "period": "Year ending September 2026 (1 October 2025 - 30 September 2026)",
+      "unit": "Completed immigration returns (events/individuals returned from the UK)",
+      "denominator": "No published legally eligible FNO deportation cohort denominator exists in open Home Office tables",
+      "metrics": {
+        "fno_returns_total": 5995,
+        "fno_returns_yoy_pct": 10.0,
+        "all_enforced_and_voluntary_returns": 41121,
+        "all_enforced_returns": 9464,
+        "all_voluntary_returns": 31657,
+        "port_refusal_returns": 18409
+      },
+      "caveats": [
+        "DEPORTATIONS ARE A SUBSET: The 5,995 FNO returns include enforced returns, voluntary returns (including Facilitated Return Scheme / Early Removal Scheme), and port returns \u2014 NOT solely formal deportation orders.",
+        "MISSING LEGALLY ELIGIBLE DENOMINATOR: Annual returns and point-in-time prison population are different populations; open statistics cannot compute a 'percentage of eligible FNOs deported'.",
+        "Case-specific statutory rules and human-rights/asylum exceptions apply under the Immigration Act 1971 and UK Borders Act 2007.",
+        "This module tracks institutional administrative timeliness and barriers at aggregate level only; never generate person lists or infer demographic criminality from returns counts."
+      ]
+    },
+    "ew_ni_home_office_poca_asset_recovery": {
+      "module": "economic_crime",
+      "jurisdiction": "England, Wales & Northern Ireland",
+      "comparability_tag": "exact",
+      "source_url": "https://www.gov.uk/government/statistics/asset-recovery-statistics-financial-years-ending-2021-to-2026/summary-of-latest-statistics",
+      "http_verified_status": 200,
+      "release_date": "2026-09-15",
+      "period": "Financial year ending March 2026 (1 April 2025 - 31 March 2026)",
+      "unit": "GBP millions (nominal cash receipts vs orders imposed vs assets restrained/frozen)",
+      "denominator": "England, Wales & Northern Ireland POCA 2002 agency returns (JARD & NCA)",
+      "metrics": {
+        "total_proceeds_recovered_gbp_m": 345.3,
+        "total_proceeds_recovered_yoy_pct": 20.0,
+        "confiscation_order_receipts_gbp_m": 150.9,
+        "confiscation_order_receipts_prev_yr_gbp_m": 158.0,
+        "forfeiture_order_receipts_gbp_m": 155.9,
+        "bank_account_forfeiture_receipts_gbp_m": 100.4,
+        "civil_recovery_order_receipts_gbp_m": 38.5,
+        "confiscation_orders_imposed_gbp_m": 367.3,
+        "total_assets_denied_frozen_restrained_gbp_m": 1053.4,
+        "restraint_orders_granted_gbp_m": 677.0,
+        "seized_or_frozen_forfeiture_powers_gbp_m": 376.4,
+        "victim_compensation_from_confiscation_gbp_m": 26.1,
+        "aris_distributed_to_agencies_gbp_m": 129.6
+      },
+      "caveats": [
+        "NEVER ADD FREEZES/DENIALS AND RECOVERIES: \u00a31,053.4m denied (restraint + forfeiture freezes) and \u00a3345.3m recovered (cash collected) represent sequential pipeline stages, NOT \u00a31.40bn of combined recovery.",
+        "Confiscation impositions (\u00a3367.3m) are court orders made, not cash collected (\u00a3150.9m receipts); receipts include payments against orders imposed in prior years.",
+        "Excludes Scotland (separate Scottish POCA/Civil Recovery reporting)."
+      ]
+    },
+    "uk_nca_operation_machinize_enforcement": {
+      "module": "economic_crime",
+      "jurisdiction": "UK-wide",
+      "comparability_tag": "incompatible",
+      "source_url": "https://www.nationalcrimeagency.gov.uk/news/operation-machinize-nca-coordinated-crackdown-across-the-uk-as-work-to-reclaim-the-high-street-gathers-pace",
+      "http_verified_status": 200,
+      "release_date": "2026-11-11",
+      "period": "October 2026 intensification wave (plus 18-month cumulative totals across waves 1-3)",
+      "unit": "Intelligence-led targeted enforcement actions, freezing orders, and commodity seizures",
+      "denominator": "Targeted inspected premises ONLY \u2014 NOT total UK high-street businesses",
+      "metrics": {
+        "oct_2026_premises_visited_or_raided": 3029,
+        "oct_2026_account_freezing_orders_gbp_m": 3.7,
+        "oct_2026_duty_tax_evasion_identified_or_prevented_gbp_m": 4.2,
+        "oct_2026_criminal_commodity_seizures_gbp_m": 6.8,
+        "oct_2026_illegal_drugs_seized_gbp_m": 2.6,
+        "oct_2026_illegal_vapes_seized": 49295,
+        "oct_2026_illegal_tobacco_kg": 1645,
+        "oct_2026_illegal_cigarettes_millions": 6.3,
+        "cumulative_18m_premises_raided_over": 6000,
+        "cumulative_18m_arrests_over": 1300,
+        "cumulative_18m_criminal_value_seized_gbp_m": 19.0
+      },
+      "caveats": [
+        "TARGETED ENFORCEMENT YIELD \u2260 SECTOR PREVALENCE: Premises were selected via law-enforcement intelligence, NOT random sampling; these figures CANNOT estimate the share of UK barbershops, vape shops, or cash businesses involved in crime.",
+        "Arrests and account freezing orders are investigative/restraint actions, not final criminal convictions or completed confiscations.",
+        "Attribute documented conduct strictly to specific entities proven by evidence \u2014 never to nationalities, ethnicities, or entire business categories."
+      ]
+    },
+    "uk_companies_house_bulk_register": {
+      "module": "economic_crime",
+      "jurisdiction": "UK-wide",
+      "comparability_tag": "exact",
+      "source_url": "https://download.companieshouse.gov.uk/en_output.html",
+      "download_url": "https://download.companieshouse.gov.uk/BasicCompanyDataAsOneFile-2026-12-26.zip",
+      "http_verified_status": 200,
+      "zip_head_status": 200,
+      "release_date": "2026-12-26",
+      "period": "Live UK corporate register snapshot compiled to 2026-12-26",
+      "unit": "Active incorporated legal entities on the UK Companies House register",
+      "denominator": "All live incorporated companies (excludes sole traders and unincorporated partnerships)",
+      "metrics": {
+        "latest_single_file_zip": "BasicCompanyDataAsOneFile-2026-12-26.zip",
+        "snapshot_date": "2026-12-26",
+        "advertised_zip_size": "469Mb",
+        "verified_zip_bytes": 492715488,
+        "split_part_files_count": 14,
+        "rest_api_rate_limit": "600 requests per 5-minute rolling window (free API key)",
+        "bulk_download_rate_limit": "None (static monthly CSV archive; \u00a30 cost)",
+        "update_schedule": "Within first 5 working days of each month (plus late-month refreshes)"
+      },
+      "caveats": [
+        "Strictly for aggregate SIC-code business formation/dissolution churn benchmarks (e.g., cash-intensive retail SIC codes 96020 / 47260) \u2014 NEVER evidence of offending by any individual business or demographic group.",
+        "Omits sole traders and unincorporated partnerships, which comprise a substantial share of UK high-street barbers, takeaways, and small shops.",
+        "Self-reported SIC codes are unverified and registered offices frequently belong to accountants or virtual-office agents rather than trading premises."
+      ]
+    },
+    "recovery_intelligence_evidence_benchmark": {
+      "module": "recovery_intelligence",
+      "jurisdiction": "England & Wales (Carns Founding Case Study + National Methodological Baseline)",
+      "comparability_tag": "partial",
+      "source_url": "https://github.com/postrv/carns-burglary-osint-analysis/blob/2ddd719866915482964c1ffeda45691a34f94801/docs/PHASE4_ADVANCED_STATS_SUMMARY.md",
+      "http_verified_status": 200,
+      "release_date": "2026-12-24",
+      "period": "Founding pilot empirical baseline (19 selected convicted multi-burglary series; 67 open-source recovery cases)",
+      "unit": "Published appeal availability & adjudicated case-recovery timing",
+      "denominator": "19 selected convicted UK series (appeal timeliness); 67 documented UK/international recovery cases (survival benchmark)",
+      "metrics": {
+        "prospective_prior_appeal_found_series": 2,
+        "total_selected_convicted_series": 19,
+        "prospective_appeal_coverage_pct": 10.5,
+        "simple_time_distance_top5_recall": "19/19 (retrospective known-match set)",
+        "bayesian_crp_top5_recall": "18/19 (retrospective known-match set)",
+        "open_police_rss_verified_200_example": "Metropolitan Police Mynewsdesk XML RSS",
+        "soh_force_portals_automated_http_status": 403
+      },
+      "caveats": [
+        "Selected convicted series cannot estimate national public-appeal coverage or live false-positive precision.",
+        "Public appeals are editorially selected and frequently published weeks after theft; live object-matching requires authorised partner queues under UK GDPR Art. 10.",
+        "Most regional Single Online Home police websites block automated HTTP scraping (HTTP 403) and carry restrictive reuse terms (e.g., Dorset Police)."
+      ]
+    }
+  },
+  "verification_checks": {
+    "all_modules_populated": true,
+    "live_http_checks": {
+      "ons": 200,
+      "scot_sep": 200,
+      "scot_ann": 200,
+      "moj_cjsq": 200,
+      "cps_q1": 200,
+      "ho_fno": 200,
+      "ho_poca": 200,
+      "nca_mach": 200
+    },
+    "poca_recovered_sum_check_gbp_m": 345.3,
+    "poca_denied_sum_check_gbp_m": 1053.4,
+    "hmpps_headroom_arithmetic_ok": true,
+    "ew_burglary_ye_jun2026_recorded": 221968,
+    "ew_shoplifting_ye_jun2026_recorded": 514042,
+    "ew_theft_person_ye_jun2026_recorded": 104330
+  }
+}

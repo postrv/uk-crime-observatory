@@ -1,0 +1,28 @@
+# Running the observatory below £100 per month
+
+## Launch configuration
+
+The launch adds no recurring subscriptions. It uses a workers.dev address and existing accounts. The expected incremental infrastructure spend is **£0 per month while traffic fits the included allowances**. This excludes work by maintainers, the cost of any existing account plans, legal review and integration with partner systems. It is a planning estimate. No account-wide monetary limit was set. The budget check validates the arithmetic of scenarios and cannot read the bill.
+
+| Component | Live design | When unavailable |
+|---|---|---|
+| Browser | Static HTML, JavaScript and versioned JSON bundles. The explorer filters and recalculates in the browser. | Download the reviewed CSV or Parquet release from the repository. |
+| Cloudflare Worker | Dynamic API under /v1/, scheduled every six hours. Normal asset requests go directly to the static service. | The reviewed explorer and request drafts remain static. Treat the shared reservation status as unknown. |
+| Cloudflare D1 | Dedicated database for reservation coordination, rate limits and source status | A failed write must never count as a successful reservation. |
+| GitHub Actions | Standard public Linux runners for offline builds and periodic public-source refresh | Inspect the last successful snapshot date, retain it and show failure separately. |
+| Data processing | Python and DuckDB. Reviewed releases live in Git. | The statistical vintage stays pinned until the next release passes review. |
+
+No R2 bucket, VPS, commercial OCR or language model, marketing email service, subscription upgrade, paid domain, external database or evidence-upload service is provisioned. Their estimates in the budget explorer are scenarios only. The £19.84 and £76.84 examples are separate operating choices. Reprice the optional components, tax and exchange rates before making a purchase.
+
+## Limits and operations
+
+Consult [Workers pricing](https://developers.cloudflare.com/workers/platform/pricing/), [Workers limits](https://developers.cloudflare.com/workers/platform/limits/), [D1 pricing](https://developers.cloudflare.com/d1/platform/pricing/) and [GitHub Actions billing](https://docs.github.com/en/billing/concepts/product-billing/github-actions). The free Worker allowance is 100,000 dynamic requests per day with 10 ms CPU per invocation. Static asset requests are free. D1 Free includes 5 million rows read and 100,000 written per day. These are shared account allowances. Free service can refuse work when exhausted. Paid accounts can incur usage charges. Cost on a paid account depends on actual use.
+
+1. Check the account's Workers and D1 usage and outstanding charges regularly. Compare dynamic requests with page visits. Investigate unexpected traffic, database scans, or repeated job failures.
+2. Keep freezes and route changes scoped to this project. If usage becomes unaffordable, disable the shared API and its cron, leaving the downloadable static release online. Never disable another project's services.
+3. Review any paid integration separately. Estimate tax, exchange rates, total usage, egress and failure modes before enabling it. A per-request CPU setting cannot cap total monthly spend.
+4. Back up reviewable inputs via public source control. Keep D1 snapshots private. Rolling a Worker back does not undo database changes. Test migrations locally and retain the previous compatible Worker version.
+
+## Publication boundary
+
+Aggregate data, source links, code and public definitions may be published. The live application accepts reservation actions rather than personal evidence. Keep any returned files in a separate review environment and publish only checked, disclosure-controlled aggregates. Revalidate each source's terms before reuse. Never publish raw correspondence, local operator settings or billing identifiers.

@@ -1,0 +1,1009 @@
+year_ending,category,force,recorded,metric,observed,reference_expected,observed_pct,reference_pct,gap_percentage_points
+2025,Home,Avon and Somerset,3319,charge,175,240.45012,5.2727,7.2447,-1.972
+2025,Home,Avon and Somerset,3319,no_suspect,2271,2326.86175,68.4242,70.1073,-1.6831
+2025,Home,Avon and Somerset,3319,pending,68,41.77756,2.0488,1.2587,0.7901
+2025,Home,Bedfordshire,961,charge,83,66.80597,8.6368,6.9517,1.6851
+2025,Home,Bedfordshire,961,no_suspect,634,680.86141,65.9729,70.8493,-4.8763
+2025,Home,Bedfordshire,961,pending,4,11.91427,0.4162,1.2398,-0.8235
+2025,Home,Cambridgeshire,1204,charge,106,85.62799,8.804,7.112,1.692
+2025,Home,Cambridgeshire,1204,no_suspect,820,845.2637,68.1063,70.2046,-2.0983
+2025,Home,Cambridgeshire,1204,pending,11,15.47302,0.9136,1.2851,-0.3715
+2025,Home,Cheshire,1509,charge,136,103.74217,9.0126,6.8749,2.1377
+2025,Home,Cheshire,1509,no_suspect,965,1076.7823,63.9496,71.3573,-7.4077
+2025,Home,Cheshire,1509,pending,8,18.59063,0.5302,1.232,-0.7018
+2025,Home,Cleveland,2114,charge,199,149.73037,9.4134,7.0828,2.3306
+2025,Home,Cleveland,2114,no_suspect,1354,1494.15304,64.0492,70.679,-6.6298
+2025,Home,Cleveland,2114,pending,13,27.28267,0.6149,1.2906,-0.6756
+2025,Home,Cumbria,426,charge,44,30.55212,10.3286,7.1719,3.1568
+2025,Home,Cumbria,426,no_suspect,200,297.97071,46.9484,69.9462,-22.9978
+2025,Home,Cumbria,426,pending,5,5.3246,1.1737,1.2499,-0.0762
+2025,Home,Derbyshire,1585,charge,106,114.12421,6.6877,7.2003,-0.5126
+2025,Home,Derbyshire,1585,no_suspect,1003,1114.12643,63.2808,70.2919,-7.0111
+2025,Home,Derbyshire,1585,pending,19,20.56804,1.1987,1.2977,-0.0989
+2025,Home,Devon and Cornwall,1894,charge,123,136.28916,6.4942,7.1958,-0.7016
+2025,Home,Devon and Cornwall,1894,no_suspect,1063,1333.69046,56.1246,70.4166,-14.292
+2025,Home,Devon and Cornwall,1894,pending,86,23.52268,4.5407,1.242,3.2987
+2025,Home,Dorset,885,charge,58,63.20453,6.5537,7.1418,-0.5881
+2025,Home,Dorset,885,no_suspect,588,621.1142,66.4407,70.1824,-3.7417
+2025,Home,Dorset,885,pending,9,11.13484,1.0169,1.2582,-0.2412
+2025,Home,Durham,1504,charge,179,105.36562,11.9016,7.0057,4.8959
+2025,Home,Durham,1504,no_suspect,933,1066.26759,62.0346,70.8955,-8.8609
+2025,Home,Durham,1504,pending,6,19.06944,0.3989,1.2679,-0.869
+2025,Home,Dyfed-Powys,846,charge,39,57.86782,4.6099,6.8402,-2.2302
+2025,Home,Dyfed-Powys,846,no_suspect,455,604.90268,53.7825,71.5015,-17.719
+2025,Home,Dyfed-Powys,846,pending,20,10.13339,2.3641,1.1978,1.1663
+2025,Home,Essex,2718,charge,263,193.78606,9.6762,7.1297,2.5465
+2025,Home,Essex,2718,no_suspect,1828,1907.5911,67.2553,70.1836,-2.9283
+2025,Home,Essex,2718,pending,24,34.99986,0.883,1.2877,-0.4047
+2025,Home,Gloucestershire,1178,charge,52,82.85179,4.4143,7.0333,-2.619
+2025,Home,Gloucestershire,1178,no_suspect,785,830.67787,66.6384,70.5159,-3.8776
+2025,Home,Gloucestershire,1178,pending,22,14.47764,1.8676,1.229,0.6386
+2025,Home,Greater Manchester,8512,charge,771,580.50836,9.0578,6.8199,2.2379
+2025,Home,Greater Manchester,8512,no_suspect,5801,6055.34413,68.1508,71.1389,-2.9881
+2025,Home,Greater Manchester,8512,pending,48,109.8953,0.5639,1.2911,-0.7272
+2025,Home,Gwent,999,charge,88,68.36907,8.8088,6.8438,1.9651
+2025,Home,Gwent,999,no_suspect,604,713.95234,60.4605,71.4667,-11.0062
+2025,Home,Gwent,999,pending,18,12.05601,1.8018,1.2068,0.595
+2025,Home,Hampshire,2455,charge,184,172.21278,7.4949,7.0148,0.4801
+2025,Home,Hampshire,2455,no_suspect,1464,1739.81291,59.6334,70.8681,-11.2347
+2025,Home,Hampshire,2455,pending,76,29.35645,3.0957,1.1958,1.8999
+2025,Home,Hertfordshire,1872,charge,66,132.37713,3.5256,7.0714,-3.5458
+2025,Home,Hertfordshire,1872,no_suspect,1456,1320.02556,77.7778,70.5142,7.2636
+2025,Home,Hertfordshire,1872,pending,24,23.39134,1.2821,1.2495,0.0325
+2025,Home,Kent,2437,charge,159,175.01415,6.5244,7.1815,-0.6571
+2025,Home,Kent,2437,no_suspect,1499,1717.7477,61.5101,70.4862,-8.9761
+2025,Home,Kent,2437,pending,24,31.20371,0.9848,1.2804,-0.2956
+2025,Home,Lancashire,3203,charge,345,224.36584,10.7712,7.0049,3.7663
+2025,Home,Lancashire,3203,no_suspect,2092,2255.04039,65.3138,70.404,-5.0902
+2025,Home,Lancashire,3203,pending,9,40.88993,0.281,1.2766,-0.9956
+2025,Home,Leicestershire,2903,charge,223,210.00805,7.6817,7.2342,0.4475
+2025,Home,Leicestershire,2903,no_suspect,2211,2028.0853,76.1626,69.8617,6.3009
+2025,Home,Leicestershire,2903,pending,24,37.47706,0.8267,1.291,-0.4642
+2025,Home,Lincolnshire,977,charge,54,69.2234,5.5271,7.0853,-1.5582
+2025,Home,Lincolnshire,977,no_suspect,641,687.81241,65.609,70.4005,-4.7914
+2025,Home,Lincolnshire,977,pending,93,11.32543,9.5189,1.1592,8.3597
+2025,Home,"London, City of",21,charge,1,1.45551,4.7619,6.931,-2.1691
+2025,Home,"London, City of",21,no_suspect,20,14.90604,95.2381,70.9811,24.257
+2025,Home,"London, City of",21,pending,0,0.24837,0.0,1.1827,-1.1827
+2025,Home,Merseyside,2230,charge,210,155.49077,9.417,6.9727,2.4444
+2025,Home,Merseyside,2230,no_suspect,1495,1581.14304,67.0404,70.9033,-3.8629
+2025,Home,Merseyside,2230,pending,19,28.02224,0.852,1.2566,-0.4046
+2025,Home,Metropolitan Police,24238,charge,996,1876.16465,4.1092,7.7406,-3.6313
+2025,Home,Metropolitan Police,24238,no_suspect,19688,16549.189,81.2278,68.2779,12.95
+2025,Home,Metropolitan Police,24238,pending,289,303.81326,1.1923,1.2535,-0.0611
+2025,Home,Norfolk,848,charge,68,62.76362,8.0189,7.4014,0.6175
+2025,Home,Norfolk,848,no_suspect,459,588.16587,54.1274,69.3592,-15.2318
+2025,Home,Norfolk,848,pending,1,11.43927,0.1179,1.349,-1.231
+2025,Home,North Wales,900,charge,84,64.0417,9.3333,7.1157,2.2176
+2025,Home,North Wales,900,no_suspect,485,633.10499,53.8889,70.345,-16.4561
+2025,Home,North Wales,900,pending,18,11.3058,2.0,1.2562,0.7438
+2025,Home,North Yorkshire,819,charge,41,57.78419,5.0061,7.0555,-2.0494
+2025,Home,North Yorkshire,819,no_suspect,521,577.94961,63.6142,70.5677,-6.9536
+2025,Home,North Yorkshire,819,pending,15,10.12707,1.8315,1.2365,0.595
+2025,Home,Northamptonshire,1372,charge,72,94.4098,5.2478,6.8812,-1.6334
+2025,Home,Northamptonshire,1372,no_suspect,871,983.33594,63.484,71.6717,-8.1878
+2025,Home,Northamptonshire,1372,pending,38,16.53424,2.7697,1.2051,1.5646
+2025,Home,Northumbria,3527,charge,449,256.11796,12.7304,7.2616,5.4687
+2025,Home,Northumbria,3527,no_suspect,2208,2439.10946,62.6028,69.1554,-6.5526
+2025,Home,Northumbria,3527,pending,47,47.38943,1.3326,1.3436,-0.011
+2025,Home,Nottinghamshire,2187,charge,197,157.75658,9.0078,7.2134,1.7944
+2025,Home,Nottinghamshire,2187,no_suspect,1493,1528.29808,68.267,69.881,-1.614
+2025,Home,Nottinghamshire,2187,pending,11,28.5603,0.503,1.3059,-0.8029
+2025,Home,South Wales,1555,charge,243,105.76074,15.627,6.8013,8.8257
+2025,Home,South Wales,1555,no_suspect,982,1105.80554,63.1511,71.1129,-7.9618
+2025,Home,South Wales,1555,pending,20,18.95443,1.2862,1.2189,0.0672
+2025,Home,South Yorkshire,5799,charge,230,395.62269,3.9662,6.8223,-2.8561
+2025,Home,South Yorkshire,5799,no_suspect,4643,4150.96054,80.0655,71.5806,8.4849
+2025,Home,South Yorkshire,5799,pending,11,70.68517,0.1897,1.2189,-1.0292
+2025,Home,Staffordshire,1974,charge,130,135.20118,6.5856,6.8491,-0.2635
+2025,Home,Staffordshire,1974,no_suspect,1201,1411.56395,60.8409,71.5078,-10.6669
+2025,Home,Staffordshire,1974,pending,30,24.00064,1.5198,1.2158,0.3039
+2025,Home,Suffolk,631,charge,69,45.91807,10.935,7.277,3.658
+2025,Home,Suffolk,631,no_suspect,389,439.26204,61.6482,69.6136,-7.9655
+2025,Home,Suffolk,631,pending,14,8.25368,2.2187,1.308,0.9107
+2025,Home,Surrey,1804,charge,167,120.63312,9.2572,6.687,2.5702
+2025,Home,Surrey,1804,no_suspect,1370,1293.66787,75.9424,71.7111,4.2313
+2025,Home,Surrey,1804,pending,27,21.46858,1.4967,1.1901,0.3066
+2025,Home,Sussex,1881,charge,106,134.69393,5.6353,7.1608,-1.5255
+2025,Home,Sussex,1881,no_suspect,1344,1320.68203,71.4514,70.2117,1.2397
+2025,Home,Sussex,1881,pending,26,23.4719,1.3822,1.2478,0.1344
+2025,Home,Thames Valley,3223,charge,220,223.76367,6.8259,6.9427,-0.1168
+2025,Home,Thames Valley,3223,no_suspect,2145,2288.9405,66.5529,71.0189,-4.466
+2025,Home,Thames Valley,3223,pending,29,39.94387,0.8998,1.2393,-0.3396
+2025,Home,Warwickshire,1168,charge,83,79.45092,7.1062,6.8023,0.3039
+2025,Home,Warwickshire,1168,no_suspect,863,833.36254,73.887,71.3495,2.5375
+2025,Home,Warwickshire,1168,pending,16,13.75113,1.3699,1.1773,0.1925
+2025,Home,West Mercia,1858,charge,150,128.89803,8.0732,6.9375,1.1357
+2025,Home,West Mercia,1858,no_suspect,1049,1321.08315,56.4586,71.1024,-14.6439
+2025,Home,West Mercia,1858,pending,24,23.01063,1.2917,1.2385,0.0532
+2025,Home,West Midlands,9423,charge,763,648.56821,8.0972,6.8828,1.2144
+2025,Home,West Midlands,9423,no_suspect,6712,6677.50328,71.23,70.8639,0.3661
+2025,Home,West Midlands,9423,pending,6,126.70531,0.0637,1.3446,-1.281
+2025,Home,West Yorkshire,8336,charge,481,577.40387,5.7702,6.9266,-1.1565
+2025,Home,West Yorkshire,8336,no_suspect,6432,5916.18856,77.1593,70.9716,6.1878
+2025,Home,West Yorkshire,8336,pending,208,93.66403,2.4952,1.1236,1.3716
+2025,Home,Wiltshire,609,charge,48,43.30559,7.8818,7.1109,0.7708
+2025,Home,Wiltshire,609,no_suspect,422,427.49746,69.2939,70.1966,-0.9027
+2025,Home,Wiltshire,609,pending,7,7.71799,1.1494,1.2673,-0.1179
+2025,Unconnected,Avon and Somerset,1375,charge,19,36.26502,1.3818,2.6375,-1.2556
+2025,Unconnected,Avon and Somerset,1375,no_suspect,1231,1202.82269,89.5273,87.478,2.0493
+2025,Unconnected,Avon and Somerset,1375,pending,30,9.18853,2.1818,0.6683,1.5136
+2025,Unconnected,Bedfordshire,377,charge,13,9.76745,3.4483,2.5908,0.8574
+2025,Unconnected,Bedfordshire,377,no_suspect,324,330.15636,85.9416,87.5746,-1.633
+2025,Unconnected,Bedfordshire,377,pending,2,2.83434,0.5305,0.7518,-0.2213
+2025,Unconnected,Cambridgeshire,540,charge,16,13.8875,2.963,2.5718,0.3912
+2025,Unconnected,Cambridgeshire,540,no_suspect,487,472.46431,90.1852,87.4934,2.6918
+2025,Unconnected,Cambridgeshire,540,pending,1,3.99017,0.1852,0.7389,-0.5537
+2025,Unconnected,Cheshire,433,charge,35,11.10979,8.0831,2.5658,5.5174
+2025,Unconnected,Cheshire,433,no_suspect,350,379.18879,80.8314,87.5725,-6.7411
+2025,Unconnected,Cheshire,433,pending,0,3.26616,0.0,0.7543,-0.7543
+2025,Unconnected,Cleveland,605,charge,17,15.2337,2.8099,2.518,0.2919
+2025,Unconnected,Cleveland,605,no_suspect,528,530.52364,87.2727,87.6899,-0.4171
+2025,Unconnected,Cleveland,605,pending,5,4.40697,0.8264,0.7284,0.098
+2025,Unconnected,Cumbria,191,charge,9,4.90023,4.712,2.5656,2.1465
+2025,Unconnected,Cumbria,191,no_suspect,150,167.64048,78.534,87.7699,-9.2359
+2025,Unconnected,Cumbria,191,pending,1,1.36662,0.5236,0.7155,-0.1919
+2025,Unconnected,Derbyshire,450,charge,6,11.51271,1.3333,2.5584,-1.225
+2025,Unconnected,Derbyshire,450,no_suspect,406,394.67538,90.2222,87.7056,2.5166
+2025,Unconnected,Derbyshire,450,pending,0,3.2654,0.0,0.7256,-0.7256
+2025,Unconnected,Devon and Cornwall,425,charge,17,11.95562,4.0,2.8131,1.1869
+2025,Unconnected,Devon and Cornwall,425,no_suspect,325,368.29184,76.4706,86.6569,-10.1863
+2025,Unconnected,Devon and Cornwall,425,pending,11,3.29512,2.5882,0.7753,1.8129
+2025,Unconnected,Dorset,746,charge,14,19.2323,1.8767,2.5781,-0.7014
+2025,Unconnected,Dorset,746,no_suspect,697,653.26327,93.4316,87.5688,5.8628
+2025,Unconnected,Dorset,746,pending,0,5.63448,0.0,0.7553,-0.7553
+2025,Unconnected,Durham,457,charge,27,11.56137,5.9081,2.5298,3.3783
+2025,Unconnected,Durham,457,no_suspect,371,400.51062,81.1816,87.6391,-6.4575
+2025,Unconnected,Durham,457,pending,1,3.44394,0.2188,0.7536,-0.5348
+2025,Unconnected,Dyfed-Powys,231,charge,5,6.04373,2.1645,2.6163,-0.4518
+2025,Unconnected,Dyfed-Powys,231,no_suspect,171,202.23484,74.026,87.5475,-13.5216
+2025,Unconnected,Dyfed-Powys,231,pending,12,1.63168,5.1948,0.7064,4.4885
+2025,Unconnected,Essex,1089,charge,33,28.09536,3.0303,2.5799,0.4504
+2025,Unconnected,Essex,1089,no_suspect,949,954.26029,87.1442,87.6272,-0.483
+2025,Unconnected,Essex,1089,pending,4,8.1219,0.3673,0.7458,-0.3785
+2025,Unconnected,Gloucestershire,427,charge,9,10.92885,2.1077,2.5594,-0.4517
+2025,Unconnected,Gloucestershire,427,no_suspect,385,374.21646,90.1639,87.6385,2.5254
+2025,Unconnected,Gloucestershire,427,pending,3,3.08728,0.7026,0.723,-0.0204
+2025,Unconnected,Greater Manchester,1143,charge,62,29.01459,5.4243,2.5385,2.8859
+2025,Unconnected,Greater Manchester,1143,no_suspect,924,999.39451,80.8399,87.4361,-6.5962
+2025,Unconnected,Greater Manchester,1143,pending,1,8.8018,0.0875,0.7701,-0.6826
+2025,Unconnected,Gwent,438,charge,4,11.35056,0.9132,2.5915,-1.6782
+2025,Unconnected,Gwent,438,no_suspect,387,383.94612,88.3562,87.6589,0.6972
+2025,Unconnected,Gwent,438,pending,8,3.1322,1.8265,0.7151,1.1114
+2025,Unconnected,Hampshire,1427,charge,29,36.82549,2.0322,2.5806,-0.5484
+2025,Unconnected,Hampshire,1427,no_suspect,1275,1250.08553,89.3483,87.6023,1.7459
+2025,Unconnected,Hampshire,1427,pending,22,9.90703,1.5417,0.6943,0.8474
+2025,Unconnected,Hertfordshire,1115,charge,18,29.10662,1.6143,2.6105,-0.9961
+2025,Unconnected,Hertfordshire,1115,no_suspect,1019,975.46347,91.3901,87.4855,3.9046
+2025,Unconnected,Hertfordshire,1115,pending,14,7.98027,1.2556,0.7157,0.5399
+2025,Unconnected,Kent,1496,charge,33,38.87653,2.2059,2.5987,-0.3928
+2025,Unconnected,Kent,1496,no_suspect,1289,1312.26483,86.1631,87.7182,-1.5551
+2025,Unconnected,Kent,1496,pending,1,11.43368,0.0668,0.7643,-0.6974
+2025,Unconnected,Lancashire,1087,charge,35,28.27224,3.2199,2.6009,0.6189
+2025,Unconnected,Lancashire,1087,no_suspect,956,950.27713,87.9485,87.422,0.5265
+2025,Unconnected,Lancashire,1087,pending,0,8.2591,0.0,0.7598,-0.7598
+2025,Unconnected,Leicestershire,438,charge,12,11.3846,2.7397,2.5992,0.1405
+2025,Unconnected,Leicestershire,438,no_suspect,390,383.17955,89.0411,87.4839,1.5572
+2025,Unconnected,Leicestershire,438,pending,3,3.22545,0.6849,0.7364,-0.0515
+2025,Unconnected,Lincolnshire,525,charge,9,13.76519,1.7143,2.6219,-0.9077
+2025,Unconnected,Lincolnshire,525,no_suspect,458,459.86689,87.2381,87.5937,-0.3556
+2025,Unconnected,Lincolnshire,525,pending,27,3.51964,5.1429,0.6704,4.4724
+2025,Unconnected,"London, City of",4,charge,0,0.10297,0.0,2.5744,-2.5744
+2025,Unconnected,"London, City of",4,no_suspect,3,3.499,75.0,87.4751,-12.4751
+2025,Unconnected,"London, City of",4,pending,0,0.02932,0.0,0.7329,-0.7329
+2025,Unconnected,Merseyside,578,charge,25,14.91341,4.3253,2.5802,1.7451
+2025,Unconnected,Merseyside,578,no_suspect,466,506.0709,80.6228,87.5555,-6.9327
+2025,Unconnected,Merseyside,578,pending,3,4.26275,0.519,0.7375,-0.2185
+2025,Unconnected,Metropolitan Police,9199,charge,214,238.13914,2.3263,2.5888,-0.2624
+2025,Unconnected,Metropolitan Police,9199,no_suspect,8260,7968.64675,89.7924,86.6251,3.1672
+2025,Unconnected,Metropolitan Police,9199,pending,47,71.73308,0.5109,0.7798,-0.2689
+2025,Unconnected,Norfolk,380,charge,7,9.75903,1.8421,2.5682,-0.7261
+2025,Unconnected,Norfolk,380,no_suspect,290,333.76122,76.3158,87.8319,-11.5161
+2025,Unconnected,Norfolk,380,pending,2,2.75388,0.5263,0.7247,-0.1984
+2025,Unconnected,North Wales,207,charge,4,5.36396,1.9324,2.5913,-0.6589
+2025,Unconnected,North Wales,207,no_suspect,163,181.30989,78.744,87.5893,-8.8454
+2025,Unconnected,North Wales,207,pending,1,1.52087,0.4831,0.7347,-0.2516
+2025,Unconnected,North Yorkshire,484,charge,6,12.54031,1.2397,2.591,-1.3513
+2025,Unconnected,North Yorkshire,484,no_suspect,406,423.77276,83.8843,87.5564,-3.6721
+2025,Unconnected,North Yorkshire,484,pending,2,3.54679,0.4132,0.7328,-0.3196
+2025,Unconnected,Northamptonshire,531,charge,6,13.79779,1.1299,2.5985,-1.4685
+2025,Unconnected,Northamptonshire,531,no_suspect,479,465.37427,90.2072,87.6411,2.5661
+2025,Unconnected,Northamptonshire,531,pending,1,3.90976,0.1883,0.7363,-0.548
+2025,Unconnected,Northumbria,1105,charge,55,28.23484,4.9774,2.5552,2.4222
+2025,Unconnected,Northumbria,1105,no_suspect,959,966.46923,86.7873,87.4633,-0.6759
+2025,Unconnected,Northumbria,1105,pending,2,8.47823,0.181,0.7673,-0.5863
+2025,Unconnected,Nottinghamshire,611,charge,15,15.76443,2.455,2.5801,-0.1251
+2025,Unconnected,Nottinghamshire,611,no_suspect,547,535.21542,89.5254,87.5966,1.9287
+2025,Unconnected,Nottinghamshire,611,pending,0,4.55448,0.0,0.7454,-0.7454
+2025,Unconnected,South Wales,528,charge,12,14.18915,2.2727,2.6873,-0.4146
+2025,Unconnected,South Wales,528,no_suspect,470,460.84105,89.0152,87.2805,1.7347
+2025,Unconnected,South Wales,528,pending,2,3.99352,0.3788,0.7563,-0.3776
+2025,Unconnected,South Yorkshire,1361,charge,30,35.2127,2.2043,2.5873,-0.383
+2025,Unconnected,South Yorkshire,1361,no_suspect,1234,1189.78769,90.6686,87.4201,3.2485
+2025,Unconnected,South Yorkshire,1361,pending,0,10.23917,0.0,0.7523,-0.7523
+2025,Unconnected,Staffordshire,553,charge,11,14.47459,1.9892,2.6175,-0.6283
+2025,Unconnected,Staffordshire,553,no_suspect,451,484.36591,81.5552,87.5888,-6.0336
+2025,Unconnected,Staffordshire,553,pending,5,4.05923,0.9042,0.734,0.1701
+2025,Unconnected,Suffolk,467,charge,5,12.08647,1.0707,2.5881,-1.5174
+2025,Unconnected,Suffolk,467,no_suspect,427,409.31458,91.4347,87.6477,3.787
+2025,Unconnected,Suffolk,467,pending,4,3.39196,0.8565,0.7263,0.1302
+2025,Unconnected,Surrey,640,charge,25,16.23396,3.9062,2.5366,1.3697
+2025,Unconnected,Surrey,640,no_suspect,555,560.80183,86.7188,87.6253,-0.9065
+2025,Unconnected,Surrey,640,pending,5,4.74142,0.7812,0.7408,0.0404
+2025,Unconnected,Sussex,1153,charge,15,30.31731,1.301,2.6294,-1.3285
+2025,Unconnected,Sussex,1153,no_suspect,1069,1007.7518,92.7147,87.4026,5.3121
+2025,Unconnected,Sussex,1153,pending,9,8.44966,0.7806,0.7328,0.0477
+2025,Unconnected,Thames Valley,1218,charge,16,32.19194,1.3136,2.643,-1.3294
+2025,Unconnected,Thames Valley,1218,no_suspect,1077,1065.35953,88.4236,87.4679,0.9557
+2025,Unconnected,Thames Valley,1218,pending,0,9.29476,0.0,0.7631,-0.7631
+2025,Unconnected,Warwickshire,365,charge,1,9.50305,0.274,2.6036,-2.3296
+2025,Unconnected,Warwickshire,365,no_suspect,326,319.89151,89.3151,87.6415,1.6736
+2025,Unconnected,Warwickshire,365,pending,6,2.59361,1.6438,0.7106,0.9333
+2025,Unconnected,West Mercia,808,charge,19,21.14405,2.3515,2.6168,-0.2654
+2025,Unconnected,West Mercia,808,no_suspect,677,707.75744,83.7871,87.5937,-3.8066
+2025,Unconnected,West Mercia,808,pending,0,6.01343,0.0,0.7442,-0.7442
+2025,Unconnected,West Midlands,1421,charge,42,36.9935,2.9557,2.6033,0.3523
+2025,Unconnected,West Midlands,1421,no_suspect,1120,1247.8905,78.8177,87.8178,-9.0
+2025,Unconnected,West Midlands,1421,pending,0,10.8353,0.0,0.7625,-0.7625
+2025,Unconnected,West Yorkshire,2388,charge,81,60.77159,3.392,2.5449,0.8471
+2025,Unconnected,West Yorkshire,2388,no_suspect,2081,2091.48905,87.1441,87.5833,-0.4392
+2025,Unconnected,West Yorkshire,2388,pending,55,14.95878,2.3032,0.6264,1.6768
+2025,Unconnected,Wiltshire,456,charge,11,11.81387,2.4123,2.5908,-0.1785
+2025,Unconnected,Wiltshire,456,no_suspect,403,399.15789,88.3772,87.5346,0.8426
+2025,Unconnected,Wiltshire,456,pending,1,3.32744,0.2193,0.7297,-0.5104
+2025,Business and community,Avon and Somerset,2594,charge,217,284.86623,8.3655,10.9817,-2.6163
+2025,Business and community,Avon and Somerset,2594,no_suspect,1876,1843.83914,72.3207,71.0809,1.2398
+2025,Business and community,Avon and Somerset,2594,pending,101,33.57143,3.8936,1.2942,2.5994
+2025,Business and community,Bedfordshire,940,charge,98,103.58725,10.4255,11.0199,-0.5944
+2025,Business and community,Bedfordshire,940,no_suspect,693,665.97252,73.7234,70.8481,2.8753
+2025,Business and community,Bedfordshire,940,pending,5,13.34112,0.5319,1.4193,-0.8874
+2025,Business and community,Cambridgeshire,1165,charge,125,128.37205,10.7296,11.0191,-0.2894
+2025,Business and community,Cambridgeshire,1165,no_suspect,865,826.51053,74.2489,70.9451,3.3038
+2025,Business and community,Cambridgeshire,1165,pending,8,16.48723,0.6867,1.4152,-0.7285
+2025,Business and community,Cheshire,647,charge,89,69.44254,13.7558,10.733,3.0228
+2025,Business and community,Cheshire,647,no_suspect,441,461.07239,68.1607,71.2631,-3.1024
+2025,Business and community,Cheshire,647,pending,1,9.13178,0.1546,1.4114,-1.2568
+2025,Business and community,Cleveland,957,charge,174,100.71002,18.1818,10.5235,7.6583
+2025,Business and community,Cleveland,957,no_suspect,644,682.87397,67.2936,71.3557,-4.0621
+2025,Business and community,Cleveland,957,pending,6,13.53175,0.627,1.414,-0.787
+2025,Business and community,Cumbria,352,charge,43,38.332,12.2159,10.8898,1.3261
+2025,Business and community,Cumbria,352,no_suspect,204,250.49001,57.9545,71.1619,-13.2074
+2025,Business and community,Cumbria,352,pending,9,4.80542,2.5568,1.3652,1.1916
+2025,Business and community,Derbyshire,968,charge,68,105.34778,7.0248,10.883,-3.8582
+2025,Business and community,Derbyshire,968,no_suspect,723,687.88102,74.6901,71.0621,3.628
+2025,Business and community,Derbyshire,968,pending,6,14.13771,0.6198,1.4605,-0.8407
+2025,Business and community,Devon and Cornwall,1424,charge,158,150.73146,11.0955,10.5851,0.5104
+2025,Business and community,Devon and Cornwall,1424,no_suspect,898,1019.82422,63.0618,71.6169,-8.5551
+2025,Business and community,Devon and Cornwall,1424,pending,54,19.46253,3.7921,1.3668,2.4254
+2025,Business and community,Dorset,939,charge,95,101.69823,10.1171,10.8305,-0.7133
+2025,Business and community,Dorset,939,no_suspect,652,669.32488,69.4356,71.2806,-1.845
+2025,Business and community,Dorset,939,pending,25,12.51582,2.6624,1.3329,1.3295
+2025,Business and community,Durham,923,charge,141,98.63113,15.2763,10.6859,4.5903
+2025,Business and community,Durham,923,no_suspect,648,658.94754,70.2059,71.3919,-1.1861
+2025,Business and community,Durham,923,pending,1,12.53071,0.1083,1.3576,-1.2493
+2025,Business and community,Dyfed-Powys,478,charge,38,49.59848,7.9498,10.3763,-2.4265
+2025,Business and community,Dyfed-Powys,478,no_suspect,294,343.61225,61.5063,71.8854,-10.3791
+2025,Business and community,Dyfed-Powys,478,pending,22,6.30261,4.6025,1.3185,3.284
+2025,Business and community,Essex,1723,charge,178,188.706,10.3308,10.9522,-0.6214
+2025,Business and community,Essex,1723,no_suspect,1260,1223.01636,73.1283,70.9818,2.1465
+2025,Business and community,Essex,1723,pending,6,24.45137,0.3482,1.4191,-1.0709
+2025,Business and community,Gloucestershire,581,charge,48,63.27801,8.2616,10.8912,-2.6296
+2025,Business and community,Gloucestershire,581,no_suspect,412,413.53771,70.9122,71.1769,-0.2647
+2025,Business and community,Gloucestershire,581,pending,16,7.89143,2.7539,1.3582,1.3956
+2025,Business and community,Greater Manchester,3380,charge,441,361.05459,13.0473,10.6821,2.3652
+2025,Business and community,Greater Manchester,3380,no_suspect,2232,2414.97483,66.0355,71.449,-5.4135
+2025,Business and community,Greater Manchester,3380,pending,37,47.67005,1.0947,1.4104,-0.3157
+2025,Business and community,Gwent,683,charge,55,73.6127,8.0527,10.7778,-2.7251
+2025,Business and community,Gwent,683,no_suspect,471,487.12323,68.9605,71.3211,-2.3606
+2025,Business and community,Gwent,683,pending,11,9.10286,1.6105,1.3328,0.2778
+2025,Business and community,Hampshire,2148,charge,256,229.39666,11.9181,10.6795,1.2385
+2025,Business and community,Hampshire,2148,no_suspect,1392,1536.9975,64.8045,71.5548,-6.7503
+2025,Business and community,Hampshire,2148,pending,43,29.28248,2.0019,1.3632,0.6386
+2025,Business and community,Hertfordshire,986,charge,94,107.26737,9.5335,10.879,-1.3456
+2025,Business and community,Hertfordshire,986,no_suspect,739,701.88745,74.9493,71.1853,3.764
+2025,Business and community,Hertfordshire,986,pending,5,13.78275,0.5071,1.3978,-0.8907
+2025,Business and community,Kent,1415,charge,149,153.13873,10.53,10.8225,-0.2925
+2025,Business and community,Kent,1415,no_suspect,945,1008.85281,66.7845,71.297,-4.5126
+2025,Business and community,Kent,1415,pending,7,19.94363,0.4947,1.4094,-0.9147
+2025,Business and community,Lancashire,2333,charge,321,249.08902,13.7591,10.6768,3.0823
+2025,Business and community,Lancashire,2333,no_suspect,1617,1664.17989,69.3099,71.3322,-2.0223
+2025,Business and community,Lancashire,2333,pending,5,33.07414,0.2143,1.4177,-1.2033
+2025,Business and community,Leicestershire,1371,charge,181,153.56174,13.202,11.2007,2.0013
+2025,Business and community,Leicestershire,1371,no_suspect,1003,964.01559,73.1583,70.3148,2.8435
+2025,Business and community,Leicestershire,1371,pending,5,21.926,0.3647,1.5993,-1.2346
+2025,Business and community,Lincolnshire,779,charge,69,84.78319,8.8575,10.8836,-2.0261
+2025,Business and community,Lincolnshire,779,no_suspect,552,554.60443,70.8601,71.1944,-0.3343
+2025,Business and community,Lincolnshire,779,pending,48,10.34017,6.1617,1.3274,4.8344
+2025,Business and community,"London, City of",352,charge,82,39.28037,23.2955,11.1592,12.1363
+2025,Business and community,"London, City of",352,no_suspect,199,248.85656,56.5341,70.6979,-14.1638
+2025,Business and community,"London, City of",352,pending,12,5.21967,3.4091,1.4829,1.9262
+2025,Business and community,Merseyside,1388,charge,198,149.2369,14.2651,10.7519,3.5132
+2025,Business and community,Merseyside,1388,no_suspect,927,989.4224,66.7867,71.284,-4.4973
+2025,Business and community,Merseyside,1388,pending,12,19.42631,0.8646,1.3996,-0.535
+2025,Business and community,Metropolitan Police,17461,charge,1644,2047.16736,9.4153,11.7242,-2.309
+2025,Business and community,Metropolitan Police,17461,no_suspect,13275,12057.84289,76.0266,69.0559,6.9707
+2025,Business and community,Metropolitan Police,17461,pending,241,249.16254,1.3802,1.427,-0.0467
+2025,Business and community,Norfolk,666,charge,86,73.87522,12.9129,11.0924,1.8205
+2025,Business and community,Norfolk,666,no_suspect,394,473.35998,59.1592,71.0751,-11.9159
+2025,Business and community,Norfolk,666,pending,6,9.47479,0.9009,1.4226,-0.5217
+2025,Business and community,North Wales,555,charge,72,57.45743,12.973,10.3527,2.6203
+2025,Business and community,North Wales,555,no_suspect,347,398.99614,62.5225,71.8912,-9.3687
+2025,Business and community,North Wales,555,pending,9,7.48657,1.6216,1.3489,0.2727
+2025,Business and community,North Yorkshire,896,charge,111,97.87129,12.3884,10.9231,1.4653
+2025,Business and community,North Yorkshire,896,no_suspect,573,637.55385,63.9509,71.1556,-7.2047
+2025,Business and community,North Yorkshire,896,pending,11,12.28532,1.2277,1.3711,-0.1435
+2025,Business and community,Northamptonshire,933,charge,86,102.15819,9.2176,10.9494,-1.7319
+2025,Business and community,Northamptonshire,933,no_suspect,686,662.26834,73.5263,70.9827,2.5436
+2025,Business and community,Northamptonshire,933,pending,8,13.34907,0.8574,1.4308,-0.5733
+2025,Business and community,Northumbria,2257,charge,355,248.89021,15.7288,11.0275,4.7014
+2025,Business and community,Northumbria,2257,no_suspect,1496,1599.82071,66.2827,70.8826,-4.5999
+2025,Business and community,Northumbria,2257,pending,20,32.21183,0.8861,1.4272,-0.5411
+2025,Business and community,Nottinghamshire,1352,charge,166,145.58385,12.2781,10.768,1.5101
+2025,Business and community,Nottinghamshire,1352,no_suspect,1002,962.11652,74.1124,71.1625,2.95
+2025,Business and community,Nottinghamshire,1352,pending,1,19.20715,0.074,1.4206,-1.3467
+2025,Business and community,South Wales,1453,charge,172,155.33899,11.8376,10.6909,1.1467
+2025,Business and community,South Wales,1453,no_suspect,1029,1036.07021,70.819,71.3056,-0.4866
+2025,Business and community,South Wales,1453,pending,9,20.39407,0.6194,1.4036,-0.7842
+2025,Business and community,South Yorkshire,2165,charge,213,233.07315,9.8383,10.7655,-0.9272
+2025,Business and community,South Yorkshire,2165,no_suspect,1686,1540.03776,77.8753,71.1334,6.7419
+2025,Business and community,South Yorkshire,2165,pending,4,30.07032,0.1848,1.3889,-1.2042
+2025,Business and community,Staffordshire,1115,charge,106,120.49132,9.5067,10.8064,-1.2997
+2025,Business and community,Staffordshire,1115,no_suspect,734,794.61246,65.8296,71.2657,-5.4361
+2025,Business and community,Staffordshire,1115,pending,17,15.8194,1.5247,1.4188,0.1059
+2025,Business and community,Suffolk,707,charge,45,77.17348,6.3649,10.9156,-4.5507
+2025,Business and community,Suffolk,707,no_suspect,547,502.48202,77.3692,71.0724,6.2967
+2025,Business and community,Suffolk,707,pending,5,9.68624,0.7072,1.37,-0.6628
+2025,Business and community,Surrey,706,charge,61,75.51192,8.6402,10.6957,-2.0555
+2025,Business and community,Surrey,706,no_suspect,503,503.72732,71.2465,71.3495,-0.103
+2025,Business and community,Surrey,706,pending,12,9.80453,1.6997,1.3887,0.311
+2025,Business and community,Sussex,1916,charge,184,207.08216,9.6033,10.808,-1.2047
+2025,Business and community,Sussex,1916,no_suspect,1432,1364.08358,74.739,71.1943,3.5447
+2025,Business and community,Sussex,1916,pending,27,26.43835,1.4092,1.3799,0.0293
+2025,Business and community,Thames Valley,2008,charge,243,218.10256,12.1016,10.8617,1.2399
+2025,Business and community,Thames Valley,2008,no_suspect,1348,1432.28207,67.1315,71.3288,-4.1973
+2025,Business and community,Thames Valley,2008,pending,25,27.91087,1.245,1.39,-0.145
+2025,Business and community,Warwickshire,672,charge,27,73.61227,4.0179,10.9542,-6.9363
+2025,Business and community,Warwickshire,672,no_suspect,548,477.15866,81.5476,71.0058,10.5419
+2025,Business and community,Warwickshire,672,pending,1,9.33867,0.1488,1.3897,-1.2409
+2025,Business and community,West Mercia,1156,charge,77,125.78517,6.6609,10.8811,-4.2202
+2025,Business and community,West Mercia,1156,no_suspect,795,824.0727,68.7716,71.2866,-2.5149
+2025,Business and community,West Mercia,1156,pending,11,16.06298,0.9516,1.3895,-0.438
+2025,Business and community,West Midlands,4465,charge,440,493.38882,9.8544,11.0501,-1.1957
+2025,Business and community,West Midlands,4465,no_suspect,2956,3181.43412,66.2038,71.2527,-5.0489
+2025,Business and community,West Midlands,4465,pending,37,64.24612,0.8287,1.4389,-0.6102
+2025,Business and community,West Yorkshire,4372,charge,612,459.56165,13.9982,10.5115,3.4867
+2025,Business and community,West Yorkshire,4372,no_suspect,3100,3120.04437,70.9058,71.3642,-0.4585
+2025,Business and community,West Yorkshire,4372,pending,139,54.2365,3.1793,1.2405,1.9388
+2025,Business and community,Wiltshire,526,charge,43,57.56885,8.1749,10.9446,-2.7697
+2025,Business and community,Wiltshire,526,no_suspect,391,373.98833,74.3346,71.1004,3.2342
+2025,Business and community,Wiltshire,526,pending,6,7.39579,1.1407,1.406,-0.2654
+2025,Shoplifting,Avon and Somerset,18503,charge,2315,3818.72364,12.5115,20.6384,-8.1269
+2025,Shoplifting,Avon and Somerset,18503,no_suspect,9261,10447.8115,50.0513,56.4655,-6.4142
+2025,Shoplifting,Avon and Somerset,18503,pending,2722,58.73502,14.7111,0.3174,14.3937
+2025,Shoplifting,Bedfordshire,6253,charge,942,1272.91764,15.0648,20.3569,-5.2921
+2025,Shoplifting,Bedfordshire,6253,no_suspect,4292,3508.17429,68.6391,56.1039,12.5352
+2025,Shoplifting,Bedfordshire,6253,pending,3,51.0287,0.048,0.8161,-0.7681
+2025,Shoplifting,Cambridgeshire,7596,charge,1963,1544.21707,25.8425,20.3293,5.5132
+2025,Shoplifting,Cambridgeshire,7596,no_suspect,4254,4270.13294,56.0032,56.2155,-0.2124
+2025,Shoplifting,Cambridgeshire,7596,pending,9,66.2773,0.1185,0.8725,-0.754
+2025,Shoplifting,Cheshire,5761,charge,1387,1164.44524,24.0757,20.2126,3.8631
+2025,Shoplifting,Cheshire,5761,no_suspect,3031,3241.75748,52.6124,56.2707,-3.6583
+2025,Shoplifting,Cheshire,5761,pending,0,47.38804,0.0,0.8226,-0.8226
+2025,Shoplifting,Cleveland,8165,charge,2193,1651.79334,26.8585,20.2302,6.6284
+2025,Shoplifting,Cleveland,8165,no_suspect,4465,4593.97052,54.6846,56.2642,-1.5796
+2025,Shoplifting,Cleveland,8165,pending,1,68.59854,0.0122,0.8402,-0.8279
+2025,Shoplifting,Cumbria,2511,charge,767,512.20043,30.5456,20.3983,10.1473
+2025,Shoplifting,Cumbria,2511,no_suspect,1150,1412.72865,45.7985,56.2616,-10.4631
+2025,Shoplifting,Cumbria,2511,pending,3,21.8716,0.1195,0.871,-0.7516
+2025,Shoplifting,Derbyshire,7101,charge,1999,1438.78763,28.151,20.2618,7.8892
+2025,Shoplifting,Derbyshire,7101,no_suspect,4091,3991.2609,57.6116,56.207,1.4046
+2025,Shoplifting,Derbyshire,7101,pending,5,60.5882,0.0704,0.8532,-0.7828
+2025,Shoplifting,Devon and Cornwall,11638,charge,2399,2375.81517,20.6135,20.4143,0.1992
+2025,Shoplifting,Devon and Cornwall,11638,no_suspect,3681,6609.79828,31.6291,56.795,-25.1658
+2025,Shoplifting,Devon and Cornwall,11638,pending,142,98.22037,1.2201,0.844,0.3762
+2025,Shoplifting,Dorset,5322,charge,1131,1086.98837,21.2514,20.4244,0.827
+2025,Shoplifting,Dorset,5322,no_suspect,2923,2991.2717,54.923,56.2058,-1.2828
+2025,Shoplifting,Dorset,5322,pending,7,46.98297,0.1315,0.8828,-0.7513
+2025,Shoplifting,Durham,6996,charge,2230,1406.78684,31.8754,20.1084,11.7669
+2025,Shoplifting,Durham,6996,no_suspect,3342,3943.64666,47.7702,56.37,-8.5999
+2025,Shoplifting,Durham,6996,pending,25,56.66896,0.3573,0.81,-0.4527
+2025,Shoplifting,Dyfed-Powys,1869,charge,291,378.80989,15.5698,20.2681,-4.6982
+2025,Shoplifting,Dyfed-Powys,1869,no_suspect,873,1051.9839,46.7095,56.2859,-9.5765
+2025,Shoplifting,Dyfed-Powys,1869,pending,2,15.01478,0.107,0.8034,-0.6964
+2025,Shoplifting,Essex,14788,charge,3200,3001.01646,21.6392,20.2936,1.3456
+2025,Shoplifting,Essex,14788,no_suspect,8682,8306.89113,58.7098,56.1732,2.5366
+2025,Shoplifting,Essex,14788,pending,25,124.10123,0.1691,0.8392,-0.6701
+2025,Shoplifting,Gloucestershire,4267,charge,518,873.86637,12.1397,20.4796,-8.34
+2025,Shoplifting,Gloucestershire,4267,no_suspect,2369,2399.30641,55.5191,56.2294,-0.7103
+2025,Shoplifting,Gloucestershire,4267,pending,28,36.39791,0.6562,0.853,-0.1968
+2025,Shoplifting,Greater Manchester,21088,charge,5443,4229.11272,25.8109,20.0546,5.7563
+2025,Shoplifting,Greater Manchester,21088,no_suspect,9417,11966.41217,44.6557,56.7451,-12.0894
+2025,Shoplifting,Greater Manchester,21088,pending,12,178.90405,0.0569,0.8484,-0.7915
+2025,Shoplifting,Gwent,4617,charge,1172,934.94859,25.3844,20.2501,5.1343
+2025,Shoplifting,Gwent,4617,no_suspect,2246,2599.86211,48.6463,56.3106,-7.6643
+2025,Shoplifting,Gwent,4617,pending,11,38.02506,0.2382,0.8236,-0.5853
+2025,Shoplifting,Hampshire,16184,charge,4723,3252.00429,29.1831,20.0939,9.0892
+2025,Shoplifting,Hampshire,16184,no_suspect,7122,9165.17234,44.0064,56.6311,-12.6246
+2025,Shoplifting,Hampshire,16184,pending,37,139.11945,0.2286,0.8596,-0.631
+2025,Shoplifting,Hertfordshire,9964,charge,1767,2033.75634,17.7338,20.411,-2.6772
+2025,Shoplifting,Hertfordshire,9964,no_suspect,6613,5584.03763,66.3689,56.0421,10.3268
+2025,Shoplifting,Hertfordshire,9964,pending,38,83.84279,0.3814,0.8415,-0.4601
+2025,Shoplifting,Kent,17163,charge,3741,3496.92381,21.7969,20.3748,1.4221
+2025,Shoplifting,Kent,17163,no_suspect,9036,9671.94761,52.6481,56.3535,-3.7053
+2025,Shoplifting,Kent,17163,pending,12,150.77868,0.0699,0.8785,-0.8086
+2025,Shoplifting,Lancashire,10604,charge,2646,2148.9135,24.9528,20.2651,4.6877
+2025,Shoplifting,Lancashire,10604,no_suspect,5271,5977.93246,49.7077,56.3743,-6.6667
+2025,Shoplifting,Lancashire,10604,pending,1,90.22284,0.0094,0.8508,-0.8414
+2025,Shoplifting,Leicestershire,9034,charge,2238,1838.52676,24.7731,20.3512,4.4219
+2025,Shoplifting,Leicestershire,9034,no_suspect,5358,5074.57722,59.3093,56.172,3.1373
+2025,Shoplifting,Leicestershire,9034,pending,2,78.64984,0.0221,0.8706,-0.8485
+2025,Shoplifting,Lincolnshire,6821,charge,1928,1382.28258,28.2657,20.2651,8.0005
+2025,Shoplifting,Lincolnshire,6821,no_suspect,3246,3844.17715,47.5883,56.358,-8.7696
+2025,Shoplifting,Lincolnshire,6821,pending,245,54.48405,3.5918,0.7988,2.7931
+2025,Shoplifting,"London, City of",1444,charge,320,294.02586,22.1607,20.3619,1.7988
+2025,Shoplifting,"London, City of",1444,no_suspect,687,812.3081,47.5762,56.254,-8.6778
+2025,Shoplifting,"London, City of",1444,pending,1,12.14398,0.0693,0.841,-0.7717
+2025,Shoplifting,Merseyside,9450,charge,2053,1920.56922,21.7249,20.3235,1.4014
+2025,Shoplifting,Merseyside,9450,no_suspect,5443,5310.6697,57.5979,56.1976,1.4003
+2025,Shoplifting,Merseyside,9450,pending,10,80.59149,0.1058,0.8528,-0.747
+2025,Shoplifting,Metropolitan Police,94596,charge,7004,21974.46834,7.4041,23.2298,-15.8257
+2025,Shoplifting,Metropolitan Police,94596,no_suspect,71611,49062.95268,75.7019,51.8658,23.8362
+2025,Shoplifting,Metropolitan Police,94596,pending,353,871.16872,0.3732,0.9209,-0.5478
+2025,Shoplifting,Norfolk,6379,charge,1880,1289.32692,29.4717,20.2121,9.2597
+2025,Shoplifting,Norfolk,6379,no_suspect,1874,3610.15378,29.3776,56.5944,-27.2167
+2025,Shoplifting,Norfolk,6379,pending,11,52.44518,0.1724,0.8222,-0.6497
+2025,Shoplifting,North Wales,4926,charge,1352,999.07456,27.4462,20.2817,7.1645
+2025,Shoplifting,North Wales,4926,no_suspect,2435,2773.27157,49.4316,56.2987,-6.8671
+2025,Shoplifting,North Wales,4926,pending,22,41.28097,0.4466,0.838,-0.3914
+2025,Shoplifting,North Yorkshire,5652,charge,1371,1147.14584,24.2569,20.2963,3.9606
+2025,Shoplifting,North Yorkshire,5652,no_suspect,2795,3182.44353,49.4515,56.3065,-6.855
+2025,Shoplifting,North Yorkshire,5652,pending,1,47.58557,0.0177,0.8419,-0.8242
+2025,Shoplifting,Northamptonshire,7063,charge,1862,1436.01027,26.3627,20.3314,6.0313
+2025,Shoplifting,Northamptonshire,7063,no_suspect,4259,3966.90161,60.3002,56.1645,4.1356
+2025,Shoplifting,Northamptonshire,7063,pending,3,61.27583,0.0425,0.8676,-0.8251
+2025,Shoplifting,Northumbria,18406,charge,4467,3714.8734,24.2693,20.1829,4.0863
+2025,Shoplifting,Northumbria,18406,no_suspect,9892,10366.96793,53.7433,56.3239,-2.5805
+2025,Shoplifting,Northumbria,18406,pending,15,158.34489,0.0815,0.8603,-0.7788
+2025,Shoplifting,Nottinghamshire,15165,charge,3844,3063.58631,25.3478,20.2017,5.1462
+2025,Shoplifting,Nottinghamshire,15165,no_suspect,9098,8510.61765,59.9934,56.1201,3.8733
+2025,Shoplifting,Nottinghamshire,15165,pending,15,129.88675,0.0989,0.8565,-0.7576
+2025,Shoplifting,South Wales,12539,charge,3694,2519.70304,29.4601,20.0949,9.3652
+2025,Shoplifting,South Wales,12539,no_suspect,6300,7071.24457,50.2432,56.394,-6.1508
+2025,Shoplifting,South Wales,12539,pending,17,104.99802,0.1356,0.8374,-0.7018
+2025,Shoplifting,South Yorkshire,14279,charge,4310,2861.37179,30.1842,20.039,10.1452
+2025,Shoplifting,South Yorkshire,14279,no_suspect,7660,8041.64103,53.6452,56.318,-2.6727
+2025,Shoplifting,South Yorkshire,14279,pending,6,120.42094,0.042,0.8433,-0.8013
+2025,Shoplifting,Staffordshire,7730,charge,1896,1564.92917,24.5278,20.2449,4.2829
+2025,Shoplifting,Staffordshire,7730,no_suspect,2911,4369.06213,37.6585,56.5209,-18.8624
+2025,Shoplifting,Staffordshire,7730,pending,32,63.97932,0.414,0.8277,-0.4137
+2025,Shoplifting,Suffolk,3848,charge,877,783.78513,22.7911,20.3686,2.4224
+2025,Shoplifting,Suffolk,3848,no_suspect,2135,2163.9712,55.4834,56.2363,-0.7529
+2025,Shoplifting,Suffolk,3848,pending,0,32.72552,0.0,0.8505,-0.8505
+2025,Shoplifting,Surrey,6290,charge,1289,1279.6246,20.4928,20.3438,0.1491
+2025,Shoplifting,Surrey,6290,no_suspect,2895,3545.65931,46.0254,56.3698,-10.3443
+2025,Shoplifting,Surrey,6290,pending,67,51.89085,1.0652,0.825,0.2402
+2025,Shoplifting,Sussex,20503,charge,3148,4226.6074,15.3539,20.6146,-5.2607
+2025,Shoplifting,Sussex,20503,no_suspect,13009,11468.01443,63.4493,55.9333,7.5159
+2025,Shoplifting,Sussex,20503,pending,31,179.83713,0.1512,0.8771,-0.7259
+2025,Shoplifting,Thames Valley,19833,charge,3961,4050.48381,19.9718,20.423,-0.4512
+2025,Shoplifting,Thames Valley,19833,no_suspect,11689,11131.38303,58.9371,56.1256,2.8116
+2025,Shoplifting,Thames Valley,19833,pending,100,169.99184,0.5042,0.8571,-0.3529
+2025,Shoplifting,Warwickshire,3429,charge,618,697.52894,18.0227,20.3421,-2.3193
+2025,Shoplifting,Warwickshire,3429,no_suspect,2211,1926.44404,64.4794,56.1809,8.2985
+2025,Shoplifting,Warwickshire,3429,pending,1,28.58117,0.0292,0.8335,-0.8044
+2025,Shoplifting,West Mercia,9129,charge,2726,1841.96162,29.8609,20.177,9.6838
+2025,Shoplifting,West Mercia,9129,no_suspect,3875,5156.3366,42.4471,56.483,-14.0359
+2025,Shoplifting,West Mercia,9129,pending,7,77.1915,0.0767,0.8456,-0.7689
+2025,Shoplifting,West Midlands,33359,charge,6784,6789.24558,20.3363,20.3521,-0.0157
+2025,Shoplifting,West Midlands,33359,no_suspect,14236,19072.353,42.6751,57.173,-14.4979
+2025,Shoplifting,West Midlands,33359,pending,5,296.22149,0.015,0.888,-0.873
+2025,Shoplifting,West Yorkshire,22419,charge,5757,4505.43613,25.6791,20.0965,5.5826
+2025,Shoplifting,West Yorkshire,22419,no_suspect,12510,12611.92124,55.8009,56.2555,-0.4546
+2025,Shoplifting,West Yorkshire,22419,pending,255,182.87125,1.1374,0.8157,0.3217
+2025,Shoplifting,Wiltshire,3966,charge,937,808.67368,23.6258,20.3902,3.2357
+2025,Shoplifting,Wiltshire,3966,no_suspect,2299,2229.20686,57.9677,56.2079,1.7598
+2025,Shoplifting,Wiltshire,3966,pending,17,34.06304,0.4286,0.8589,-0.4302
+2026,Home,Avon and Somerset,3417,charge,129,203.25713,3.7752,5.9484,-2.1732
+2026,Home,Avon and Somerset,3417,no_suspect,2288,2296.61153,66.9593,67.2113,-0.252
+2026,Home,Avon and Somerset,3417,pending,226,265.54099,6.614,7.7712,-1.1572
+2026,Home,Bedfordshire,869,charge,49,51.443,5.6387,5.9198,-0.2811
+2026,Home,Bedfordshire,869,no_suspect,602,586.42681,69.275,67.4829,1.7921
+2026,Home,Bedfordshire,869,pending,43,64.17962,4.9482,7.3855,-2.4372
+2026,Home,Cambridgeshire,1402,charge,126,81.52144,8.9872,5.8147,3.1725
+2026,Home,Cambridgeshire,1402,no_suspect,870,952.08541,62.0542,67.9091,-5.8549
+2026,Home,Cambridgeshire,1402,pending,107,101.65413,7.632,7.2507,0.3813
+2026,Home,Cheshire,1411,charge,181,79.92787,12.8278,5.6646,7.1632
+2026,Home,Cheshire,1411,no_suspect,811,963.56505,57.477,68.2895,-10.8125
+2026,Home,Cheshire,1411,pending,75,104.05427,5.3154,7.3745,-2.0591
+2026,Home,Cleveland,2153,charge,119,126.7364,5.5272,5.8865,-0.3593
+2026,Home,Cleveland,2153,no_suspect,1384,1447.49083,64.2824,67.2313,-2.9489
+2026,Home,Cleveland,2153,pending,119,172.7539,5.5272,8.0239,-2.4967
+2026,Home,Cumbria,469,charge,47,27.44338,10.0213,5.8515,4.1699
+2026,Home,Cumbria,469,no_suspect,179,314.64863,38.1663,67.0893,-28.9229
+2026,Home,Cumbria,469,pending,82,36.59922,17.484,7.8037,9.6803
+2026,Home,Derbyshire,1709,charge,90,102.37986,5.2662,5.9906,-0.7244
+2026,Home,Derbyshire,1709,no_suspect,1065,1149.40404,62.3171,67.2559,-4.9388
+2026,Home,Derbyshire,1709,pending,159,131.09255,9.3037,7.6707,1.633
+2026,Home,Devon and Cornwall,1894,charge,113,111.07241,5.9662,5.8644,0.1018
+2026,Home,Devon and Cornwall,1894,no_suspect,987,1278.53659,52.1119,67.5046,-15.3926
+2026,Home,Devon and Cornwall,1894,pending,195,145.90671,10.2957,7.7036,2.592
+2026,Home,Dorset,879,charge,70,51.10965,7.9636,5.8145,2.1491
+2026,Home,Dorset,879,no_suspect,549,594.49397,62.4573,67.633,-5.1757
+2026,Home,Dorset,879,pending,88,65.86107,10.0114,7.4927,2.5186
+2026,Home,Durham,1640,charge,139,95.39638,8.4756,5.8169,2.6588
+2026,Home,Durham,1640,no_suspect,965,1109.3459,58.8415,67.643,-8.8016
+2026,Home,Durham,1640,pending,125,126.50438,7.622,7.7137,-0.0917
+2026,Home,Dyfed-Powys,611,charge,36,36.31024,5.892,5.9428,-0.0508
+2026,Home,Dyfed-Powys,611,no_suspect,304,423.70311,49.7545,69.3458,-19.5913
+2026,Home,Dyfed-Powys,611,pending,102,34.06102,16.6939,5.5746,11.1193
+2026,Home,Essex,2961,charge,209,173.67605,7.0584,5.8655,1.193
+2026,Home,Essex,2961,no_suspect,1930,2010.47046,65.1807,67.8984,-2.7177
+2026,Home,Essex,2961,pending,281,213.57146,9.49,7.2128,2.2772
+2026,Home,Gloucestershire,1167,charge,49,67.37635,4.1988,5.7735,-1.5747
+2026,Home,Gloucestershire,1167,no_suspect,716,791.48206,61.3539,67.8219,-6.468
+2026,Home,Gloucestershire,1167,pending,165,87.90661,14.1388,7.5327,6.6061
+2026,Home,Greater Manchester,7229,charge,640,406.64785,8.8532,5.6252,3.228
+2026,Home,Greater Manchester,7229,no_suspect,4775,4904.23245,66.0534,67.8411,-1.7877
+2026,Home,Greater Manchester,7229,pending,281,560.05112,3.8871,7.7473,-3.8602
+2026,Home,Gwent,1084,charge,62,60.50758,5.7196,5.5819,0.1377
+2026,Home,Gwent,1084,no_suspect,590,750.20877,54.428,69.2075,-14.7794
+2026,Home,Gwent,1084,pending,200,79.47146,18.4502,7.3313,11.1189
+2026,Home,Hampshire,2329,charge,141,135.11445,6.0541,5.8014,0.2527
+2026,Home,Hampshire,2329,no_suspect,1343,1580.78446,57.6642,67.874,-10.2097
+2026,Home,Hampshire,2329,pending,264,174.862,11.3353,7.508,3.8273
+2026,Home,Hertfordshire,1827,charge,96,106.9038,5.2545,5.8513,-0.5968
+2026,Home,Hertfordshire,1827,no_suspect,1345,1247.89219,73.618,68.3028,5.3152
+2026,Home,Hertfordshire,1827,pending,117,123.74723,6.4039,6.7732,-0.3693
+2026,Home,Kent,2305,charge,143,135.0467,6.2039,5.8589,0.345
+2026,Home,Kent,2305,no_suspect,1482,1557.71429,64.295,67.5798,-3.2848
+2026,Home,Kent,2305,pending,113,172.63303,4.9024,7.4895,-2.5871
+2026,Home,Lancashire,2874,charge,365,162.11154,12.7001,5.6406,7.0594
+2026,Home,Lancashire,2874,no_suspect,1789,1952.56138,62.2477,67.9388,-5.6911
+2026,Home,Lancashire,2874,pending,116,213.83349,4.0362,7.4403,-3.4041
+2026,Home,Leicestershire,2464,charge,102,153.06315,4.1396,6.212,-2.0724
+2026,Home,Leicestershire,2464,no_suspect,1775,1642.81207,72.0373,66.6726,5.3648
+2026,Home,Leicestershire,2464,pending,293,175.07275,11.8912,7.1052,4.786
+2026,Home,Lincolnshire,1105,charge,58,64.32004,5.2489,5.8208,-0.5719
+2026,Home,Lincolnshire,1105,no_suspect,756,736.43779,68.4163,66.646,1.7703
+2026,Home,Lincolnshire,1105,pending,93,91.13051,8.4163,8.2471,0.1692
+2026,Home,"London, City of",28,charge,0,1.61001,0.0,5.75,-5.75
+2026,Home,"London, City of",28,no_suspect,21,18.93815,75.0,67.6362,7.3638
+2026,Home,"London, City of",28,pending,2,2.0468,7.1429,7.31,-0.1671
+2026,Home,Merseyside,1980,charge,151,114.06422,7.6263,5.7608,1.8654
+2026,Home,Merseyside,1980,no_suspect,1265,1348.84736,63.8889,68.1236,-4.2347
+2026,Home,Merseyside,1980,pending,148,142.04046,7.4747,7.1738,0.301
+2026,Home,Metropolitan Police,23051,charge,641,1520.64563,2.7808,6.5969,-3.8161
+2026,Home,Metropolitan Police,23051,no_suspect,17692,15188.97154,76.7516,65.8929,10.8587
+2026,Home,Metropolitan Police,23051,pending,1710,1653.69479,7.4183,7.1741,0.2443
+2026,Home,Norfolk,753,charge,68,45.35768,9.0305,6.0236,3.0069
+2026,Home,Norfolk,753,no_suspect,365,504.40992,48.4728,66.9867,-18.5139
+2026,Home,Norfolk,753,pending,69,55.51667,9.1633,7.3727,1.7906
+2026,Home,North Wales,939,charge,64,54.77377,6.8158,5.8332,0.9826
+2026,Home,North Wales,939,no_suspect,467,634.96683,49.7338,67.6216,-17.8878
+2026,Home,North Wales,939,pending,100,71.59662,10.6496,7.6248,3.0249
+2026,Home,North Yorkshire,721,charge,46,42.31173,6.38,5.8685,0.5115
+2026,Home,North Yorkshire,721,no_suspect,399,489.62675,55.3398,67.9094,-12.5696
+2026,Home,North Yorkshire,721,pending,71,49.05108,9.8474,6.8032,3.0442
+2026,Home,Northamptonshire,1418,charge,69,81.19385,4.866,5.7259,-0.8599
+2026,Home,Northamptonshire,1418,no_suspect,909,974.75826,64.1044,68.7418,-4.6374
+2026,Home,Northamptonshire,1418,pending,136,100.05263,9.591,7.0559,2.5351
+2026,Home,Northumbria,3690,charge,386,216.10247,10.4607,5.8564,4.6043
+2026,Home,Northumbria,3690,no_suspect,2292,2419.39601,62.1138,65.5663,-3.4525
+2026,Home,Northumbria,3690,pending,329,319.11346,8.916,8.6481,0.2679
+2026,Home,Nottinghamshire,2220,charge,164,128.9766,7.3874,5.8098,1.5776
+2026,Home,Nottinghamshire,2220,no_suspect,1493,1483.92546,67.2523,66.8435,0.4088
+2026,Home,Nottinghamshire,2220,pending,130,180.84445,5.8559,8.1461,-2.2903
+2026,Home,South Wales,1458,charge,177,84.13009,12.1399,5.7702,6.3697
+2026,Home,South Wales,1458,no_suspect,816,987.89016,55.9671,67.7565,-11.7894
+2026,Home,South Wales,1458,pending,180,109.53069,12.3457,7.5124,4.8333
+2026,Home,South Yorkshire,4574,charge,200,260.39797,4.3725,5.693,-1.3205
+2026,Home,South Yorkshire,4574,no_suspect,3366,3143.17602,73.5899,68.7183,4.8715
+2026,Home,South Yorkshire,4574,pending,152,329.02702,3.3231,7.1934,-3.8703
+2026,Home,Staffordshire,1971,charge,104,111.79727,5.2765,5.6721,-0.3956
+2026,Home,Staffordshire,1971,no_suspect,1255,1344.69673,63.6733,68.2241,-4.5508
+2026,Home,Staffordshire,1971,pending,197,149.92863,9.9949,7.6067,2.3882
+2026,Home,Suffolk,684,charge,55,40.77417,8.0409,5.9611,2.0798
+2026,Home,Suffolk,684,no_suspect,391,454.28809,57.1637,66.4164,-9.2526
+2026,Home,Suffolk,684,pending,92,56.01875,13.4503,8.1899,5.2604
+2026,Home,Surrey,1576,charge,106,91.13167,6.7259,5.7825,0.9434
+2026,Home,Surrey,1576,no_suspect,1139,1080.27335,72.2716,68.5453,3.7263
+2026,Home,Surrey,1576,pending,125,107.17465,7.9315,6.8004,1.1311
+2026,Home,Sussex,1690,charge,106,98.80583,6.2722,5.8465,0.4257
+2026,Home,Sussex,1690,no_suspect,1149,1147.4855,67.9882,67.8986,0.0896
+2026,Home,Sussex,1690,pending,129,120.40955,7.6331,7.1248,0.5083
+2026,Home,Thames Valley,3110,charge,153,180.33238,4.9196,5.7985,-0.8789
+2026,Home,Thames Valley,3110,no_suspect,1899,2125.80971,61.0611,68.354,-7.2929
+2026,Home,Thames Valley,3110,pending,308,218.30841,9.9035,7.0196,2.884
+2026,Home,Warwickshire,1165,charge,52,65.55976,4.4635,5.6274,-1.1639
+2026,Home,Warwickshire,1165,no_suspect,800,795.81697,68.6695,68.3105,0.3591
+2026,Home,Warwickshire,1165,pending,84,88.78048,7.2103,7.6206,-0.4103
+2026,Home,West Mercia,1820,charge,94,104.57349,5.1648,5.7458,-0.581
+2026,Home,West Mercia,1820,no_suspect,1046,1231.8824,57.4725,67.6858,-10.2133
+2026,Home,West Mercia,1820,pending,175,141.82329,9.6154,7.7925,1.8229
+2026,Home,West Midlands,8695,charge,538,512.91109,6.1875,5.8989,0.2885
+2026,Home,West Midlands,8695,no_suspect,6245,5823.45692,71.8229,66.9748,4.8481
+2026,Home,West Midlands,8695,pending,310,685.18663,3.5653,7.8802,-4.315
+2026,Home,West Yorkshire,7922,charge,352,462.54078,4.4433,5.8387,-1.3954
+2026,Home,West Yorkshire,7922,no_suspect,5948,5393.01038,75.082,68.0764,7.0057
+2026,Home,West Yorkshire,7922,pending,516,560.523,6.5135,7.0755,-0.562
+2026,Home,Wiltshire,615,charge,26,36.04592,4.2276,5.8611,-1.6335
+2026,Home,Wiltshire,615,no_suspect,389,408.35982,63.252,66.4,-3.1479
+2026,Home,Wiltshire,615,pending,87,51.78296,14.1463,8.42,5.7263
+2026,Unconnected,Avon and Somerset,1419,charge,13,32.07392,0.9161,2.2603,-1.3442
+2026,Unconnected,Avon and Somerset,1419,no_suspect,1253,1228.14315,88.3016,86.5499,1.7517
+2026,Unconnected,Avon and Somerset,1419,pending,81,59.60481,5.7082,4.2005,1.5078
+2026,Unconnected,Bedfordshire,281,charge,12,6.2656,4.2705,2.2297,2.0407
+2026,Unconnected,Bedfordshire,281,no_suspect,247,242.81297,87.9004,86.4103,1.49
+2026,Unconnected,Bedfordshire,281,pending,6,12.42349,2.1352,4.4212,-2.2859
+2026,Unconnected,Cambridgeshire,578,charge,23,13.52602,3.9792,2.3401,1.6391
+2026,Unconnected,Cambridgeshire,578,no_suspect,507,502.11072,87.7163,86.8704,0.8459
+2026,Unconnected,Cambridgeshire,578,pending,12,21.43214,2.0761,3.708,-1.6319
+2026,Unconnected,Cheshire,294,charge,18,6.71526,6.1224,2.2841,3.8383
+2026,Unconnected,Cheshire,294,no_suspect,225,254.95198,76.5306,86.7184,-10.1877
+2026,Unconnected,Cheshire,294,pending,20,11.57894,6.8027,3.9384,2.8643
+2026,Unconnected,Cleveland,457,charge,12,10.24525,2.6258,2.2419,0.384
+2026,Unconnected,Cleveland,457,no_suspect,406,394.35167,88.8403,86.2914,2.5489
+2026,Unconnected,Cleveland,457,pending,6,20.06906,1.3129,4.3915,-3.0786
+2026,Unconnected,Cumbria,140,charge,3,3.34955,2.1429,2.3925,-0.2497
+2026,Unconnected,Cumbria,140,no_suspect,89,121.93298,63.5714,87.095,-23.5236
+2026,Unconnected,Cumbria,140,pending,22,4.82029,15.7143,3.4431,12.2712
+2026,Unconnected,Derbyshire,403,charge,12,9.01553,2.9777,2.2371,0.7406
+2026,Unconnected,Derbyshire,403,no_suspect,348,350.061,86.3524,86.8638,-0.5114
+2026,Unconnected,Derbyshire,403,pending,18,15.81186,4.4665,3.9235,0.543
+2026,Unconnected,Devon and Cornwall,346,charge,5,7.82994,1.4451,2.263,-0.8179
+2026,Unconnected,Devon and Cornwall,346,no_suspect,254,299.4349,73.4104,86.5419,-13.1315
+2026,Unconnected,Devon and Cornwall,346,pending,18,13.3863,5.2023,3.8689,1.3334
+2026,Unconnected,Dorset,598,charge,5,13.99781,0.8361,2.3408,-1.5047
+2026,Unconnected,Dorset,598,no_suspect,552,518.56566,92.3077,86.7167,5.591
+2026,Unconnected,Dorset,598,pending,17,23.11282,2.8428,3.865,-1.0222
+2026,Unconnected,Durham,585,charge,3,13.114,0.5128,2.2417,-1.7289
+2026,Unconnected,Durham,585,no_suspect,520,505.95617,88.8889,86.4882,2.4007
+2026,Unconnected,Durham,585,pending,21,25.2895,3.5897,4.323,-0.7332
+2026,Unconnected,Dyfed-Powys,172,charge,3,4.17885,1.7442,2.4296,-0.6854
+2026,Unconnected,Dyfed-Powys,172,no_suspect,114,150.11598,66.2791,87.2767,-20.9977
+2026,Unconnected,Dyfed-Powys,172,pending,35,5.38711,20.3488,3.132,17.2168
+2026,Unconnected,Essex,876,charge,12,19.81807,1.3699,2.2623,-0.8925
+2026,Unconnected,Essex,876,no_suspect,779,758.58451,88.9269,86.5964,2.3305
+2026,Unconnected,Essex,876,pending,13,37.6593,1.484,4.299,-2.815
+2026,Unconnected,Gloucestershire,515,charge,3,11.61101,0.5825,2.2546,-1.672
+2026,Unconnected,Gloucestershire,515,no_suspect,422,446.31821,81.9417,86.6637,-4.722
+2026,Unconnected,Gloucestershire,515,pending,60,21.70264,11.6505,4.2141,7.4364
+2026,Unconnected,Greater Manchester,1065,charge,154,20.8806,14.4601,1.9606,12.4995
+2026,Unconnected,Greater Manchester,1065,no_suspect,763,926.23246,71.6432,86.9702,-15.327
+2026,Unconnected,Greater Manchester,1065,pending,27,44.2245,2.5352,4.1525,-1.6173
+2026,Unconnected,Gwent,527,charge,9,12.23948,1.7078,2.3225,-0.6147
+2026,Unconnected,Gwent,527,no_suspect,422,459.18541,80.0759,87.132,-7.0561
+2026,Unconnected,Gwent,527,pending,48,18.5778,9.1082,3.5252,5.583
+2026,Unconnected,Hampshire,1456,charge,38,33.32498,2.6099,2.2888,0.3211
+2026,Unconnected,Hampshire,1456,no_suspect,1286,1266.05261,88.3242,86.9542,1.37
+2026,Unconnected,Hampshire,1456,pending,43,54.09034,2.9533,3.715,-0.7617
+2026,Unconnected,Hertfordshire,858,charge,21,20.15919,2.4476,2.3496,0.098
+2026,Unconnected,Hertfordshire,858,no_suspect,758,742.79462,88.345,86.5728,1.7722
+2026,Unconnected,Hertfordshire,858,pending,35,34.26582,4.0793,3.9937,0.0856
+2026,Unconnected,Kent,1037,charge,14,23.91275,1.35,2.306,-0.9559
+2026,Unconnected,Kent,1037,no_suspect,917,899.32893,88.4282,86.7241,1.7041
+2026,Unconnected,Kent,1037,pending,19,41.54156,1.8322,4.0059,-2.1737
+2026,Unconnected,Lancashire,856,charge,24,19.33749,2.8037,2.2591,0.5447
+2026,Unconnected,Lancashire,856,no_suspect,752,739.43976,87.8505,86.3831,1.4673
+2026,Unconnected,Lancashire,856,pending,14,37.02716,1.6355,4.3256,-2.6901
+2026,Unconnected,Leicestershire,392,charge,4,9.14307,1.0204,2.3324,-1.312
+2026,Unconnected,Leicestershire,392,no_suspect,344,341.04046,87.7551,87.0001,0.755
+2026,Unconnected,Leicestershire,392,pending,20,14.12196,5.102,3.6025,1.4995
+2026,Unconnected,Lincolnshire,534,charge,8,12.61195,1.4981,2.3618,-0.8637
+2026,Unconnected,Lincolnshire,534,no_suspect,487,462.9985,91.1985,86.7038,4.4947
+2026,Unconnected,Lincolnshire,534,pending,7,20.90124,1.3109,3.9141,-2.6032
+2026,Unconnected,"London, City of",11,charge,0,0.24274,0.0,2.2067,-2.2067
+2026,Unconnected,"London, City of",11,no_suspect,11,9.38483,100.0,85.3167,14.6833
+2026,Unconnected,"London, City of",11,pending,0,0.6475,0.0,5.8864,-5.8864
+2026,Unconnected,Merseyside,680,charge,29,16.32064,4.2647,2.4001,1.8646
+2026,Unconnected,Merseyside,680,no_suspect,555,590.68387,81.6176,86.8653,-5.2476
+2026,Unconnected,Merseyside,680,pending,31,24.54235,4.5588,3.6092,0.9497
+2026,Unconnected,Metropolitan Police,9947,charge,154,270.24764,1.5482,2.7169,-1.1687
+2026,Unconnected,Metropolitan Police,9947,no_suspect,8891,8481.63566,89.3837,85.2683,4.1155
+2026,Unconnected,Metropolitan Police,9947,pending,434,415.38298,4.3631,4.176,0.1872
+2026,Unconnected,Norfolk,305,charge,12,7.05272,3.9344,2.3124,1.6221
+2026,Unconnected,Norfolk,305,no_suspect,206,266.52413,67.541,87.385,-19.844
+2026,Unconnected,Norfolk,305,pending,37,10.18466,12.1311,3.3392,8.7919
+2026,Unconnected,North Wales,144,charge,5,3.4305,3.4722,2.3823,1.0899
+2026,Unconnected,North Wales,144,no_suspect,100,125.20462,69.4444,86.9477,-17.5032
+2026,Unconnected,North Wales,144,pending,10,5.16548,6.9444,3.5871,3.3573
+2026,Unconnected,North Yorkshire,504,charge,7,12.08809,1.3889,2.3984,-1.0095
+2026,Unconnected,North Yorkshire,504,no_suspect,408,438.17875,80.9524,86.9402,-5.9878
+2026,Unconnected,North Yorkshire,504,pending,35,17.94203,6.9444,3.5599,3.3845
+2026,Unconnected,Northamptonshire,419,charge,7,9.70922,1.6706,2.3172,-0.6466
+2026,Unconnected,Northamptonshire,419,no_suspect,388,364.16819,92.6014,86.9136,5.6878
+2026,Unconnected,Northamptonshire,419,pending,8,15.43442,1.9093,3.6836,-1.7743
+2026,Unconnected,Northumbria,1222,charge,46,27.38525,3.7643,2.241,1.5233
+2026,Unconnected,Northumbria,1222,no_suspect,1048,1057.79601,85.761,86.5627,-0.8016
+2026,Unconnected,Northumbria,1222,pending,44,51.65334,3.6007,4.227,-0.6263
+2026,Unconnected,Nottinghamshire,590,charge,9,14.11705,1.5254,2.3927,-0.8673
+2026,Unconnected,Nottinghamshire,590,no_suspect,535,511.67872,90.678,86.7252,3.9528
+2026,Unconnected,Nottinghamshire,590,pending,12,22.51875,2.0339,3.8167,-1.7828
+2026,Unconnected,South Wales,354,charge,12,8.53278,3.3898,2.4104,0.9794
+2026,Unconnected,South Wales,354,no_suspect,289,306.18889,81.6384,86.494,-4.8556
+2026,Unconnected,South Wales,354,pending,25,14.31531,7.0621,4.0439,3.0183
+2026,Unconnected,South Yorkshire,1211,charge,21,28.51618,1.7341,2.3548,-0.6207
+2026,Unconnected,South Yorkshire,1211,no_suspect,1080,1050.96624,89.1825,86.785,2.3975
+2026,Unconnected,South Yorkshire,1211,pending,14,46.52533,1.1561,3.8419,-2.6858
+2026,Unconnected,Staffordshire,534,charge,18,12.32493,3.3708,2.308,1.0627
+2026,Unconnected,Staffordshire,534,no_suspect,421,463.43539,78.839,86.7857,-7.9467
+2026,Unconnected,Staffordshire,534,pending,28,21.15235,5.2434,3.9611,1.2823
+2026,Unconnected,Suffolk,474,charge,5,11.27348,1.0549,2.3784,-1.3235
+2026,Unconnected,Suffolk,474,no_suspect,426,412.04367,89.8734,86.929,2.9444
+2026,Unconnected,Suffolk,474,pending,14,17.18366,2.9536,3.6252,-0.6717
+2026,Unconnected,Surrey,701,charge,13,16.87039,1.8545,2.4066,-0.5521
+2026,Unconnected,Surrey,701,no_suspect,614,609.16658,87.5892,86.8997,0.6895
+2026,Unconnected,Surrey,701,pending,39,24.44375,5.5635,3.487,2.0765
+2026,Unconnected,Sussex,967,charge,19,22.33452,1.9648,2.3097,-0.3448
+2026,Unconnected,Sussex,967,no_suspect,882,838.51328,91.2099,86.7129,4.4971
+2026,Unconnected,Sussex,967,pending,23,37.1516,2.3785,3.8419,-1.4635
+2026,Unconnected,Thames Valley,1265,charge,27,29.12497,2.1344,2.3024,-0.168
+2026,Unconnected,Thames Valley,1265,no_suspect,1080,1097.0951,85.3755,86.7269,-1.3514
+2026,Unconnected,Thames Valley,1265,pending,44,51.62103,3.4783,4.0807,-0.6025
+2026,Unconnected,Warwickshire,386,charge,0,8.70295,0.0,2.2547,-2.2547
+2026,Unconnected,Warwickshire,386,no_suspect,341,334.1517,88.342,86.5678,1.7742
+2026,Unconnected,Warwickshire,386,pending,21,16.22564,5.4404,4.2035,1.2369
+2026,Unconnected,West Mercia,662,charge,7,15.85653,1.0574,2.3952,-1.3378
+2026,Unconnected,West Mercia,662,no_suspect,546,574.44386,82.4773,86.774,-4.2967
+2026,Unconnected,West Mercia,662,pending,28,25.7771,4.2296,3.8938,0.3358
+2026,Unconnected,West Midlands,1367,charge,31,33.03711,2.2677,2.4168,-0.149
+2026,Unconnected,West Midlands,1367,no_suspect,1154,1186.47799,84.4184,86.7943,-2.3759
+2026,Unconnected,West Midlands,1367,pending,22,52.86181,1.6094,3.867,-2.2576
+2026,Unconnected,West Yorkshire,2205,charge,54,50.1692,2.449,2.2752,0.1737
+2026,Unconnected,West Yorkshire,2205,no_suspect,1920,1912.00016,87.0748,86.712,0.3628
+2026,Unconnected,West Yorkshire,2205,pending,78,88.59729,3.5374,4.018,-0.4806
+2026,Unconnected,Wiltshire,531,charge,7,12.35658,1.3183,2.327,-1.0088
+2026,Unconnected,Wiltshire,531,no_suspect,483,461.18671,90.9605,86.8525,4.108
+2026,Unconnected,Wiltshire,531,pending,20,20.00245,3.7665,3.7669,-0.0005
+2026,Business and community,Avon and Somerset,2836,charge,263,249.64569,9.2736,8.8027,0.4709
+2026,Business and community,Avon and Somerset,2836,no_suspect,1871,1997.01177,65.9732,70.4165,-4.4433
+2026,Business and community,Avon and Somerset,2836,pending,337,226.85958,11.8829,7.9993,3.8837
+2026,Business and community,Bedfordshire,787,charge,77,71.25015,9.784,9.0534,0.7306
+2026,Business and community,Bedfordshire,787,no_suspect,585,554.36637,74.3329,70.4405,3.8925
+2026,Business and community,Bedfordshire,787,pending,37,59.05001,4.7014,7.5032,-2.8018
+2026,Business and community,Cambridgeshire,1110,charge,128,99.5276,11.5315,8.9665,2.5651
+2026,Business and community,Cambridgeshire,1110,no_suspect,799,779.09175,71.982,70.1884,1.7935
+2026,Business and community,Cambridgeshire,1110,pending,41,87.08927,3.6937,7.8459,-4.1522
+2026,Business and community,Cheshire,637,charge,81,56.35069,12.7159,8.8463,3.8696
+2026,Business and community,Cheshire,637,no_suspect,416,449.98006,65.3061,70.6405,-5.3344
+2026,Business and community,Cheshire,637,pending,27,48.62465,4.2386,7.6334,-3.3948
+2026,Business and community,Cleveland,1121,charge,186,95.9879,16.5923,8.5627,8.0296
+2026,Business and community,Cleveland,1121,no_suspect,770,791.98503,68.6887,70.6499,-1.9612
+2026,Business and community,Cleveland,1121,pending,38,87.1115,3.3898,7.7709,-4.381
+2026,Business and community,Cumbria,448,charge,42,37.944,9.375,8.4696,0.9054
+2026,Business and community,Cumbria,448,no_suspect,243,317.90992,54.2411,70.962,-16.721
+2026,Business and community,Cumbria,448,pending,89,34.82216,19.8661,7.7728,12.0933
+2026,Business and community,Derbyshire,968,charge,82,85.70109,8.4711,8.8534,-0.3823
+2026,Business and community,Derbyshire,968,no_suspect,709,679.76011,73.2438,70.2232,3.0207
+2026,Business and community,Derbyshire,968,pending,66,76.48092,6.8182,7.9009,-1.0827
+2026,Business and community,Devon and Cornwall,1307,charge,104,111.86467,7.9572,8.5589,-0.6017
+2026,Business and community,Devon and Cornwall,1307,no_suspect,780,921.80348,59.6787,70.5282,-10.8495
+2026,Business and community,Devon and Cornwall,1307,pending,144,108.34514,11.0176,8.2896,2.728
+2026,Business and community,Dorset,856,charge,48,75.80446,5.6075,8.8557,-3.2482
+2026,Business and community,Dorset,856,no_suspect,635,605.36074,74.1822,70.7197,3.4625
+2026,Business and community,Dorset,856,pending,58,64.11168,6.7757,7.4897,-0.714
+2026,Business and community,Durham,699,charge,86,61.00022,12.3033,8.7268,3.5765
+2026,Business and community,Durham,699,no_suspect,488,492.16079,69.814,70.4093,-0.5952
+2026,Business and community,Durham,699,pending,44,56.19191,6.2947,8.0389,-1.7442
+2026,Business and community,Dyfed-Powys,318,charge,26,28.43738,8.1761,8.9426,-0.7665
+2026,Business and community,Dyfed-Powys,318,no_suspect,160,229.1698,50.3145,72.066,-21.7515
+2026,Business and community,Dyfed-Powys,318,pending,63,17.63992,19.8113,5.5471,14.2642
+2026,Business and community,Essex,1427,charge,129,126.48359,9.0399,8.8636,0.1763
+2026,Business and community,Essex,1427,no_suspect,1050,999.72771,73.5809,70.058,3.5229
+2026,Business and community,Essex,1427,pending,66,117.80165,4.6251,8.2552,-3.6301
+2026,Business and community,Gloucestershire,623,charge,42,55.73108,6.7416,8.9456,-2.204
+2026,Business and community,Gloucestershire,623,no_suspect,393,435.71316,63.0819,69.9379,-6.856
+2026,Business and community,Gloucestershire,623,pending,112,52.98972,17.9775,8.5056,9.472
+2026,Business and community,Greater Manchester,3209,charge,384,274.87144,11.9663,8.5656,3.4007
+2026,Business and community,Greater Manchester,3209,no_suspect,2220,2251.82809,69.1804,70.1723,-0.9918
+2026,Business and community,Greater Manchester,3209,pending,132,278.71398,4.1134,8.6854,-4.572
+2026,Business and community,Gwent,806,charge,75,68.43104,9.3052,8.4902,0.815
+2026,Business and community,Gwent,806,no_suspect,500,565.49112,62.0347,70.1602,-8.1254
+2026,Business and community,Gwent,806,pending,146,70.71346,18.1141,8.7734,9.3408
+2026,Business and community,Hampshire,1878,charge,137,163.07405,7.295,8.6834,-1.3884
+2026,Business and community,Hampshire,1878,no_suspect,1288,1334.14429,68.5836,71.0407,-2.4571
+2026,Business and community,Hampshire,1878,pending,153,138.13687,8.147,7.3555,0.7914
+2026,Business and community,Hertfordshire,925,charge,68,81.92664,7.3514,8.8569,-1.5056
+2026,Business and community,Hertfordshire,925,no_suspect,699,647.42526,75.5676,69.9919,5.5756
+2026,Business and community,Hertfordshire,925,pending,67,77.10983,7.2432,8.3362,-1.093
+2026,Business and community,Kent,1193,charge,119,106.09345,9.9749,8.893,1.0819
+2026,Business and community,Kent,1193,no_suspect,826,841.2951,69.2372,70.5193,-1.2821
+2026,Business and community,Kent,1193,pending,43,91.83142,3.6044,7.6975,-4.0932
+2026,Business and community,Lancashire,2076,charge,197,181.44222,9.4894,8.74,0.7494
+2026,Business and community,Lancashire,2076,no_suspect,1545,1456.45762,74.422,70.1569,4.265
+2026,Business and community,Lancashire,2076,pending,48,173.62011,2.3121,8.3632,-6.0511
+2026,Business and community,Leicestershire,1341,charge,148,119.76954,11.0365,8.9314,2.1052
+2026,Business and community,Leicestershire,1341,no_suspect,990,934.23553,73.8255,69.6671,4.1584
+2026,Business and community,Leicestershire,1341,pending,68,110.07117,5.0708,8.2081,-3.1373
+2026,Business and community,Lincolnshire,823,charge,50,73.84614,6.0753,8.9728,-2.8975
+2026,Business and community,Lincolnshire,823,no_suspect,625,578.64995,75.9417,70.3098,5.6318
+2026,Business and community,Lincolnshire,823,pending,51,64.32948,6.1968,7.8165,-1.6196
+2026,Business and community,"London, City of",384,charge,98,35.17111,25.5208,9.1591,16.3617
+2026,Business and community,"London, City of",384,no_suspect,191,271.91312,49.7396,70.8107,-21.0711
+2026,Business and community,"London, City of",384,pending,44,26.72295,11.4583,6.9591,4.4992
+2026,Business and community,Merseyside,1166,charge,149,101.95003,12.7787,8.7436,4.0352
+2026,Business and community,Merseyside,1166,no_suspect,758,820.78407,65.0086,70.3931,-5.3846
+2026,Business and community,Merseyside,1166,pending,99,93.3571,8.4906,8.0066,0.484
+2026,Business and community,Metropolitan Police,14959,charge,1021,1443.4385,6.8253,9.6493,-2.824
+2026,Business and community,Metropolitan Police,14959,no_suspect,10977,10377.90298,73.3806,69.3756,4.0049
+2026,Business and community,Metropolitan Police,14959,pending,1433,1078.54455,9.5795,7.21,2.3695
+2026,Business and community,Norfolk,695,charge,74,61.4433,10.6475,8.8408,1.8067
+2026,Business and community,Norfolk,695,no_suspect,426,486.90462,61.295,70.0582,-8.7633
+2026,Business and community,Norfolk,695,pending,57,58.48246,8.2014,8.4147,-0.2133
+2026,Business and community,North Wales,490,charge,61,42.70779,12.449,8.7159,3.7331
+2026,Business and community,North Wales,490,no_suspect,250,345.02114,51.0204,70.4125,-19.3921
+2026,Business and community,North Wales,490,pending,72,39.77255,14.6939,8.1168,6.577
+2026,Business and community,North Yorkshire,676,charge,50,60.66833,7.3964,8.9746,-1.5782
+2026,Business and community,North Yorkshire,676,no_suspect,397,475.78195,58.7278,70.3819,-11.6541
+2026,Business and community,North Yorkshire,676,pending,84,53.30691,12.426,7.8856,4.5404
+2026,Business and community,Northamptonshire,864,charge,63,75.80923,7.2917,8.7742,-1.4826
+2026,Business and community,Northamptonshire,864,no_suspect,658,604.45241,76.1574,69.9598,6.1976
+2026,Business and community,Northamptonshire,864,pending,61,73.47487,7.0602,8.504,-1.4439
+2026,Business and community,Northumbria,2053,charge,204,187.18926,9.9367,9.1178,0.8188
+2026,Business and community,Northumbria,2053,no_suspect,1409,1431.65681,68.6313,69.7349,-1.1036
+2026,Business and community,Northumbria,2053,pending,217,171.10832,10.5699,8.3346,2.2353
+2026,Business and community,Nottinghamshire,1343,charge,124,116.36072,9.2331,8.6642,0.5688
+2026,Business and community,Nottinghamshire,1343,no_suspect,966,944.17857,71.9285,70.3037,1.6248
+2026,Business and community,Nottinghamshire,1343,pending,86,111.64588,6.4036,8.3132,-1.9096
+2026,Business and community,South Wales,1087,charge,126,96.32525,11.5915,8.8616,2.73
+2026,Business and community,South Wales,1087,no_suspect,737,768.00412,67.8013,70.6536,-2.8523
+2026,Business and community,South Wales,1087,pending,91,81.14162,8.3717,7.4647,0.9069
+2026,Business and community,South Yorkshire,2060,charge,185,177.28051,8.9806,8.6059,0.3747
+2026,Business and community,South Yorkshire,2060,no_suspect,1548,1451.06898,75.1456,70.4402,4.7054
+2026,Business and community,South Yorkshire,2060,pending,59,170.97355,2.8641,8.2997,-5.4356
+2026,Business and community,Staffordshire,1196,charge,72,104.1471,6.0201,8.708,-2.6879
+2026,Business and community,Staffordshire,1196,no_suspect,791,839.61639,66.1371,70.202,-4.0649
+2026,Business and community,Staffordshire,1196,pending,145,102.17319,12.1237,8.5429,3.5808
+2026,Business and community,Suffolk,653,charge,37,58.58773,5.6662,8.9721,-3.3059
+2026,Business and community,Suffolk,653,no_suspect,517,457.50945,79.173,70.0627,9.1103
+2026,Business and community,Suffolk,653,pending,32,53.3016,4.9005,8.1626,-3.2621
+2026,Business and community,Surrey,694,charge,67,60.3927,9.6542,8.7021,0.9521
+2026,Business and community,Surrey,694,no_suspect,470,489.49153,67.7233,70.5319,-2.8086
+2026,Business and community,Surrey,694,pending,71,55.04698,10.2305,7.9318,2.2987
+2026,Business and community,Sussex,1679,charge,156,146.10173,9.2912,8.7017,0.5895
+2026,Business and community,Sussex,1679,no_suspect,1213,1191.47785,72.2454,70.9635,1.2818
+2026,Business and community,Sussex,1679,pending,121,122.55631,7.2067,7.2994,-0.0927
+2026,Business and community,Thames Valley,2060,charge,158,181.29254,7.6699,8.8006,-1.1307
+2026,Business and community,Thames Valley,2060,no_suspect,1436,1451.75637,69.7087,70.4736,-0.7649
+2026,Business and community,Thames Valley,2060,pending,175,165.07386,8.4951,8.0133,0.4819
+2026,Business and community,Warwickshire,739,charge,29,65.07242,3.9242,8.8055,-4.8812
+2026,Business and community,Warwickshire,739,no_suspect,546,521.15644,73.8836,70.5218,3.3618
+2026,Business and community,Warwickshire,739,pending,47,58.75514,6.3599,7.9506,-1.5907
+2026,Business and community,West Mercia,1222,charge,63,107.11264,5.1555,8.7654,-3.6099
+2026,Business and community,West Mercia,1222,no_suspect,795,859.67482,65.0573,70.3498,-5.2925
+2026,Business and community,West Mercia,1222,pending,92,102.74609,7.5286,8.408,-0.8794
+2026,Business and community,West Midlands,4074,charge,376,356.88851,9.2293,8.7601,0.4691
+2026,Business and community,West Midlands,4074,no_suspect,2955,2843.23381,72.5331,69.7897,2.7434
+2026,Business and community,West Midlands,4074,pending,183,351.70941,4.4919,8.633,-4.1411
+2026,Business and community,West Yorkshire,3706,charge,376,319.52586,10.1457,8.6219,1.5239
+2026,Business and community,West Yorkshire,3706,no_suspect,2601,2607.63279,70.1835,70.3625,-0.179
+2026,Business and community,West Yorkshire,3706,pending,339,301.62329,9.1473,8.1388,1.0085
+2026,Business and community,Wiltshire,547,charge,26,48.09888,4.7532,8.7932,-4.04
+2026,Business and community,Wiltshire,547,no_suspect,396,386.52308,72.3949,70.6624,1.7325
+2026,Business and community,Wiltshire,547,pending,74,41.75626,13.5283,7.6337,5.8947
+2026,Shoplifting,Avon and Somerset,18377,charge,3543,4478.39311,19.2795,24.3696,-5.09
+2026,Shoplifting,Avon and Somerset,18377,no_suspect,5292,9595.74431,28.7969,52.2161,-23.4192
+2026,Shoplifting,Avon and Somerset,18377,pending,6840,717.87985,37.2204,3.9064,33.314
+2026,Shoplifting,Bedfordshire,5071,charge,823,1229.40951,16.2295,24.2439,-8.0144
+2026,Shoplifting,Bedfordshire,5071,no_suspect,3151,2606.16678,62.1376,51.3935,10.7441
+2026,Shoplifting,Bedfordshire,5071,pending,140,248.70628,2.7608,4.9045,-2.1437
+2026,Shoplifting,Cambridgeshire,6978,charge,2540,1677.40456,36.4001,24.0385,12.3616
+2026,Shoplifting,Cambridgeshire,6978,no_suspect,3345,3597.50519,47.9364,51.555,-3.6186
+2026,Shoplifting,Cambridgeshire,6978,pending,64,342.57443,0.9172,4.9093,-3.9922
+2026,Shoplifting,Cheshire,5700,charge,2094,1374.08618,36.7368,24.1068,12.6301
+2026,Shoplifting,Cheshire,5700,no_suspect,2246,2938.0842,39.4035,51.5453,-12.1418
+2026,Shoplifting,Cheshire,5700,pending,120,283.52609,2.1053,4.9741,-2.8689
+2026,Shoplifting,Cleveland,11169,charge,3388,2678.85364,30.334,23.9847,6.3492
+2026,Shoplifting,Cleveland,11169,no_suspect,5504,5728.91767,49.2793,51.293,-2.0138
+2026,Shoplifting,Cleveland,11169,pending,180,615.61421,1.6116,5.5118,-3.9002
+2026,Shoplifting,Cumbria,2469,charge,727,594.5816,29.4451,24.0819,5.3632
+2026,Shoplifting,Cumbria,2469,no_suspect,957,1271.84291,38.7606,51.5125,-12.7518
+2026,Shoplifting,Cumbria,2469,pending,263,125.36381,10.6521,5.0775,5.5746
+2026,Shoplifting,Derbyshire,7296,charge,2123,1775.34358,29.0981,24.3331,4.765
+2026,Shoplifting,Derbyshire,7296,no_suspect,4021,3753.39279,55.1124,51.4445,3.6679
+2026,Shoplifting,Derbyshire,7296,pending,164,332.00157,2.2478,4.5505,-2.3027
+2026,Shoplifting,Devon and Cornwall,10093,charge,2458,2424.50121,24.3535,24.0216,0.3319
+2026,Shoplifting,Devon and Cornwall,10093,no_suspect,2886,5240.6002,28.5941,51.9231,-23.329
+2026,Shoplifting,Devon and Cornwall,10093,pending,671,526.84612,6.6482,5.2199,1.4283
+2026,Shoplifting,Dorset,4902,charge,1465,1182.33717,29.8858,24.1195,5.7663
+2026,Shoplifting,Dorset,4902,no_suspect,2521,2523.60648,51.428,51.4812,-0.0532
+2026,Shoplifting,Dorset,4902,pending,202,243.35565,4.1208,4.9644,-0.8436
+2026,Shoplifting,Durham,7616,charge,2668,1832.50966,35.0315,24.0613,10.9702
+2026,Shoplifting,Durham,7616,no_suspect,3280,3923.26496,43.0672,51.5135,-8.4462
+2026,Shoplifting,Durham,7616,pending,129,384.12737,1.6938,5.0437,-3.3499
+2026,Shoplifting,Dyfed-Powys,1966,charge,498,474.41,25.3306,24.1307,1.1999
+2026,Shoplifting,Dyfed-Powys,1966,no_suspect,766,1008.77484,38.9624,51.311,-12.3487
+2026,Shoplifting,Dyfed-Powys,1966,pending,121,106.23732,6.1546,5.4037,0.7509
+2026,Shoplifting,Essex,13940,charge,3771,3374.79483,27.0516,24.2094,2.8422
+2026,Shoplifting,Essex,13940,no_suspect,7004,7185.38262,50.2439,51.5451,-1.3012
+2026,Shoplifting,Essex,13940,pending,209,670.39339,1.4993,4.8091,-3.3099
+2026,Shoplifting,Gloucestershire,4718,charge,759,1148.8746,16.0873,24.3509,-8.2636
+2026,Shoplifting,Gloucestershire,4718,no_suspect,1949,2427.94635,41.3099,51.4613,-10.1515
+2026,Shoplifting,Gloucestershire,4718,pending,636,229.70736,13.4803,4.8687,8.6115
+2026,Shoplifting,Greater Manchester,19833,charge,5499,4775.99348,27.7265,24.081,3.6455
+2026,Shoplifting,Greater Manchester,19833,no_suspect,9965,10207.84576,50.2445,51.469,-1.2245
+2026,Shoplifting,Greater Manchester,19833,pending,191,1015.49771,0.963,5.1202,-4.1572
+2026,Shoplifting,Gwent,4332,charge,1295,1047.73953,29.8938,24.186,5.7078
+2026,Shoplifting,Gwent,4332,no_suspect,1994,2231.87977,46.0295,51.5208,-5.4912
+2026,Shoplifting,Gwent,4332,pending,283,208.23408,6.5328,4.8069,1.7259
+2026,Shoplifting,Hampshire,15407,charge,4633,3704.73224,30.0707,24.0458,6.025
+2026,Shoplifting,Hampshire,15407,no_suspect,6355,7981.24321,41.2475,51.8027,-10.5552
+2026,Shoplifting,Hampshire,15407,pending,683,750.27021,4.433,4.8697,-0.4366
+2026,Shoplifting,Hertfordshire,8848,charge,1739,2150.02042,19.6542,24.2995,-4.6453
+2026,Shoplifting,Hertfordshire,8848,no_suspect,5710,4531.46084,64.5344,51.2145,13.3198
+2026,Shoplifting,Hertfordshire,8848,pending,228,441.093,2.5769,4.9852,-2.4084
+2026,Shoplifting,Kent,17205,charge,4018,4166.76784,23.3537,24.2184,-0.8647
+2026,Shoplifting,Kent,17205,no_suspect,9125,8844.1963,53.0369,51.4048,1.6321
+2026,Shoplifting,Kent,17205,pending,249,871.11326,1.4473,5.0631,-3.6159
+2026,Shoplifting,Lancashire,9705,charge,2580,2343.2729,26.5842,24.145,2.4392
+2026,Shoplifting,Lancashire,9705,no_suspect,4956,4990.71139,51.0665,51.4241,-0.3577
+2026,Shoplifting,Lancashire,9705,pending,171,494.76721,1.762,5.0981,-3.3361
+2026,Shoplifting,Leicestershire,8211,charge,2228,1986.56124,27.1343,24.1939,2.9404
+2026,Shoplifting,Leicestershire,8211,no_suspect,4645,4211.4853,56.5705,51.2908,5.2797
+2026,Shoplifting,Leicestershire,8211,pending,199,414.30932,2.4236,5.0458,-2.6222
+2026,Shoplifting,Lincolnshire,6488,charge,2116,1572.45723,32.6141,24.2364,8.3777
+2026,Shoplifting,Lincolnshire,6488,no_suspect,2756,3349.20916,42.4784,51.6216,-9.1432
+2026,Shoplifting,Lincolnshire,6488,pending,163,299.55018,2.5123,4.617,-2.1047
+2026,Shoplifting,"London, City of",1416,charge,328,342.98334,23.1638,24.222,-1.0581
+2026,Shoplifting,"London, City of",1416,no_suspect,700,729.65849,49.435,51.5296,-2.0945
+2026,Shoplifting,"London, City of",1416,pending,31,67.75952,2.1893,4.7853,-2.596
+2026,Shoplifting,Merseyside,10848,charge,2667,2634.28805,24.5852,24.2836,0.3015
+2026,Shoplifting,Merseyside,10848,no_suspect,5682,5572.41423,52.3783,51.3681,1.0102
+2026,Shoplifting,Merseyside,10848,pending,545,533.43461,5.024,4.9174,0.1066
+2026,Shoplifting,Metropolitan Police,93195,charge,10205,25301.34063,10.9502,27.1488,-16.1987
+2026,Shoplifting,Metropolitan Police,93195,no_suspect,64298,44241.58652,68.993,47.4721,21.5209
+2026,Shoplifting,Metropolitan Police,93195,pending,2972,5057.44688,3.189,5.4267,-2.2377
+2026,Shoplifting,Norfolk,5829,charge,2028,1407.39528,34.7916,24.1447,10.6468
+2026,Shoplifting,Norfolk,5829,no_suspect,1652,3014.86325,28.3411,51.7218,-23.3807
+2026,Shoplifting,Norfolk,5829,pending,102,283.33088,1.7499,4.8607,-3.1108
+2026,Shoplifting,North Wales,5115,charge,1756,1238.46878,34.3304,24.2125,10.1179
+2026,Shoplifting,North Wales,5115,no_suspect,1947,2639.2587,38.0645,51.5984,-13.5339
+2026,Shoplifting,North Wales,5115,pending,349,241.44764,6.8231,4.7204,2.1027
+2026,Shoplifting,North Yorkshire,5082,charge,1554,1224.1123,30.5785,24.0872,6.4913
+2026,Shoplifting,North Yorkshire,5082,no_suspect,2201,2619.69556,43.3097,51.5485,-8.2388
+2026,Shoplifting,North Yorkshire,5082,pending,158,255.2989,3.109,5.0236,-1.9146
+2026,Shoplifting,Northamptonshire,5558,charge,1880,1346.33939,33.8251,24.2235,9.6017
+2026,Shoplifting,Northamptonshire,5558,no_suspect,2900,2872.96204,52.177,51.6906,0.4865
+2026,Shoplifting,Northamptonshire,5558,pending,169,237.39852,3.0407,4.2713,-1.2306
+2026,Shoplifting,Northumbria,19500,charge,4961,4693.66861,25.441,24.0701,1.3709
+2026,Shoplifting,Northumbria,19500,no_suspect,9372,10040.09441,48.0615,51.4877,-3.4261
+2026,Shoplifting,Northumbria,19500,pending,2057,983.22405,10.5487,5.0422,5.5065
+2026,Shoplifting,Nottinghamshire,14169,charge,4111,3414.14988,29.014,24.0959,4.9181
+2026,Shoplifting,Nottinghamshire,14169,no_suspect,7892,7267.96561,55.6991,51.2948,4.4042
+2026,Shoplifting,Nottinghamshire,14169,pending,243,717.94475,1.715,5.067,-3.352
+2026,Shoplifting,South Wales,11713,charge,4044,2798.96711,34.5257,23.8962,10.6295
+2026,Shoplifting,South Wales,11713,no_suspect,5610,6027.84385,47.8955,51.4629,-3.5674
+2026,Shoplifting,South Wales,11713,pending,456,607.42254,3.8931,5.1859,-1.2928
+2026,Shoplifting,South Yorkshire,15286,charge,4733,3666.34483,30.963,23.985,6.978
+2026,Shoplifting,South Yorkshire,15286,no_suspect,5415,7924.51251,35.4246,51.8416,-16.4171
+2026,Shoplifting,South Yorkshire,15286,pending,229,806.85812,1.4981,5.2784,-3.7803
+2026,Shoplifting,Staffordshire,6868,charge,1546,1669.36886,22.5102,24.3065,-1.7963
+2026,Shoplifting,Staffordshire,6868,no_suspect,3039,3538.42421,44.2487,51.5204,-7.2718
+2026,Shoplifting,Staffordshire,6868,pending,273,334.39511,3.975,4.8689,-0.8939
+2026,Shoplifting,Suffolk,4570,charge,1295,1109.40407,28.337,24.2758,4.0612
+2026,Shoplifting,Suffolk,4570,no_suspect,2306,2347.24485,50.4595,51.362,-0.9025
+2026,Shoplifting,Suffolk,4570,pending,109,226.26162,2.3851,4.951,-2.5659
+2026,Shoplifting,Surrey,6790,charge,1414,1645.15991,20.8247,24.2292,-3.4044
+2026,Shoplifting,Surrey,6790,no_suspect,3392,3492.38036,49.9558,51.4342,-1.4784
+2026,Shoplifting,Surrey,6790,pending,657,336.80982,9.676,4.9604,4.7156
+2026,Shoplifting,Sussex,18885,charge,3792,4620.71055,20.0794,24.4676,-4.3882
+2026,Shoplifting,Sussex,18885,no_suspect,11449,9650.25307,60.6248,51.1001,9.5247
+2026,Shoplifting,Sussex,18885,pending,681,905.35766,3.606,4.7941,-1.188
+2026,Shoplifting,Thames Valley,18668,charge,4428,4523.10095,23.7197,24.2292,-0.5094
+2026,Shoplifting,Thames Valley,18668,no_suspect,9574,9591.56701,51.2856,51.3797,-0.0941
+2026,Shoplifting,Thames Valley,18668,pending,1206,935.87952,6.4603,5.0133,1.447
+2026,Shoplifting,Warwickshire,4171,charge,1027,1008.01646,24.6224,24.1673,0.4551
+2026,Shoplifting,Warwickshire,4171,no_suspect,2343,2147.64575,56.1736,51.4899,4.6836
+2026,Shoplifting,Warwickshire,4171,pending,131,203.15971,3.1407,4.8708,-1.73
+2026,Shoplifting,West Mercia,8647,charge,2920,2079.23886,33.7689,24.0458,9.7232
+2026,Shoplifting,West Mercia,8647,no_suspect,2812,4482.75083,32.5199,51.8417,-19.3217
+2026,Shoplifting,West Mercia,8647,pending,385,416.73336,4.4524,4.8194,-0.367
+2026,Shoplifting,West Midlands,32001,charge,8399,7725.18539,26.2461,24.1404,2.1056
+2026,Shoplifting,West Midlands,32001,no_suspect,16141,16483.78553,50.439,51.5102,-1.0712
+2026,Shoplifting,West Midlands,32001,pending,814,1595.30836,2.5437,4.9852,-2.4415
+2026,Shoplifting,West Yorkshire,21006,charge,6969,5012.18615,33.1762,23.8607,9.3155
+2026,Shoplifting,West Yorkshire,21006,no_suspect,9756,10847.92372,46.4439,51.642,-5.1982
+2026,Shoplifting,West Yorkshire,21006,pending,1290,1018.85749,6.1411,4.8503,1.2908
+2026,Shoplifting,Wiltshire,3887,charge,886,945.73853,22.7939,24.3308,-1.5369
+2026,Shoplifting,Wiltshire,3887,no_suspect,2068,2001.04782,53.203,51.4805,1.7225
+2026,Shoplifting,Wiltshire,3887,pending,211,180.55077,5.4284,4.645,0.7834

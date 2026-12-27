@@ -1,0 +1,603 @@
+year_ending,offence,force,recorded,pending,no_suspect,charge,closures,closures_no_suspect,closures_charge,expected_no_suspect,expected_charge,expected_pending,qa
+March 2026,All burglary,Avon and Somerset,7434,428,5364,375,7238,5408,499,5439.26,526.6965,255.6345,OK
+March 2026,All burglary,Bedfordshire,2024,35,1511,136,2125,1514,158,1465.1312,152.4004,69.3183,OK
+March 2026,All burglary,Cambridgeshire,3179,77,2316,275,3107,2309,280,2339.4857,220.1148,108.5269,OK
+March 2026,All burglary,Cheshire,2380,48,1541,300,2477,1588,361,1731.777,161.4728,77.1404,OK
+March 2026,All burglary,Cleveland,3658,67,2516,364,3707,2520,402,2645.064,254.5143,124.0056,OK
+March 2026,All burglary,Cumbria,1008,88,542,97,988,551,111,735.9216,71.761,35.2835,OK
+March 2026,All burglary,Derbyshire,3094,126,2170,195,3090,2188,241,2225.0543,222.9651,111.6055,OK
+March 2026,All burglary,Devon and Cornwall,3634,191,2107,270,3669,2171,348,2615.2363,265.9738,128.4535,OK
+March 2026,All burglary,Dorset,2374,81,1802,142,2408,1839,187,1771.0821,161.3464,74.9473,OK
+March 2026,All burglary,Durham,2706,74,1848,252,2642,1811,278,1976.7875,179.3714,95.0813,OK
+March 2026,All burglary,Dyfed-Powys,1344,132,766,77,1382,823,110,984.3583,90.7856,42.6457,OK
+March 2026,All burglary,Essex,5283,162,3879,379,5265,3848,439,3840.0285,359.0812,188.0904,OK
+March 2026,All burglary,Gloucestershire,2280,193,1578,105,2091,1515,134,1683.1368,147.7329,78.2449,OK
+March 2026,All burglary,Greater Manchester,11524,228,7846,1211,11787,7808,1436,8279.717,791.4228,405.8009,OK
+March 2026,All burglary,Gwent,2288,178,1567,138,2116,1504,155,1716.8843,145.8712,74.4137,OK
+March 2026,All burglary,Hampshire,5792,251,4099,347,5855,4174,443,4342.5641,380.4662,181.9286,OK
+March 2026,All burglary,Hertfordshire,3709,98,2964,189,3858,3064,198,2754.5462,234.6605,122.3993,OK
+March 2026,All burglary,Humberside,4261,80,2833,348,4340,2885,384,,,,"Negative source cells, comparison withheld"
+March 2026,All burglary,Kent,4646,83,3267,327,4664,3279,362,3432.3662,304.8454,153.7191,OK
+March 2026,All burglary,Lancashire,5916,53,4207,679,5961,4198,727,4314.1019,408.4797,202.0263,OK
+March 2026,All burglary,Leicestershire,4344,231,3264,323,4528,3445,431,3074.9895,322.0841,159.0322,OK
+March 2026,All burglary,Lincolnshire,2339,49,1799,140,2366,1817,156,1729.8621,157.7342,81.3917,OK
+March 2026,All burglary,"London, City of",476,27,242,135,452,261,116,340.9144,46.2232,17.6738,OK
+March 2026,All burglary,Merseyside,3957,111,2763,365,4073,2817,400,2907.9419,266.5814,126.7697,OK
+March 2026,All burglary,Metropolitan Police,48311,1990,38664,2125,48781,39511,2877,,,,No comparable stratum
+March 2026,All burglary,Norfolk,1842,104,1048,178,1811,1059,192,1347.9254,129.5601,63.28,OK
+March 2026,All burglary,North Wales,1582,83,872,151,1504,839,166,1136.7615,113.1199,53.0383,OK
+March 2026,All burglary,North Yorkshire,2037,103,1328,138,2158,1387,195,1524.1244,137.4721,60.9719,OK
+March 2026,All burglary,Northamptonshire,2635,77,1942,140,2746,1993,186,1931.5085,183.1024,86.7023,OK
+March 2026,All burglary,Northumbria,6588,223,4532,779,6327,4395,812,4713.0092,470.0907,241.7447,OK
+March 2026,All burglary,Nottinghamshire,4055,87,2938,344,4093,2965,388,2933.8301,285.316,142.6886,OK
+March 2026,All burglary,South Wales,3057,113,2052,377,3102,2122,390,2216.9284,223.5548,103.5865,OK
+March 2026,All burglary,South Yorkshire,7911,81,6157,414,7845,6101,430,5804.3057,518.7059,267.8215,OK
+March 2026,All burglary,Staffordshire,3643,166,2442,226,3847,2500,331,2668.0452,251.0274,119.2343,OK
+March 2026,All burglary,Suffolk,1780,52,1349,109,1754,1328,124,1328.0477,119.4394,62.2063,OK
+March 2026,All burglary,Surrey,3033,119,2328,216,3160,2422,274,2256.9783,188.652,98.6802,OK
+March 2026,All burglary,Sussex,4480,177,3428,285,4612,3504,375,3326.9411,307.5885,145.9588,OK
+March 2026,All burglary,Thames Valley,6353,268,4436,347,6520,4514,499,4689.2858,428.1422,212.1484,OK
+March 2026,All burglary,Warwickshire,2191,95,1624,78,2254,1678,148,1612.9924,147.7234,76.969,OK
+March 2026,All burglary,West Mercia,3661,84,2440,191,3746,2476,229,2697.0942,248.8337,119.6456,OK
+March 2026,All burglary,West Midlands,14289,167,10358,1047,14586,10312,1266,10203.3696,1007.3086,535.564,OK
+March 2026,All burglary,West Yorkshire,14227,429,11050,907,14459,11081,1162,10367.6402,951.9237,466.0374,OK
+March 2026,All burglary,Wiltshire,1655,65,1301,65,1750,1361,87,1250.8096,105.581,51.5999,OK
+March 2026,Home burglary,Avon and Somerset,3404,131,2320,140,3351,2341,174,2333.6064,227.245,131.0652,OK
+March 2026,Home burglary,Bedfordshire,908,18,623,52,942,620,52,625.4276,60.107,32.5152,OK
+March 2026,Home burglary,Cambridgeshire,1417,49,908,134,1357,888,135,980.0281,91.3371,52.7078,OK
+March 2026,Home burglary,Cheshire,1410,29,856,184,1471,895,209,984.6392,89.6636,47.6873,OK
+March 2026,Home burglary,Cleveland,2099,57,1367,140,2101,1362,170,1452.0753,137.9727,75.8201,OK
+March 2026,Home burglary,Cumbria,444,36,187,51,432,194,61,304.2756,29.1621,16.8158,OK
+March 2026,Home burglary,Derbyshire,1705,85,1087,98,1715,1091,147,1169.0941,114.3622,66.3137,OK
+March 2026,Home burglary,Devon and Cornwall,1895,97,1003,133,1878,1038,152,1305.3245,125.3431,71.0446,OK
+March 2026,Home burglary,Dorset,916,42,592,73,923,625,85,631.9681,60.5602,31.4882,OK
+March 2026,Home burglary,Durham,1523,53,920,152,1439,881,160,1050.5643,99.239,58.8223,OK
+March 2026,Home burglary,Dyfed-Powys,745,61,405,41,773,425,56,519.5465,48.0721,25.1814,OK
+March 2026,Home burglary,Essex,3005,132,2074,216,2899,1989,256,2079.8783,193.4863,115.7657,OK
+March 2026,Home burglary,Gloucestershire,1196,97,757,57,1120,729,83,827.7589,76.9861,44.5783,OK
+March 2026,Home burglary,Greater Manchester,7279,151,4872,676,7438,4845,849,5054.7965,460.2373,267.2115,OK
+March 2026,Home burglary,Gwent,1069,106,629,74,958,611,77,755.8843,66.6267,37.3054,OK
+March 2026,Home burglary,Hampshire,2335,123,1429,136,2318,1435,163,1618.5062,152.7128,82.7703,OK
+March 2026,Home burglary,Hertfordshire,1892,62,1429,94,1934,1469,89,1309.2954,121.9768,71.1295,OK
+March 2026,Home burglary,Humberside,2530,47,1579,174,2524,1580,185,,,,"Negative source cells, comparison withheld"
+March 2026,Home burglary,Kent,2347,59,1495,170,2337,1493,188,1620.1186,153.7588,85.3921,OK
+March 2026,Home burglary,Lancashire,2975,34,1918,407,2970,1908,423,2064.2355,187.644,105.3114,OK
+March 2026,Home burglary,Leicestershire,2526,197,1849,143,2656,2001,230,1715.1374,171.4967,96.4414,OK
+March 2026,Home burglary,Lincolnshire,1008,31,704,69,1008,707,74,693.6332,64.791,38.5539,OK
+March 2026,Home burglary,"London, City of",27,0,22,0,27,23,1,18.7246,1.716,0.9393,OK
+March 2026,Home burglary,Merseyside,2042,61,1351,177,2119,1390,199,1417.5085,131.9562,70.4263,OK
+March 2026,Home burglary,Metropolitan Police,23126,1055,18155,722,22874,18381,976,15522.2453,1674.9884,832.0675,OK
+March 2026,Home burglary,Norfolk,836,40,424,81,835,425,82,570.0573,56.1555,30.9605,OK
+March 2026,Home burglary,North Wales,923,46,484,74,835,442,70,636.0978,60.6928,33.7179,OK
+March 2026,Home burglary,North Yorkshire,787,45,463,51,816,484,67,544.0546,51.5665,25.6692,OK
+March 2026,Home burglary,Northamptonshire,1351,56,891,73,1446,949,105,944.7826,86.8177,46.6964,OK
+March 2026,Home burglary,Northumbria,3425,117,2148,445,3308,2114,470,2284.6404,231.7544,135.964,OK
+March 2026,Home burglary,Nottinghamshire,2135,54,1429,191,2190,1473,227,1462.2385,140.5872,80.9294,OK
+March 2026,Home burglary,South Wales,1456,67,872,210,1469,916,216,1012.3426,92.1948,52.3671,OK
+March 2026,Home burglary,South Yorkshire,4638,53,3476,208,4596,3428,216,3253.4321,293.1099,165.3572,OK
+March 2026,Home burglary,Staffordshire,1931,101,1226,122,2043,1253,184,1349.6066,123.1629,66.4232,OK
+March 2026,Home burglary,Suffolk,650,32,398,67,622,376,74,441.0484,43.6521,26.5463,OK
+March 2026,Home burglary,Surrey,1637,59,1215,134,1688,1254,176,1145.1016,102.3673,59.3817,OK
+March 2026,Home burglary,Sussex,1735,80,1218,106,1755,1250,129,1198.5634,112.1659,64.3948,OK
+March 2026,Home burglary,Thames Valley,3138,154,2004,153,3256,2099,239,2183.3845,201.7188,113.6492,OK
+March 2026,Home burglary,Warwickshire,1103,49,756,54,1183,797,118,772.2872,69.1014,40.7207,OK
+March 2026,Home burglary,West Mercia,1811,58,1072,113,1854,1089,137,1256.2867,117.6369,62.864,OK
+March 2026,Home burglary,West Midlands,8911,97,6365,628,9048,6327,764,6128.8643,580.0573,348.7153,OK
+March 2026,Home burglary,West Yorkshire,8282,259,6359,411,8385,6433,508,5754.8485,535.1104,285.6246,OK
+March 2026,Home burglary,Wiltshire,581,27,399,27,611,433,33,394.6742,39.2396,21.8795,OK
+March 2026,Burglary of an unconnected building,Avon and Somerset,1350,52,1206,16,1340,1218,30,1179.5074,35.5859,24.6627,OK
+March 2026,Burglary of an unconnected building,Bedfordshire,265,3,234,8,272,237,7,231.1649,6.878,5.6212,OK
+March 2026,Burglary of an unconnected building,Cambridgeshire,633,9,559,28,623,558,27,553.0126,16.5079,11.8764,OK
+March 2026,Burglary of an unconnected building,Cheshire,323,8,260,28,336,265,43,282.032,8.3862,5.7716,OK
+March 2026,Burglary of an unconnected building,Cleveland,453,1,409,12,469,410,14,395.327,11.6914,8.6542,OK
+March 2026,Burglary of an unconnected building,Cumbria,156,11,112,4,161,122,4,136.577,4.1715,2.5493,OK
+March 2026,Burglary of an unconnected building,Derbyshire,393,4,350,11,389,347,10,344.0165,10.1286,7.4652,OK
+March 2026,Burglary of an unconnected building,Devon and Cornwall,380,13,277,9,391,294,12,330.1383,9.8828,7.6505,OK
+March 2026,Burglary of an unconnected building,Dorset,589,9,547,7,606,560,14,514.6986,15.4303,11.6465,OK
+March 2026,Burglary of an unconnected building,Durham,490,4,437,4,474,425,5,428.5464,12.7905,9.9837,OK
+March 2026,Burglary of an unconnected building,Dyfed-Powys,208,21,156,3,205,169,3,181.9883,5.4703,3.7443,OK
+March 2026,Burglary of an unconnected building,Essex,828,6,730,9,845,747,13,723.9711,21.5232,17.3331,OK
+March 2026,Burglary of an unconnected building,Gloucestershire,499,36,421,5,448,403,7,436.4087,12.8687,9.9507,OK
+March 2026,Burglary of an unconnected building,Greater Manchester,1103,5,805,151,1087,801,136,965.5022,25.724,21.257,OK
+March 2026,Burglary of an unconnected building,Gwent,523,23,447,10,470,410,11,458.357,13.4174,10.1011,OK
+March 2026,Burglary of an unconnected building,Hampshire,1494,30,1322,37,1454,1311,44,1307.3673,37.978,30.383,OK
+March 2026,Burglary of an unconnected building,Hertfordshire,926,17,832,22,976,885,26,807.3473,25.0238,16.3063,OK
+March 2026,Burglary of an unconnected building,Humberside,763,10,646,33,775,655,36,666.8943,19.1239,15.6183,OK
+March 2026,Burglary of an unconnected building,Kent,1046,6,921,22,1056,927,28,914.3828,26.9461,21.3279,OK
+March 2026,Burglary of an unconnected building,Lancashire,896,2,795,34,893,787,37,781.5417,22.8745,17.7754,OK
+March 2026,Burglary of an unconnected building,Leicestershire,423,13,377,6,437,392,10,370.0119,10.9572,8.0499,OK
+March 2026,Burglary of an unconnected building,Lincolnshire,524,1,482,6,538,492,8,457.8146,13.8906,10.4493,OK
+March 2026,Burglary of an unconnected building,"London, City of",7,0,6,0,8,6,1,6.0971,0.2018,0.1073,OK
+March 2026,Burglary of an unconnected building,Merseyside,737,12,610,33,725,605,29,643.8618,19.4553,13.9809,OK
+March 2026,Burglary of an unconnected building,Metropolitan Police,9591,198,8668,190,9658,8819,242,8260.9815,275.9759,205.4131,OK
+March 2026,Burglary of an unconnected building,Norfolk,357,33,232,12,316,230,9,312.9674,9.0778,6.9956,OK
+March 2026,Burglary of an unconnected building,North Wales,166,8,114,6,160,114,6,145.1345,4.4379,2.8143,OK
+March 2026,Burglary of an unconnected building,North Yorkshire,535,16,441,11,542,441,18,467.7554,14.1517,9.5804,OK
+March 2026,Burglary of an unconnected building,Northamptonshire,425,5,393,5,430,396,6,371.8378,11.0402,8.1775,OK
+March 2026,Burglary of an unconnected building,Northumbria,1121,16,984,46,1077,945,53,979.0065,28.7187,23.6503,OK
+March 2026,Burglary of an unconnected building,Nottinghamshire,596,3,542,11,590,538,8,520.4573,15.8433,11.8846,OK
+March 2026,Burglary of an unconnected building,South Wales,371,5,319,14,383,324,17,323.1847,10.0357,7.2575,OK
+March 2026,Burglary of an unconnected building,South Yorkshire,1272,4,1138,27,1284,1151,27,1110.9487,33.4787,24.1429,OK
+March 2026,Burglary of an unconnected building,Staffordshire,562,10,449,19,564,452,23,491.5065,14.8559,10.1431,OK
+March 2026,Burglary of an unconnected building,Suffolk,494,7,450,4,494,457,3,431.789,12.8282,10.4222,OK
+March 2026,Burglary of an unconnected building,Surrey,698,29,613,13,720,642,22,610.4242,18.4914,13.0183,OK
+March 2026,Burglary of an unconnected building,Sussex,996,20,906,21,986,896,32,870.0847,26.0818,18.3122,OK
+March 2026,Burglary of an unconnected building,Thames Valley,1231,26,1052,25,1207,1040,19,1077.3358,32.305,23.8154,OK
+March 2026,Burglary of an unconnected building,Warwickshire,380,22,327,0,376,336,3,331.755,9.6862,8.2255,OK
+March 2026,Burglary of an unconnected building,West Mercia,710,3,603,8,725,613,10,620.1581,19.1933,13.3562,OK
+March 2026,Burglary of an unconnected building,West Midlands,1421,9,1180,33,1442,1171,37,1244.1634,37.8568,27.5753,OK
+March 2026,Burglary of an unconnected building,West Yorkshire,2217,39,1945,62,2217,1939,75,1937.999,57.4091,42.589,OK
+March 2026,Burglary of an unconnected building,Wiltshire,537,8,501,7,560,510,10,469.7075,13.9951,10.0846,OK
+March 2026,Business and community burglary,Avon and Somerset,2680,245,1838,219,2512,1846,275,1926.1461,263.8656,99.9066,OK
+March 2026,Business and community burglary,Bedfordshire,851,14,654,76,877,657,89,608.5387,85.4155,31.1819,OK
+March 2026,Business and community burglary,Cambridgeshire,1129,19,849,113,1127,863,118,806.4449,112.2698,43.9427,OK
+March 2026,Business and community burglary,Cheshire,647,11,425,88,643,418,102,465.1057,63.423,23.6815,OK
+March 2026,Business and community burglary,Cleveland,1106,9,740,212,1128,744,217,797.6617,104.8502,39.5313,OK
+March 2026,Business and community burglary,Cumbria,408,41,243,42,389,233,45,295.069,38.4274,15.9184,OK
+March 2026,Business and community burglary,Derbyshire,996,37,733,86,982,747,84,711.9437,98.4743,37.8266,OK
+March 2026,Business and community burglary,Devon and Cornwall,1359,81,827,128,1382,834,181,979.7735,130.7479,49.7584,OK
+March 2026,Business and community burglary,Dorset,869,30,663,62,871,650,87,624.4154,85.3559,31.8127,OK
+March 2026,Business and community burglary,Durham,693,17,491,96,710,501,109,497.6768,67.3419,26.2753,OK
+March 2026,Business and community burglary,Dyfed-Powys,391,50,205,33,404,229,51,282.8235,37.2432,13.72,OK
+March 2026,Business and community burglary,Essex,1450,24,1075,154,1516,1110,169,1036.1791,144.0718,54.9916,OK
+March 2026,Business and community burglary,Gloucestershire,585,60,400,43,514,381,42,418.9691,57.8781,23.7159,OK
+March 2026,Business and community burglary,Greater Manchester,3142,72,2169,384,3183,2157,429,2259.4182,305.4615,117.3324,OK
+March 2026,Business and community burglary,Gwent,696,49,491,54,669,483,65,502.643,65.8271,27.0072,OK
+March 2026,Business and community burglary,Hampshire,1963,98,1348,174,2082,1428,236,1416.6907,189.7754,68.7752,OK
+March 2026,Business and community burglary,Hertfordshire,891,19,703,73,938,710,79,637.9034,87.6599,34.9635,OK
+March 2026,Business and community burglary,Humberside,968,23,608,141,1036,650,161,697.9429,93.5927,35.1024,OK
+March 2026,Business and community burglary,Kent,1253,18,851,135,1267,859,142,897.8649,124.1405,46.9991,OK
+March 2026,Business and community burglary,Lancashire,2045,17,1494,238,2089,1503,259,1468.3247,197.9612,78.9395,OK
+March 2026,Business and community burglary,Leicestershire,1395,21,1038,174,1430,1051,189,989.8402,139.6302,54.5409,OK
+March 2026,Business and community burglary,Lincolnshire,807,17,613,65,817,617,73,578.4143,79.0527,32.3884,OK
+March 2026,Business and community burglary,"London, City of",442,27,214,135,417,232,114,316.0926,44.3054,16.6272,OK
+March 2026,Business and community burglary,Merseyside,1178,38,802,155,1221,820,170,846.5716,115.1699,42.3626,OK
+March 2026,Business and community burglary,Metropolitan Police,15593,736,11841,1213,15957,12214,1621,10930.4655,1663.9288,553.4616,OK
+March 2026,Business and community burglary,Norfolk,649,31,392,85,655,404,96,464.9008,64.3268,25.3239,OK
+March 2026,Business and community burglary,North Wales,493,29,274,71,502,280,88,355.5292,47.9892,16.5061,OK
+March 2026,Business and community burglary,North Yorkshire,715,42,424,76,787,459,107,512.3144,71.754,25.7223,OK
+March 2026,Business and community burglary,Northamptonshire,859,16,658,62,863,647,73,614.8881,85.2445,31.8285,OK
+March 2026,Business and community burglary,Northumbria,2042,90,1400,288,1942,1336,289,1449.3624,209.6176,82.1304,OK
+March 2026,Business and community burglary,Nottinghamshire,1324,30,967,142,1312,954,153,951.1343,128.8855,49.8746,OK
+March 2026,Business and community burglary,South Wales,1230,41,861,153,1247,882,157,881.4011,121.3242,43.962,OK
+March 2026,Business and community burglary,South Yorkshire,2001,24,1543,179,1964,1522,187,1439.925,192.1173,78.3214,OK
+March 2026,Business and community burglary,Staffordshire,1150,55,767,85,1214,788,117,826.9321,113.0085,42.6679,OK
+March 2026,Business and community burglary,Suffolk,636,13,501,38,633,494,47,455.2103,62.9591,25.2378,OK
+March 2026,Business and community burglary,Surrey,698,31,500,69,718,519,75,501.4525,67.7934,26.2802,OK
+March 2026,Business and community burglary,Sussex,1749,77,1304,158,1842,1355,211,1258.293,169.3408,63.2517,OK
+March 2026,Business and community burglary,Thames Valley,1984,88,1380,169,2038,1373,234,1428.5655,194.1184,74.6837,OK
+March 2026,Business and community burglary,Warwickshire,708,24,541,24,694,545,27,508.9502,68.9359,28.0227,OK
+March 2026,Business and community burglary,West Mercia,1140,23,765,70,1165,774,82,820.6495,112.0034,43.4254,OK
+March 2026,Business and community burglary,West Midlands,3957,61,2813,386,4073,2801,464,2830.3419,389.3945,159.2735,OK
+March 2026,Business and community burglary,West Yorkshire,3728,131,2746,434,3815,2703,573,2674.7927,359.4042,137.8238,OK
+March 2026,Business and community burglary,Wiltshire,537,30,401,31,562,417,40,386.428,52.3462,19.6357,OK
+March 2026,Shoplifting,Avon and Somerset,17796,5941,5711,3279,12046,5770,3310,9519.6784,4390.7286,181.6175,OK
+March 2026,Shoplifting,Bedfordshire,5109,26,3264,824,5145,3267,842,2695.5145,1247.4631,107.6954,OK
+March 2026,Shoplifting,Cambridgeshire,7160,14,3651,2366,7108,3640,2335,3788.4132,1733.2633,154.2674,OK
+March 2026,Shoplifting,Cheshire,5498,17,2323,1912,5479,2331,1877,2901.0492,1342.2998,122.4346,OK
+March 2026,Shoplifting,Cleveland,9568,35,4817,2951,9458,4826,2907,5020.6439,2352.7758,222.5439,OK
+March 2026,Shoplifting,Cumbria,2465,34,1121,749,2456,1130,749,1305.3346,598.2173,52.0473,OK
+March 2026,Shoplifting,Derbyshire,7466,34,4304,2128,7518,4326,2175,3925.3742,1826.6512,166.0361,OK
+March 2026,Shoplifting,Devon and Cornwall,10135,211,3032,2437,10169,3049,2448,5423.8556,2453.6189,210.9089,OK
+March 2026,Shoplifting,Dorset,5058,43,2809,1343,4973,2685,1354,2676.0563,1227.3881,107.5817,OK
+March 2026,Shoplifting,Durham,7123,44,3173,2421,6816,3090,2324,3753.4383,1741.6394,159.2656,OK
+March 2026,Shoplifting,Dyfed-Powys,1765,27,707,427,1762,716,414,928.6564,434.1221,39.9459,OK
+March 2026,Shoplifting,Essex,13988,41,6989,3938,13974,6989,3939,7387.0683,3407.7842,312.2827,OK
+March 2026,Shoplifting,Gloucestershire,4599,219,2226,706,3997,1982,657,2422.741,1131.7862,100.1125,OK
+March 2026,Shoplifting,Greater Manchester,19357,77,9783,5597,19719,9861,5748,10220.7278,4702.6988,435.7135,OK
+March 2026,Shoplifting,Gwent,4244,89,2032,1266,4207,1963,1305,2238.7825,1036.7813,91.5653,OK
+March 2026,Shoplifting,Hampshire,15352,104,6480,4815,15625,6604,4913,8153.0692,3716.519,338.8493,OK
+March 2026,Shoplifting,Hertfordshire,8706,68,5665,1693,9165,5990,1799,4573.949,2135.8411,191.6619,OK
+March 2026,Shoplifting,Humberside,9695,43,4122,3390,9657,4173,3341,5130.4733,2353.6974,213.9226,OK
+March 2026,Shoplifting,Kent,16953,31,8870,3978,17077,8944,4028,8951.6509,4144.3315,374.9797,OK
+March 2026,Shoplifting,Lancashire,9623,27,4856,2716,9717,4873,2771,5085.5735,2340.603,211.5056,OK
+March 2026,Shoplifting,Leicestershire,8353,35,4869,2234,8431,4929,2246,4402.9827,2033.3546,182.8686,OK
+March 2026,Shoplifting,Lincolnshire,6604,39,2888,2161,6645,2884,2232,3487.8533,1609.8069,144.5472,OK
+March 2026,Shoplifting,"London, City of",1428,6,688,334,1416,669,343,754.471,348.2743,30.4261,OK
+March 2026,Shoplifting,Merseyside,10418,148,5894,2376,10093,5843,2258,5470.2322,2564.7274,234.8486,OK
+March 2026,Shoplifting,Metropolitan Police,89953,1193,63043,9646,89930,63440,10181,44068.4624,24667.5639,2094.6032,OK
+March 2026,Shoplifting,Norfolk,5744,24,1608,2024,5748,1596,2054,3042.9625,1399.7105,126.4695,OK
+March 2026,Shoplifting,North Wales,5046,138,2070,1751,4765,2025,1627,2662.3501,1232.9564,111.0371,OK
+March 2026,Shoplifting,North Yorkshire,5045,29,2224,1530,5049,2217,1543,2670.9025,1225.819,108.2092,OK
+March 2026,Shoplifting,Northamptonshire,6138,44,3350,2015,6071,3333,1946,3248.4981,1483.6499,127.5206,OK
+March 2026,Shoplifting,Northumbria,17947,270,9530,4735,16980,9008,4622,9448.8264,4387.0687,399.5489,OK
+March 2026,Shoplifting,Nottinghamshire,14051,59,7967,4107,14040,7990,4083,7396.6757,3414.8283,314.2201,OK
+March 2026,Shoplifting,South Wales,11318,114,5468,3942,11571,5628,3999,5985.0507,2735.995,247.1531,OK
+March 2026,Shoplifting,South Yorkshire,14083,42,5729,4537,13751,5675,4459,7454.307,3432.5867,323.3396,OK
+March 2026,Shoplifting,Staffordshire,6925,124,2811,1728,7337,3098,1873,3663.8533,1692.4224,150.96,OK
+March 2026,Shoplifting,Suffolk,4320,22,2174,1189,4110,2057,1142,2269.0974,1063.6686,98.2483,OK
+March 2026,Shoplifting,Surrey,6358,259,3262,1436,6451,3298,1551,3348.0061,1561.7212,137.7169,OK
+March 2026,Shoplifting,Sussex,19348,201,11899,4014,20204,12848,3893,10139.3389,4755.2673,426.6284,OK
+March 2026,Shoplifting,Thames Valley,18148,432,9844,4266,17931,9913,4239,9556.8906,4446.8153,395.859,OK
+March 2026,Shoplifting,Warwickshire,3866,35,2347,829,4005,2329,941,2032.8395,950.1399,84.5516,OK
+March 2026,Shoplifting,West Mercia,8680,58,2974,2996,8948,3092,3062,4612.4818,2101.7332,187.2082,OK
+March 2026,Shoplifting,West Midlands,31779,80,15623,8234,31707,15169,8235,16824.2566,7747.9667,732.9582,OK
+March 2026,Shoplifting,West Yorkshire,20667,376,10283,6734,19973,9977,6589,10919.3137,4986.5998,453.9445,OK
+March 2026,Shoplifting,Wiltshire,4004,39,2193,983,4007,2224,989,2111.7811,978.1372,86.4775,OK
+March 2026,Theft from the person,Avon and Somerset,720,17,579,6,723,595,8,618.4723,7.0793,9.5031,OK
+March 2026,Theft from the person,Bedfordshire,409,1,285,4,411,282,5,351.0791,4.031,5.4833,OK
+March 2026,Theft from the person,Cambridgeshire,659,5,465,11,664,468,11,566.0409,6.4448,8.6943,OK
+March 2026,Theft from the person,Cheshire,270,1,217,7,282,223,8,231.6244,2.6674,2.9715,OK
+March 2026,Theft from the person,Cleveland,270,0,187,8,274,188,9,231.6557,2.6525,3.4138,OK
+March 2026,Theft from the person,Cumbria,155,4,83,2,151,83,2,132.826,1.5426,1.9057,OK
+March 2026,Theft from the person,Derbyshire,615,6,330,12,611,327,12,527.6866,6.0695,8.4852,OK
+March 2026,Theft from the person,Devon and Cornwall,755,19,388,11,752,382,20,648.973,7.4267,9.4234,OK
+March 2026,Theft from the person,Dorset,299,5,198,5,301,206,9,256.6495,2.9416,3.6992,OK
+March 2026,Theft from the person,Durham,161,9,82,1,159,84,2,138.4039,1.5807,1.9565,OK
+March 2026,Theft from the person,Dyfed-Powys,101,6,28,2,103,32,2,86.8079,0.9911,1.1916,OK
+March 2026,Theft from the person,Essex,945,6,603,25,966,616,28,813.628,9.1497,11.5005,OK
+March 2026,Theft from the person,Gloucestershire,241,15,156,2,226,160,4,206.0895,2.3991,3.6389,OK
+March 2026,Theft from the person,Greater Manchester,3389,26,2908,42,3431,2930,59,2910.631,33.0094,43.2146,OK
+March 2026,Theft from the person,Gwent,137,4,79,1,139,79,1,117.7898,1.3425,1.5756,OK
+March 2026,Theft from the person,Hampshire,936,15,587,6,956,605,7,804.1895,9.2908,12.0461,OK
+March 2026,Theft from the person,Hertfordshire,944,11,768,9,972,788,13,810.825,9.2769,11.9271,OK
+March 2026,Theft from the person,Humberside,352,4,217,13,356,224,13,302.3487,3.4289,4.4463,OK
+March 2026,Theft from the person,Kent,803,10,560,19,793,560,18,690.1758,7.8189,9.9316,OK
+March 2026,Theft from the person,Lancashire,656,7,375,16,666,383,20,563.9619,6.4084,8.1967,OK
+March 2026,Theft from the person,Leicestershire,812,3,530,27,822,541,21,698.7085,7.831,10.2747,OK
+March 2026,Theft from the person,Lincolnshire,112,0,81,2,114,80,2,96.1384,1.1026,1.3754,OK
+March 2026,Theft from the person,"London, City of",1077,6,1011,9,1112,1047,12,923.0932,10.6128,13.4135,OK
+March 2026,Theft from the person,Merseyside,816,5,579,16,811,576,19,700.2919,8.0207,10.5289,OK
+March 2026,Theft from the person,Metropolitan Police,80216,1009,73219,569,81705,75187,696,56823.0257,1394.1043,1046.4107,OK
+March 2026,Theft from the person,Norfolk,375,4,170,9,379,169,14,322.6917,3.668,4.5614,OK
+March 2026,Theft from the person,North Wales,104,3,51,2,95,47,3,88.9853,1.0321,1.4835,OK
+March 2026,Theft from the person,North Yorkshire,142,5,87,4,141,85,7,122.1652,1.3862,1.6196,OK
+March 2026,Theft from the person,Northamptonshire,219,1,148,3,221,152,4,187.6019,2.1672,3.006,OK
+March 2026,Theft from the person,Northumbria,907,24,652,16,838,619,19,777.6608,8.9255,12.5552,OK
+March 2026,Theft from the person,Nottinghamshire,1027,7,666,36,1025,657,43,883.9864,9.8375,13.156,OK
+March 2026,Theft from the person,South Wales,656,18,446,10,676,472,10,565.848,6.36,7.1723,OK
+March 2026,Theft from the person,South Yorkshire,971,1,755,20,987,767,21,834.3652,9.4572,11.9229,OK
+March 2026,Theft from the person,Staffordshire,255,3,152,20,251,155,10,218.5423,2.475,3.6081,OK
+March 2026,Theft from the person,Suffolk,242,3,140,4,247,142,6,208.0181,2.3715,3.0177,OK
+March 2026,Theft from the person,Surrey,468,14,333,8,481,348,16,402.0723,4.5896,5.9336,OK
+March 2026,Theft from the person,Sussex,1013,11,855,10,1037,870,13,870.8298,9.9472,11.4179,OK
+March 2026,Theft from the person,Thames Valley,1611,21,1258,15,1647,1272,24,1386.0779,15.8603,18.9736,OK
+March 2026,Theft from the person,Warwickshire,195,9,126,2,190,128,2,167.5726,1.9162,2.2883,OK
+March 2026,Theft from the person,West Mercia,275,6,122,6,281,127,7,236.1979,2.6955,3.5452,OK
+March 2026,Theft from the person,West Midlands,2519,17,1538,49,2514,1513,55,2175.5846,24.2468,33.0822,OK
+March 2026,Theft from the person,West Yorkshire,2190,35,1598,33,2209,1625,37,1886.0853,21.3025,26.5003,OK
+March 2026,Theft from the person,Wiltshire,225,8,165,2,223,170,3,192.9582,2.2227,2.8455,OK
+March 2026,Robbery of personal property,Avon and Somerset,1533,98,553,83,1520,560,124,828.561,106.5407,93.4363,OK
+March 2026,Robbery of personal property,Bedfordshire,557,12,180,54,549,177,60,300.0153,38.481,32.9605,OK
+March 2026,Robbery of personal property,Cambridgeshire,556,22,207,53,540,206,54,298.4351,38.6276,32.7783,OK
+March 2026,Robbery of personal property,Cheshire,317,9,108,41,333,108,45,170.0635,21.9912,18.693,OK
+March 2026,Robbery of personal property,Cleveland,866,28,341,81,869,354,101,464.732,59.5537,53.8278,OK
+March 2026,Robbery of personal property,Cumbria,110,5,34,24,109,32,27,58.8679,7.5692,6.7583,OK
+March 2026,Robbery of personal property,Derbyshire,498,29,209,54,531,216,75,267.2607,34.3235,30.0276,OK
+March 2026,Robbery of personal property,Devon and Cornwall,588,13,202,44,610,207,53,317.0912,40.8621,33.841,OK
+March 2026,Robbery of personal property,Dorset,227,17,86,22,250,88,36,121.9409,15.8493,13.0781,OK
+March 2026,Robbery of personal property,Durham,232,8,89,24,238,84,36,124.2462,15.7213,15.3275,OK
+March 2026,Robbery of personal property,Dyfed-Powys,82,3,13,13,84,12,17,43.8786,5.7039,4.8431,OK
+March 2026,Robbery of personal property,Essex,1070,62,445,78,1083,457,103,576.3382,74.0435,63.4365,OK
+March 2026,Robbery of personal property,Gloucestershire,566,43,240,49,497,225,59,305.1619,39.1785,32.4653,OK
+March 2026,Robbery of personal property,Greater Manchester,3192,97,1713,312,3306,1742,381,1711.9458,217.1067,189.782,OK
+March 2026,Robbery of personal property,Gwent,320,46,114,30,298,121,35,171.887,22.3388,18.0107,OK
+March 2026,Robbery of personal property,Hampshire,893,49,354,63,921,360,73,479.7448,61.5487,55.2633,OK
+March 2026,Robbery of personal property,Hertfordshire,550,41,282,33,632,310,64,295.1917,38.256,32.1691,OK
+March 2026,Robbery of personal property,Humberside,740,26,248,88,733,252,99,398.3383,50.8733,44.1771,OK
+March 2026,Robbery of personal property,Kent,761,34,345,67,768,350,80,408.4438,52.4538,46.4898,OK
+March 2026,Robbery of personal property,Lancashire,899,24,330,95,919,332,124,484.0098,61.8663,54.0685,OK
+March 2026,Robbery of personal property,Leicestershire,746,23,411,66,770,418,85,399.8602,51.7142,44.1122,OK
+March 2026,Robbery of personal property,Lincolnshire,304,7,117,24,305,113,30,162.7549,20.938,19.1192,OK
+March 2026,Robbery of personal property,"London, City of",102,7,63,6,97,62,5,54.5783,7.0574,6.2078,OK
+March 2026,Robbery of personal property,Merseyside,984,32,453,80,994,454,105,529.2154,67.9104,58.9522,OK
+March 2026,Robbery of personal property,Metropolitan Police,23454,1826,15298,1164,23972,16231,1675,10622.7207,1954.9883,1113.354,OK
+March 2026,Robbery of personal property,Norfolk,317,16,92,34,315,89,41,170.0661,21.9493,19.0265,OK
+March 2026,Robbery of personal property,North Wales,143,8,28,11,132,32,14,76.6087,9.858,8.8976,OK
+March 2026,Robbery of personal property,North Yorkshire,223,20,41,25,218,40,26,120.4094,15.5801,12.0221,OK
+March 2026,Robbery of personal property,Northamptonshire,647,52,272,15,685,278,31,347.3416,44.9603,39.6715,OK
+March 2026,Robbery of personal property,Northumbria,888,40,465,93,841,445,100,475.2731,60.6261,55.3247,OK
+March 2026,Robbery of personal property,Nottinghamshire,989,45,460,72,937,449,95,529.9467,68.1333,62.22,OK
+March 2026,Robbery of personal property,South Wales,420,17,154,73,420,158,85,225.7265,28.6819,25.3519,OK
+March 2026,Robbery of personal property,South Yorkshire,1374,53,640,109,1365,666,127,739.4906,95.3053,80.6794,OK
+March 2026,Robbery of personal property,Staffordshire,714,64,273,43,738,279,68,383.3549,49.6938,42.8095,OK
+March 2026,Robbery of personal property,Suffolk,206,15,46,26,213,58,31,110.2799,14.0867,13.0891,OK
+March 2026,Robbery of personal property,Surrey,329,34,146,20,328,145,41,176.4959,22.9086,19.1851,OK
+March 2026,Robbery of personal property,Sussex,863,41,416,57,938,429,88,463.904,60.4618,48.5931,OK
+March 2026,Robbery of personal property,Thames Valley,1092,88,412,103,1082,406,152,588.9722,75.135,64.2703,OK
+March 2026,Robbery of personal property,Warwickshire,298,11,120,8,318,130,12,159.8866,20.6723,18.0753,OK
+March 2026,Robbery of personal property,West Mercia,451,31,115,48,462,109,56,242.3181,31.0021,27.6845,OK
+March 2026,Robbery of personal property,West Midlands,4599,120,2535,352,4859,2584,487,2459.3519,316.9272,283.7444,OK
+March 2026,Robbery of personal property,West Yorkshire,2378,137,1405,151,2514,1478,220,1267.1224,165.5636,143.6505,OK
+March 2026,Robbery of personal property,Wiltshire,238,14,120,17,247,122,19,127.9089,16.6908,13.1483,OK
+June 2026,All burglary,Avon and Somerset,7672,644,5412,405,7622,5653,586,5511.8586,488.0672,546.9775,OK
+June 2026,All burglary,Bedfordshire,1937,86,1434,138,1983,1445,147,1381.0118,129.8137,134.4755,OK
+June 2026,All burglary,Cambridgeshire,3090,160,2176,277,3026,2179,302,2229.2125,195.7938,208.3729,OK
+June 2026,All burglary,Cheshire,2342,122,1452,280,2420,1522,345,1665.1742,143.8666,162.658,OK
+June 2026,All burglary,Cleveland,3731,163,2560,317,3711,2561,371,2628.5649,234.3865,277.2364,OK
+June 2026,All burglary,Cumbria,1057,193,511,92,1012,563,122,753.1628,69.1665,75.5657,OK
+June 2026,All burglary,Derbyshire,3080,243,2122,184,3175,2210,261,2174.9772,198.2194,221.3766,OK
+June 2026,All burglary,Devon and Cornwall,3547,357,2021,222,3654,2158,320,2494.8562,232.1276,265.1378,OK
+June 2026,All burglary,Dorset,2333,163,1736,123,2438,1830,199,1715.731,141.7723,151.7495,OK
+June 2026,All burglary,Durham,2924,190,1973,228,2777,1938,258,2103.5071,170.5143,206.0153,OK
+June 2026,All burglary,Dyfed-Powys,1101,200,578,65,1125,681,92,801.4081,69.2814,56.5951,OK
+June 2026,All burglary,Essex,5264,360,3759,350,5397,3919,542,3761.3337,321.8423,365.662,OK
+June 2026,All burglary,Gloucestershire,2306,337,1531,94,2131,1605,113,,,,No comparable stratum
+June 2026,All burglary,Greater Manchester,11503,440,7758,1178,11970,7872,1487,8064.6224,707.2394,873.7642,OK
+June 2026,All burglary,Gwent,2417,394,1512,146,2216,1580,163,1771.9492,142.0143,167.2734,OK
+June 2026,All burglary,Hampshire,5663,460,3917,316,5823,4135,452,4174.2928,333.5522,363.7769,OK
+June 2026,All burglary,Hertfordshire,3610,219,2802,185,3762,2952,223,2633.4268,210.1098,233.0387,OK
+June 2026,All burglary,Humberside,4484,166,2943,339,4500,2987,415,,,,"Negative source cells, comparison withheld"
+June 2026,All burglary,Kent,4535,175,3225,276,4577,3267,364,3292.6346,266.5513,303.0668,OK
+June 2026,All burglary,Lancashire,5806,178,4086,586,5810,4117,648,4140.6175,365.3691,420.4697,OK
+June 2026,All burglary,Leicestershire,4197,381,3109,254,4126,3184,372,2912.1758,283.6317,296.6437,OK
+June 2026,All burglary,Lincolnshire,2462,151,1868,116,2426,1887,153,1775.0579,151.7298,174.7644,OK
+June 2026,All burglary,"London, City of",423,46,223,98,480,259,141,299.68,37.3283,29.2322,OK
+June 2026,All burglary,Merseyside,3826,278,2578,329,3924,2698,420,2755.1074,233.7345,257.585,OK
+June 2026,All burglary,Metropolitan Police,47958,3578,37560,1816,51186,41449,3003,,,,No comparable stratum
+June 2026,All burglary,Norfolk,1753,163,997,154,1712,1018,191,1255.6106,114.6037,123.114,OK
+June 2026,All burglary,North Wales,1573,182,817,130,1641,902,178,1102.896,101.506,115.4356,OK
+June 2026,All burglary,North Yorkshire,1901,190,1204,103,2029,1315,165,1401.3869,115.7894,119.2879,OK
+June 2026,All burglary,Northamptonshire,2701,205,1955,139,2684,1980,170,1939.8292,167.6568,187.2631,OK
+June 2026,All burglary,Northumbria,6965,590,4749,636,6595,4696,772,4899.4598,433.437,536.8486,OK
+June 2026,All burglary,Nottinghamshire,4153,228,2994,297,4188,3038,385,2934.289,261.0858,311.9866,OK
+June 2026,All burglary,South Wales,2899,296,1842,315,2946,2030,341,2057.9101,190.2017,203.2164,OK
+June 2026,All burglary,South Yorkshire,7845,225,5994,406,7718,5975,441,5634.6653,468.5468,540.973,OK
+June 2026,All burglary,Staffordshire,3701,370,2467,194,3830,2557,331,2642.7934,229.5948,270.7215,OK
+June 2026,All burglary,Suffolk,1811,138,1334,97,1777,1344,128,1321.7835,111.3103,125.4297,OK
+June 2026,All burglary,Surrey,2971,235,2223,186,2950,2287,224,2175.1137,169.1928,184.9632,OK
+June 2026,All burglary,Sussex,4336,273,3244,281,4561,3430,411,3172.2392,268.8932,277.6483,OK
+June 2026,All burglary,Thames Valley,6435,527,4415,338,6498,4620,412,4666.1591,393.0622,431.0425,OK
+June 2026,All burglary,Warwickshire,2290,152,1687,81,2301,1713,136,1648.1759,140.1363,162.192,OK
+June 2026,All burglary,West Mercia,3704,295,2387,164,3686,2482,216,2661.2396,228.9361,267.83,OK
+June 2026,All burglary,West Midlands,14136,515,10354,945,14558,10540,1227,9832.6763,908.5231,1078.5714,OK
+June 2026,All burglary,West Yorkshire,13833,933,10469,782,14193,10881,1088,9893.7254,836.8593,941.1636,OK
+June 2026,All burglary,Wiltshire,1693,181,1268,59,1775,1356,102,1254.2776,97.098,112.5523,OK
+June 2026,Home burglary,Avon and Somerset,3417,226,2288,129,3396,2335,213,2290.6901,203.9603,262.4586,OK
+June 2026,Home burglary,Bedfordshire,869,43,602,49,902,609,49,584.9646,51.6434,63.4614,OK
+June 2026,Home burglary,Cambridgeshire,1402,107,870,126,1346,867,136,949.6331,81.7864,100.5325,OK
+June 2026,Home burglary,Cheshire,1411,75,811,181,1442,844,218,961.1557,80.2622,102.858,OK
+June 2026,Home burglary,Cleveland,2153,119,1384,119,2107,1380,147,1443.8161,127.1438,170.8074,OK
+June 2026,Home burglary,Cumbria,469,82,179,47,445,202,60,313.8698,27.5462,36.1901,OK
+June 2026,Home burglary,Derbyshire,1709,159,1065,90,1770,1116,151,1146.4163,102.7248,129.6988,OK
+June 2026,Home burglary,Devon and Cornwall,1894,195,987,113,1918,1056,144,1275.1985,111.4428,144.2945,OK
+June 2026,Home burglary,Dorset,879,88,549,70,929,609,96,593.0383,51.2771,65.1131,OK
+June 2026,Home burglary,Durham,1640,125,965,139,1531,946,156,1106.437,95.7816,125.1075,OK
+June 2026,Home burglary,Dyfed-Powys,611,102,304,36,621,353,46,422.6012,36.4119,33.7093,OK
+June 2026,Home burglary,Essex,2961,281,1930,209,3057,2053,366,2005.0964,174.2774,211.248,OK
+June 2026,Home burglary,Gloucestershire,1167,165,716,49,1082,748,60,789.4733,67.6188,86.9038,OK
+June 2026,Home burglary,Greater Manchester,7229,281,4775,640,7522,4837,860,4890.9785,408.6304,553.1509,OK
+June 2026,Home burglary,Gwent,1084,200,590,62,993,635,81,748.278,60.6998,78.6038,OK
+June 2026,Home burglary,Hampshire,2329,264,1343,141,2296,1417,188,1576.7577,135.6264,172.8745,OK
+June 2026,Home burglary,Hertfordshire,1827,117,1345,96,1937,1451,114,1244.6745,107.214,122.3646,OK
+June 2026,Home burglary,Humberside,2708,97,1664,178,2670,1670,210,,,,"Negative source cells, comparison withheld"
+June 2026,Home burglary,Kent,2305,113,1482,143,2312,1509,178,1553.7948,135.5422,170.6344,OK
+June 2026,Home burglary,Lancashire,2874,116,1789,365,2862,1815,399,1947.5134,162.8137,211.3377,OK
+June 2026,Home burglary,Leicestershire,2464,293,1775,102,2377,1829,177,1638.6255,153.6214,173.2184,OK
+June 2026,Home burglary,Lincolnshire,1105,93,756,58,1066,765,79,734.6358,64.5612,90.0731,OK
+June 2026,Home burglary,"London, City of",28,2,21,0,33,27,1,18.8932,1.6155,2.0223,OK
+June 2026,Home burglary,Merseyside,1980,148,1265,151,2052,1335,207,1345.4373,114.4679,140.4284,OK
+June 2026,Home burglary,Metropolitan Police,23051,1710,17692,641,24086,19298,1009,15154.3797,1520.4877,1631.5061,OK
+June 2026,Home burglary,Norfolk,753,69,365,68,775,398,86,503.1065,45.5202,54.9034,OK
+June 2026,Home burglary,North Wales,939,100,467,64,967,512,87,633.3374,54.9544,70.7972,OK
+June 2026,Home burglary,North Yorkshire,721,71,399,46,776,453,67,488.4378,42.4713,48.4793,OK
+June 2026,Home burglary,Northamptonshire,1418,136,909,69,1394,912,96,972.323,81.4144,98.9603,OK
+June 2026,Home burglary,Northumbria,3690,329,2292,386,3479,2256,466,2413.0634,217.0975,315.5231,OK
+June 2026,Home burglary,Nottinghamshire,2220,130,1493,164,2279,1530,220,1480.2282,129.516,178.7126,OK
+June 2026,Home burglary,South Wales,1458,180,816,177,1422,893,189,985.3781,84.4141,108.3227,OK
+June 2026,Home burglary,South Yorkshire,4574,152,3366,200,4499,3343,224,3135.2753,261.078,325.0512,OK
+June 2026,Home burglary,Staffordshire,1971,197,1255,104,2036,1306,186,1341.3604,112.1295,148.2112,OK
+June 2026,Home burglary,Suffolk,684,92,391,55,661,408,72,453.1215,40.9315,55.3975,OK
+June 2026,Home burglary,Surrey,1576,125,1139,106,1562,1173,134,1077.492,91.3536,106.0071,OK
+June 2026,Home burglary,Sussex,1690,129,1149,106,1798,1265,141,1144.5488,99.0914,119.0629,OK
+June 2026,Home burglary,Thames Valley,3110,308,1899,153,3161,2060,172,2120.2826,180.9087,215.8025,OK
+June 2026,Home burglary,Warwickshire,1165,84,800,52,1211,830,101,793.8397,65.7863,87.7418,OK
+June 2026,Home burglary,West Mercia,1820,175,1046,94,1812,1102,127,1228.8333,104.9887,140.1493,OK
+June 2026,Home burglary,West Midlands,8695,310,6245,538,8971,6346,749,5808.5642,514.9595,676.7987,OK
+June 2026,Home burglary,West Yorkshire,7922,516,5948,352,8182,6246,490,5379.4471,463.8336,553.7288,OK
+June 2026,Home burglary,Wiltshire,615,87,389,26,622,426,42,407.377,36.1792,51.1965,OK
+June 2026,Burglary of an unconnected building,Avon and Somerset,1419,81,1253,13,1459,1347,23,1227.769,32.2016,59.1371,OK
+June 2026,Burglary of an unconnected building,Bedfordshire,281,6,247,12,267,237,9,242.6928,6.3045,12.3239,OK
+June 2026,Burglary of an unconnected building,Cambridgeshire,578,12,507,23,573,505,26,501.9356,13.5668,21.2832,OK
+June 2026,Burglary of an unconnected building,Cheshire,294,20,225,18,307,244,28,254.8549,6.7424,11.4836,OK
+June 2026,Burglary of an unconnected building,Cleveland,457,6,406,12,455,404,12,394.2303,10.3002,19.8977,OK
+June 2026,Burglary of an unconnected building,Cumbria,140,22,89,3,132,97,4,121.8999,3.3546,4.7867,OK
+June 2026,Burglary of an unconnected building,Derbyshire,403,18,348,12,408,361,14,349.9631,9.0482,15.678,OK
+June 2026,Burglary of an unconnected building,Devon and Cornwall,346,18,254,5,367,275,10,299.3936,7.8405,13.2182,OK
+June 2026,Burglary of an unconnected building,Dorset,598,17,552,5,594,546,17,518.4061,14.0375,22.9377,OK
+June 2026,Burglary of an unconnected building,Durham,585,21,520,3,545,497,2,505.7587,13.1876,25.0825,OK
+June 2026,Burglary of an unconnected building,Dyfed-Powys,172,35,114,3,179,145,5,150.0917,4.1831,5.3471,OK
+June 2026,Burglary of an unconnected building,Essex,876,13,779,12,880,784,14,758.302,19.9128,37.3779,OK
+June 2026,Burglary of an unconnected building,Gloucestershire,515,60,422,3,480,446,2,446.1397,11.6596,21.5689,OK
+June 2026,Burglary of an unconnected building,Greater Manchester,1065,27,763,154,1088,775,159,925.7282,21.0553,43.8972,OK
+June 2026,Burglary of an unconnected building,Gwent,527,48,422,9,510,439,9,459.0877,12.2597,18.4358,OK
+June 2026,Burglary of an unconnected building,Hampshire,1456,43,1286,38,1486,1318,56,1265.8336,33.3773,53.6878,OK
+June 2026,Burglary of an unconnected building,Hertfordshire,858,35,758,21,878,786,25,742.4425,20.2438,34.0542,OK
+June 2026,Burglary of an unconnected building,Humberside,770,23,654,20,762,647,37,666.9604,16.7877,33.1289,OK
+June 2026,Burglary of an unconnected building,Kent,1037,19,917,14,1038,929,21,899.0819,23.9697,41.1962,OK
+June 2026,Burglary of an unconnected building,Lancashire,856,14,752,24,838,747,25,739.2005,19.4279,36.6931,OK
+June 2026,Burglary of an unconnected building,Leicestershire,392,20,344,4,386,351,9,340.9832,9.1583,14.012,OK
+June 2026,Burglary of an unconnected building,Lincolnshire,534,7,487,8,530,487,8,462.8176,12.6559,20.7664,OK
+June 2026,Burglary of an unconnected building,"London, City of",11,0,11,0,9,8,1,9.3751,0.2455,0.6461,OK
+June 2026,Burglary of an unconnected building,Merseyside,680,31,555,29,690,570,41,590.4,16.3571,24.399,OK
+June 2026,Burglary of an unconnected building,Metropolitan Police,9947,434,8891,154,10348,9479,250,8477.8175,270.957,412.9552,OK
+June 2026,Burglary of an unconnected building,Norfolk,305,37,206,12,283,208,12,266.4866,7.0573,10.1027,OK
+June 2026,Burglary of an unconnected building,North Wales,144,10,100,5,153,105,7,125.1635,3.4386,5.1287,OK
+June 2026,Burglary of an unconnected building,North Yorkshire,504,35,408,7,530,430,15,438.0357,12.1099,17.8373,OK
+June 2026,Burglary of an unconnected building,Northamptonshire,419,8,388,7,426,392,7,364.0976,9.7299,15.3107,OK
+June 2026,Burglary of an unconnected building,Northumbria,1222,44,1048,46,1185,1051,54,1057.3079,27.5229,51.2876,OK
+June 2026,Burglary of an unconnected building,Nottinghamshire,590,12,535,9,581,539,8,511.4633,14.1578,22.382,OK
+June 2026,Burglary of an unconnected building,South Wales,354,25,289,12,361,311,12,305.973,8.5712,14.2476,OK
+June 2026,Burglary of an unconnected building,South Yorkshire,1211,14,1080,21,1215,1094,23,1050.6884,28.6005,46.1744,OK
+June 2026,Burglary of an unconnected building,Staffordshire,534,28,421,18,553,439,25,463.245,12.3748,21.0172,OK
+June 2026,Burglary of an unconnected building,Suffolk,474,14,426,5,461,424,5,411.9448,11.2842,17.0692,OK
+June 2026,Burglary of an unconnected building,Surrey,701,39,614,13,691,627,15,608.9883,16.8964,24.2689,OK
+June 2026,Burglary of an unconnected building,Sussex,967,23,882,19,976,886,33,838.3408,22.3936,36.8457,OK
+June 2026,Burglary of an unconnected building,Thames Valley,1265,44,1080,27,1242,1087,25,1096.6698,29.2331,51.2692,OK
+June 2026,Burglary of an unconnected building,Warwickshire,386,21,341,0,368,335,3,334.0423,8.7356,16.0839,OK
+June 2026,Burglary of an unconnected building,West Mercia,662,28,546,7,664,566,10,574.1756,15.9073,25.6304,OK
+June 2026,Burglary of an unconnected building,West Midlands,1367,22,1154,31,1434,1191,43,1186.0256,33.116,52.5038,OK
+June 2026,Burglary of an unconnected building,West Yorkshire,2205,78,1920,54,2237,1945,82,1911.3229,50.3988,87.8788,OK
+June 2026,Burglary of an unconnected building,Wiltshire,531,20,483,7,573,509,13,461.0727,12.386,19.8658,OK
+June 2026,Business and community burglary,Avon and Somerset,2836,337,1871,263,2731,1968,325,1993.3995,251.9053,225.3818,OK
+June 2026,Business and community burglary,Bedfordshire,787,37,585,77,806,599,89,553.3544,71.8659,58.6902,OK
+June 2026,Business and community burglary,Cambridgeshire,1110,41,799,128,1107,807,140,777.6438,100.4406,86.5572,OK
+June 2026,Business and community burglary,Cheshire,637,27,416,81,645,424,93,449.1636,56.862,48.3164,OK
+June 2026,Business and community burglary,Cleveland,1121,38,770,186,1136,774,210,790.5185,96.9424,86.5313,OK
+June 2026,Business and community burglary,Cumbria,448,89,243,42,431,263,57,317.3931,38.2657,34.589,OK
+June 2026,Business and community burglary,Derbyshire,968,66,709,82,994,732,96,678.5979,86.4464,75.9998,OK
+June 2026,Business and community burglary,Devon and Cornwall,1307,144,780,104,1352,824,163,920.2641,112.8443,107.6251,OK
+June 2026,Business and community burglary,Dorset,856,58,635,48,907,670,86,604.2865,76.4577,63.6987,OK
+June 2026,Business and community burglary,Durham,699,44,488,86,683,491,96,491.3114,61.5451,55.8252,OK
+June 2026,Business and community burglary,Dyfed-Powys,318,63,160,26,325,183,41,228.7152,28.6865,17.5388,OK
+June 2026,Business and community burglary,Essex,1427,66,1050,129,1449,1080,161,997.9353,127.6521,117.0361,OK
+June 2026,Business and community burglary,Gloucestershire,623,112,393,42,560,409,50,434.9123,56.2605,52.6647,OK
+June 2026,Business and community burglary,Greater Manchester,3209,132,2220,384,3316,2256,455,2247.9157,277.5537,276.7161,OK
+June 2026,Business and community burglary,Gwent,806,146,500,75,698,506,71,564.5834,69.0547,70.2338,OK
+June 2026,Business and community burglary,Hampshire,1878,153,1288,137,2039,1400,208,1331.7014,164.5485,137.2146,OK
+June 2026,Business and community burglary,Hertfordshire,925,67,699,68,939,715,81,646.3098,82.652,76.6198,OK
+June 2026,Business and community burglary,Humberside,1006,46,625,141,1063,670,166,708.9807,87.358,80.7848,OK
+June 2026,Business and community burglary,Kent,1193,43,826,119,1225,829,163,839.7579,107.0394,91.2363,OK
+June 2026,Business and community burglary,Lancashire,2076,48,1545,197,2108,1555,224,1453.9037,183.1275,172.4389,OK
+June 2026,Business and community burglary,Leicestershire,1341,68,990,148,1356,1002,183,932.5671,120.8521,109.4132,OK
+June 2026,Business and community burglary,Lincolnshire,823,51,625,50,829,634,66,577.6045,74.5127,63.9249,OK
+June 2026,Business and community burglary,"London, City of",384,44,191,98,438,224,139,271.4118,35.4673,26.5638,OK
+June 2026,Business and community burglary,Merseyside,1166,99,758,149,1177,790,172,819.2701,102.9095,92.7577,OK
+June 2026,Business and community burglary,Metropolitan Police,14959,1433,10977,1021,16479,12577,1715,10356.1889,1456.8104,1071.0247,OK
+June 2026,Business and community burglary,Norfolk,695,57,426,74,648,412,87,486.0175,62.0262,58.1079,OK
+June 2026,Business and community burglary,North Wales,490,72,250,61,514,283,82,344.3951,43.1131,39.5097,OK
+June 2026,Business and community burglary,North Yorkshire,676,84,397,50,714,429,82,474.9133,61.2082,52.9713,OK
+June 2026,Business and community burglary,Northamptonshire,864,61,658,63,860,675,67,603.4087,76.5125,72.992,OK
+June 2026,Business and community burglary,Northumbria,2053,217,1409,204,1931,1389,252,1429.0886,188.8167,170.038,OK
+June 2026,Business and community burglary,Nottinghamshire,1343,86,966,124,1327,969,157,942.5975,117.4119,110.892,OK
+June 2026,Business and community burglary,South Wales,1087,91,737,126,1160,826,140,766.559,97.2164,80.646,OK
+June 2026,Business and community burglary,South Yorkshire,2060,59,1548,185,2002,1538,194,1448.7016,178.8683,169.7475,OK
+June 2026,Business and community burglary,Staffordshire,1196,145,791,72,1221,808,116,838.188,105.0905,101.4931,OK
+June 2026,Business and community burglary,Suffolk,653,32,517,37,653,511,51,456.7172,59.0946,52.963,OK
+June 2026,Business and community burglary,Surrey,694,71,470,67,688,483,75,488.6334,60.9428,54.6872,OK
+June 2026,Business and community burglary,Sussex,1679,121,1213,156,1777,1278,234,1189.3496,147.4082,121.7397,OK
+June 2026,Business and community burglary,Thames Valley,2060,175,1436,158,2083,1473,213,1449.2067,182.9204,163.9709,OK
+June 2026,Business and community burglary,Warwickshire,739,47,546,29,721,548,32,520.2939,65.6145,58.3663,OK
+June 2026,Business and community burglary,West Mercia,1222,92,795,63,1209,814,79,858.2307,108.0402,102.0504,OK
+June 2026,Business and community burglary,West Midlands,4074,183,2955,376,4131,2991,434,2838.0865,360.4475,349.2689,OK
+June 2026,Business and community burglary,West Yorkshire,3706,339,2601,376,3741,2684,513,2602.9554,322.6268,299.5561,OK
+June 2026,Business and community burglary,Wiltshire,547,74,396,26,563,420,42,385.828,48.5328,41.49,OK
+June 2026,Shoplifting,Avon and Somerset,18377,6840,5292,3543,12651,5930,3738,9565.2699,4511.3634,707.3898,OK
+June 2026,Shoplifting,Bedfordshire,5071,140,3151,823,4949,3152,821,2598.6466,1238.5937,244.7776,OK
+June 2026,Shoplifting,Cambridgeshire,6978,64,3345,2540,6963,3337,2560,3586.9465,1690.3874,337.1401,OK
+June 2026,Shoplifting,Cheshire,5700,120,2246,2094,5648,2258,2113,2929.5333,1384.5049,279.0576,OK
+June 2026,Shoplifting,Cleveland,11169,180,5504,3388,10994,5513,3375,5713.2577,2699.0534,605.7479,OK
+June 2026,Shoplifting,Cumbria,2469,263,957,727,2429,1039,806,1268.2307,599.0329,123.4023,OK
+June 2026,Shoplifting,Derbyshire,7296,164,4021,2123,7415,4113,2247,3742.1531,1788.7888,326.7639,OK
+June 2026,Shoplifting,Devon and Cornwall,10093,671,2886,2458,10094,2845,2641,5224.9841,2442.9108,518.4614,OK
+June 2026,Shoplifting,Dorset,4902,202,2521,1465,4986,2560,1602,2516.361,1191.2695,239.5227,OK
+June 2026,Shoplifting,Durham,7616,129,3280,2668,7383,3128,2665,3911.8572,1846.5131,378.0381,OK
+June 2026,Shoplifting,Dyfed-Powys,1966,121,766,498,1962,781,530,1006.0665,477.843,104.5801,OK
+June 2026,Shoplifting,Essex,13940,209,7004,3771,14008,7004,3940,7163.7604,3400.8274,659.6131,OK
+June 2026,Shoplifting,Gloucestershire,4718,636,1949,759,3965,1852,747,2420.9409,1157.239,226.1272,OK
+June 2026,Shoplifting,Greater Manchester,19833,191,9965,5499,19971,9829,5804,10177.6026,4813.3573,998.868,OK
+June 2026,Shoplifting,Gwent,4332,283,1994,1295,4293,2024,1354,2225.3275,1055.6481,204.9656,OK
+June 2026,Shoplifting,Hampshire,15407,683,6355,4633,15397,6527,4921,7956.7027,3733.8324,738.2274,OK
+June 2026,Shoplifting,Hertfordshire,8848,228,5710,1739,9182,5914,1888,4518.7557,2165.9406,434.0846,OK
+June 2026,Shoplifting,Humberside,10514,144,4659,3451,10550,4789,3487,5408.5308,2533.3283,541.3726,OK
+June 2026,Shoplifting,Kent,17205,249,9125,4018,17313,9104,4251,8818.2723,4198.5898,856.9451,OK
+June 2026,Shoplifting,Lancashire,9705,171,4956,2580,9658,4976,2630,4976.4326,2360.9558,486.8783,OK
+June 2026,Shoplifting,Leicestershire,8211,199,4645,2228,8252,4649,2368,4199.5956,2001.4262,407.7443,OK
+June 2026,Shoplifting,Lincolnshire,6488,163,2756,2116,6498,2790,2171,3339.0264,1584.4757,294.8255,OK
+June 2026,Shoplifting,"London, City of",1416,31,700,328,1412,671,364,727.5243,345.5517,66.699,OK
+June 2026,Shoplifting,Merseyside,10848,545,5682,2667,10124,5459,2633,5556.3654,2653.938,524.9762,OK
+June 2026,Shoplifting,Metropolitan Police,93195,2972,64298,10205,95582,66142,12159,44169.038,25435.8603,4958.0519,OK
+June 2026,Shoplifting,Norfolk,5829,102,1652,2028,5914,1668,2101,3005.8064,1418.1015,278.8612,OK
+June 2026,Shoplifting,North Wales,5115,349,1947,1756,5086,1958,1922,2631.4105,1247.8296,237.6641,OK
+June 2026,Shoplifting,North Yorkshire,5082,158,2201,1554,5100,2210,1652,2612.124,1233.3821,251.2712,OK
+June 2026,Shoplifting,Northamptonshire,5558,169,2900,1880,5519,2922,1906,2863.9273,1356.9068,233.6471,OK
+June 2026,Shoplifting,Northumbria,19500,2057,9372,4961,17107,8867,4914,10011.1027,4729.5486,967.6008,OK
+June 2026,Shoplifting,Nottinghamshire,14169,243,7892,4111,14261,7921,4318,7247.2379,3440.4481,706.3847,OK
+June 2026,Shoplifting,South Wales,11713,456,5610,4044,11992,5855,4297,6010.5773,2820.8318,597.7121,OK
+June 2026,Shoplifting,South Yorkshire,15286,229,5415,4733,14929,5334,4781,7900.6389,3694.7468,793.8093,OK
+June 2026,Shoplifting,Staffordshire,6868,273,3039,1546,7024,3155,1705,3528.0489,1681.7435,329.1226,OK
+June 2026,Shoplifting,Suffolk,4570,109,2306,1295,4445,2223,1312,2340.5636,1117.58,222.7136,OK
+June 2026,Shoplifting,Surrey,6790,657,3392,1414,6657,3471,1678,3482.379,1657.3631,331.5159,OK
+June 2026,Shoplifting,Sussex,18885,681,11449,3792,20085,12577,4166,9622.3832,4655.2185,890.7195,OK
+June 2026,Shoplifting,Thames Valley,18668,1206,9574,4428,18068,9560,4589,9563.8307,4557.2951,920.8288,OK
+June 2026,Shoplifting,Warwickshire,4171,131,2343,1027,4158,2306,1121,2141.4065,1015.6309,199.9583,OK
+June 2026,Shoplifting,West Mercia,8647,385,2812,2920,8695,2912,3056,4469.0033,2095.4252,410.1249,OK
+June 2026,Shoplifting,West Midlands,32001,814,16141,8399,32019,16025,8657,16432.7637,7787.1852,1568.6334,OK
+June 2026,Shoplifting,West Yorkshire,21006,1290,9756,6969,20325,9655,7301,10814.8409,5052.9971,1002.4148,OK
+June 2026,Shoplifting,Wiltshire,3887,211,2068,886,4005,2149,1009,1995.124,952.7959,177.7223,OK
+June 2026,Theft from the person,Avon and Somerset,753,29,614,4,791,660,9,632.8382,6.969,23.0925,OK
+June 2026,Theft from the person,Bedfordshire,415,8,286,6,417,290,8,349.1662,3.859,12.2749,OK
+June 2026,Theft from the person,Cambridgeshire,656,15,456,10,634,440,11,550.1599,6.0106,21.2933,OK
+June 2026,Theft from the person,Cheshire,281,4,224,10,277,220,11,236.528,2.6174,7.4355,OK
+June 2026,Theft from the person,Cleveland,282,3,195,8,283,196,9,236.734,2.6005,8.5425,OK
+June 2026,Theft from the person,Cumbria,158,13,81,2,150,81,2,133.2919,1.5045,3.9478,OK
+June 2026,Theft from the person,Derbyshire,637,21,326,11,626,327,12,536.5281,5.9605,18.4193,OK
+June 2026,Theft from the person,Devon and Cornwall,727,37,345,12,732,346,20,611.4458,6.7418,21.8739,OK
+June 2026,Theft from the person,Dorset,281,10,181,4,284,188,6,236.483,2.6351,7.9209,OK
+June 2026,Theft from the person,Durham,167,18,81,2,151,83,2,140.1628,1.5286,5.2603,OK
+June 2026,Theft from the person,Dyfed-Powys,99,14,20,3,88,22,3,83.1468,0.9117,3.0096,OK
+June 2026,Theft from the person,Essex,940,25,606,21,926,600,27,793.5559,8.6498,26.2578,OK
+June 2026,Theft from the person,Gloucestershire,253,22,150,3,240,158,3,212.582,2.3881,7.4414,OK
+June 2026,Theft from the person,Greater Manchester,3376,48,2895,42,3387,2905,51,2838.7578,31.0211,100.038,OK
+June 2026,Theft from the person,Gwent,129,12,75,2,134,82,3,108.3628,1.1896,3.8817,OK
+June 2026,Theft from the person,Hampshire,904,25,553,6,898,567,7,763.5024,8.5893,24.1406,OK
+June 2026,Theft from the person,Hertfordshire,889,38,703,8,918,739,11,748.9601,8.325,24.9994,OK
+June 2026,Theft from the person,Humberside,347,9,224,9,349,223,14,291.1868,3.187,10.8515,OK
+June 2026,Theft from the person,Kent,766,14,543,14,774,549,19,644.9845,7.1085,22.0429,OK
+June 2026,Theft from the person,Lancashire,669,18,365,10,666,372,18,562.4368,6.1655,20.5487,OK
+June 2026,Theft from the person,Leicestershire,802,15,531,25,813,540,26,676.2279,7.3269,23.2133,OK
+June 2026,Theft from the person,Lincolnshire,107,0,79,2,107,78,2,90.1443,1.0048,2.9219,OK
+June 2026,Theft from the person,"London, City of",1059,13,987,10,1054,992,11,885.9474,9.7649,33.7456,OK
+June 2026,Theft from the person,Merseyside,811,29,566,17,793,557,21,683.1054,7.5687,22.6117,OK
+June 2026,Theft from the person,Metropolitan Police,75626,2020,67773,514,79756,72850,765,52913.5777,1229.5207,2369.3596,OK
+June 2026,Theft from the person,Norfolk,363,9,163,7,369,168,9,306.6745,3.3893,9.8051,OK
+June 2026,Theft from the person,North Wales,102,4,51,2,105,55,2,85.7995,0.9688,2.8495,OK
+June 2026,Theft from the person,North Yorkshire,142,6,83,3,147,87,7,119.2683,1.2981,4.3778,OK
+June 2026,Theft from the person,Northamptonshire,227,1,160,2,230,159,2,190.372,2.1165,6.999,OK
+June 2026,Theft from the person,Northumbria,1143,77,759,17,1010,727,18,952.5263,10.1322,43.1179,OK
+June 2026,Theft from the person,Nottinghamshire,1033,27,664,31,1029,666,37,870.7379,9.3642,30.6802,OK
+June 2026,Theft from the person,South Wales,631,59,408,4,604,431,6,531.7974,5.7818,18.6153,OK
+June 2026,Theft from the person,South Yorkshire,924,7,713,20,925,718,21,779.1574,8.5686,25.3539,OK
+June 2026,Theft from the person,Staffordshire,256,6,153,20,271,165,23,215.328,2.3581,7.4861,OK
+June 2026,Theft from the person,Suffolk,229,11,131,3,229,132,5,193.0782,2.1391,6.4081,OK
+June 2026,Theft from the person,Surrey,453,25,315,9,458,334,11,382.4397,4.2403,12.1237,OK
+June 2026,Theft from the person,Sussex,917,17,758,11,921,765,15,772.9933,8.5756,24.823,OK
+June 2026,Theft from the person,Thames Valley,1556,53,1195,11,1561,1223,21,1314.415,14.6499,41.2103,OK
+June 2026,Theft from the person,Warwickshire,183,12,119,4,183,128,4,154.1229,1.7065,5.1038,OK
+June 2026,Theft from the person,West Mercia,266,15,117,5,266,125,6,223.2708,2.4562,8.3338,OK
+June 2026,Theft from the person,West Midlands,2454,66,1555,37,2468,1584,44,2076.9592,22.6441,70.3443,OK
+June 2026,Theft from the person,West Yorkshire,2099,83,1473,33,2128,1520,44,1771.086,19.2874,60.2288,OK
+June 2026,Theft from the person,Wiltshire,218,25,150,2,211,157,2,183.3128,2.0465,6.1862,OK
+June 2026,Robbery of personal property,Avon and Somerset,1585,161,538,72,1557,568,122,815.872,97.1192,187.6863,OK
+June 2026,Robbery of personal property,Bedfordshire,574,46,187,46,559,188,59,294.7044,35.0986,65.6776,OK
+June 2026,Robbery of personal property,Cambridgeshire,525,40,182,49,528,193,62,268.9611,32.1182,59.9617,OK
+June 2026,Robbery of personal property,Cheshire,301,21,103,33,309,107,39,153.6916,18.301,35.2229,OK
+June 2026,Robbery of personal property,Cleveland,894,64,329,90,896,341,111,456.0041,53.5649,108.6314,OK
+June 2026,Robbery of personal property,Cumbria,114,19,36,20,112,36,28,58.087,6.9167,13.433,OK
+June 2026,Robbery of personal property,Derbyshire,479,70,178,42,490,203,61,246.1715,29.3727,53.5188,OK
+June 2026,Robbery of personal property,Devon and Cornwall,596,48,210,45,603,212,54,306.907,36.7278,66.0696,OK
+June 2026,Robbery of personal property,Dorset,237,34,88,18,258,97,35,118.8849,13.8579,32.2551,OK
+June 2026,Robbery of personal property,Durham,256,26,96,25,246,91,28,131.3789,15.6296,29.1527,OK
+June 2026,Robbery of personal property,Dyfed-Powys,74,9,12,9,75,13,14,38.0999,4.626,7.7911,OK
+June 2026,Robbery of personal property,Essex,1090,115,454,58,1081,465,97,561.5384,67.5306,120.5134,OK
+June 2026,Robbery of personal property,Gloucestershire,522,78,195,45,485,213,55,271.9166,32.6882,52.0902,OK
+June 2026,Robbery of personal property,Greater Manchester,3072,200,1601,279,3199,1660,382,1568.0692,182.8303,361.6702,OK
+June 2026,Robbery of personal property,Gwent,326,81,103,23,294,108,29,165.9597,19.8068,38.6588,OK
+June 2026,Robbery of personal property,Hampshire,919,106,349,61,924,359,84,471.5386,56.1791,105.7444,OK
+June 2026,Robbery of personal property,Hertfordshire,570,89,270,29,586,292,55,290.4344,34.6631,67.5983,OK
+June 2026,Robbery of personal property,Humberside,738,54,240,81,750,253,104,379.238,44.8773,84.1461,OK
+June 2026,Robbery of personal property,Kent,760,85,333,54,741,344,76,388.1934,46.0553,90.0485,OK
+June 2026,Robbery of personal property,Lancashire,866,57,309,87,880,321,108,445.8945,52.8187,97.5837,OK
+June 2026,Robbery of personal property,Leicestershire,714,75,357,56,752,395,78,365.1618,43.514,82.2455,OK
+June 2026,Robbery of personal property,Lincolnshire,333,27,131,25,343,141,36,168.1869,19.7915,42.8935,OK
+June 2026,Robbery of personal property,"London, City of",104,14,65,5,110,72,9,52.993,6.3399,12.2022,OK
+June 2026,Robbery of personal property,Merseyside,984,91,459,84,972,459,106,506.41,60.4092,108.6456,OK
+June 2026,Robbery of personal property,Metropolitan Police,23098,3039,14168,996,24681,16705,1698,10153.0629,1710.2587,2375.4979,OK
+June 2026,Robbery of personal property,Norfolk,314,26,77,29,316,85,39,160.2882,19.0536,37.2285,OK
+June 2026,Robbery of personal property,North Wales,140,17,31,8,151,31,15,71.8223,8.6045,15.8055,OK
+June 2026,Robbery of personal property,North Yorkshire,217,34,40,24,224,42,32,112.3675,13.5586,22.4424,OK
+June 2026,Robbery of personal property,Northamptonshire,652,87,286,12,657,291,20,334.4634,40.3193,73.9528,OK
+June 2026,Robbery of personal property,Northumbria,943,96,485,85,879,472,101,481.0111,57.0919,110.1393,OK
+June 2026,Robbery of personal property,Nottinghamshire,1048,115,473,61,999,474,98,531.4796,62.8203,131.5889,OK
+June 2026,Robbery of personal property,South Wales,442,72,137,72,424,152,86,226.6164,26.6783,50.7776,OK
+June 2026,Robbery of personal property,South Yorkshire,1341,99,618,88,1327,633,118,687.4211,82.038,154.8431,OK
+June 2026,Robbery of personal property,Staffordshire,721,130,293,32,763,303,66,365.3981,43.364,90.0155,OK
+June 2026,Robbery of personal property,Suffolk,227,36,53,25,208,53,32,115.7933,13.7679,26.8131,OK
+June 2026,Robbery of personal property,Surrey,329,58,139,19,334,145,39,168.0231,20.127,38.0296,OK
+June 2026,Robbery of personal property,Sussex,811,84,376,44,908,404,91,416.9251,50.3979,88.6155,OK
+June 2026,Robbery of personal property,Thames Valley,1141,203,402,88,1086,425,114,586.3106,69.378,130.6011,OK
+June 2026,Robbery of personal property,Warwickshire,301,22,111,7,307,124,13,154.1144,18.4694,34.7354,OK
+June 2026,Robbery of personal property,West Mercia,453,64,101,45,460,109,59,232.8895,27.6971,51.2126,OK
+June 2026,Robbery of personal property,West Midlands,4516,331,2517,303,4741,2662,454,2286.2939,273.4249,541.5737,OK
+June 2026,Robbery of personal property,West Yorkshire,2335,288,1319,135,2439,1436,214,1184.9204,142.6293,273.2064,OK
+June 2026,Robbery of personal property,Wiltshire,215,31,101,9,239,117,20,110.7661,13.4164,22.8536,OK

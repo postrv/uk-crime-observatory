@@ -1,0 +1,108 @@
+{
+  "schema_version": 1,
+  "home_office_release_date": "2026-10-22",
+  "source": "https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables",
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
+  "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
+  "methodology": "https://github.com/postrv/uk-crime-observatory/blob/main/docs/STATISTICAL_METHODOLOGY.md",
+  "files": [
+    {
+      "url": "/downloads/outcomes.csv",
+      "rows": 602,
+      "bytes": 62470,
+      "source": "data/home_office_outcomes/outcomes.csv",
+      "sha256": "08579c608b4e54d8f3b25f48784d33456c13ebd355a8cbf054bfbc1ce39a5578"
+    },
+    {
+      "url": "/downloads/outcomes.parquet",
+      "rows": 602,
+      "bytes": 22911,
+      "source": "data/home_office_outcomes/outcomes.csv",
+      "sha256": "34050f2f38384d8ca35019f69555f47adc6a3388fdf5ff67142ef7de80fdf702"
+    },
+    {
+      "url": "/downloads/scorecards.csv",
+      "rows": 301,
+      "bytes": 134375,
+      "source": "results/force_scorecards_ye_jun2026.csv",
+      "sha256": "8814248aaac419adcb5210586fe2b0d158aaa02e0e857ccf3a19c010eb2855bd"
+    },
+    {
+      "url": "/downloads/scorecards.parquet",
+      "rows": 301,
+      "bytes": 91022,
+      "source": "results/force_scorecards_ye_jun2026.csv",
+      "sha256": "a8c2b8e4300e269fe9dfbba96a41358ac908dd923edeab8d0de5ff114a52b1e4"
+    },
+    {
+      "url": "/downloads/by_code.csv",
+      "rows": 6450,
+      "bytes": 267979,
+      "source": "data/home_office_outcomes/by_code.csv",
+      "sha256": "54c3f02043b50a07aa609454ef8ee4280f1a7b0a72f9611093438da93858a200"
+    },
+    {
+      "url": "/downloads/by_code.parquet",
+      "rows": 6450,
+      "bytes": 42007,
+      "source": "data/home_office_outcomes/by_code.csv",
+      "sha256": "80f540060a7ffc1d2be04b867f26531c414cc3ea144fd90fc2d27a65b1434ae3"
+    },
+    {
+      "url": "/downloads/peers.csv",
+      "rows": 328,
+      "bytes": 60962,
+      "source": "data/home_office_outcomes/peers.csv",
+      "sha256": "188f3dc9eb81510b509486ab85c980177b2cea56ff13b79595edb0001b97c835"
+    },
+    {
+      "url": "/downloads/peers.parquet",
+      "rows": 328,
+      "bytes": 15109,
+      "source": "data/home_office_outcomes/peers.csv",
+      "sha256": "f6e2686f5f7a38db616c1987efbe7b33f42ab9bda215778ec2a9acd692ca5557"
+    },
+    {
+      "url": "/downloads/mix.csv",
+      "rows": 252,
+      "bytes": 23309,
+      "source": "data/home_office_outcomes/mix.csv",
+      "sha256": "8ad21b1df01fc3b20a4116b3dbfd78774943f2d30227afa99bba7c6c71dd8061"
+    },
+    {
+      "url": "/downloads/mix.parquet",
+      "rows": 252,
+      "bytes": 6847,
+      "source": "data/home_office_outcomes/mix.csv",
+      "sha256": "7161bf5abb00a6f00bf01ee4732dcf1e8163d9d388745e9245ef21d4c11b5c54"
+    },
+    {
+      "url": "/downloads/pending.csv",
+      "rows": 672,
+      "bytes": 45625,
+      "source": "data/home_office_outcomes/pending.csv",
+      "sha256": "fde73224389a8f1f46abfbd844282ac7c8e9d47cb971c3f9369b04ea7e772126"
+    },
+    {
+      "url": "/downloads/pending.parquet",
+      "rows": 672,
+      "bytes": 14893,
+      "source": "data/home_office_outcomes/pending.csv",
+      "sha256": "8ac542130e44a5097f972f9d9977f950f487629477aaddb97e3f82a9960f5cc8"
+    },
+    {
+      "url": "/downloads/stability.csv",
+      "rows": 1008,
+      "bytes": 81057,
+      "source": "data/home_office_outcomes/stability.csv",
+      "sha256": "f3a8f60563e560e8424d574c9d5313fcb49dec7014012e8ddd76cdd3523f6b79"
+    },
+    {
+      "url": "/downloads/stability.parquet",
+      "rows": 1008,
+      "bytes": 29019,
+      "source": "data/home_office_outcomes/stability.csv",
+      "sha256": "3c80a07953cfa9819ecae82f0ef44c6f3ca93068792c5f1847a9967fa6a03d3e"
+    }
+  ]
+}

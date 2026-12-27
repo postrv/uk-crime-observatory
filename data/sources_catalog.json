@@ -1,0 +1,745 @@
+{
+  "schema_version": "1.0.0",
+  "observatory": "UK Crime & Justice Open Observatory",
+  "generated_at_utc": "2026-12-27T01:44:00Z",
+  "verified_by": "data-sources",
+  "guardrails": {
+    "zero_fabricated_urls": true,
+    "honest_http_status_policy": "Automated HTTP checks use a polite User-Agent and never bypass WAF/bot controls or CAPTCHAs. Endpoints returning HTTP 401 (key required) or 403 (WAF/bot-protection on automated clients) are recorded honestly alongside browser/official ingestion pathways.",
+    "comparability_tags": {
+      "exact": "Same statutory counting rules, population scope, and statistical unit within the stated jurisdiction.",
+      "partial": "Broadly aligned framework or complementary measure, but differs in coverage, geography, statistical unit, or reporting lag; requires explicit denominator and caveat labelling.",
+      "incompatible": "Different legal definitions, counting rules, or statistical units (e.g., Scotland vs England & Wales raw totals; MoJ defendant prosecutions vs Home Office recorded offences); NEVER combine or divide directly."
+    },
+    "evidentiary_discipline": "Separate England & Wales, Scotland, and Northern Ireland strictly. Never treat targeted enforcement yields or administrative returns as community/sector prevalence. Never infer criminality from nationality, ethnicity, or business type."
+  },
+  "summary": {
+    "total_sources": 28,
+    "by_module": {
+      "crime_observatory": 11,
+      "recovery_intelligence": 4,
+      "justice_observatory": 4,
+      "economic_crime": 5,
+      "immigration_enforcement": 1,
+      "policy_lab": 3
+    },
+    "by_jurisdiction": {
+      "England & Wales": 12,
+      "Scotland": 2,
+      "Northern Ireland": 2,
+      "England, Wales & Northern Ireland": 3,
+      "UK-wide": 9
+    },
+    "by_comparability_tag": {
+      "exact": 8,
+      "partial": 12,
+      "incompatible": 8
+    },
+    "all_free_tier_gbp_monthly": 0.0
+  },
+  "sources": [
+    {
+      "id": "ho_prc_outcomes_tables",
+      "name": "Home Office Police Recorded Crime and Outcomes Open Data Tables",
+      "module": "crime_observatory",
+      "jurisdiction": "England & Wales",
+      "comparability_tag": "exact",
+      "url": "https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables",
+      "pinned_assets": [
+        {
+          "label": "Financial year ending March 2025 (22 Oct 2026 release)",
+          "url": "https://assets.publishing.service.gov.uk/media/6ad23484e5db84746b479748/prc-outcomes-open-data-mar2025-tables-221026.xlsx",
+          "sha256": "5ea797fcb2acf968190babff6a3f4c6f46974e451d75fbf9f46807bf825f06f5"
+        },
+        {
+          "label": "Financial year ending March 2026 (22 Oct 2026 release)",
+          "url": "https://assets.publishing.service.gov.uk/media/6ad8b6c5b63982f71c3bd411/prc-outcomes-open-data-mar2026-tables-221026.xlsx",
+          "sha256": "cb8f23484f42bc3d6441f0344d9aa0a0c2c05d8e20190ebca3b0bbb13656cbb5"
+        },
+        {
+          "label": "Quarter 1 April-June 2026 (22 Oct 2026 release)",
+          "url": "https://assets.publishing.service.gov.uk/media/6ad2342649ba86d6c953cb0b/prc-outcomes-open-data-jun2026-tables-221026.xlsx",
+          "sha256": "4e79a0ebe4f12011d320d1390529df9541f8860464a483f7f9f643df3ffcc8ab",
+          "http_head_status": 200,
+          "content_length_bytes": 10974335
+        }
+      ],
+      "http_verified_status": 200,
+      "verified_at": "2026-12-27T01:40:00Z",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cadence": "Quarterly (Jan, Apr, Jul, Oct)",
+      "typical_lag_days": 114,
+      "format": "XLSX / ODS",
+      "free_tier_cost_gbp": 0.0,
+      "known_blind_spots": [
+        "Humberside Police has negative pending counts (Outcome 0) on offence code 28K in all 5 quarters Q1 2025/26-Q1 2026/27 and a 2024/25 comparability flag; retain signed raw values and withhold affected force comparisons.",
+        "Recorded-cohort outcomes include unfinished investigations (Outcome 0), e.g., Avon and Somerset 37.2% pending shoplifting in YE June 2026; never compare immature cohorts without pending-case bounds.",
+        "Offence codes 46 (shoplifting), 39 (theft from person), and 34B (personal robbery) lack a property flag and cannot isolate mobile phones.",
+        "British Transport Police has no comparable territorial population and must be separated from the 43 territorial forces.",
+        "Contains only police-recorded offences and outcomes (excludes unreported dark figure and post-charge court convictions)."
+      ],
+      "ingestion_strategy": "Monthly/quarterly GitHub Actions job downloads versioned XLSX files, verifies SHA-256 digests, quarantines negative counts, exports Parquet/CSV/JSON snapshots, and archives vintages in Cloudflare R2."
+    },
+    {
+      "id": "ho_prc_outcomes_user_guide",
+      "name": "Home Office PRC & Outcomes User Guide and Headline Measure Consultation",
+      "module": "policy_lab",
+      "jurisdiction": "England & Wales",
+      "comparability_tag": "exact",
+      "url": "https://www.gov.uk/government/statistics/police-recorded-crime-open-data-tables/police-recorded-crime-and-outcomes-open-data-tables-user-guide",
+      "secondary_urls": [
+        "https://www.gov.uk/government/statistics/crime-outcomes-in-england-and-wales-2025-to-2026/user-engagement-exercise"
+      ],
+      "http_verified_status": 200,
+      "verified_at": "2026-12-27T01:40:00Z",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cadence": "Quarterly / ad-hoc methodological revisions",
+      "typical_lag_days": 0,
+      "format": "HTML",
+      "free_tier_cost_gbp": 0.0,
+      "known_blind_spots": [
+        "Home Office is consulting on headline outcome denominators (all recorded vs assigned-only vs investigations closed in period); metric definitions can shift between releases.",
+        "Counting-rule updates (e.g., April 2025 clarification moving violent retail thefts into business robbery) create step-changes across offence codes."
+      ],
+      "ingestion_strategy": "Track HTML last-updated metadata on each quarterly refresh and log schema/counting-rule version tags in D1 data_vintages before publishing derived rates."
+    },
+    {
+      "id": "ho_msf_annexes_jul2026",
+      "name": "Home Office Most Similar Forces (MSF) Groups — July 2026 Annexes",
+      "module": "crime_observatory",
+      "jurisdiction": "England & Wales",
+      "comparability_tag": "partial",
+      "url": "https://www.gov.uk/government/publications/most-similar-forces",
+      "pinned_assets": [
+        {
+          "label": "Most Similar Forces Annexes (July 2026)",
+          "url": "https://assets.publishing.service.gov.uk/media/6a57a6a4822fbe6b8245ca20/most-similar-forces-annexes.ods",
+          "sha256": "ff3fe296347e72fa84ae9219527e7c483d9da3076dab568a737e0d1747639902",
+          "http_head_status": 200,
+          "content_length_bytes": 51147
+        }
+      ],
+      "http_verified_status": 200,
+      "verified_at": "2026-12-27T01:42:00Z",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cadence": "Periodic (multi-year refresh; current vintage July 2026)",
+      "typical_lag_days": 0,
+      "format": "ODS / HTML",
+      "free_tier_cost_gbp": 0.0,
+      "known_blind_spots": [
+        "City of London Police has no MSF peer group (excluded due to ~8,600 resident population vs massive daytime commuter/financial footprint).",
+        "MSF clusters are optimised for weighted crime and ASB incidence, not investigation outcome rates; treat MSF peer comparisons as a sensitivity benchmark rather than causal proof.",
+        "When Humberside is excluded from peer pools due to negative 28K cells, forces whose peer set includes Humberside evaluate against 6 peers rather than 7."
+      ],
+      "ingestion_strategy": "Pin ODS file by SHA-256 digest in repo/R2; parse Annex B XML table deterministically inside national_observatory_model.py."
+    },
+    {
+      "id": "police_uk_street_api",
+      "name": "Police.uk Street-Level Crime, Outcomes & Stop-and-Search REST API",
+      "module": "crime_observatory",
+      "jurisdiction": "England, Wales & Northern Ireland",
+      "comparability_tag": "partial",
+      "url": "https://data.police.uk/api/crimes-street-dates",
+      "secondary_urls": [
+        "https://data.police.uk/api/forces",
+        "https://data.police.uk/api/crime-last-updated"
+      ],
+      "http_verified_status": 200,
+      "verified_at": "2026-12-27T01:42:00Z",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cadence": "Monthly (rolling 36-month API window)",
+      "typical_lag_days": 57,
+      "format": "JSON REST API",
+      "free_tier_cost_gbp": 0.0,
+      "known_blind_spots": [
+        "Greater Manchester Police has 0/24 months of street crime, outcomes, and stop-and-search (ongoing IT outage since July 2019).",
+        "British Transport Police is absent from /api/forces and has missed 20 consecutive street-crime months (Mar 2025-Oct 2026) plus ASB since Apr 2016.",
+        "Silent monthly upload dropouts and late backfills (e.g., Gloucestershire 8 months, Gwent 8 months, Nottinghamshire Oct 2026) create false 'falling crime' drops in naive national sums.",
+        "Locations are snapped to anonymised map points (cannot identify a specific premises); 14 broad crime categories lack Home Office offence-code granularity (e.g., all burglary merged).",
+        "Includes PSNI (northern-ireland) alongside E&W forces; never double-count with standalone PSNI statistics. Excludes Police Scotland completely.",
+        "Aggressive per-force API polling triggers HTTP 429 rate limits; use /changelog/ + /crimes-street-dates + bulk downloads instead."
+      ],
+      "ingestion_strategy": "Cloudflare Worker cron + GitHub Actions run check_police_uk_gaps.py using 4 polite GET calls (/crime-last-updated, /forces, /crimes-street-dates, /changelog/) to refresh police_uk_health.json without rate-limit pressure."
+    },
+    {
+      "id": "police_uk_bulk_archives",
+      "name": "Police.uk Bulk Monthly CSV Archives & Known-Issues Changelog",
+      "module": "crime_observatory",
+      "jurisdiction": "England, Wales & Northern Ireland",
+      "comparability_tag": "partial",
+      "url": "https://data.police.uk/changelog/",
+      "secondary_urls": [
+        "https://data.police.uk/data/",
+        "https://data.police.uk/data/archive/",
+        "https://data.police.uk/about/"
+      ],
+      "http_verified_status": 200,
+      "verified_at": "2026-12-27T01:40:00Z",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cadence": "Monthly (with historical archive snapshots)",
+      "typical_lag_days": 57,
+      "format": "HTML Changelog + Bulk ZIP/CSV",
+      "free_tier_cost_gbp": 0.0,
+      "known_blind_spots": [
+        "PERMANENT COURT OUTCOMES BLACKOUT: Court outcomes from June 2019 onwards are unavailable across all forces (89 months elapsed to Oct 2026).",
+        "Devon & Cornwall outcomes flagged unreliable since November 2022 RMS replacement.",
+        "Avon & Somerset missing lat/lon on ~2,000 crimes/month since October 2015.",
+        "Stop & Search has 131/1,032 missing E&W force-months across 24 months (15/43 forces missing in Oct 2026, including Met, West Midlands, Hampshire, GMP, Gwent)."
+      ],
+      "ingestion_strategy": "Parse /changelog/ automatically before any Police.uk bulk archive ETL; block automated trend charts for any force-month marked missing or backfilled_late."
+    },
+    {
+      "id": "ons_csew_crime_bulletin",
+      "name": "ONS Crime in England and Wales Bulletin (CSEW Victimisation Survey & PRC)",
+      "module": "crime_observatory",
+      "jurisdiction": "England & Wales",
+      "comparability_tag": "partial",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/bulletins/crimeinenglandandwales/yearendingjune2026",
+      "http_verified_status": 200,
+      "verified_at": "2026-12-27T01:40:00Z",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cadence": "Quarterly (Jan, Apr, Jul, Oct)",
+      "typical_lag_days": 114,
+      "format": "HTML / XLSX / CSV",
+      "free_tier_cost_gbp": 0.0,
+      "known_blind_spots": [
+        "CSEW covers resident household population aged 16+ only: excludes children under 16, commercial/retail victims (no shoplifting), institutional residents (prisons, care homes, student halls), tourists, and homicides.",
+        "Survey sampling uncertainty means small quarter-on-quarter movements are frequently non-significant; CSEW cannot produce precise single-force burglary estimates.",
+        "Questionnaire revisions (e.g., YE March 2026 domestic abuse self-completion changes) create structural breaks."
+      ],
+      "ingestion_strategy": "Ingest quarterly CSEW headline incident/prevalence estimates alongside Home Office PRC to anchor reporting-rate and dark-figure context."
+    },
+    {
+      "id": "ons_crime_appendix_tables",
+      "name": "ONS Crime in England and Wales: Appendix Tables",
+      "module": "crime_observatory",
+      "jurisdiction": "England & Wales",
+      "comparability_tag": "partial",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/datasets/crimeinenglandandwalesappendixtables",
+      "http_verified_status": 200,
+      "verified_at": "2026-12-27T01:40:00Z",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cadence": "Quarterly",
+      "typical_lag_days": 114,
+      "format": "XLSX",
+      "free_tier_cost_gbp": 0.0,
+      "known_blind_spots": [
+        "National PRC totals include British Transport Police (~336 burglaries / ~5,474 shoplifting offences difference vs 43-territorial-force sums in Home Office open data tables).",
+        "Does not provide force-level offence-code outcome cross-tabulations (use Home Office outcomes open tables for that)."
+      ],
+      "ingestion_strategy": "Quarterly GitHub Actions download of XLSX dataset to extract long-run CSEW vs PRC reconciliation series and national denominators."
+    },
+    {
+      "id": "ons_pfa_csp_tables",
+      "name": "ONS Police Force Area (PFA) & Community Safety Partnership (CSP) Data Tables",
+      "module": "crime_observatory",
+      "jurisdiction": "England & Wales",
+      "comparability_tag": "exact",
+      "url": "https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/datasets/policeforceareadatatables",
+      "http_verified_status": 200,
+      "verified_at": "2026-12-27T01:40:00Z",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cadence": "Quarterly",
+      "typical_lag_days": 114,
+      "format": "XLSX",
+      "free_tier_cost_gbp": 0.0,
+      "known_blind_spots": [
+        "Per-1,000 resident population rates distort high-footfall/commuter areas (City of London, Westminster/Met, coastal tourist areas) for shoplifting and theft from the person.",
+        "Resident population is not the exact exposure denominator for residential burglary (households) or retail theft (store visits)."
+      ],
+      "ingestion_strategy": "Extract PFA/CSP population denominators quarterly into Parquet reference table to normalise per-capita incidence while keeping outcome denominators strictly tied to recorded offences."
+    },
+    {
+      "id": "scotgov_recorded_crime_quarterly",
+      "name": "Scottish Government Recorded Crime in Scotland (Rolling Quarterly Bulletin)",
+      "module": "crime_observatory",
+      "jurisdiction": "Scotland",
+      "comparability_tag": "incompatible",
+      "url": "https://www.gov.scot/publications/recorded-crime-in-scotland-year-ending-september-2026/",
+      "secondary_urls": [
+        "https://www.gov.scot/publications/recorded-crime-in-scotland-year-ending-september-2026/pages/main-findings/"
+      ],
+      "http_verified_status": 200,
+      "verified_at": "2026-12-27T01:41:00Z",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cadence": "Quarterly (rolling 12-month periods; YE Sept 2026 published 24 Nov 2026)",
+      "typical_lag_days": 55,
+      "format": "HTML / XLSX / CSV",
+      "free_tier_cost_gbp": 0.0,
+      "known_blind_spots": [
+        "INCOMPATIBLE WITH ENGLAND & WALES RAW TOTALS: Scottish Crime Recording Standard (SCRS) separates 'crimes' (333,115 in YE Sep 2026) from 'offences' (190,849), uses 'housebreaking' rather than 'burglary', and applies distinct counting rules.",
+        "Quarterly bulletin omits clear-up rates (published annually in June).",
+        "Covers Police Scotland as a single national force broken down by 32 local authorities, not 43 separate police forces."
+      ],
+      "ingestion_strategy": "Quarterly scrape/XLSX download of gov.scot tables into a strictly separated Scotland namespace (`jurisdiction=scotland`); UI rejects direct cross-border raw-rate pooling."
+    },
+    {
+      "id": "scotgov_recorded_crime_annual_clearups",
+      "name": "Scottish Government Recorded Crime & Clear-Up Rates (Annual 2025-26 Bulletin)",
+      "module": "crime_observatory",
+      "jurisdiction": "Scotland",
+      "comparability_tag": "incompatible",
+      "url": "https://www.gov.scot/publications/recorded-crime-scotland-2025-26/",
+      "secondary_urls": [
+        "https://www.gov.scot/publications/recorded-crime-scotland-2025-26/pages/official-statistics-on-clear-up-rates/",
+        "https://www.gov.scot/publications/recorded-crime-scotland-2025-26/pages/crimes-of-dishonesty/",
+        "https://www.gov.scot/publications/recorded-crime-scotland-2025-26/pages/data-and-methodology/"
+      ],
+      "http_verified_status": 200,
+      "verified_at": "2026-12-27T01:42:00Z",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cadence": "Annual (June; 2025-26 published 23 Jun 2026)",
+      "typical_lag_days": 84,
+      "format": "HTML / XLSX",
+      "free_tier_cost_gbp": 0.0,
+      "known_blind_spots": [
+        "INCOMPATIBLE WITH E&W CHARGE/OUTCOME RATES: Scottish 'clear-up rate' is a period-flow ratio (crimes cleared up in year / crimes recorded in year) and can exceed 100% (e.g., 101.8% homicide in 2025-26) when older crimes are cleared.",
+        "Scottish 'cleared up' includes sufficient evidence to report to the Procurator Fiscal plus direct police disposals — materially broader than E&W Outcome 1 (charge/summons).",
+        "Clear-up rates are Official Statistics whereas recorded crime counts are Accredited Official Statistics."
+      ],
+      "ingestion_strategy": "Annual June ingestion into separate Scotland benchmark tables with mandatory methodological warning badge comparing 'clear-up rate' vs E&W Outcome 1."
+    },
+    {
+      "id": "psni_recorded_crime_monthly",
+      "name": "PSNI Police Recorded Crime in Northern Ireland (Monthly Bulletin & Tables)",
+      "module": "crime_observatory",
+      "jurisdiction": "Northern Ireland",
+      "comparability_tag": "partial",
+      "url": "https://www.psni.police.uk/about-us/our-publications-and-reports/official-statistics/police-recorded-crime-statistics",
+      "pinned_assets": [
+        {
+          "label": "Period Ending 30 November 2026 Tables (published 17 Dec 2026)",
+          "url": "https://www.psni.police.uk/system/files/2026-12/1418108752/Police%20Recorded%20Crime%20Tables%20Period%20Ending%2030th%20November%202026.xlsx",
+          "http_head_status": 200,
+          "content_length_bytes": 558487
+        }
+      ],
+      "http_verified_status": 200,
+      "verified_at": "2026-12-27T01:42:00Z",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cadence": "Monthly (fastest UK crime release — ~17 days lag; next release 28 Jan 2027)",
+      "typical_lag_days": 17,
+      "format": "XLSX / ODS / PDF",
+      "free_tier_cost_gbp": 0.0,
+      "known_blind_spots": [
+        "ANTI-DOUBLE-COUNT WARNING: PSNI data also appears on Police.uk under force id 'northern-ireland'; NEVER sum PSNI tables with Police.uk aggregates.",
+        "Latest monthly period has ~0.3% of records awaiting final crime classification validation (99.7% validated for Apr-Nov 2026), so sub-categories do not sum exactly to total crime.",
+        "April 2025 HOCR clarification on violent retail thefts shifted offences from shoplifting into business robbery (+23.1% YoY in NI).",
+        "Uses Home Office Counting Rules (closer to E&W than Scotland) but operates under separate Northern Ireland legislation and Public Prosecution Service (PPS)."
+      ],
+      "ingestion_strategy": "Monthly GitHub Actions job scrapes the latest XLSX link from PSNI portal, parses Table 1 and policing district tabs, and writes strictly to `jurisdiction=northern_ireland`."
+    },
+    {
+      "id": "psni_crime_outcomes_annual",
+      "name": "PSNI Police Crime Outcomes in Northern Ireland (Annual 2015/16-2025/26)",
+      "module": "crime_observatory",
+      "jurisdiction": "Northern Ireland",
+      "comparability_tag": "partial",
+      "url": "https://www.psni.police.uk/system/files/2026-11/1952916632/Police%20Crime%20Outcomes%20in%20Northern%20Ireland%202015-16%20to%202025-26.xlsx",
+      "http_verified_status": 200,
+      "verified_at": "2026-12-27T01:42:00Z",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cadence": "Annual (November; 2025/26 published 27 Nov 2026)",
+      "typical_lag_days": 241,
+      "format": "XLSX / ODS / PDF",
+      "free_tier_cost_gbp": 0.0,
+      "known_blind_spots": [
+        "Latest financial year (2025/26) still has 6,196 unassigned outcomes (6.6% of 93,601 offences excl. Action Fraud) and revises upwards as investigations conclude.",
+        "2024/25 outcomes release was previously postponed due to completeness investigation; always check revision notes.",
+        "Sanction outcomes reflect PPS directions and NI disposal routes; broadly comparable to E&W outcomes framework (adopted Apr 2015) but not identical to E&W CPS charging."
+      ],
+      "ingestion_strategy": "Annual November download of PSNI Outcomes XLSX; parse Table 1.1 and Table 2.2 (burglary, theft, robbery) with pending-share caveats."
+    },
+    {
+      "id": "moj_cjs_delivery_dashboard",
+      "name": "Ministry of Justice Criminal Justice System Delivery Data Dashboard",
+      "module": "justice_observatory",
+      "jurisdiction": "England & Wales",
+      "comparability_tag": "partial",
+      "url": "https://criminal-justice-delivery-data-dashboards.justice.gov.uk/about",
+      "http_verified_status": 200,
+      "verified_at": "2026-12-27T01:40:00Z",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cadence": "Quarterly",
+      "typical_lag_days": 90,
+      "format": "Web Dashboard / CSV Downloads",
+      "free_tier_cost_gbp": 0.0,
+      "known_blind_spots": [
+        "Combines police, CPS, and HMCTS metrics that operate on different statistical units (offences vs suspects vs defendants vs cases) and different geographic boundaries (43 PFAs vs 14 CPS Areas vs HMCTS court regions).",
+        "Timeliness medians mask extreme right-tail Crown Court delays."
+      ],
+      "ingestion_strategy": "Pull published quarterly CSV extracts for court timeliness and backlog indicators; keep police, CPS, and HMCTS stage metrics in separate non-divisible panels."
+    },
+    {
+      "id": "moj_cjs_statistics_quarterly",
+      "name": "MoJ Criminal Justice Statistics Quarterly: England and Wales (June 2026)",
+      "module": "justice_observatory",
+      "jurisdiction": "England & Wales",
+      "comparability_tag": "incompatible",
+      "url": "https://www.gov.uk/government/statistics/criminal-justice-statistics-quarterly-june-2026/criminal-justice-statistics-quarterly-june-2026-html",
+      "http_verified_status": 200,
+      "verified_at": "2026-12-27T01:40:00Z",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cadence": "Quarterly (Feb, May, Aug, Nov / Oct; June 2026 published 22 Oct 2026)",
+      "typical_lag_days": 114,
+      "format": "HTML / ODS / CSV Data Tools",
+      "free_tier_cost_gbp": 0.0,
+      "known_blind_spots": [
+        "CRITICAL UNIT TRAP: Counts defendants/offenders at principal offence level, NOT recorded offences. NEVER divide MoJ convictions by Home Office recorded offences to claim an 'offence-to-conviction rate' (different units, multi-year court lags, and principal-offence rules).",
+        "Crown Court convictions lag magistrates' prosecutions by months or years due to backlog.",
+        "77% of all 1.20m sentences are fines, heavily dominated by summary motoring offences (78% of fines)."
+      ],
+      "ingestion_strategy": "Quarterly extraction of prosecution, conviction, custody-rate, and ACSL headline tables into justice_observatory module; enforce unit metadata (`unit=defendants_principal_offence`)."
+    },
+    {
+      "id": "hmpps_weekly_prison_population",
+      "name": "HMPPS Weekly Prison Population & Usable Operational Capacity Estate Figures",
+      "module": "justice_observatory",
+      "jurisdiction": "England & Wales",
+      "comparability_tag": "exact",
+      "url": "https://www.gov.uk/government/publications/prison-population-weekly-estate-figures-2026",
+      "pinned_assets": [
+        {
+          "label": "Weekly estate bulletin 21 December 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6b29088ee5a4867a05ed29e3/PSWEBREPORT_21_12.ods",
+          "http_head_status": 200,
+          "content_length_bytes": 10770
+        }
+      ],
+      "http_verified_status": 200,
+      "verified_at": "2026-12-27T01:42:00Z",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cadence": "Weekly (every Monday; latest 21 Dec 2026)",
+      "typical_lag_days": 6,
+      "format": "ODS",
+      "free_tier_cost_gbp": 0.0,
+      "known_blind_spots": [
+        "Covers England & Wales prison estate ONLY (excludes Scottish Prison Service and Northern Ireland Prison Service).",
+        "Point-in-time custody stock is a different population from annual crime flows or annual FNO returns; never divide FNO returns by prison stock.",
+        "Usable Operational Capacity subtracts a periodically revised Operating Margin (currently 1,490 overall / 1,310 adult male); headroom can jump when margin policy changes.",
+        "Macro capacity headroom alone cannot prove police declined to investigate an offence due to prison crowding without contemporaneous directives or linked decision data."
+      ],
+      "ingestion_strategy": "Weekly automated download (~11 KB ODS file!) in GitHub Actions / Worker cron; parse XML cells cleanly in Python stdlib zipfile+ElementTree."
+    },
+    {
+      "id": "cps_quarterly_data_summaries",
+      "name": "Crown Prosecution Service (CPS) Quarterly Data Summaries",
+      "module": "justice_observatory",
+      "jurisdiction": "England & Wales",
+      "comparability_tag": "incompatible",
+      "url": "https://www.cps.gov.uk/publications/performance-management-and-case-outcomes/cps-quarterly-data-summaries",
+      "secondary_urls": [
+        "https://www.cps.gov.uk/publication/cps-data-summary-quarter-1-2026-2027"
+      ],
+      "http_verified_status": 200,
+      "verified_at": "2026-12-27T01:42:00Z",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cadence": "Quarterly (latest: Q1 2026-27 covering Apr-Jun 2026)",
+      "typical_lag_days": 110,
+      "format": "HTML / CSV / XLSX",
+      "free_tier_cost_gbp": 0.0,
+      "known_blind_spots": [
+        "Management information (not Accredited Official Statistics) measured on a CPS defendant/finalisation basis — incompatible with Home Office police-recorded offence counts.",
+        "CPS pre-charge decisions exclude police-charged summary offences where CPS authorisation is not required.",
+        "CPS explicitly states it does not hold offence-specific conviction rates by substantive final charge; case monitoring flags (e.g., domestic abuse, rape, hate crime) remain attached even if charges change.",
+        "Mean referral-to-charge days (46.7 days) are heavily right-skewed relative to the median (2 days) due to complex early-advice cases."
+      ],
+      "ingestion_strategy": "Quarterly download of CPS Area Level CSV/XLSX tables; keep charging rate (of legal decisions) and conviction rate (of completed prosecutions) strictly separated from police-recorded offence denominators."
+    },
+    {
+      "id": "adruk_data_first_justice",
+      "name": "ADR UK / MoJ Data First Cross-Justice System Linked Datasets",
+      "module": "policy_lab",
+      "jurisdiction": "England & Wales",
+      "comparability_tag": "partial",
+      "url": "https://www.adruk.org/data-access/flagship-datasets/dataset/data-first-cross-justice-system-england-and-wales/",
+      "http_verified_status": 200,
+      "verified_at": "2026-12-27T01:40:00Z",
+      "licence": "Controlled Accredited Researcher Access (ONS SRS / MoJ Data Sharing)",
+      "cadence": "Periodic linked tranches",
+      "typical_lag_days": 365,
+      "format": "Restricted Secure Research Microdata (metadata public)",
+      "free_tier_cost_gbp": 0.0,
+      "known_blind_spots": [
+        "Not open-download public data; requires DEA Accredited Researcher status and approved project.",
+        "Links magistrates', Crown Court, prison, and probation records from prosecution onwards, but earlier police recorded-offence-to-prosecution linkage requires separate Home Office/police data-sharing agreements."
+      ],
+      "ingestion_strategy": "Reference catalog entry only (no automated ingestion); used to design FOI/research requests for true offence-cohort attrition studies without fake cross-table division."
+    },
+    {
+      "id": "ho_immigration_fno_returns",
+      "name": "Home Office Immigration System Statistics: Returns & Foreign National Offender (FNO) Series",
+      "module": "immigration_enforcement",
+      "jurisdiction": "UK-wide",
+      "comparability_tag": "incompatible",
+      "url": "https://www.gov.uk/government/statistics/immigration-system-statistics-year-ending-september-2026/how-many-people-are-returned-from-the-uk",
+      "secondary_urls": [
+        "https://www.gov.uk/government/publications/user-guide-to-home-office-immigration-statistics--9/user-guide-to-immigration-statistics",
+        "https://www.gov.uk/government/publications/deporting-non-eea-foreign-nationals/deportation-on-conducive-grounds-immigration-act-1971-and-uk-borders-act-2007-accessible"
+      ],
+      "http_verified_status": 200,
+      "verified_at": "2026-12-27T01:40:00Z",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cadence": "Quarterly (Feb, May, Aug, Nov; YE Sept 2026 published 26 Nov 2026)",
+      "typical_lag_days": 57,
+      "format": "HTML / ODS",
+      "free_tier_cost_gbp": 0.0,
+      "known_blind_spots": [
+        "DEPORTATIONS ARE A SUBSET: The 5,995 FNO returns in YE Sept 2026 combine enforced returns, voluntary returns (e.g., Facilitated Return Scheme), and port returns — not solely formal deportation orders.",
+        "NO LEGALLY ELIGIBLE COHORT DENOMINATOR: Published annual returns cannot be divided by the foreign national prison population to compute a 'deportation success rate' (different cohorts, multi-year sentences, statutory exceptions under Immigration Act 1971 / UK Borders Act 2007, ongoing appeals, and documentation barriers).",
+        "Nationalities of returned FNOs reflect enforcement agreements (e.g., UK-Albania Joint Communique, Early Removal Scheme, SDS40) as well as underlying caseloads — never infer group criminality rates from returns tables."
+      ],
+      "ingestion_strategy": "Quarterly extraction of Ret_D03 aggregate totals paired with FOI Campaign requests for cohort-level referral-to-departure administrative timeliness tables (zero personal data)."
+    },
+    {
+      "id": "ho_poca_asset_recovery",
+      "name": "Home Office Asset Recovery (POCA 2002) Statistics — FYE 2021 to 2026",
+      "module": "economic_crime",
+      "jurisdiction": "England, Wales & Northern Ireland",
+      "comparability_tag": "exact",
+      "url": "https://www.gov.uk/government/statistics/asset-recovery-statistics-financial-years-ending-2021-to-2026/proceeds-of-crime-recovered",
+      "secondary_urls": [
+        "https://www.gov.uk/government/statistics/asset-recovery-statistics-financial-years-ending-2021-to-2026/summary-of-latest-statistics",
+        "https://www.gov.uk/government/statistics/asset-recovery-statistics-financial-years-ending-2021-to-2026/proceeds-of-crime-denied",
+        "https://assets.publishing.service.gov.uk/media/6aa7d2006d3764db169045a9/asset-recovery-financial-years-2021-to-2026-tables.ods"
+      ],
+      "http_verified_status": 200,
+      "verified_at": "2026-12-27T01:42:00Z",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cadence": "Annual (September; FYE Mar 2026 updated 15 Sep 2026)",
+      "typical_lag_days": 168,
+      "format": "HTML / ODS",
+      "free_tier_cost_gbp": 0.0,
+      "known_blind_spots": [
+        "NEVER ADD DENIALS + RECOVERIES: 'Proceeds denied' (£1,053.4m restrained/seized/frozen in FYE 2026) and 'Proceeds recovered' (£345.3m cash receipts) are sequential pipeline stages, NOT additive totals; many frozen assets are later released or remain uncollected.",
+        "Confiscation order impositions (£367.3m in FYE 2026) are court orders imposed, NOT cash collected (£150.9m receipts); receipts in any year include payments on orders from earlier years.",
+        "Covers England, Wales, and Northern Ireland only (excludes Scotland, which reports separately under Crown Office / Civil Recovery Unit).",
+        "Volume of confiscation orders recovered is omitted due to JARD data limitations."
+      ],
+      "ingestion_strategy": "Annual September ODS download parsing denial, imposition, recovery, victim compensation, and ARIS distribution as strictly separate non-additive series."
+    },
+    {
+      "id": "nca_operation_machinize",
+      "name": "National Crime Agency (NCA) Operation Machinize Public Enforcement Releases",
+      "module": "economic_crime",
+      "jurisdiction": "UK-wide",
+      "comparability_tag": "incompatible",
+      "url": "https://www.nationalcrimeagency.gov.uk/news/operation-machinize-nca-coordinated-crackdown-across-the-uk-as-work-to-reclaim-the-high-street-gathers-pace",
+      "http_verified_status": 200,
+      "verified_at": "2026-12-27T01:40:00Z",
+      "licence": "Open Government Licence v3.0 (OGL v3.0) / Crown Copyright",
+      "cadence": "Event-driven / wave summaries (Oct 2026 wave published 11 Nov 2026)",
+      "typical_lag_days": 11,
+      "format": "HTML News Release",
+      "free_tier_cost_gbp": 0.0,
+      "known_blind_spots": [
+        "TARGETED ENFORCEMENT YIELD ≠ SECTOR PREVALENCE: Operation Machinize visits/raids (3,029 premises in Oct 2026) are intelligence-led targeted inspections, NOT a random sample of UK high street businesses.",
+        "Cannot be used to estimate the proportion of barbershops, vape shops, mini-marts, or nail bars involved in money laundering; nor can arrests/freezes be equated with final convictions.",
+        "Headline £1bn+ NCA estimate of cash laundered through high-street fronts is a macro intelligence estimate, not an audited ledger."
+      ],
+      "ingestion_strategy": "Curated structured event ingestion recording inspection count, selection regime ('intelligence_targeted'), freezing orders, seizures, and explicit non-prevalence disclaimer."
+    },
+    {
+      "id": "nca_national_strategic_assessment",
+      "name": "NCA National Strategic Assessment of Serious and Organised Crime (NSA 2026)",
+      "module": "economic_crime",
+      "jurisdiction": "UK-wide",
+      "comparability_tag": "partial",
+      "url": "https://www.nationalcrimeagency.gov.uk/nsa-2026",
+      "http_verified_status": 200,
+      "verified_at": "2026-12-27T01:42:00Z",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cadence": "Annual (spring; 2026 edition published March 2026)",
+      "typical_lag_days": 90,
+      "format": "HTML / PDF",
+      "free_tier_cost_gbp": 0.0,
+      "known_blind_spots": [
+        "Qualitative/intelligence-led strategic threat assessment rather than a reproducible microdata table; confidence ranges and underlying intelligence sources are largely classified.",
+        "2026 edition restructured into 5 domains (communities, border, transnational, online, finance), creating narrative discontinuities with prior threat-list editions."
+      ],
+      "ingestion_strategy": "Annual policy-context indexing of public domain summaries and cross-referencing against measurable Home Office, POCA, and ONS statistical series."
+    },
+    {
+      "id": "companies_house_bulk_csv",
+      "name": "Companies House Free Company Data Product (BasicCompanyData Bulk CSV)",
+      "module": "economic_crime",
+      "jurisdiction": "UK-wide",
+      "comparability_tag": "exact",
+      "url": "https://download.companieshouse.gov.uk/en_output.html",
+      "pinned_assets": [
+        {
+          "label": "Full UK live register snapshot 2026-12-26 (single ZIP)",
+          "url": "https://download.companieshouse.gov.uk/BasicCompanyDataAsOneFile-2026-12-26.zip",
+          "http_head_status": 200,
+          "content_length_bytes": 492715488
+        }
+      ],
+      "http_verified_status": 200,
+      "verified_at": "2026-12-27T01:42:00Z",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cadence": "Monthly (updated within 5 working days of month-end; latest snapshot 26 Dec 2026)",
+      "typical_lag_days": 1,
+      "format": "ZIP / CSV (~469 MB compressed; 7 split parts available)",
+      "free_tier_cost_gbp": 0.0,
+      "known_blind_spots": [
+        "STRICT METHODOLOGICAL CAVEAT: Useful ONLY for aggregate denominator benchmarks (e.g., active corporate register counts, incorporation/dissolution churn by SIC code and postcode district).",
+        "Excludes sole traders and non-incorporated partnerships (which make up a large share of cash-intensive high-street shops like barbers and cafes).",
+        "Self-declared SIC codes are unverified, frequently stale or generic ('96020 Hairdressing and other beauty treatment', '47260 Retail sale of tobacco'), and registered office addresses frequently reflect accountants or virtual offices rather than trading premises.",
+        "High formation/dissolution churn in a SIC code is an economic/administrative signal, NEVER evidence of money laundering or criminality by any business or demographic group."
+      ],
+      "ingestion_strategy": "Monthly GitHub Actions streaming DuckDB aggregation directly over the 469 MB ZIP to emit small Parquet/JSON SIC-by-local-authority aggregate counts (zero director PII retained)."
+    },
+    {
+      "id": "companies_house_rest_api",
+      "name": "Companies House Public Data REST API",
+      "module": "economic_crime",
+      "jurisdiction": "UK-wide",
+      "comparability_tag": "exact",
+      "url": "https://developer-specs.company-information.service.gov.uk/",
+      "secondary_urls": [
+        "https://api.company-information.service.gov.uk/company/00000006"
+      ],
+      "http_verified_status": 200,
+      "secondary_http_verified_status": 401,
+      "verified_at": "2026-12-27T01:40:00Z",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cadence": "Real-time",
+      "typical_lag_days": 0,
+      "format": "JSON REST API (free API key required; 600 requests / 5 minutes)",
+      "free_tier_cost_gbp": 0.0,
+      "known_blind_spots": [
+        "Live API endpoint returns HTTP 401 Unauthorized without a registered free Companies House API key.",
+        "Strictly rate-limited to 600 requests per 5-minute rolling window (HTTP 429 thereafter); never use for full-register scans (use BasicCompanyData bulk CSV instead).",
+        "Contains officer personal data — Observatory public plane must NEVER expose or link individual officer records with crime allegations (UK GDPR Art. 10)."
+      ],
+      "ingestion_strategy": "Use BasicCompanyData bulk CSV for all aggregate macro/SIC metrics; reserve free REST API strictly for occasional schema/dissolution status checks on aggregate samples."
+    },
+    {
+      "id": "police_rss_met_open_mynewsdesk",
+      "name": "Metropolitan Police Public News & Appeals RSS Feeds (Mynewsdesk)",
+      "module": "recovery_intelligence",
+      "jurisdiction": "England & Wales",
+      "comparability_tag": "incompatible",
+      "url": "https://news.met.police.uk/rss/source/60923/news",
+      "secondary_urls": [
+        "https://news.met.police.uk/rss/source/60923/pressreleases"
+      ],
+      "http_verified_status": 200,
+      "verified_at": "2026-12-27T01:40:00Z",
+      "licence": "Public Press / Media Syndication (link-back to original; respect withdrawals)",
+      "cadence": "Real-time / continuous",
+      "typical_lag_days": 0,
+      "format": "RSS 2.0 XML (application/xml)",
+      "free_tier_cost_gbp": 0.0,
+      "known_blind_spots": [
+        "Editorially selected media appeals represent a tiny, non-random fraction of recorded crimes (Carns Phase 4 found prior public appeals in only 2 of 19 convicted burglary series).",
+        "Appeals can be published weeks after an offence (missing early CCTV/marketplace recovery windows) and may be withdrawn after arrest/conviction without an explicit tombstone item.",
+        "Cannot be used to estimate crime rates or force workloads."
+      ],
+      "ingestion_strategy": "Cloudflare Worker cron polls verified HTTP 200 XML RSS feeds politely every 15-30 minutes, storing only headline, publication timestamp, link-back URL, and withdrawal checks (no unpermitted image republishing)."
+    },
+    {
+      "id": "police_appeals_terms_wyp_dorset",
+      "name": "Regional UK Police Force Appeals Portals & Reuse Terms (West Yorkshire, Dorset, Police Scotland, PSNI, NPCC)",
+      "module": "recovery_intelligence",
+      "jurisdiction": "UK-wide",
+      "comparability_tag": "incompatible",
+      "url": "https://www.westyorkshire.police.uk/rss-feeds",
+      "secondary_urls": [
+        "https://www.dorset.police.uk/hyg/terms-conditions/",
+        "https://www.scotland.police.uk/what-s-happening/news/",
+        "https://www.psni.police.uk/latest-news",
+        "https://news.npcc.police.uk/releases/police-and-retailer-collaboration-brings-down-organised-crime-groups"
+      ],
+      "http_verified_status": 403,
+      "secondary_http_verified_statuses": {
+        "dorset_terms": 403,
+        "policescotland_news": 200,
+        "psni_news": 200,
+        "npcc_opal": 200
+      },
+      "verified_at": "2026-12-27T01:40:00Z",
+      "licence": "Force-Specific Terms & Conditions (NOT blanket OGL v3.0; Dorset terms restrict reuse)",
+      "cadence": "Continuous (varies by force)",
+      "typical_lag_days": 0,
+      "format": "HTML / RSS (WAF-restricted on Single Online Home forces)",
+      "free_tier_cost_gbp": 0.0,
+      "known_blind_spots": [
+        "HONEST ACCESS STATUS: UK Single Online Home (SOH) police websites (West Yorkshire, Dorset, Cumbria, GMP, City of London) return HTTP 403 Forbidden to automated HTTP clients due to WAF/bot protection; never attempt to bypass.",
+        "Copyright & terms vary sharply by force: Dorset Police Terms & Conditions restrict content reuse, whereas forces exposing permitted RSS or partner feeds allow structured linking.",
+        "Police Scotland (HTTP 200 HTML), PSNI (HTTP 200 HTML), and NPCC PRgloo releases (HTTP 200 HTML) are accessible but lack universal standardised appeals RSS."
+      ],
+      "ingestion_strategy": "Link-out only for restricted forces; request explicit written data-feed permission or permitted RSS whitelist from partner forces (e.g., during Dorset pilot) before automating appeal ingestion."
+    },
+    {
+      "id": "ebay_browse_api_marketplace",
+      "name": "eBay Buy Browse API (Official Marketplace Search API)",
+      "module": "recovery_intelligence",
+      "jurisdiction": "UK-wide",
+      "comparability_tag": "partial",
+      "url": "https://developer.ebay.com/api-docs/buy/browse/overview.html",
+      "secondary_urls": [
+        "https://api.ebay.com/buy/browse/v1/item_summary/search"
+      ],
+      "http_verified_status": 403,
+      "verified_at": "2026-12-27T01:42:00Z",
+      "licence": "eBay API License Agreement (free developer account; OAuth Application Access Token; production Buy API access requires approval)",
+      "cadence": "Real-time API query",
+      "typical_lag_days": 0,
+      "format": "JSON REST API (OAuth 2.0)",
+      "free_tier_cost_gbp": 0.0,
+      "known_blind_spots": [
+        "HONEST ACCESS STATUS: Unauthenticated automated probes to developer.ebay.com and api.ebay.com return HTTP 403 (Akamai WAF / OAuth required).",
+        "Covers only active eBay listings (misses Facebook Marketplace, Vinted, Gumtree, offline pawn/car-boot sales, and deleted sold listings unless archived via partner-approved workflow).",
+        "CRITICAL RULE: Never infer an empty stolen-goods market from an API outage, rate limit, or blocked source; log marketplace source health explicitly and restrict object-matching queues to authorised partner environments (UK GDPR Art. 10)."
+      ],
+      "ingestion_strategy": "Partner/restricted plane ONLY: use sanctioned OAuth 2.0 Browse API credentials for narrow serial-number/object-attribute queries on opted-in recovery cases; zero scraping."
+    },
+    {
+      "id": "uk_stolen_property_registers",
+      "name": "BikeRegister BikeChecker & Immobilise / CheckMEND Stolen Property Check Portals",
+      "module": "recovery_intelligence",
+      "jurisdiction": "UK-wide",
+      "comparability_tag": "exact",
+      "url": "https://www.bikeregister.com/bike-checker",
+      "secondary_urls": [
+        "https://www.immobilise.com/",
+        "https://www.checkmend.com/uk/"
+      ],
+      "http_verified_status": 200,
+      "verified_at": "2026-12-27T01:42:00Z",
+      "licence": "Proprietary / Accredited Law Enforcement & Consumer Lookup Terms (NO open bulk scraping API)",
+      "cadence": "Real-time individual serial lookup",
+      "typical_lag_days": 0,
+      "format": "Public Web Check Tool (accredited B2B/police NMPR API restricted)",
+      "free_tier_cost_gbp": 0.0,
+      "known_blind_spots": [
+        "Opt-in registries only: covers bicycles/items whose owners registered serial numbers and marked them stolen (massive unrecorded dark figure).",
+        "No open public bulk REST API; automated scraping violates terms and GDPR. Direct programmatic queries require police (NMPR) or accredited commercial CheckMEND integration.",
+        "A 'not listed as stolen' result does NOT prove an item is legitimate."
+      ],
+      "ingestion_strategy": "Public Observatory embeds direct link-out guidance and victim evidence-checklist prompts (register serials, frame numbers, IMEI) rather than automated scraping."
+    },
+    {
+      "id": "whatdotheyknow_foi_archive",
+      "name": "WhatDoTheyKnow (mySociety) UK Freedom of Information Public Archive & Atom Feeds",
+      "module": "policy_lab",
+      "jurisdiction": "UK-wide",
+      "comparability_tag": "partial",
+      "url": "https://www.whatdotheyknow.com/",
+      "http_verified_status": 403,
+      "verified_at": "2026-12-27T01:42:00Z",
+      "licence": "Public FOI Disclosures (FOIA 2000 / FOISA 2002; individual response reuse generally OGL v3.0 unless stated)",
+      "cadence": "Continuous (statutory 20 working-day response clock)",
+      "typical_lag_days": 28,
+      "format": "Web Portal + Pre-filled Request URLs + Atom/JSON Feeds",
+      "free_tier_cost_gbp": 0.0,
+      "known_blind_spots": [
+        "HONEST ACCESS STATUS: Automated Python HTTP probe returned HTTP 403 (bot/WAF challenge on automated scraping); respect mySociety crawl policies and use browser launch URLs plus permitted RSS/Atom feeds with polite intervals.",
+        "FOI responses arrive as heterogeneous PDFs/XLSX/Word tables with force-specific caveats, Section 12 cost refusals (£450 / 18h limit), and Section 14 vexatious refusal risks if citizens duplicate requests to the same authority.",
+        "Public FOI archive contains voluntary citizen submissions, not a complete census of police management information."
+      ],
+      "ingestion_strategy": "Citizen FOI Flywheel generates pre-filled WDTK browser links (<3,500 chars) backed by D1 anonymous slot locking to prevent Section 14 duplicates; responses are ingested manually or via polite Atom polling."
+    }
+  ]
+}

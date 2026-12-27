@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Methods, data and privacy · UK Crime &amp; Justice Open Observatory</title>
+<link rel="stylesheet" href="/styles.css">
+<style>
+.guide-head{background:#102e44;color:white;padding:20px 0}.guide-head a{color:#fff}
+.guide{max-width:780px;margin:auto;padding:0 22px}.guide-head .guide{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
+article.guide{font-size:1.07rem;line-height:1.7;padding-top:2.2rem;padding-bottom:5rem}
+.guide h1,.guide h2{font-family:Georgia,serif;color:#12344f;line-height:1.14;letter-spacing:-.025em}
+.guide h1{font-size:clamp(2.1rem,5vw,3.4rem);margin:.45em 0 .54em}.guide h2{border-top:1px solid #cbd5df;padding-top:1em;font-size:1.7rem;margin:1.6em 0 .7em}
+.guide p{margin:1em 0}.guide a{text-underline-offset:3px;text-decoration:underline;overflow-wrap:anywhere}
+.guide .sub{font-size:1.17em}.guide .kicker{font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;color:#136357;font-weight:700}
+.guide .files{display:grid;grid-template-columns:1fr auto auto;gap:.45em 1em;align-items:baseline;font-variant-numeric:tabular-nums}.guide .files span{padding:.4em 0}
+</style>
+</head>
+<body>
+<header class="guide-head"><div class="guide"><a href="/">← Observatory</a><a href="https://github.com/postrv/uk-crime-observatory">Source code ↗</a></div></header>
+<article class="guide">
+<div class="kicker">Independent public research · December 2026</div>
+<h1>Methods, data and privacy</h1>
+<p class="sub">How to read the numbers, check a result and report a correction.</p>
+<p>This volunteer project is maintained by <a href="https://github.com/postrv">postrv</a>. It receives no police reports or personal case files. For an incident, use <a href="https://www.police.uk/pu/contact-us/what-and-how-to-report/how-to-report/">official police reporting channels</a>.</p>
+<h2>Which offences count?</h2>
+<p>The <a href="https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables">22 October 2026 Home Office release</a> covers England and Wales. The explorer includes all 43 territorial forces. The years ending March and June 2026 overlap by nine months. Actual convictions, numbers of people and numbers of devices all require different data. Scotland and Northern Ireland have separate statistical series.</p>
+<p><strong>Recorded</strong> includes pending cases. <strong>Assigned</strong> removes pending records from that same cohort. <strong>Closed</strong> counts investigations completed that year, including those opened earlier. Outcome 18 means an investigation was completed with no suspect identified. Outcome 1 includes alternative charges or summonses. Investigations may be updated later.</p>
+<p>For instance, of 2,333 Dorset burglaries recorded in the year to June, 1,736 received outcome 18 and 163 were pending. That gives 74.4% of all records and 80.0% among those with a decision. The <a href="/v1/outcomes?area=dorset&amp;offence=all_burglary&amp;basis=recorded">API returns the counts</a>.</p>
+<h2>How comparisons work</h2>
+<p>Forces handle different sorts of offences. A common mix gives each force the same proportions of the three burglary categories. A local mix instead asks how other forces would compare with the selected force’s offence codes and quarters. The fixed comparison panel omits Humberside because of negative pending counts and a source warning. <a href="https://www.gov.uk/government/publications/most-similar-forces">Similar force groups</a> provide a second comparison.</p>
+<p>Smoothed rates give less weight to small counts. Pending bounds assign outstanding cases in opposite directions while keeping previous decisions fixed. These bounds address outstanding decisions only. A large difference can reflect delayed discovery, recording practice or availability of evidence. It cannot by itself establish misconduct or the effect of a policy.</p>
+<p><a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/STATISTICAL_METHODOLOGY.md">Read the full methods</a> · <a href="/v1/predictions">Inspect the original forecast register</a></p>
+<h2 id="downloads">Download the tables</h2>
+<div class="files">
+<span>Police outcomes</span><a href="/downloads/outcomes.csv">CSV</a><a href="/downloads/outcomes.parquet">Parquet</a>
+<span>Modelled comparisons</span><a href="/downloads/scorecards.csv">CSV</a><a href="/downloads/scorecards.parquet">Parquet</a>
+<span>Quarterly offence codes</span><a href="/downloads/by_code.csv">CSV</a><a href="/downloads/by_code.parquet">Parquet</a>
+<span>Common case mix</span><a href="/downloads/mix.csv">CSV</a><a href="/downloads/mix.parquet">Parquet</a>
+<span>Similar forces</span><a href="/downloads/peers.csv">CSV</a><a href="/downloads/peers.parquet">Parquet</a>
+<span>Pending bounds</span><a href="/downloads/pending.csv">CSV</a><a href="/downloads/pending.parquet">Parquet</a>
+<span>Two-year checks</span><a href="/downloads/stability.csv">CSV</a><a href="/downloads/stability.parquet">Parquet</a>
+</div>
+<p>See <a href="/downloads/manifest.json">file hashes and row counts</a> and the <a href="https://github.com/postrv/uk-crime-observatory/blob/main/data/astra_pilot_ref/README.md">field definitions</a>. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Source organisations do not endorse this analysis.</p>
+<h2>Freshness and corrections</h2>
+<p>Public-source checks run separately from the reviewed statistics. The <a href="/v1/health">service status</a> records the latest checks. Missing uploads can make crime appear to fall. New releases require review before they replace these figures.</p>
+<p>For public corrections or an institutional response use the <a href="https://github.com/postrv/uk-crime-observatory/issues/new">public issue tracker</a>. Include the metric, jurisdiction, release and a link to the official source. Leave out personal details, correspondence, account tokens and unrelated case information. Changes to the analysis are recorded in the public version history.</p>
+<h2 id="privacy">Privacy and reservations</h2>
+<p>The site uses Cloudflare for delivery and GitHub for public data. Hosting providers process connection details such as IP addresses and may keep operational logs. We use no advertising trackers. The app requests no account, name or email address. The explorer uses aggregate statistics.</p>
+<p>Reserving a draft is optional. A browser token controls release of your reservation. The browser keeps it in local storage and the server keeps a hash. The authority, campaign, reservation ID, status and expiry are public. Reservations last 72 hours unless released or submitted. An hourly keyed digest of the connection address is used for rate limiting. These rate records expire after two hours and are removed at a subsequent scheduled check.</p>
+<p>If you confirm a public request, its WhatDoTheyKnow link is verified and shared for coordination. The link can identify the requester. Submitted entries are scheduled for removal after one year. WhatDoTheyKnow publishes requests independently and may display your name. Read its <a href="https://www.whatdotheyknow.com/help/privacy">privacy information</a> first. This site never sends a request on your behalf. There is no guarantee that a particular request will receive a response.</p>
+<p>Release any active reservation before clearing site data. To request a review, contact the <a href="https://github.com/postrv">maintainer</a> with the public slot identifier only. Never post private information. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> privacy notices.</p>
+<a href="/">← Back to the observatory</a>
+</article></body></html>

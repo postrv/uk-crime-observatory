@@ -1,0 +1,487 @@
+{
+  "schema_version": "1.0.0",
+  "title": "UK Crime & Justice Open Observatory \u2014 Prospective Prediction Register",
+  "registered_at_utc": "2026-12-27T01:45:00Z",
+  "governance_commitment": "All 10 predictions are cryptographically committed prior to the release of Home Office YE September 2026 (due Jan 2027), YE December 2026 (due Apr 2027), YE June 2027 (due Oct 2027), and Police.uk 2026-11..2027-01 data. Falsified predictions will NEVER be deleted or edited; adjudications will be appended as new hash-chained records in public git history.",
+  "chain_integrity": {
+    "algorithm": "SHA-256",
+    "genesis_seed": {
+      "register_name": "UK Crime & Justice Open Observatory \u2014 Prospective Prediction Register",
+      "version": "1.0.0",
+      "registered_at_utc": "2026-12-27T01:45:00Z",
+      "anchored_inputs": {
+        "national_observatory_results_sha256": "be4b6c457cf082ba807af37c9ed138be953be81120dccea3cedb1d5bfe200c16",
+        "police_uk_health_sha256": "798e9b2a6b2ad79667e92fc0c0eaef5b6c7b6b59266c1ab2b87f80a83fead24e"
+      },
+      "protocol": "SHA-256 linear hash chain: chain_i = SHA256(chain_{i-1} + '|' + SHA256(canonical_json(spec_i)))"
+    },
+    "genesis_hash": "14741f7b5a9bda9ef981d38ea135ccf2fc491cae6f2a25b0dfac7b25bb14b012",
+    "n_predictions": 10,
+    "root_hash": "7df9bcb1a3fc3d9581d42259376e56fa69ea9061fc2b3af0dca8fe00a46f55ea",
+    "self_verified": true
+  },
+  "predictions": [
+    {
+      "seq": 1,
+      "id": "PRED-2026-01",
+      "status": "PRE_REGISTERED_OPEN",
+      "registered_at_utc": "2026-12-27T01:45:00Z",
+      "prev_chain_hash": "14741f7b5a9bda9ef981d38ea135ccf2fc491cae6f2a25b0dfac7b25bb14b012",
+      "payload_sha256": "955027b65e8a2188f07596cdd88e921b2a7525e9049c59dfb74f6215160e8bf8",
+      "chain_hash": "06a286914144ed6513fc369ac58a7c4e722055b528a3b9484a053c2846735eca",
+      "prediction_spec": {
+        "id": "PRED-2026-01",
+        "title": "Dorset Unconnected Building No-Suspect Excess Persistence",
+        "category": "force_persistence",
+        "target_dataset": "Home Office Police Recorded Crime & Outcomes Open Data Tables",
+        "target_release_windows": [
+          "YE September 2026 (due Jan 2027)",
+          "YE December 2026 (due Apr 2027)"
+        ],
+        "force": "Dorset",
+        "offence": "Burglary of an unconnected building",
+        "metric": "Outcome 18 (No suspect identified) gap vs 41-force case-mix expected rate",
+        "baseline_ye_jun2026": {
+          "recorded": 598,
+          "raw_rate_pct": 92.3077,
+          "case_mix_expected_pct": 86.7167,
+          "shrunken_gap_pp": 5.1485,
+          "shrunken_gap_ci95_pp": [
+            2.8425,
+            7.0925
+          ],
+          "pending_min_gap_pp": 1.726,
+          "msf_expected_pct": 85.0291,
+          "msf_gap_pp": 7.2786,
+          "ye_2025_gap_pp": 5.8628
+        },
+        "quantitative_prediction": {
+          "point_forecast_gap_pp": 4.38,
+          "predicted_95_interval_pp": [
+            1.7,
+            8.2
+          ],
+          "threshold_rule": "YE December 2026 observed gap > +1.7pp AND positive vs 7 MSF peers"
+        },
+        "falsification_rule": "Falsified if Dorset YE December 2026 Unconnected Building Outcome 18 gap vs 41-force case-mix expected rate falls to <= 0.0pp, OR if worst-case pending lower bound falls below 0.0pp while Dorset pending rate remains <= 6.0% (and no documented local process intervention occurred).",
+        "rationale": "Survived 2 disjoint years (YE25 +5.86pp, min +5.11pp; YE26 +5.59pp, min +1.73pp) and 7-peer MSF comparison (85.03%, min +1.70pp). Pre-registered prospectively to remove post-hoc look-elsewhere bias."
+      },
+      "adjudication": {
+        "resolved_at_utc": null,
+        "observed_value": null,
+        "outcome": "PENDING_RELEASE",
+        "adjudication_notes": null
+      }
+    },
+    {
+      "seq": 2,
+      "id": "PRED-2026-02",
+      "status": "PRE_REGISTERED_OPEN",
+      "registered_at_utc": "2026-12-27T01:45:00Z",
+      "prev_chain_hash": "06a286914144ed6513fc369ac58a7c4e722055b528a3b9484a053c2846735eca",
+      "payload_sha256": "7a3950dea6e09350739c2fed836104b2286a2e2edf03013e191db42e56901325",
+      "chain_hash": "dea4fdf353605854931c0be613e4080e7905238e3194deec8641bb33c13a4243",
+      "prediction_spec": {
+        "id": "PRED-2026-02",
+        "title": "Northamptonshire Unconnected Building No-Suspect Persistence",
+        "category": "force_persistence",
+        "target_dataset": "Home Office Police Recorded Crime & Outcomes Open Data Tables",
+        "target_release_windows": [
+          "YE September 2026",
+          "YE December 2026"
+        ],
+        "force": "Northamptonshire",
+        "offence": "Burglary of an unconnected building",
+        "metric": "Outcome 18 gap vs 41-force case-mix expected rate",
+        "baseline_ye_jun2026": {
+          "recorded": 419,
+          "raw_rate_pct": 92.6014,
+          "case_mix_expected_pct": 86.9136,
+          "shrunken_gap_pp": 5.064,
+          "pending_min_gap_pp": 2.0042,
+          "ye_2025_gap_pp": 2.5661
+        },
+        "quantitative_prediction": {
+          "point_forecast_gap_pp": 4.05,
+          "predicted_95_interval_pp": [
+            1.0,
+            8.4
+          ],
+          "threshold_rule": "YE December 2026 observed gap > +1.5pp above 41-force case-mix expected rate"
+        },
+        "falsification_rule": "Falsified if Northamptonshire YE December 2026 Unconnected Building Outcome 18 gap drops to <= 0.0pp.",
+        "rationale": "Ranked #1 nationwide on YE26 Unconnected Building worst-case pending lower bound (+2.00pp) and 2-year pending-robust (+1.83pp min in YE25). Independent national test beyond Dorset."
+      },
+      "adjudication": {
+        "resolved_at_utc": null,
+        "observed_value": null,
+        "outcome": "PENDING_RELEASE",
+        "adjudication_notes": null
+      }
+    },
+    {
+      "seq": 3,
+      "id": "PRED-2026-03",
+      "status": "PRE_REGISTERED_OPEN",
+      "registered_at_utc": "2026-12-27T01:45:00Z",
+      "prev_chain_hash": "dea4fdf353605854931c0be613e4080e7905238e3194deec8641bb33c13a4243",
+      "payload_sha256": "cf9c017b2e3321746d95562f1deebb8a94b6becf06a6e9c1f25ebd5e86cc9e8f",
+      "chain_hash": "c9e20332441ec5a45bd06fe3f49badc75848421685f516f333138a1034112386",
+      "prediction_spec": {
+        "id": "PRED-2026-03",
+        "title": "Metropolitan Police Shoplifting Structural Attrition Gap",
+        "category": "force_persistence",
+        "target_dataset": "Home Office Police Recorded Crime & Outcomes Open Data Tables",
+        "target_release_windows": [
+          "YE September 2026",
+          "YE December 2026"
+        ],
+        "force": "Metropolitan Police",
+        "offence": "Shoplifting",
+        "metric": "Outcome 18 gap & Charge rate (Outcome 1)",
+        "baseline_ye_jun2026": {
+          "recorded": 93195,
+          "no_suspect_raw_pct": 68.993,
+          "no_suspect_shrunken_gap_pp": 21.5091,
+          "no_suspect_pending_min_gap_pp": 16.0942,
+          "z_overdispersed": 2.9907,
+          "fdr_q_overdispersed": 0.029222,
+          "charge_raw_pct": 10.9502,
+          "charge_gap_pp": -16.1987
+        },
+        "quantitative_prediction": {
+          "no_suspect_gap_predicted_95_interval_pp": [
+            13.5,
+            25.0
+          ],
+          "charge_rate_predicted_95_interval_pct": [
+            8.5,
+            16.0
+          ],
+          "threshold_rule": "YE December 2026 Met shoplifting no-suspect excess > +12.0pp AND charge rate < 16.0%"
+        },
+        "falsification_rule": "Falsified if YE December 2026 Met Police shoplifting no-suspect excess falls <= +10.0pp OR recorded-cohort charge rate reaches >= 18.0%.",
+        "rationale": "Single largest FDR-significant overdispersed institutional outlier in England & Wales (z_od = +2.99, q = 0.029, 93,195 recorded offences, +16.09pp worst-case pending floor)."
+      },
+      "adjudication": {
+        "resolved_at_utc": null,
+        "observed_value": null,
+        "outcome": "PENDING_RELEASE",
+        "adjudication_notes": null
+      }
+    },
+    {
+      "seq": 4,
+      "id": "PRED-2026-04",
+      "status": "PRE_REGISTERED_OPEN",
+      "registered_at_utc": "2026-12-27T01:45:00Z",
+      "prev_chain_hash": "c9e20332441ec5a45bd06fe3f49badc75848421685f516f333138a1034112386",
+      "payload_sha256": "0407c202b7dd71fe0acbf5ae3d6d5589ef90a3ffd5d83644a253e87a0b476f2f",
+      "chain_hash": "834f8365f0ef09e2023faad072cd167caf232bffa4da06ef87e8fcdfd75a959b",
+      "prediction_spec": {
+        "id": "PRED-2026-04",
+        "title": "Metropolitan Police Home Burglary No-Suspect Excess",
+        "category": "force_persistence",
+        "target_dataset": "Home Office Police Recorded Crime & Outcomes Open Data Tables",
+        "target_release_windows": [
+          "YE September 2026",
+          "YE December 2026"
+        ],
+        "force": "Metropolitan Police",
+        "offence": "Home burglary",
+        "metric": "Outcome 18 gap vs 41-force case-mix expected rate",
+        "baseline_ye_jun2026": {
+          "recorded": 23051,
+          "raw_rate_pct": 76.7516,
+          "case_mix_expected_pct": 65.8929,
+          "shrunken_gap_pp": 10.8297,
+          "pending_min_gap_pp": 3.6846,
+          "ye_2025_gap_pp": 12.95
+        },
+        "quantitative_prediction": {
+          "point_forecast_gap_pp": 10.2,
+          "predicted_95_interval_pp": [
+            6.0,
+            14.5
+          ],
+          "threshold_rule": "YE December 2026 Met Home Burglary no-suspect excess remains > +5.0pp"
+        },
+        "falsification_rule": "Falsified if YE December 2026 Met Police Home Burglary no-suspect excess falls to <= +2.0pp.",
+        "rationale": "Only large force in England & Wales surviving 2-year disjoint worst-case pending bounds on Home Burglary (+11.70pp min in YE25; +3.68pp min in YE26 across 23,051 recorded home burglaries)."
+      },
+      "adjudication": {
+        "resolved_at_utc": null,
+        "observed_value": null,
+        "outcome": "PENDING_RELEASE",
+        "adjudication_notes": null
+      }
+    },
+    {
+      "seq": 5,
+      "id": "PRED-2026-05",
+      "status": "PRE_REGISTERED_OPEN",
+      "registered_at_utc": "2026-12-27T01:45:00Z",
+      "prev_chain_hash": "834f8365f0ef09e2023faad072cd167caf232bffa4da06ef87e8fcdfd75a959b",
+      "payload_sha256": "8dfcf3a2c58f7397e7ef3918a14c9c0ef753c326776c99a47d3edb1d0f00c8f2",
+      "chain_hash": "f4178468a538f12ab1449e94a4e2a4acb88a528bb3767e61815a72a8fd8627b8",
+      "prediction_spec": {
+        "id": "PRED-2026-05",
+        "title": "Hierarchical Shrinkage Regression-to-the-Mean Outperformance on Small-n Forces",
+        "category": "hierarchical_shrinkage_test",
+        "target_dataset": "Home Office Police Recorded Crime & Outcomes Open Data Tables",
+        "target_release_windows": [
+          "YE December 2026 (evaluation of YE Jun 2026 forecasts across all 42 forces)"
+        ],
+        "force": "All 42 clean forces (spotlight: City of London Unconnected n=11 & Home n=28, Cumbria Unconnected n=140)",
+        "offence": "All 7 offence groups (Outcome 18 & Charge)",
+        "metric": "Out-of-sample RMSE across small-n stratum (n < 300) and full 42-force panel",
+        "baseline_ye_jun2026": {
+          "city_of_london_unconnected_raw_pct": 100.0,
+          "city_of_london_unconnected_shrunken_pct": 87.6105,
+          "city_of_london_home_raw_pct": 75.0,
+          "city_of_london_home_shrunken_pct": 68.1089,
+          "cumbria_unconnected_raw_pct": 63.5714,
+          "cumbria_unconnected_shrunken_pct": 66.761
+        },
+        "quantitative_prediction": {
+          "small_n_rmse_advantage": "RMSE(shrunken_mean) < RMSE(raw_rate) on all n < 300 force-offence cells",
+          "city_of_london_unconnected_forecast_pct": [
+            72.0,
+            96.0
+          ],
+          "threshold_rule": "Across all clean force-offence cells with n_YE26 < 300, hierarchical shrunken posterior mean achieves strictly lower RMSE against YE June 2027 (disjoint) realized rates than raw YE June 2026 rates."
+        },
+        "falsification_rule": "Falsified if unshrunk raw YE June 2026 rates achieve equal or lower out-of-sample RMSE than hierarchically shrunken posterior means across n < 300 cells in disjoint YE June 2027.",
+        "rationale": "Stein/Empirical-Bayes theorem predicts aggressive regression to the case-mix mean for small-n forces (e.g. City of London 11/11 = 100% shrunk to 87.3%, shrinkage weight W = 0.285)."
+      },
+      "adjudication": {
+        "resolved_at_utc": null,
+        "observed_value": null,
+        "outcome": "PENDING_RELEASE",
+        "adjudication_notes": null
+      }
+    },
+    {
+      "seq": 6,
+      "id": "PRED-2026-06",
+      "status": "PRE_REGISTERED_OPEN",
+      "registered_at_utc": "2026-12-27T01:45:00Z",
+      "prev_chain_hash": "f4178468a538f12ab1449e94a4e2a4acb88a528bb3767e61815a72a8fd8627b8",
+      "payload_sha256": "d60c94c26fcc592809f2df26f43d38f13dfdf74fcac8a101f87f6debdfadeebf",
+      "chain_hash": "60440634e1734e232bf3ec7a5b3f08d1a42d795c9ad45e535cfdfc08e7ca530b",
+      "prediction_spec": {
+        "id": "PRED-2026-06",
+        "title": "Avon & Somerset Shoplifting Pending-Backlog Maturation Jump",
+        "category": "pending_maturation_audit",
+        "target_dataset": "Home Office Outcomes Open Data Tables (cohort revision of YE June 2026 recorded offences)",
+        "target_release_windows": [
+          "January 2027 & April 2027 Home Office quarterly updates (re-measuring 2025/26-Q2..2026/27-Q1 cohort)"
+        ],
+        "force": "Avon and Somerset",
+        "offence": "Shoplifting",
+        "metric": "Cohort revision shift in Outcome 18 (no_suspect) once pending drops < 10%",
+        "baseline_ye_jun2026": {
+          "recorded": 18377,
+          "raw_no_suspect_pct": 28.7969,
+          "pending_pct": 37.2204,
+          "pending_bound_width_pp": 41.1268
+        },
+        "quantitative_prediction": {
+          "mature_no_suspect_shift_pp": [
+            12.0,
+            28.0
+          ],
+          "mature_no_suspect_rate_pct": [
+            41.0,
+            57.0
+          ],
+          "threshold_rule": "When the same YE June 2026 recorded shoplifting cohort matures to <10% pending in subsequent Home Office releases, Avon & Somerset's Outcome 18 rate rises by >= +12.0pp above 28.80%."
+        },
+        "falsification_rule": "Falsified if the matured YE June 2026 shoplifting cohort reaches <10% pending with Outcome 18 remaining < 38.0% (shift < +9.2pp).",
+        "rationale": "Directly tests the observatory's core warning against naive raw leaderboards: 37.22% pending (6,840 open cases) artificially made Avon & Somerset look #3-lowest on Outcome 18."
+      },
+      "adjudication": {
+        "resolved_at_utc": null,
+        "observed_value": null,
+        "outcome": "PENDING_RELEASE",
+        "adjudication_notes": null
+      }
+    },
+    {
+      "seq": 7,
+      "id": "PRED-2026-07",
+      "status": "PRE_REGISTERED_OPEN",
+      "registered_at_utc": "2026-12-27T01:45:00Z",
+      "prev_chain_hash": "60440634e1734e232bf3ec7a5b3f08d1a42d795c9ad45e535cfdfc08e7ca530b",
+      "payload_sha256": "997a85d87e1e51b1f4ad76656ef098ce0d5a147f8a970fe5ee57ccad796965ea",
+      "chain_hash": "23ab6d44b4066b7ddfbd180d309957456708b11fb5309d7d246cf053c02b1b37",
+      "prediction_spec": {
+        "id": "PRED-2026-07",
+        "title": "Positive-Deviant Shoplifting Charge Leaders Persistence (Top-4 Club)",
+        "category": "positive_deviant_persistence",
+        "target_dataset": "Home Office Police Recorded Crime & Outcomes Open Data Tables",
+        "target_release_windows": [
+          "YE September 2026",
+          "YE December 2026"
+        ],
+        "force": "Cheshire, Cambridgeshire, Durham, Norfolk",
+        "offence": "Shoplifting",
+        "metric": "Outcome 1 (Charge/summons) gap vs 41-force case-mix expected rate",
+        "baseline_ye_jun2026": {
+          "Cheshire_charge_pct": 36.7368,
+          "Cheshire_gap_pp": 12.6301,
+          "Cambridgeshire_charge_pct": 36.4001,
+          "Cambridgeshire_gap_pp": 12.3616,
+          "Durham_charge_pct": 35.0315,
+          "Durham_gap_pp": 10.9702,
+          "Norfolk_charge_pct": 34.7916,
+          "Norfolk_gap_pp": 10.6468
+        },
+        "quantitative_prediction": {
+          "min_forces_remaining_above_plus6pp": 3,
+          "predicted_group_mean_charge_pct": [
+            31.5,
+            38.0
+          ],
+          "threshold_rule": "At least 3 of 4 forces maintain charge gap >= +6.0pp above 41-force expected in YE Dec 2026"
+        },
+        "falsification_rule": "Falsified if fewer than 3 of {Cheshire, Cambridgeshire, Durham, Norfolk} remain >= +4.0pp above their 41-force case-mix expected shoplifting charge rate in YE December 2026.",
+        "rationale": "All 4 forces have <2.2% pending, 2-year disjoint pending-robust positive gaps (+5.8pp to +7.7pp worst-case floor), indicating durable operational/retail-partnership differences worth studying."
+      },
+      "adjudication": {
+        "resolved_at_utc": null,
+        "observed_value": null,
+        "outcome": "PENDING_RELEASE",
+        "adjudication_notes": null
+      }
+    },
+    {
+      "seq": 8,
+      "id": "PRED-2026-08",
+      "status": "PRE_REGISTERED_OPEN",
+      "registered_at_utc": "2026-12-27T01:45:00Z",
+      "prev_chain_hash": "23ab6d44b4066b7ddfbd180d309957456708b11fb5309d7d246cf053c02b1b37",
+      "payload_sha256": "b88e328f33027b344eb93a24c7afaec2fa359375f9345f28bff184a089b10632",
+      "chain_hash": "1d124a498fcdf8895c260991d05047f6e229a175c337d277f16a1f7a676eb81e",
+      "prediction_spec": {
+        "id": "PRED-2026-08",
+        "title": "Greater Manchester Unconnected Building Extreme Charge-Rate Persistence or Audit Flag",
+        "category": "positive_deviant_persistence",
+        "target_dataset": "Home Office Police Recorded Crime & Outcomes Open Data Tables",
+        "target_release_windows": [
+          "YE September 2026",
+          "YE December 2026"
+        ],
+        "force": "Greater Manchester",
+        "offence": "Burglary of an unconnected building",
+        "metric": "Outcome 1 (Charge/summons) rate",
+        "baseline_ye_jun2026": {
+          "recorded": 1065,
+          "charge_rate_pct": 14.4601,
+          "case_mix_expected_pct": 1.9606,
+          "shrunken_gap_pp": 12.0321,
+          "z_overdispersed": 16.7033,
+          "pending_min_gap_pp": 8.3469
+        },
+        "quantitative_prediction": {
+          "charge_rate_predicted_95_interval_pct": [
+            8.5,
+            18.0
+          ],
+          "threshold_rule": "GMP Unconnected Building charge rate remains > 8.0% (>3x national pooled rate) in YE Dec 2026, OR Home Office publishes a recording-practice / classification note explaining code-28M differences."
+        },
+        "falsification_rule": "Falsified if GMP Unconnected Building charge rate drops below 6.0% in YE December 2026 with no documented Home Office or GMP recording/IT classification revision.",
+        "rationale": "At 14.46% vs 2.02% expected (z_od = +16.70, 2-year pending-robust), GMP is either an extraordinary investigative positive deviant or exhibits distinct residential-vs-outbuilding classification practice \u2014 a textbook target for Citizen FOI verification."
+      },
+      "adjudication": {
+        "resolved_at_utc": null,
+        "observed_value": null,
+        "outcome": "PENDING_RELEASE",
+        "adjudication_notes": null
+      }
+    },
+    {
+      "seq": 9,
+      "id": "PRED-2026-09",
+      "status": "PRE_REGISTERED_OPEN",
+      "registered_at_utc": "2026-12-27T01:45:00Z",
+      "prev_chain_hash": "1d124a498fcdf8895c260991d05047f6e229a175c337d277f16a1f7a676eb81e",
+      "payload_sha256": "2b1f15a3e22edb970cb5a3e7a2690aca044118395cc8d3728a6b250ec850fabe",
+      "chain_hash": "ab02b8c32a5dcf0716d4df8b7c79d77c97f3e11eb3a5ab6b059c07561b3bace2",
+      "prediction_spec": {
+        "id": "PRED-2026-09",
+        "title": "Disjoint-Year Posterior Predictive 95% Credible Interval Calibration Audit",
+        "category": "model_calibration",
+        "target_dataset": "Home Office Police Recorded Crime & Outcomes Open Data Tables",
+        "target_release_windows": [
+          "YE June 2027 (next fully disjoint 12-month cohort, due Oct 2027)"
+        ],
+        "force": "All 42 clean territorial forces",
+        "offence": "4 core categories (Home, Unconnected, Business, Shoplifting) = 168 force-offence cells",
+        "metric": "Empirical coverage of posterior predictive 95% intervals (incorporating binomial + year-to-year drift)",
+        "baseline_ye_jun2026": {
+          "n_evaluation_cells": 168,
+          "home_tau_post_mean": 0.35553,
+          "unconnected_tau_post_mean": 0.50984,
+          "shoplifting_tau_post_mean": 0.41146
+        },
+        "quantitative_prediction": {
+          "target_coverage_band_pct": [
+            88.0,
+            99.0
+          ],
+          "threshold_rule": "Posterior predictive 95% intervals (propagating YE26 posterior + empirical YoY drift SD = 0.14 logit) achieve 88%-99% empirical coverage across 168 disjoint YE June 2027 cells."
+        },
+        "falsification_rule": "Falsified if empirical coverage falls below 85.0% (under-dispersed / overconfident) or if unshrunk YE26 raw rates beat shrunken hierarchical means on aggregate RMSE.",
+        "rationale": "Formal calibration discipline: forces the Observatory to publicly publish any under-coverage and re-specify temporal random-walk drift rather than silently tweaking models."
+      },
+      "adjudication": {
+        "resolved_at_utc": null,
+        "observed_value": null,
+        "outcome": "PENDING_RELEASE",
+        "adjudication_notes": null
+      }
+    },
+    {
+      "seq": 10,
+      "id": "PRED-2026-10",
+      "status": "PRE_REGISTERED_OPEN",
+      "registered_at_utc": "2026-12-27T01:45:00Z",
+      "prev_chain_hash": "ab02b8c32a5dcf0716d4df8b7c79d77c97f3e11eb3a5ab6b059c07561b3bace2",
+      "payload_sha256": "275809e35c6d77f183c68f21e588ba28e6fa5b53bd966dff0b399090500da7df",
+      "chain_hash": "7df9bcb1a3fc3d9581d42259376e56fa69ea9061fc2b3af0dca8fe00a46f55ea",
+      "prediction_spec": {
+        "id": "PRED-2026-10",
+        "title": "Police.uk Next-Quarter Operational Upload Gaps & Court-Outcomes Blackout",
+        "category": "data_quality_operations",
+        "target_dataset": "Police.uk Open Data API (/api/crimes-street-dates, /api/forces, /changelog/)",
+        "target_release_windows": [
+          "2026-11, 2026-12, and 2027-01 monthly releases (audited Feb-Apr 2027)"
+        ],
+        "force": "44 /api/forces territorial forces + BTP",
+        "offence": "Street Crime, Stop & Search, and Court Outcomes streams",
+        "metric": "Initial publication missing force-months & court-outcomes blackout duration",
+        "baseline_ye_jun2026": {
+          "latest_verified_month": "2026-10",
+          "court_outcomes_blackout_months": 89,
+          "street_crime_still_missing_24m_44forces": 28,
+          "stop_and_search_latest_missing_ew43": 15
+        },
+        "quantitative_prediction": {
+          "court_blackout_months_by_2027_01": 92,
+          "min_missing_street_crime_forces_any_quarter_month": 2,
+          "min_missing_stop_and_search_forces_2027_01": 8,
+          "threshold_rule": "(a) Court outcomes remain unavailable through 2027-01 (month 92); (b) >= 2 of 44 territorial forces miss initial Street Crime publication in at least one month of 2026-11..2027-01 (including GMP unless IT migration completes); (c) >= 8 of 43 E&W forces miss Stop & Search in 2027-01."
+        },
+        "falsification_rule": "Falsified if Police.uk restores court outcomes on or before the 2027-01 release, OR if 0 of 44 forces miss Street Crime uploads across all 3 months AND < 5 E&W forces miss Stop & Search in 2027-01.",
+        "rationale": "Demonstrates that Police.uk upload gaps are chronic structural governance failures rather than one-off glitches, validating the need for permanent automated 'Missing Data \u2260 Falling Crime' monitoring."
+      },
+      "adjudication": {
+        "resolved_at_utc": null,
+        "observed_value": null,
+        "outcome": "PENDING_RELEASE",
+        "adjudication_notes": null
+      }
+    }
+  ]
+}

@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>UK Crime &amp; Justice Open Observatory</title>
+  <meta name="description" content="Compare police outcomes across England and Wales, check gaps in UK crime data, and prepare a Freedom of Information request.">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d2238'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='800' fill='%23ffffff'%3EUK%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <header class="masthead">
+    <div class="container masthead-inner">
+      <div class="brand">
+        <svg aria-hidden="true" width="42" height="42" viewBox="0 0 42 42" fill="none">
+          <circle cx="21" cy="21" r="18" stroke="currentColor" stroke-width="2"/>
+          <path d="M10 27h22M13 24v-6m8 6V10m8 14V15" stroke="#65e3ce" stroke-width="3"/>
+        </svg>
+        <div><p class="eyebrow">Independent public data project</p><h1>UK Crime &amp; Justice Open Observatory</h1></div>
+      </div>
+      <div class="header-links">
+        <a href="/about/">Methods &amp; privacy</a>
+        <a href="https://github.com/postrv/uk-crime-observatory">GitHub ↗</a>
+      </div>
+    </div>
+
+    <nav class="primary-nav" aria-label="Observatory modules">
+      <div class="container nav-tabs" role="tablist">
+        <button class="nav-tab is-active" role="tab" aria-selected="true" data-tab="outcomes" id="tab-btn-outcomes">
+          Police outcomes
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="health" id="tab-btn-health">
+          Data quality
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="foi" id="tab-btn-foi">
+          FOI requests
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="accountability" id="tab-btn-accountability">
+          Research register
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="architecture" id="tab-btn-architecture">
+          Running costs
+        </button>
+      </div>
+    </nav>
+  </header>
+
+  <noscript>Enable JavaScript to explore the data, or <a href="/downloads/outcomes.csv">download the outcomes CSV</a>.</noscript>
+  <main id="main-content" class="container main-shell">
+    <div id="load-status" class="status-banner" role="alert" hidden></div>
+
+    <!-- ================================================================ -->
+    <!-- TAB 1: NATIONAL 43-FORCE OUTCOMES EXPLORER                       -->
+    <!-- ================================================================ -->
+    <section class="tab-panel is-active" id="panel-outcomes" role="tabpanel" aria-labelledby="tab-btn-outcomes">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker" id="badge-vintage">England &amp; Wales · Home Office outcomes</p>
+          <h2>Compare police outcomes</h2>
+          <p class="section-desc">Explore seven offence groups across 43 police forces in England and Wales.</p>
+        </div>
+        <div class="download-links">
+          <a class="btn btn-outline" href="/downloads/outcomes.csv" download>↓ Outcomes CSV</a>
+          <a class="btn btn-outline" href="/downloads/scorecards.csv" download>↓ Model CSV</a>
+          <a class="btn btn-outline" href="/downloads/outcomes.parquet" download>↓ Parquet</a>
+        </div>
+      </div>
+
+      <div class="control-bar" role="region" aria-label="Outcomes filters">
+        <div class="control-group">
+          <label for="sel-force">Police force</label>
+          <select id="sel-force"></select>
+        </div>
+        <div class="control-group">
+          <label for="sel-offence">Offence</label>
+          <select id="sel-offence"></select>
+        </div>
+        <div class="control-group">
+          <label for="sel-metric">Outcome</label>
+          <select id="sel-metric">
+            <option value="no_suspect">No suspect identified</option>
+            <option value="charge">Charge or summons</option>
+          </select>
+        </div>
+        <div class="control-group">
+          <label for="sel-period">Year ending</label>
+          <select id="sel-period"><option>June 2026</option><option>March 2026</option></select>
+        </div>
+        <div class="control-group">
+          <label for="sel-view">Chart view</label>
+          <select id="sel-view">
+            <option value="raw">Recorded rates</option>
+            <option value="shrunken">Smoothed estimates</option>
+            <option value="casemix">Case mix</option>
+            <option value="msf">Similar forces</option>
+            <option value="pending">Pending bounds</option>
+          </select>
+        </div>
+      </div>
+      <article class="card force-inspector" id="force-inspector" aria-live="polite"></article>
+      <div class="alert-strip" id="offence-caveat-strip"></div>
+      <div class="viz-grid-2">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 id="funnel-title">Hierarchical Shrinkage Funnel Plot</h3>
+              <p class="card-sub" id="funnel-sub">Recorded volume vs. rate with 95% &amp; 99.8% control limits (click any force dot to inspect)</p>
+            </div>
+            <div class="legend-inline">
+              <span><i class="dot dot-worst"></i>Adverse flag</span>
+              <span><i class="dot dot-best"></i>Favourable flag</span>
+              <span><i class="dot dot-dorset"></i>Selected force</span>
+              <span><i class="dot dot-normal"></i>Other forces</span>
+            </div>
+          </div>
+          <div class="svg-wrap" id="funnel-svg-wrap" aria-live="polite"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 id="bar-title">Top Persistent Anomalies &amp; Positive Deviants</h3>
+              <p class="card-sub" id="bar-sub">Comparing forces with widest gap against benchmark (with uncertainty / pending bounds)</p>
+            </div>
+          </div>
+          <div class="svg-wrap" id="bar-svg-wrap" aria-live="polite"></div>
+        </article>
+      </div>
+
+      <details class="accordion notes">
+        <summary>How to read the comparisons</summary>
+        <div class="accordion-body">
+          <p>All recorded offences include those awaiting a decision. Assigned outcomes exclude pending cases. The closed group can include offences recorded in earlier years. A charge or summons can be for a different offence and does not establish a conviction.</p>
+          <p>The model compares like offence codes and quarters. A gap of +3 pp means three percentage points above the benchmark. Pending bounds show how far this gap could move if every pending case on one side received the selected outcome and none on the other side did.</p>
+          <p>Smoothed estimates draw smaller samples towards a common rate. The interval is the model’s 95% credible interval. The q-value adjusts for multiple comparisons. Flags can reflect persistence even when the q-value is high. Differences can arise from reporting, recording or case mix and cannot establish cause or fault.</p>
+          <p>Humberside has negative pending counts in code 28K. It is excluded from modelling. A dash means data were unavailable or withheld. The two annual windows overlap by nine months.</p>
+          <a href="https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables">Home Office tables</a> · <a href="https://www.gov.uk/government/publications/most-similar-forces">Similar forces</a> · <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/STATISTICAL_METHODOLOGY.md">Model details</a>
+        </div>
+      </details>
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3>All forces</h3>
+            <p class="card-sub">Select a force to inspect it above. Select a column to sort.</p>
+          </div>
+          <div class="control-group"><label for="inp-force-search">Filter table</label><input type="search" id="inp-force-search" placeholder="Search forces"></div>
+          <div class="table-meta" id="table-summary-meta" aria-live="polite"></div>
+        </div>
+        <div class="table-scroll" tabindex="0">
+          <table class="data-table" id="outcomes-table">
+            <thead>
+              <tr>
+                <th data-sort="force">Force</th>
+                <th class="num" data-sort="recorded">Recorded</th>
+                <th class="num" data-sort="pending_pct">Pending %</th>
+                <th class="num" data-sort="raw_pct">Raw %</th>
+                <th class="num" data-sort="shrunken_pct">Shrunken % (95% CrI)</th>
+                <th class="num" data-sort="expected_pct">Case-Mix Exp %</th>
+                <th class="num" data-sort="msf_gap_pp">MSF Peer Gap</th>
+                <th class="num" data-sort="pending_min_pp">Pending Bounds</th>
+                <th data-sort="status">Persistence / QA</th>
+              </tr>
+            </thead>
+            <tbody id="outcomes-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 2: DATA HEALTH & MISSING-UPLOADS MONITOR                     -->
+    <!-- ================================================================ -->
+    <section class="tab-panel" id="panel-health" role="tabpanel" aria-labelledby="tab-btn-health">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">UK data sources</p>
+          <h2>Data quality and missing uploads</h2>
+          <p class="section-desc">A missing upload can look like a fall in crime. Check which force and month are covered before interpreting a trend.</p>
+        </div>
+        <a class="btn btn-outline" href="https://raw.githubusercontent.com/postrv/uk-crime-observatory/public-data/latest.json">Latest source check ↗</a>
+      </div>
+      <div id="service-health" class="alert-strip" role="status">Checking feed status…</div>
+      <div class="banner-warning" id="blackout-banner">
+        <strong>Court outcomes.</strong> <a href="https://data.police.uk/changelog/">Police.uk’s changelog</a> reports that court results from June 2019 onwards are unavailable. These street-level data cannot supply conviction rates.
+      </div>
+
+      <div class="kpi-row-4" id="health-kpis"></div>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3>Police.uk uploads by month</h3>
+            <p class="card-sub" id="matrix-subtitle">Snapshot of <a href="https://data.police.uk/api/crimes-street-dates">available crime months</a>. Dates in the grid are YY-MM.</p>
+          </div>
+          <div class="legend-inline">
+            <span><i class="swatch sw-ok"></i>Uploaded</span>
+            <span><i class="swatch sw-caveat"></i>Uploaded w/ caveat</span>
+            <span><i class="swatch sw-late"></i>Backfilled late</span>
+            <span><i class="swatch sw-miss"></i>Still missing</span>
+          </div>
+        </div>
+        <div class="control-inline">
+          <label class="checkbox-inline">
+            <input type="checkbox" id="chk-gaps-only"> Show gaps, late uploads and caveats
+          </label>
+          <span class="muted-note" id="matrix-audit-stamp"></span>
+        </div>
+        <div class="matrix-scroll" tabindex="0" id="police-matrix-wrap"></div>
+      </article>
+
+      <div class="viz-grid-2">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3>Home Office quality checks</h3>
+              <p class="card-sub">Anomalies retained transparently in raw tables, withheld from pooled expectations</p>
+            </div>
+          </div>
+          <div id="ho-qa-list" class="qa-list"></div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3>Comparing the four nations</h3>
+              <p class="card-sub">Every cross-border series carries an explicit <code>exact</code>, <code>partial</code>, or <code>incompatible</code> tag</p>
+            </div>
+          </div>
+          <div id="nations-comparability" class="nations-grid"></div>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3>UK source catalogue (<span id="sources-count">—</span> Sources)</h3>
+            <p class="card-sub">HTTP status at the last catalogue review. A successful connection cannot guarantee complete records.</p>
+          </div>
+          <div class="control-group compact">
+            <select id="sel-source-module" aria-label="Filter sources by module">
+              <option value="all">All topics</option>
+            </select>
+          </div>
+        </div>
+        <div class="table-scroll" tabindex="0">
+          <table class="data-table" id="sources-table">
+            <thead>
+              <tr>
+                <th>Source</th>
+                <th>Module</th>
+                <th>Jurisdiction</th>
+                <th>Comparability</th>
+                <th>Cadence / Lag</th>
+                <th>Status</th>
+                <th>Known Blind Spots</th>
+              </tr>
+            </thead>
+            <tbody id="sources-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 3: CITIZEN FOI CAMPAIGN LAUNCHER                             -->
+    <!-- ================================================================ -->
+    <section class="tab-panel" id="panel-foi" role="tabpanel" aria-labelledby="tab-btn-foi">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">Freedom of Information</p>
+          <h2>Prepare a public information request</h2>
+          <p class="section-desc">Check prior disclosures first. Choose a topic and authority to review a draft on WhatDoTheyKnow. You decide whether to submit it there. Reservations help people coordinate but cannot prevent every duplicate or guarantee a response.</p>
+        </div>
+        <div class="caveat-box">WhatDoTheyKnow normally publishes your name and request. Ask for aggregate figures only. Never include personal case details. <a href="https://www.whatdotheyknow.com/help/privacy">Privacy guidance</a></div>
+      </div>
+
+      <div class="foi-grid">
+        <div class="foi-left">
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3>1. Choose a topic</h3>
+                <p class="card-sub">Six questions that published data leave unanswered.</p>
+              </div>
+            </div>
+            <div id="foi-campaign-list" class="campaign-cards"></div>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <div>
+                <h3>2. Choose an authority</h3>
+                <p class="card-sub" id="foi-auth-sub">Verified WhatDoTheyKnow slugs with statutory regime detection</p>
+              </div>
+            </div>
+            <div class="control-inline">
+              <input type="search" id="inp-auth-search" placeholder="Search force or department…" aria-label="Search target authority">
+              <select id="sel-auth-jurisdiction" aria-label="Filter authority jurisdiction">
+                <option value="all">All Jurisdictions</option>
+                <option value="E&W">England &amp; Wales (FOIA 2000)</option>
+                <option value="Scotland">Scotland (FOISA 2002)</option>
+                <option value="NI">Northern Ireland (FOIA 2000)</option>
+                <option value="UK-Central">UK Central Departments</option>
+              </select>
+            </div>
+            <div id="foi-authority-list" class="authority-list"></div>
+          </article>
+        </div>
+
+        <div class="foi-right">
+          <article class="card sticky-preview" id="foi-preview-card" aria-live="polite">
+            <div class="card-head">
+              <div>
+                <p class="section-kicker" id="foi-prev-kicker">Step 3 · Review, Reserve Slot &amp; Launch</p>
+                <h3 id="foi-prev-title">Select a campaign &amp; authority</h3>
+              </div>
+              <span class="pill pill-navy" id="foi-prev-statute">FOIA 2000</span>
+            </div>
+
+            <div id="foi-exempt-banner" class="banner-warning" hidden style="margin-bottom:12px"></div>
+            <div class="claim-box" id="foi-claim-box">
+              <div>
+                <span id="foi-claim-status">Checking shared reservations…</span>
+              </div>
+              <button type="button" class="btn btn-secondary" id="btn-claim-slot" disabled>Reserve</button>
+              <a id="foi-request-link" target="_blank" rel="noopener noreferrer" hidden>Follow existing request ↗</a>
+            </div>
+            <div id="foi-feedback" role="status" hidden></div>
+            <form id="foi-confirm" hidden>
+              <label for="published-request">Already submitted? Share the public WhatDoTheyKnow request URL so others can follow it.</label>
+              <input required type="url" maxlength="500" id="published-request" placeholder="https://www.whatdotheyknow.com/request/…">
+              <button type="submit" class="btn btn-outline">Link public request</button>
+            </form>
+            <p class="card-sub privacy-note">A reservation saves a key on this browser until expiry or release. The topic, authority, status and any request link you add are public. The service uses a short-lived identifier to limit repeated requests.</p>
+
+            <div class="foi-meta-grid" id="foi-meta-grid"></div>
+
+            <div class="letter-box">
+              <div class="letter-head">
+                <strong>Subject:</strong> <span id="foi-prev-subject">—</span>
+              </div>
+              <pre class="letter-body" id="foi-prev-body"></pre>
+            </div>
+
+            <div class="foi-actions">
+              <a class="btn btn-primary" id="btn-wdtk-launch" href="#" target="_blank" rel="noopener noreferrer">
+                Review draft on WhatDoTheyKnow ↗
+              </a>
+              <a class="btn btn-outline" id="btn-wdtk-precheck" href="#" target="_blank" rel="noopener noreferrer">
+                Check Existing Disclosures ↗
+              </a>
+              <button type="button" class="btn btn-outline" id="btn-copy-letter">Copy Letter</button>
+              <p id="foi-actions-note" class="card-sub">If the draft does not open or fill in, copy the letter into a new WhatDoTheyKnow request and review it before sending.</p>
+              <textarea id="manual-letter" readonly aria-label="Copy subject and message manually" rows="7" hidden></textarea>
+            </div>
+
+            <details class="accordion" open>
+              <summary>Keeping the request focused</summary>
+              <div id="foi-safeguards-body" class="accordion-body"></div>
+            </details>
+
+            <details class="accordion">
+              <summary>If the authority refuses</summary>
+              <div id="foi-refusal-body" class="accordion-body"></div>
+            </details>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 4: PUBLIC ACCOUNTABILITY REGISTER & PROSPECTIVE PREDICTIONS  -->
+    <!-- ================================================================ -->
+    <section class="tab-panel" id="panel-accountability" role="tabpanel" aria-labelledby="tab-btn-accountability">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">Research and accountability</p>
+          <h2>Findings and predictions</h2>
+          <p class="section-desc">Examine the evidence behind each finding, alternative explanations, and what we will check when new data arrive.</p>
+        </div>
+      </div>
+      <div class="viz-grid-2">
+        <article class="card case-study-card">
+          <p class="section-kicker">Case study · December 2026</p>
+          <h3>What the Al Carns burglary taught us</h3>
+          <p>We reviewed 19 selected burglary series that led to convictions. In just two could we find a public appeal issued before a later burglary in the same series.</p>
+          <p>Public appeals document a selected sample. Retrospective model results cannot tell us how often a new appeal will identify a related incident. Similarity alone cannot establish a link between crimes.</p>
+          <a href="https://github.com/postrv/carns-burglary-osint-analysis">Read the original study ↗</a>
+        </article>
+        <article class="card case-study-card">
+          <p class="section-kicker">Open question · Dorset</p>
+          <h3>Dorset Unconnected Residential Buildings (<code>28M–28P, 29C</code>)</h3>
+          <p>
+            While case-mix standardisation <em>reverses</em> Dorset's overall burglary headline (<code>74.4%</code> raw → <code>71.3%</code> same-mix vs. <code>71.9%</code> pooled), the gap for unconnected buildings persists across two years.
+          </p>
+          <ul class="bullet-tight">
+            <li><strong>YE June 2026:</strong> <code>552 / 598</code> Outcome 18 (<strong><code>92.3%</code></strong>), only <code>5</code> charges, <code>17</code> pending — vs. <code>86.7%</code> (41-force local mix) and <code>85.0%</code> (7 MSF peers).</li>
+            <li><strong>Worst-case pending bound:</strong> Even if 100% of pending comparator cases close undetected and 0% of Dorset's do, the excess remains <strong><code>&gt; +1.7 pp</code></strong>.</li>
+            <li><strong>Next action:</strong> Request aggregate figures on reporting delays by premises type.</li>
+          </ul>
+          <div class="card-footer-links">
+            <span class="pill pill-amber">Open for comment</span>
+            <span class="pill pill-slate">Retest: HO YE Sep 2026</span>
+          </div>
+        </article>
+      </div>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3>UK crime and justice in context</h3>
+            <p class="card-sub">Check each source’s definition, period and jurisdiction before comparing.</p>
+          </div>
+        </div>
+        <div class="macro-grid" id="macro-context-grid"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3>Public Accountability Register</h3>
+            <p class="card-sub">Structured institutional tracking with explicit alternative explanations, agency Right of Reply, and scheduled retest dates</p>
+          </div>
+        </div>
+        <div class="table-scroll" tabindex="0">
+          <table class="data-table" id="accountability-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Area / Body</th>
+                <th>Finding &amp; Denominator</th>
+                <th>Alternative Explanations</th>
+                <th>Right of Reply</th>
+                <th>Retest Release</th>
+              </tr>
+            </thead>
+            <tbody id="accountability-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <h3>Predictions to check against future releases</h3>
+            <p class="card-sub">The SHA-256 chain helps readers detect changes. <a href="/data/prospective_predictions.json">View the full register</a> and compare with the public repository history.</p>
+          </div>
+          <div class="hash-pill" id="pred-root-hash">Chain Root: loading…</div>
+        </div>
+        <div class="table-scroll" tabindex="0">
+          <table class="data-table" id="predictions-table">
+            <thead>
+              <tr>
+                <th>ID</th>
+                <th>Target Release</th>
+                <th>Prediction &amp; Quantitative Bound</th>
+                <th>Falsification Criterion</th>
+                <th>SHA-256 Chain Entry</th>
+              </tr>
+            </thead>
+            <tbody id="predictions-tbody"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ================================================================ -->
+    <!-- TAB 5: TRANSPARENT <£100/MO ARCHITECTURE & COST CALCULATOR       -->
+    <!-- ================================================================ -->
+    <section class="tab-panel" id="panel-architecture" role="tabpanel" aria-labelledby="tab-btn-architecture">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">Operating the observatory</p>
+          <h2>Monthly infrastructure costs</h2>
+          <p class="section-desc">Compare three illustrative budgets. The launch uses a Cloudflare subdomain, static downloads and a Worker for shared requests and feed checks. Paid services in larger scenarios are optional. Totals exclude staff time.</p>
+        </div>
+      </div>
+      <div class="tier-selector" id="tier-selector" role="radiogroup" aria-label="Select hosting tier">
+        <!-- Populated from cost_model.json -->
+      </div>
+
+      <div class="viz-grid-2">
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3 id="cost-table-title">Itemised Monthly Cost Breakdown</h3>
+              <p class="card-sub" id="cost-table-sub">Estimated monthly costs</p>
+            </div>
+            <div class="cost-total-badge" id="cost-total-badge">£— / mo</div>
+          </div>
+          <div class="table-scroll" tabindex="0">
+            <table class="data-table" id="cost-table">
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>Provider / Tier</th>
+                  <th class="num">USD / mo</th>
+                  <th class="num">GBP / mo</th>
+  
+                </tr>
+              </thead>
+              <tbody id="cost-tbody"></tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="card">
+          <div class="card-head">
+            <div>
+              <h3>Check a monthly budget</h3>
+              <p class="card-sub">Test extra costs such as paid storage or traffic overages.</p>
+            </div>
+          </div>
+          <div class="control-group">
+            <label for="extra-cost">Extra monthly spend (£)</label>
+            <input type="number" step="0.01" min="0" max="100000" value="0" id="extra-cost">
+          </div>
+          <div class="cost-compare-bar" id="cost-compare-bar" role="status"></div>
+          <p class="card-sub">£100 is a planning target. This calculator cannot enforce provider spending limits. Check usage and prices before enabling paid services.</p>
+          <p><a href="https://developers.cloudflare.com/workers/platform/pricing/">Cloudflare pricing ↗</a></p>
+        </article>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>UK Crime &amp; Justice Open Observatory</strong> · Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.
+        <p class="footer-note">
+          Source organisations (Home Office, ONS, Police.uk, Scottish Government, PSNI, MoJ, CPS, NCA) do not endorse these derived calculations. <a href="/about/">Methods, privacy and corrections</a> · <a href="/downloads/manifest.json">Data manifest</a>
+        </p>
+      </div>
+      <div class="footer-meta" id="footer-build-meta"></div>
+    </div>
+  </footer>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>

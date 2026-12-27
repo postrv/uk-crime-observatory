@@ -1,0 +1,48 @@
+name = "uk-crime-observatory"
+main = "worker/src/index.js"
+compatibility_date = "2026-12-27"
+compatibility_flags = ["nodejs_compat"]
+workers_dev = true
+preview_urls = false
+
+[assets]
+directory = "../site"
+binding = "ASSETS"
+html_handling = "auto-trailing-slash"
+not_found_handling = "none"
+run_worker_first = ["/v1/*"]
+
+[triggers]
+crons = ["31 2,8,14,20 * * *"]
+
+# Copy to wrangler.local.toml and configure your own D1 ID before deployment.
+[[d1_databases]]
+binding = "DB"
+database_name = "uk-crime-observatory-db"
+database_id = "00000000-0000-0000-0000-000000000000"
+
+[observability]
+enabled = true
+redact_query_string = true
+
+[observability.logs]
+enabled = true
+head_sampling_rate = 0.01
+invocation_logs = false
+
+[observability.traces]
+enabled = true
+head_sampling_rate = 0.001
+
+[vars]
+ENVIRONMENT = "production"
+OBSERVATORY_VERSION = "2026.12.27"
+DATA_PLANE = "open_public_aggregate_only"
+CLAIM_LOCK_TTL_HOURS = "72"
+CLAIM_CYCLE_DEFAULT = "2026-2027"
+RATE_LIMIT_CLAIMS_PER_HOUR = "5"
+MAX_REQUEST_BODY_BYTES = "4096"
+MAX_UPSTREAM_FEED_BYTES = "2097152"
+POLICE_UK_API_BASE = "https://data.police.uk/api"
+WDTK_BASE_URL = "https://www.whatdotheyknow.com"
+WDTK_TAG_QUERY = "ukcrimeobs"
