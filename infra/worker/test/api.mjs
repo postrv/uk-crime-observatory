@@ -3,7 +3,7 @@
 import { test } from "node:test";
 import { strict as assert } from "node:assert";
 import { DatabaseSync } from "node:sqlite";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import worker from "../src/index.js";
 
 function setup(t) {
@@ -48,7 +48,9 @@ function setup(t) {
     ASSETS: {
       fetch(request) {
         const url = new URL(request.url);
-        return new Response(readFileSync(new URL("../../../site" + url.pathname, import.meta.url)));
+        const fileUrl = new URL("../../../site" + url.pathname, import.meta.url);
+        if (!existsSync(fileUrl)) return new Response("Not found", { status: 404 });
+        return new Response(readFileSync(fileUrl));
       },
     },
   };
@@ -104,7 +106,7 @@ test("static outcomes, exact denominator, exclusions, release and jurisdictions"
 });
 test("published campaigns, predictions, accountability and gap matrix", async (t) => {
   const { api } = setup(t);
-  assert.equal((await (await api("foi/campaigns")).json()).campaigns.length, 6);
+  assert.equal((await (await api("foi/campaigns")).json()).campaigns.length, 10);
   assert.equal((await (await api("predictions")).json()).count, 10);
   assert.ok((await (await api("accountability")).json()).count > 0);
   assert.equal((await (await api("gaps")).json()).matrix.force_rows.length, 45);
@@ -161,7 +163,7 @@ test("submission confirmation verifies source authority and original campaign ti
   t.mock.method(globalThis, "fetch", async (input) =>
     String(input).endsWith(".json")
       ? Response.json({
-          title: "Burglary reporting delay & outcomes by premises type (YE Jun 2026)",
+          title: "Burglary reporting lag, scene attendance & outcomes by premises type",
           url_title: "test_req",
           public_body: { url_name: authority },
         })
@@ -217,7 +219,7 @@ test("public Atom fallback validates a submission and a later response updates t
     if (input === url + ".json") return new Response("blocked", { status: 403 });
     if (input.endsWith("/feed/body/dorset_police"))
       return new Response(
-        '<feed><entry><title>Burglary reporting delay &amp; outcomes by premises type (YE Jun 2026)</title><link rel="alternate" href="' +
+        '<feed><entry><title>Burglary reporting lag, scene attendance &amp; outcomes by premises type</title><link rel="alternate" href="' +
           url +
           '"/></entry></feed>',
       );
@@ -241,4 +243,209 @@ test("public Atom fallback validates a submission and a later response updates t
   );
   assert.ok(!JSON.stringify(state).includes(url));
   assert.equal(db.prepare("SELECT count(*) AS n FROM foi_responses").get().n, 0);
+});
+
+test("v0.2.0 all-crime outcomes: rape, vehicle_offences (disjoint 2025-06), Humberside QA & per-100k", async (t) => {
+  const { api } = setup(t);
+  const rapeRes = await api("outcomes?scope=all_crime&offence=rape");
+  assert.equal(rapeRes.status, 200);
+  const rape = await rapeRes.json();
+  assert.equal(rape.contract_version, "2.0");
+  assert.equal(rape.scope, "all_crime");
+  assert.equal(rape.count, 43);
+  assert.equal(rape.lineage.object_key, "/data/all_crime_outcomes.json");
+  assert.equal(rape.lineage.sha256_digest.length, 64);
+  assert.equal(
+    (
+      await api("outcomes?scope=all_crime&offence=rape", "GET", null, null, {
+        "If-None-Match": rapeRes.headers.get("etag"),
+      })
+    ).status,
+    304,
+  );
+  const dorsetRape = rape.records.find((r) => r.force === "Dorset");
+  assert.equal(dorsetRape.counts.recorded, 824);
+  assert.equal(dorsetRape.counts.evidential_victim_nosupport, 457);
+  assert.equal(dorsetRape.counts.evidential_suspect_id, 67);
+  assert.ok(dorsetRape.rates_pct.evidential_victim_nosupport_pct > 50);
+  assert.ok(dorsetRape.per_100k.rate_per_100k_population > 0);
+  assert.equal(dorsetRape.per_100k.suppress_per_capita_default, false);
+  const cityRape = rape.records.find((r) => r.force === "London, City of");
+  assert.equal(cityRape.per_100k.suppress_per_capita_default, true);
+  assert.equal(cityRape.per_100k.rate_per_100k_population, null);
+
+  // Auto-routes v0.2.0-only offence without explicit scope=all_crime
+  const autoRape = await (await api("outcomes?offence=rape&area=dorset")).json();
+  assert.equal(autoRape.scope, "all_crime");
+  assert.equal(autoRape.count, 1);
+
+  // Disjoint prior year (June 2025) for vehicle offences
+  const vehRes = await api("outcomes?scope=all_crime&offence=vehicle_offences&year_end=2025-06");
+  assert.equal(vehRes.status, 200);
+  const veh = await vehRes.json();
+  assert.equal(veh.query.year_end, "June 2025");
+  assert.equal(veh.count, 43);
+  assert.equal(veh.records[0].offence, "Vehicle offences");
+
+  // Humberside QA withholding on newly flagged public order code 62A
+  const humPo = await (
+    await api("outcomes?scope=all_crime&area=humberside&offence=public_order&basis=assigned")
+  ).json();
+  assert.equal(humPo.count, 1);
+  assert.equal(humPo.records[0].comparison_withheld, true);
+  assert.equal(humPo.records[0].rates_pct.charge_or_summons_pct, null);
+  assert.equal((await api("outcomes?scope=invalid")).status, 400);
+});
+
+test("v0.2.0 static-asset read endpoints: /v1/taxonomy, /v1/boundaries and /v1/forces", async (t) => {
+  const { api } = setup(t);
+  const taxRes = await api("taxonomy");
+  assert.equal(taxRes.status, 200);
+  const tax = await taxRes.json();
+  assert.equal(tax.total_categories, 28);
+  assert.equal(tax.categories.length, 28);
+  assert.equal(tax.atomic_categories, 23);
+  assert.equal(tax.composite_categories, 5);
+  assert.equal(
+    (await api("taxonomy", "GET", null, null, { "If-None-Match": taxRes.headers.get("etag") })).status,
+    304,
+  );
+
+  const bndRes = await api("boundaries");
+  assert.equal(bndRes.status, 200);
+  assert.ok((bndRes.headers.get("Content-Type") || "").startsWith("application/geo+json"));
+  const bnd = await bndRes.json();
+  assert.equal(bnd.type, "FeatureCollection");
+  assert.equal(bnd.features.length, 45);
+  assert.equal(
+    (await api("boundaries", "GET", null, null, { "If-None-Match": bndRes.headers.get("etag") })).status,
+    304,
+  );
+
+  const fRes = await api("forces");
+  assert.equal(fRes.status, 200);
+  const fJson = await fRes.json();
+  assert.equal(fJson.count, 46);
+  assert.equal(fJson.totals.england_and_wales_population_mid2025, 62010000);
+  const dorset = fJson.forces.find((f) => f.force_name === "Dorset");
+  assert.equal(dorset.msf_n_peers, 7);
+  assert.equal(dorset.wdtk_slug, "dorset_police");
+  const city = fJson.forces.find((f) => f.force_name === "London, City of");
+  assert.equal(city.suppress_per_capita_default, true);
+  assert.equal(
+    (await (await api("forces?jurisdiction=scotland")).json()).forces[0].force_name,
+    "Police Scotland",
+  );
+  assert.equal((await (await api("forces?force=dorset")).json()).count, 1);
+  assert.equal((await api("forces?force=unknown_force")).status, 404);
+
+  const predV2Res = await api("predictions?version=v2");
+  assert.equal(predV2Res.status, 200);
+  const predV2 = await predV2Res.json();
+  assert.equal(predV2.register_version, "v2");
+  assert.equal(predV2.count, 10);
+  assert.equal(predV2.register_root_sha256.length, 64);
+  assert.equal((await api("predictions?version=v99")).status, 400);
+});
+
+test("v0.2.0 CAMP-07 through CAMP-10 reservations, FOISA 2002 and NCA statutory block", async (t) => {
+  const { api } = setup(t);
+  for (const [cid, slug, expectedStatute] of [
+    ["CAMP-07", "police_scotland", "FOISA_2002"],
+    ["CAMP-08", "wmp", "FOIA_2000"],
+    ["CAMP-09", "dorset_police", "FOIA_2000"],
+    ["CAMP-10", "home_office", "FOIA_2000"],
+  ]) {
+    const res = await api(claim, "POST", { campaign_id: cid, authority_slug: slug });
+    assert.equal(res.status, 201, `Expected 201 for ${cid}:${slug}`);
+    const body = await res.json();
+    assert.equal(body.statute, expectedStatute);
+  }
+  // NCA is statutorily FOIA-exempt (s.23 FOIA / Crime and Courts Act 2013) on CAMP-10
+  assert.equal(
+    (await api(claim, "POST", { campaign_id: "CAMP-10", authority_slug: "nca" })).status,
+    404,
+  );
+  const active = await (await api(claim)).json();
+  assert.equal(active.active_claims_count, 4);
+});
+
+test("individual code index keeps distinct outcomes, unavailable values and BTP scope", async (t) => {
+  const { api } = setup(t);
+  const result = await api("codes");
+  assert.equal(result.status, 200);
+  const index = await result.json();
+  assert.equal(index.count, 176);
+  assert.equal(index.lineage.object_key, "/data/code_index.json");
+  assert.equal(index.lineage.sha256_digest.length, 64);
+  assert.equal(index.forces.at(-1), "British Transport Police");
+  const valid = index.codes.filter((entry) => !entry.expired);
+  assert.equal(valid.length, 144);
+  const period = index.periods.indexOf("June 2026");
+  const sum = key => valid.reduce((s, e) => s + e.totals[period][index.fields.indexOf(key)], 0);
+  assert.equal(sum("recorded"), 5152584);
+  assert.equal(sum("o14"), 266114);
+  assert.equal(sum("o16"), 981306);
+  assert.equal(sum("oocd"), 221467);
+  assert.equal(valid.reduce((s, e) => s + e.rows[period].at(-1)[0], 0), 94066);
+  for (const e of index.codes.filter((e) => e.expired)) {
+    assert.equal(e.totals[period], null);
+    assert.ok(e.rows[period].every((row) => row === null));
+  }
+  const flagged = valid.find((e) => e.code === "28K");
+  assert.deepEqual(flagged.qa[period], [index.forces.indexOf("Humberside")]);
+  const conditional = await api("codes", "GET", null, null, { "If-None-Match": result.headers.get("etag") });
+  assert.equal(conditional.status, 304);
+});
+
+test("code queries preserve punctuation and reject unsupported filters", async (t) => {
+  const { api } = setup(t);
+  for (const [query, code] of [
+    ["q=stalking", "8Q"], ["code=8q", "8Q"], ["code=37.2", "37.2"],
+    ["code=1%2F4.1%2F4.10%2F4.2", "1/4.1/4.10/4.2"],
+  ]) {
+    const data = await (await api("codes?" + query)).json();
+    assert.equal(data.count, 1);
+    assert.equal(data.codes[0].code, code);
+  }
+  for (const query of ["code=372", "code=8Q&q=vehicle", "release=2001-01-01"]) {
+    assert.equal((await api("codes?" + query)).status, 404);
+  }
+  for (const query of ["q=", "code=", "code=46&code=8Q", "area=unavailable"]) {
+    assert.equal((await api("codes?" + query)).status, 400);
+  }
+});
+
+test("broad names cannot silently narrow the requested offence population", async (t) => {
+  const { api } = setup(t);
+  for (const name of ["indictable", "sexual_offences", "weapons", "criminal_damage", "stalking"]) {
+    assert.equal((await api("outcomes?scope=all_crime&offence=" + name)).status, 404);
+  }
+  for (const [query, expected] of [
+    ["offence=robbery", "Robbery of personal property"],
+    ["scope=all_crime&offence=robbery", "All robbery"],
+    ["scope=all_crime&offence=other_sexual_offences", "Other sexual offences"],
+    ["scope=all_crime&offence=indictable_serious_composite", "Indictable & serious offence composite"],
+  ]) {
+    const data = await (await api("outcomes?" + query)).json();
+    assert.equal(data.count, 43);
+    assert.ok(data.records.every(r => r.offence === expected));
+  }
+});
+
+test("every published category ID returns its own series", async (t) => {
+  const { api } = setup(t);
+  const { categories } = await (await api("taxonomy")).json();
+  for (const { id, name } of categories) {
+    const res = await api("outcomes?scope=all_crime&area=kent&offence=" + id);
+    const result = await res.json();
+    assert.equal(res.status, 200, id);
+    assert.equal(result.count, 1);
+    assert.equal(result.records[0].offence, name);
+  }
+  for (const id of ["burglary_unconnected", "burglary_business", "robbery_personal"]) {
+    const result = await (await api("outcomes?area=kent&offence=" + id)).json();
+    assert.equal(result.scope, "all_crime");
+    assert.equal(result.count, 1);
+  }
 });

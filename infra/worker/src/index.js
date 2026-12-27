@@ -34,12 +34,84 @@ const OFFENCE_ALIASES = Object.freeze({
   "robbery of personal property": "Robbery of personal property",
 });
 
+const PILOT_OFFENCES = new Set([
+  "All burglary",
+  "Home burglary",
+  "Burglary of an unconnected building",
+  "Business and community burglary",
+  "Shoplifting",
+  "Theft from the person",
+  "Robbery of personal property",
+]);
+
+const ALL_CRIME_OFFENCE_ALIASES = Object.freeze({
+  ...OFFENCE_ALIASES,
+  // Only a request explicitly scoped to all_crime can override the legacy
+  // pilot's personal-property robbery shorthand.
+  robbery: "All robbery",
+  all_recorded_crime: "All recorded crime (excl. fraud)",
+  "all recorded crime": "All recorded crime (excl. fraud)",
+  "all recorded crime (excl. fraud)": "All recorded crime (excl. fraud)",
+  indictable_serious_composite: "Indictable & serious offence composite",
+  homicide: "Homicide",
+  unlawful_driving_death_injury: "Death or serious injury - unlawful driving",
+  violence_with_injury: "Violence with injury",
+  "violence with injury": "Violence with injury",
+  violence_without_injury: "Violence without injury",
+  "violence without injury": "Violence without injury",
+  stalking_and_harassment: "Stalking and harassment",
+  rape: "Rape",
+  other_sexual_offences: "Other sexual offences",
+  all_robbery: "All robbery",
+  robbery_personal: "Robbery of personal property",
+  robbery_business: "Robbery of business property",
+  business_robbery: "Robbery of business property",
+  burglary_unconnected: "Burglary of an unconnected building",
+  burglary_business: "Business and community burglary",
+  vehicle_offences: "Vehicle offences",
+  vehicle_crime: "Vehicle offences",
+  "vehicle-crime": "Vehicle offences",
+  "theft-from-the-person": "Theft from the person",
+  bicycle_theft: "Bicycle theft",
+  "bicycle-theft": "Bicycle theft",
+  other_theft: "All other theft offences",
+  "other-theft": "All other theft offences",
+  criminal_damage_and_arson: "Criminal damage and arson",
+  "criminal-damage-arson": "Criminal damage and arson",
+  arson: "Arson",
+  trafficking_of_drugs: "Trafficking of drugs",
+  drug_trafficking: "Trafficking of drugs",
+  possession_of_drugs: "Possession of drugs",
+  drug_possession: "Possession of drugs",
+  possession_of_weapons: "Possession of weapons offences",
+  "possession-of-weapons": "Possession of weapons offences",
+  public_order: "Public order offences",
+  "public-order": "Public order offences",
+  misc_crimes_against_society: "Miscellaneous crimes against society",
+  miscellaneous: "Miscellaneous crimes against society",
+});
+
 const YEAR_END_ALIASES = Object.freeze({
   "2026-06": "June 2026",
   "june 2026": "June 2026",
   "2026-03": "March 2026",
   "march 2026": "March 2026",
 });
+
+const ALL_CRIME_YEAR_END_ALIASES = Object.freeze({
+  ...YEAR_END_ALIASES,
+  "2025-06": "June 2025",
+  "june 2025": "June 2025",
+  "2025-03": "March 2025",
+  "march 2025": "March 2025",
+});
+
+const RESIDENTIAL_BURGLARY_OFFENCES = new Set([
+  "Home burglary",
+  "Burglary of an unconnected building",
+]);
+
+const MAX_STATIC_ASSET_BYTES = 2 * 1024 * 1024;
 
 const VALID_BASES = new Set(["recorded", "assigned", "closures"]);
 const SLUG_RE = /^[a-z0-9][a-z0-9_-]{1,80}$/;
@@ -172,10 +244,14 @@ async function readBoundedJsonBody(request, maxBytes) {
 function cycle(env) {
   return env.CLAIM_CYCLE_DEFAULT || "2026-2027";
 }
-async function dataset(env, name) {
-  const response = await env.ASSETS.fetch(new Request("https://assets.local/data/" + name + ".json"));
-  if (!response.ok) throw new Error("asset unavailable");
-  const raw = await readBoundedText(response.body, 1024 * 1024);
+async function rawAsset(env, assetPath, maxBytes = MAX_STATIC_ASSET_BYTES) {
+  const response = await env.ASSETS.fetch(new Request("https://assets.local" + assetPath));
+  if (!response.ok) return null;
+  return readBoundedText(response.body, maxBytes);
+}
+async function dataset(env, name, maxBytes = MAX_STATIC_ASSET_BYTES) {
+  const raw = await rawAsset(env, "/data/" + name + ".json", maxBytes);
+  if (raw == null) throw new Error("asset unavailable");
   return { data: JSON.parse(raw), raw };
 }
 
@@ -185,12 +261,220 @@ const signature = (name) =>
     .replace(/[^a-z0-9]+/g, " ")
     .trim();
 const rate = (num, den) => (den > 0 ? Number(((100 * num) / den).toFixed(2)) : null);
+const perUnit = (num, denom, scale) =>
+  denom > 0 ? Number(((scale * num) / denom).toFixed(2)) : null;
 const alias = (map, k) => (Object.hasOwn(map, k) ? map[k] : k);
+const ALL_CRIME_SIG_MAP = Object.freeze(
+  Object.fromEntries(
+    Object.values(ALL_CRIME_OFFENCE_ALIASES).map((name) => [signature(name), name]),
+  ),
+);
+
+function resolveAllCrimeOffence(rawParam) {
+  if (!rawParam) return "";
+  const lower = rawParam.toLowerCase().trim();
+  if (lower === "all") return "all";
+  if (Object.hasOwn(ALL_CRIME_OFFENCE_ALIASES, lower)) return ALL_CRIME_OFFENCE_ALIASES[lower];
+  const sig = signature(lower);
+  return Object.hasOwn(ALL_CRIME_SIG_MAP, sig) ? ALL_CRIME_SIG_MAP[sig] : lower;
+}
+
+async function allCrimeOutcomes(request, env, { area, offence, basis, yearParam, jurisdiction }) {
+  const year = alias(ALL_CRIME_YEAR_END_ALIASES, yearParam);
+  const [loaded, dirRaw] = await Promise.all([
+    dataset(env, "all_crime_outcomes"),
+    rawAsset(env, "/data/forces_directory.json"),
+  ]);
+  const { data, raw } = loaded;
+  if (!Object.hasOwn(data.periods || {}, year)) {
+    return errorResponse(
+      request,
+      env,
+      404,
+      "period_unavailable",
+      "Choose 2025-03, 2025-06, 2026-03 or 2026-06.",
+    );
+  }
+  const forceMeta = new Map();
+  if (dirRaw) {
+    try {
+      const dir = JSON.parse(dirRaw);
+      for (const f of dir.forces || []) forceMeta.set(f.force_name, f);
+    } catch {
+      // Optional directory enrichment; outcomes still serve cleanly without per-100k metadata.
+    }
+  }
+  const records = [];
+  for (const [category, forces] of Object.entries(data.periods[year])) {
+    if (offence && offence !== "all" && signature(category) !== signature(offence)) continue;
+    for (const [force, values] of Object.entries(forces)) {
+      if (area && area !== "all" && area !== signature(force)) continue;
+      const [
+        recorded,
+        pending,
+        charge,
+        oocd,
+        evidential_victim_nosupport,
+        evidential_suspect_id,
+        no_suspect,
+        other_outcomes,
+        closures,
+        closures_charge,
+        closures_oocd,
+        closures_victim_nosupport,
+        closures_suspect_id,
+        closures_no_suspect,
+        closures_other,
+        expected_no_suspect_count,
+        expected_charge_count,
+        expected_victim_nosupport_count,
+        expected_suspect_id_count,
+        expected_pending_count,
+        qa,
+      ] = values;
+      const assigned = recorded - pending;
+      const bad = typeof qa === "string" && qa !== "OK" && /negative/i.test(qa);
+      const close = basis === "closures";
+      const denominator = close ? closures : basis === "assigned" ? assigned : recorded;
+      const suppressed = bad && !close;
+      const pop = forceMeta.get(force);
+      const suppressCapita = Boolean(pop?.suppress_per_capita_default);
+      const per100k = pop
+        ? {
+            rate_per_100k_population:
+              suppressCapita || !pop.population_mid2025
+                ? null
+                : perUnit(recorded, pop.population_mid2025, 100000),
+            ...(RESIDENTIAL_BURGLARY_OFFENCES.has(category)
+              ? {
+                  rate_per_10k_households:
+                    suppressCapita || !pop.households_2025_proj
+                      ? null
+                      : perUnit(recorded, pop.households_2025_proj, 10000),
+                }
+              : {}),
+            population_mid2025: pop.population_mid2025 ?? null,
+            suppress_per_capita_default: suppressCapita,
+            denominator_caveat: pop.denominator_caveat ?? null,
+          }
+        : null;
+      records.push({
+        year_ending: year,
+        offence: category,
+        force,
+        comparison_withheld: suppressed,
+        qa_status: qa || "OK",
+        counts: {
+          recorded,
+          pending,
+          assigned,
+          charge,
+          oocd,
+          evidential_victim_nosupport,
+          evidential_suspect_id,
+          no_suspect,
+          other_outcomes,
+          closures,
+          closures_charge,
+          closures_oocd,
+          closures_victim_nosupport,
+          closures_suspect_id,
+          closures_no_suspect,
+          closures_other,
+        },
+        rates_pct: {
+          basis,
+          denominator,
+          charge_or_summons_pct: suppressed ? null : rate(close ? closures_charge : charge, denominator),
+          oocd_pct: suppressed ? null : rate(close ? closures_oocd : oocd, denominator),
+          evidential_victim_nosupport_pct: suppressed
+            ? null
+            : rate(close ? closures_victim_nosupport : evidential_victim_nosupport, denominator),
+          evidential_suspect_id_pct: suppressed
+            ? null
+            : rate(close ? closures_suspect_id : evidential_suspect_id, denominator),
+          outcome_18_no_suspect_pct: suppressed
+            ? null
+            : rate(close ? closures_no_suspect : no_suspect, denominator),
+          other_outcomes_pct: suppressed
+            ? null
+            : rate(close ? closures_other : other_outcomes, denominator),
+          pending_share_pct: bad ? null : rate(pending, recorded),
+        },
+        per_100k: per100k,
+        reference_sets:
+          basis === "recorded" && !bad && expected_charge_count != null
+            ? {
+                expected_no_suspect_count,
+                expected_charge_count,
+                expected_victim_nosupport_count,
+                expected_suspect_id_count,
+                expected_pending_count,
+              }
+            : null,
+      });
+    }
+  }
+  if (!records.length) {
+    return errorResponse(
+      request,
+      env,
+      404,
+      "no_matching_series",
+      "No exact area and offence match in this release.",
+    );
+  }
+  return jsonResponse(request, env, {
+    contract_version: "2.0",
+    scope: "all_crime",
+    query: {
+      area: area || "all",
+      offence: offence || "all",
+      basis,
+      year_end: year,
+      release: RELEASE,
+      jurisdiction,
+    },
+    metric_contract: {
+      basis,
+      unit: "police_recorded_offences_and_outcomes",
+      comparability_tag: "exact",
+      definition: {
+        recorded: "Offences recorded during this year, including pending (Outcome 0).",
+        assigned: "Recorded offences with an assigned outcome (excluding Outcome 0).",
+        closures: "Investigations closed during this year, including earlier offences.",
+      }[basis],
+      caveats: [
+        "Charge or summons (Outcome 1) includes alternative offences. Convictions are a separate MoJ/CPS measure.",
+        "Out-of-court disposals cover Outcomes 2, 3, 6, 7 and 8. Taken into consideration (4) is grouped with other outcomes.",
+        "The selected serious offence composite is a custom group. These tables do not specify mode of trial.",
+        "Territorial counts exclude British Transport Police. Categories overlap and must not be summed.",
+        "Evidential difficulties distinguish victim non-support (Outcomes 14+16) from suspect-identified evidential barriers (Outcome 15) and no-suspect closures (Outcome 18).",
+        "City of London resident population (~15,600) understates daytime exposure; per-100k rates are suppressed by default.",
+      ],
+    },
+    lineage: {
+      source_url:
+        "https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables",
+      licence: "OGL-v3.0",
+      release_date: RELEASE,
+      object_key: "/data/all_crime_outcomes.json",
+      sha256_digest: await sha256Hex(raw),
+      served_from: "static_assets",
+    },
+    count: records.length,
+    records,
+  });
+}
 
 async function outcomes(request, env, url) {
   const q = url.searchParams;
   const basis = q.get("basis") || "recorded";
   const jurisdiction = q.get("jurisdiction") || "england_wales";
+  const scope = (q.get("scope") || "").trim().toLowerCase();
+  if (scope && !["pilot", "v01", "all_crime"].includes(scope)) {
+    return errorResponse(request, env, 400, "invalid_scope", "Choose pilot or all_crime.");
+  }
   if (
     jurisdiction !== "england_wales" ||
     (q.get("compare_jurisdiction") || jurisdiction) !== jurisdiction
@@ -213,12 +497,37 @@ async function outcomes(request, env, url) {
       "vintage_unavailable",
       "Only the release of 22 October 2026 is available.",
     );
-  const year = alias(YEAR_END_ALIASES, (q.get("year_end") || "2026-06").trim().toLowerCase());
+  const yearParam = (q.get("year_end") || "2026-06").trim().toLowerCase();
   const area = signature(q.get("area"));
-  const offence = alias(OFFENCE_ALIASES, (q.get("offence") || "").toLowerCase().trim());
+  const rawOffence = (q.get("offence") || "").trim();
+  const offence = alias(OFFENCE_ALIASES, rawOffence.toLowerCase());
+  const resolvedAllCrime = resolveAllCrimeOffence(rawOffence);
+  const recognizedByPilot = [...PILOT_OFFENCES].some(name => signature(name) === signature(offence));
+  const isV2OnlyOffence = Boolean(
+    resolvedAllCrime &&
+      resolvedAllCrime !== "all" &&
+      Object.hasOwn(ALL_CRIME_SIG_MAP, signature(resolvedAllCrime)) &&
+      !recognizedByPilot,
+  );
+  if (scope === "all_crime" || (scope !== "pilot" && scope !== "v01" && isV2OnlyOffence)) {
+    return allCrimeOutcomes(request, env, {
+      area,
+      offence: resolvedAllCrime,
+      basis,
+      yearParam,
+      jurisdiction,
+    });
+  }
+  const year = alias(YEAR_END_ALIASES, yearParam);
   const { data, raw } = await dataset(env, "outcomes");
   if (!Object.hasOwn(data, year))
-    return errorResponse(request, env, 404, "period_unavailable", "Choose 2026-03 or 2026-06.");
+    return errorResponse(
+      request,
+      env,
+      404,
+      "period_unavailable",
+      "Choose 2026-03 or 2026-06, or pass scope=all_crime for 2025-03 / 2025-06.",
+    );
   const records = [];
   for (const [category, forces] of Object.entries(data[year])) {
     if (offence && offence !== "all" && signature(category) !== signature(offence)) continue;
@@ -339,7 +648,7 @@ async function getClaims(env, filter = {}) {
   const query =
     "SELECT claim_id,campaign_id,authority_slug,authority_name,jurisdiction,statute,cycle_key,status,wdtk_request_url,locked_at,expires_at,submitted_at FROM foi_claims WHERE " +
     clauses.join(" AND ") +
-    " ORDER BY campaign_id,authority_slug LIMIT 250";
+    " ORDER BY campaign_id,authority_slug LIMIT 500";
   return (
     await env.DB.prepare(query)
       .bind(...params)
@@ -916,6 +1225,57 @@ async function health(env) {
   };
 }
 
+async function offenceCodes(request, env, query) {
+  for (const key of query.keys()) {
+    if (!["code", "q", "release"].includes(key) || query.getAll(key).length > 1) {
+      return errorResponse(request, env, 400, "invalid_parameter",
+        "Use code for an exact Home Office code, q for text search, or release to specify the release.");
+    }
+  }
+  if (query.has("release") && query.get("release") !== RELEASE) {
+    return errorResponse(request, env, 404, "vintage_unavailable", "Only the release of 22 October 2026 is available.");
+  }
+  const exact = query.get("code")?.trim().toUpperCase();
+  const term = query.get("q")?.trim().toLowerCase();
+  if (exact === "" || term === "" || exact?.length > 32 || term?.length > 200) {
+    return errorResponse(request, env, 400, "invalid_search",
+      "Supply a non-empty code up to 32 characters or search text up to 200 characters.");
+  }
+  // Codes include both decimal points and slashes. The punctuation-insensitive
+  // comparison used for names would silently merge distinct code searches.
+  const { data, raw } = await dataset(env, "code_index");
+  const codes = data.codes.filter(entry =>
+    (!exact || exact === entry.code) &&
+    (!term || (entry.code + " " + entry.title).toLowerCase().includes(term))
+  );
+  if (!codes.length) {
+    return errorResponse(request, env, 404, "no_matching_code", "No matching Home Office code in this release.");
+  }
+  return jsonResponse(request, env, {
+    ...data,
+    codes,
+    count: codes.length,
+    definitions: {
+      rows: "Indices follow periods, then forces, then fields. Each row counts offences recorded in the year.",
+      totals: "Signed counts for the 43 territorial forces. The separate British Transport Police row is excluded.",
+      qa: "For each period, force indices with negative source cells. Avoid rate comparisons for those cells.",
+      expired: "The workbook marks the code as expired. Recorded counts are unavailable and shown as null.",
+      o14: "Evidential difficulties, suspect not identified and victim support unavailable.",
+      o15: "Evidential difficulties, suspect identified and victim supports action.",
+      o16: "Evidential difficulties, suspect identified and victim support unavailable.",
+      oocd: "Out-of-court disposals (2, 3, 6, 7 and 8). Outcome 4 is in other.",
+      no_suspect: "Investigation complete, no suspect identified (18).",
+    },
+    lineage: {
+      object_key: "/data/code_index.json",
+      source_url: "https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables",
+      licence: "OGL-v3.0",
+      sha256_digest: await sha256Hex(raw),
+      served_from: "static_assets",
+    },
+  }, { cacheControl: "public, max-age=3600, stale-while-revalidate=86400" });
+}
+
 async function api(request, env, url, path) {
   if (path === "/v1/foi/claims") return claims(request, env, url);
   if (request.method !== "GET")
@@ -941,11 +1301,89 @@ async function api(request, env, url, path) {
       permanent_blackouts: [{ stream: "police_uk_court_outcomes", unavailable_since: "2019-06" }],
     });
   }
+  if (path === "/v1/codes") return offenceCodes(request, env, url.searchParams);
+  if (path === "/v1/taxonomy") {
+    const { data, raw } = await dataset(env, "offence_taxonomy");
+    return jsonResponse(
+      request,
+      env,
+      {
+        ...data,
+        lineage: {
+          object_key: "/data/offence_taxonomy.json",
+          sha256_digest: await sha256Hex(raw),
+          served_from: "static_assets",
+        },
+      },
+      { cacheControl: "public, max-age=3600, stale-while-revalidate=86400" },
+    );
+  }
+  if (path === "/v1/boundaries") {
+    const raw = await rawAsset(env, "/data/uk_pfa_boundaries.geojson");
+    if (raw == null) {
+      return errorResponse(request, env, 404, "boundaries_unavailable", "Boundaries GeoJSON not published.");
+    }
+    const headers = new Headers(buildCorsHeaders(env));
+    headers.set("Content-Type", "application/geo+json; charset=utf-8");
+    headers.set("Cache-Control", "public, max-age=3600, stale-while-revalidate=86400");
+    const etag = `W/"${(await sha256Hex(raw)).slice(0, 32)}"`;
+    headers.set("ETag", etag);
+    if ((request.headers.get("If-None-Match") || "").trim() === etag) {
+      return new Response(null, { status: 304, headers });
+    }
+    return new Response(raw, { status: 200, headers });
+  }
+  if (path === "/v1/forces") {
+    const { data, raw } = await dataset(env, "forces_directory");
+    const q = url.searchParams;
+    const jFilter = signature(q.get("jurisdiction"));
+    const fFilter = signature(q.get("force"));
+    const forces = (data.forces || []).filter((f) => {
+      if (jFilter && signature(f.jurisdiction) !== jFilter) return false;
+      if (
+        fFilter &&
+        signature(f.force_name) !== fFilter &&
+        signature(f.police_uk_id) !== fFilter &&
+        signature(f.wdtk_slug) !== fFilter
+      ) {
+        return false;
+      }
+      return true;
+    });
+    if ((jFilter || fFilter) && !forces.length) {
+      return errorResponse(request, env, 404, "no_matching_force", "No force matched the requested filter.");
+    }
+    return jsonResponse(
+      request,
+      env,
+      {
+        ...data,
+        count: forces.length,
+        forces,
+        lineage: {
+          object_key: "/data/forces_directory.json",
+          sha256_digest: await sha256Hex(raw),
+          served_from: "static_assets",
+        },
+      },
+      { cacheControl: "public, max-age=3600, stale-while-revalidate=86400" },
+    );
+  }
   if (path === "/v1/foi/campaigns") return campaigns(request, env);
   if (path === "/v1/predictions") {
-    const { data } = await dataset(env, "prospective_predictions");
+    const ver = (url.searchParams.get("version") || "v1").trim().toLowerCase();
+    if (!["v1", "v2"].includes(ver)) {
+      return errorResponse(request, env, 400, "invalid_version", "Choose version v1 or v2.");
+    }
+    const name = ver === "v2" ? "prospective_predictions_v2" : "prospective_predictions";
+    const raw = await rawAsset(env, "/data/" + name + ".json");
+    if (raw == null) {
+      return errorResponse(request, env, 404, "register_unavailable", `Prediction register '${ver}' not published.`);
+    }
+    const data = JSON.parse(raw);
     return jsonResponse(request, env, {
       ...data,
+      register_version: ver,
       register_root_sha256: data.chain_integrity.root_hash,
       count: data.predictions.length,
       served_from: "static_assets",

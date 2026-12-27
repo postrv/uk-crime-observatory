@@ -14,41 +14,64 @@ article.guide{font-size:1.07rem;line-height:1.7;padding-top:2.2rem;padding-botto
 .guide p{margin:1em 0}.guide a{text-underline-offset:3px;text-decoration:underline;overflow-wrap:anywhere}
 .guide .sub{font-size:1.17em}.guide .kicker{font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;color:#136357;font-weight:700}
 .guide .files{display:grid;grid-template-columns:1fr auto auto;gap:.45em 1em;align-items:baseline;font-variant-numeric:tabular-nums}.guide .files span{padding:.4em 0}
+.guide details{margin-top:1.5em;background:#f1f5f9;border:1px solid #cbd5df;border-radius:8px;padding:10px 14px}
+.guide summary{cursor:pointer;font-weight:700;color:#12344f}
 </style>
 </head>
 <body>
 <header class="guide-head"><div class="guide"><a href="/">← Observatory</a><a href="https://github.com/postrv/uk-crime-observatory">Source code ↗</a></div></header>
 <article class="guide">
-<div class="kicker">Independent public research · December 2026</div>
+<div class="kicker">Independent public research · v0.2.0 · December 2026</div>
 <h1>Methods, data and privacy</h1>
-<p class="sub">How to read the numbers, check a result and report a correction.</p>
+<p class="sub">How to read police outcomes, use local searches and check the source data.</p>
 <p>This volunteer project is maintained by <a href="https://github.com/postrv">postrv</a>. It receives no police reports or personal case files. For an incident, use <a href="https://www.police.uk/pu/contact-us/what-and-how-to-report/how-to-report/">official police reporting channels</a>.</p>
-<h2>Which offences count?</h2>
-<p>The <a href="https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables">22 October 2026 Home Office release</a> covers England and Wales. The explorer includes all 43 territorial forces. The years ending March and June 2026 overlap by nine months. Actual convictions, numbers of people and numbers of devices all require different data. Scotland and Northern Ireland have separate statistical series.</p>
-<p><strong>Recorded</strong> includes pending cases. <strong>Assigned</strong> removes pending records from that same cohort. <strong>Closed</strong> counts investigations completed that year, including those opened earlier. Outcome 18 means an investigation was completed with no suspect identified. Outcome 1 includes alternative charges or summonses. Investigations may be updated later.</p>
-<p>For instance, of 2,333 Dorset burglaries recorded in the year to June, 1,736 received outcome 18 and 163 were pending. That gives 74.4% of all records and 80.0% among those with a decision. The <a href="/v1/outcomes?area=dorset&amp;offence=all_burglary&amp;basis=recorded">API returns the counts</a>.</p>
-<h2>How comparisons work</h2>
-<p>Forces handle different sorts of offences. A common mix gives each force the same proportions of the three burglary categories. A local mix instead asks how other forces would compare with the selected force’s offence codes and quarters. The fixed comparison panel omits Humberside because of negative pending counts and a source warning. <a href="https://www.gov.uk/government/publications/most-similar-forces">Similar force groups</a> provide a second comparison.</p>
-<p>Smoothed rates give less weight to small counts. Pending bounds assign outstanding cases in opposite directions while keeping previous decisions fixed. These bounds address outstanding decisions only. A large difference can reflect delayed discovery, recording practice or availability of evidence. It cannot by itself establish misconduct or the effect of a policy.</p>
-<p><a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/STATISTICAL_METHODOLOGY.md">Read the full methods</a> · <a href="/v1/predictions">Inspect the original forecast register</a></p>
+
+<h2>What the map covers</h2>
+<p>The <a href="https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables">22 October 2026 Home Office release</a> includes 5,152,584 recorded offences excluding fraud across the 43 territorial police forces in England and Wales for the year ending June 2026. British Transport Police recorded another 94,066. Together they reconcile to 5,246,650 in the <a href="https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/datasets/policeforceareadatatables">ONS force tables</a>. Scotland and Northern Ireland have separate series. These sources measure recorded offences. They cannot establish unreported crime or conviction rates.</p>
+<p>The 28 groups overlap. Adding their totals would double count offences. “Selected serious offences” is a custom basket. The workbooks do not identify every indictable offence or the court that heard a case. Search 144 codes with numeric counts by title or code. Of these, 129 recorded at least one offence in the latest year. A further 32 expired codes have unavailable recorded counts in the <a href="/data/code_index.json">complete index</a>.</p>
+<h2>Reading the figures</h2>
+<p>The map uses offences recorded during the selected year. Assigned rates omit pending cases. Closure rates include older investigations closed during that year. The March and June 2026 years share nine months. The two June years are disjoint, though the earlier reports have had longer to receive outcomes.</p>
+<p>Outcome 1 means charged or summonsed. Outcome 18 means the investigation ended without a suspect identified. Outcomes 14 and 16 group evidential difficulties where the victim does not support further action. Outcome 15 covers evidential difficulties with a suspect identified and victim support. Outcome 4, taken into consideration, is counted in other outcomes. See the <a href="https://www.gov.uk/government/statistics/police-recorded-crime-open-data-tables/police-recorded-crime-and-outcomes-open-data-tables-user-guide">Home Office definitions</a>.</p>
+<p>Rates per 100,000 use the same ONS mid-2025 resident estimates across periods. London, City of has an unsuitable resident denominator. The map withholds rates for fewer than 20 offences and for groups with negative source cells. Territorial counts retain signed values. The comparison panel excludes Humberside because of 25 negative pending cells.</p>
+<h2>Why an estimate can change</h2>
+<p>Forces record different mixes of offences. We match the offence code and quarter against other forces where possible, with a broader comparison for unmatched cells. The selected force panel identifies affected counts. The similar-force benchmark uses a separate peer list. Pending bounds show how the difference could change under extreme assignments of open cases.</p>
+<p>The hierarchical model smooths rates towards a shared pattern, with more adjustment for small samples. The 95% intervals treat the estimated benchmark as fixed. Six of 336 panels had too few events for a model. We compare observed counts with a distribution allowing for extra variation between forces, then use the Benjamini–Yekutieli adjustment across all eligible tests in each period. Five of 4,415 comparisons in June 2026 fell below 0.05. Flags also require robustness to pending assignments. These are prompts for review. They cannot identify causes.</p>
+<h2>Local search</h2>
+<p>Street data use the broader <a href="https://data.police.uk/docs/method/crime-street/">Police.uk categories and anonymised locations</a>. Only British Transport Police supplies Scottish street records. Missing months are excluded from analysis. Custom radii use an inscribed polygon. The six examples are saved snapshots. Live results can change as providers update records.</p>
+<p>Open, unknown and resolved statuses are distinct. Different reporting months contain different cases, so their status shares cannot reveal time to closure. The force rate gives context only. For local comparisons we show other categories and, when available, the difference after weighting to the same monthly mix. The conditional Poisson calculation assumes independent counts. Alternative estimates allow for different month lengths and extra variation. Repeated searches, seasonality and reporting differences can produce apparent spikes.</p>
+<p>Locations on this map cannot establish an exact address or link crimes to a person. Shift overlap assumes the reported time window is equally likely throughout. Evidence scores are illustrative and unitless. They are based on assumed weights and have no validated predictive interpretation.</p>
+<p><a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/STATISTICAL_METHODOLOGY.md">Read the full methods</a> · <a href="/v1/predictions?version=v2">Inspect the v0.2.0 forecast register</a> · <a href="/v1/predictions">Inspect the frozen v0.1.0 register</a></p>
+
 <h2 id="downloads">Download the tables</h2>
 <div class="files">
-<span>Police outcomes</span><a href="/downloads/outcomes.csv">CSV</a><a href="/downloads/outcomes.parquet">Parquet</a>
-<span>Modelled comparisons</span><a href="/downloads/scorecards.csv">CSV</a><a href="/downloads/scorecards.parquet">Parquet</a>
-<span>Quarterly offence codes</span><a href="/downloads/by_code.csv">CSV</a><a href="/downloads/by_code.parquet">Parquet</a>
-<span>Common case mix</span><a href="/downloads/mix.csv">CSV</a><a href="/downloads/mix.parquet">Parquet</a>
-<span>Similar forces</span><a href="/downloads/peers.csv">CSV</a><a href="/downloads/peers.parquet">Parquet</a>
+<span>All-crime outcomes (43 forces × 28 offences × 4 windows)</span><a href="/downloads/all_crime_outcomes.csv">CSV</a><a href="/downloads/all_crime_outcomes.parquet">Parquet</a>
+<span>All-crime modelled scorecards (YE Jun 2026)</span><a href="/downloads/all_crime_scorecards.csv">CSV</a><a href="/downloads/all_crime_scorecards.parquet">Parquet</a>
+<span>All-crime quarterly series (9 quarters)</span><a href="/downloads/all_crime_quarterly.csv">CSV</a><a href="/downloads/all_crime_quarterly.parquet">Parquet</a>
+<span>British Transport Police (non-territorial rail)</span><a href="/downloads/btp_outcomes.csv">CSV</a><a href="/downloads/btp_outcomes.parquet">Parquet</a>
+<span>v0.1.0 pilot outcomes (7 offences)</span><a href="/downloads/outcomes.csv">CSV</a><a href="/downloads/outcomes.parquet">Parquet</a>
+<span>v0.1.0 pilot modelled scorecards</span><a href="/downloads/scorecards.csv">CSV</a><a href="/downloads/scorecards.parquet">Parquet</a>
+<span>Quarterly offence codes (burglary/theft)</span><a href="/downloads/by_code.csv">CSV</a><a href="/downloads/by_code.parquet">Parquet</a>
+<span>Common burglary case mix</span><a href="/downloads/mix.csv">CSV</a><a href="/downloads/mix.parquet">Parquet</a>
+<span>Most Similar Forces peer checks</span><a href="/downloads/peers.csv">CSV</a><a href="/downloads/peers.parquet">Parquet</a>
 <span>Pending bounds</span><a href="/downloads/pending.csv">CSV</a><a href="/downloads/pending.parquet">Parquet</a>
 <span>Two-year checks</span><a href="/downloads/stability.csv">CSV</a><a href="/downloads/stability.parquet">Parquet</a>
 </div>
-<p>See <a href="/downloads/manifest.json">file hashes and row counts</a> and the <a href="https://github.com/postrv/uk-crime-observatory/blob/main/data/astra_pilot_ref/README.md">field definitions</a>. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Source organisations do not endorse this analysis.</p>
+<p>See <a href="/downloads/manifest.json">file hashes and row counts</a> and the <a href="/v1/taxonomy">offence taxonomy API</a>. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Source organisations do not endorse this analysis.</p>
+
 <h2>Freshness and corrections</h2>
-<p>Public-source checks run separately from the reviewed statistics. On the Data quality tab the browser retrieves the public daily matrix from GitHub. You can switch back to the reviewed release. The stop and search counts stay pinned to the reviewed period. The <a href="/v1/health">service status</a> records the latest checks. Missing uploads can make crime appear to fall. New releases require review before they replace these figures.</p>
-<p>For public corrections or an institutional response use the <a href="https://github.com/postrv/uk-crime-observatory/issues/new">public issue tracker</a>. Include the metric, jurisdiction, release and a link to the official source. Leave out personal details, correspondence, account tokens and unrelated case information. Changes to the analysis are recorded in the public version history.</p>
+<p>Public-source checks run separately from the reviewed statistics. On the Data quality tab the browser retrieves the public daily matrix from GitHub. You can switch back to the reviewed release. The <a href="/v1/health">service status</a> records the latest checks. Missing uploads can make crime appear to fall. New releases require review before they replace these figures.</p>
+<p>For public corrections or an institutional response use the <a href="https://github.com/postrv/uk-crime-observatory/issues/new">public issue tracker</a>. Include the metric, jurisdiction, release and a link to the official source. Leave out personal details, correspondence, account tokens and unrelated case information.</p>
+
 <h2 id="privacy">Privacy and reservations</h2>
-<p>The site uses Cloudflare for delivery and GitHub for public data. Hosting providers process connection details such as IP addresses and may keep operational logs. We use no advertising trackers. The app requests no account, name or email address. The explorer uses aggregate statistics. Changing the outcome filters adds the public selection to the page URL for sharing.</p>
-<p>Reserving a draft is optional. A browser token controls release of your reservation. The browser keeps it in local storage and the server keeps a hash. The authority, campaign, reservation ID, status and expiry are public. Reservations last 72 hours unless released or submitted. An hourly keyed digest of the connection address is used for rate limiting. These rate records expire after two hours and are removed at a subsequent scheduled check.</p>
-<p>If you confirm a public request, its WhatDoTheyKnow link is verified and shared for coordination. The link can identify the requester. Submitted entries are scheduled for removal after one year. WhatDoTheyKnow publishes requests independently and may display your name. Read its <a href="https://www.whatdotheyknow.com/help/privacy">privacy information</a> first. This site never sends a request on your behalf. There is no guarantee that a particular request will receive a response.</p>
-<p>Release any active reservation before clearing site data. To request a review, contact the <a href="https://github.com/postrv">maintainer</a> with the public slot identifier only. Never post private information. See the <a href="https://www.cloudflare.com/privacypolicy/">Cloudflare</a> and <a href="https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement">GitHub</a> privacy notices.</p>
-<a href="/">← Back to the observatory</a>
+<p>The national map uses locally served boundaries. Cloudflare delivers the site. GitHub hosts the daily upload matrix. Local search loads <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> tiles for the viewed area. A postcode search sends the postcode to Postcodes.io. The Police.uk queries include approximate coordinates and the selected period. Providers can see the request and IP address.</p>
+<p>Shared local links include coordinates and query settings. Opening a link can repeat a search. Reports can contain the postcode, coordinates and optional times. Check before sharing and avoid sensitive locations. No personal case files are accepted.</p>
+<p>Boundaries include Office for National Statistics data under the Open Government Licence. Contains OS data © Crown copyright and database right. See <a href="/data/uk_pfa_boundaries.geojson">boundary metadata</a>.</p>
+<p>Reserving an FOI draft is optional. A browser token controls release of your reservation. The browser keeps it in local storage and the server keeps a hash. Reservations last 72 hours unless released or linked to a public WhatDoTheyKnow request URL. WhatDoTheyKnow publishes requests independently and may display your name. Read its <a href="https://www.whatdotheyknow.com/help/privacy">privacy information</a> first. This site never sends a request on your behalf.</p>
+
+<details>
+<summary>Origin methodology footnote (December 2026)</summary>
+<p>The observatory's statistical framework originated in an exploratory December 2026 open-source burglary audit (<a href="https://github.com/postrv/carns-burglary-osint-analysis">Al Carns case study</a>) and a 7-offence Dorset benchmark, which empirically demonstrated the limits of press-appeal monitoring and the necessity of case-mix standardisation, hierarchical shrinkage, pending bounds, matched controls, and specification-curve sensitivity. Those methods are now generalised nationally across all 28 Home Office offence categories.</p>
+</details>
+
+<p style="margin-top:2rem"><a href="/">← Back to the observatory</a></p>
 </article></body></html>

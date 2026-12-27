@@ -1,5 +1,5 @@
 {
-  "schema_version": 1,
+  "schema_version": 2,
   "home_office_release_date": "2026-10-22",
   "source": "https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables",
   "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
@@ -103,6 +103,62 @@
       "bytes": 29019,
       "source": "data/home_office_outcomes/stability.csv",
       "sha256": "3c80a07953cfa9819ecae82f0ef44c6f3ca93068792c5f1847a9967fa6a03d3e"
+    },
+    {
+      "url": "/downloads/all_crime_outcomes.csv",
+      "rows": 4816,
+      "bytes": 805500,
+      "source": "data/all_crime_outcomes/all_crime_outcomes.csv",
+      "sha256": "5adcba0526377a29f8588328bade146e711dcff59318fb2d064727a50cf82435"
+    },
+    {
+      "url": "/downloads/all_crime_outcomes.parquet",
+      "rows": 4816,
+      "bytes": 256588,
+      "source": "data/all_crime_outcomes/all_crime_outcomes.csv",
+      "sha256": "45336258da97abe768ecd2559adf9f0f7b8c7c992520039d26b4500245cae6c0"
+    },
+    {
+      "url": "/downloads/all_crime_quarterly.csv",
+      "rows": 10836,
+      "bytes": 1235302,
+      "source": "data/all_crime_outcomes/all_crime_quarterly.csv",
+      "sha256": "ae81822e1e4354805476de775531928aba06d027824df97539582c66e28af48c"
+    },
+    {
+      "url": "/downloads/all_crime_quarterly.parquet",
+      "rows": 10836,
+      "bytes": 288148,
+      "source": "data/all_crime_outcomes/all_crime_quarterly.csv",
+      "sha256": "fb74d95e2fde8eac572778ddfd88bc0b42a3b610d9d41dc0f147fad5efa65445"
+    },
+    {
+      "url": "/downloads/btp_outcomes.csv",
+      "rows": 112,
+      "bytes": 25896,
+      "source": "data/all_crime_outcomes/btp_outcomes.csv",
+      "sha256": "896570f1c4488dd3587a662a0d9e27de19caf899358bbec1696f574fb22bbb71"
+    },
+    {
+      "url": "/downloads/btp_outcomes.parquet",
+      "rows": 112,
+      "bytes": 8050,
+      "source": "data/all_crime_outcomes/btp_outcomes.csv",
+      "sha256": "20c5b7f5b572c113c2e5bb7faf9f4cfe1cc2e24882472afb6071bf7f395a7ff9"
+    },
+    {
+      "url": "/downloads/all_crime_scorecards.csv",
+      "rows": 1204,
+      "bytes": 1042760,
+      "source": "results/all_crime_scorecards_ye_jun2026.csv",
+      "sha256": "64e7e5a10539bd4d3f6ae7b499aad5808a84603945062bb856fa7f45664df8a7"
+    },
+    {
+      "url": "/downloads/all_crime_scorecards.parquet",
+      "rows": 1204,
+      "bytes": 374891,
+      "source": "results/all_crime_scorecards_ye_jun2026.csv",
+      "sha256": "ca2d4960db8132e1358f3177fca298fb8da620efc61a069c4eb45fd3d4567f1f"
     }
   ]
 }

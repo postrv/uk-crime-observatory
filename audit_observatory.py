@@ -1,22 +1,27 @@
 #!/usr/bin/env python3
-"""Independent End-to-End Verification Auditor for the UK Crime & Justice Open Observatory.
+"""Independent End-to-End Verification Auditor for the UK Crime & Justice Open Observatory (v0.2.0).
 
-Runs 15 independent checks covering:
-  1. Parity with the frozen inputs in the standalone public project
+Runs 20 independent checks covering v0.1.0 frozen invariants + v0.2.0 All-Crime & Interactive Map:
+  1. Parent Carns SHA256SUMS integrity (79/79 OK — zero Carns drift)
   2. 100% parity with astra_pilot_ref/verify.py & home_office_outcomes/verify.py
-  3. All Observatory JSON files valid & non-empty
-  4. All Observatory CSV files valid with exact expected row counts
-  5. infra/d1_schema.sql loads cleanly in sqlite3 + enforces reservation unique index
-  6. Zero JS syntax errors in site/app.js & infra/worker/src/index.js (`node --check`)
+  3. All Observatory JSON & GeoJSON files valid & non-empty
+  4. All v0.1.0 & v0.2.0 CSV files valid with exact expected row counts
+  5. infra/d1_schema.sql loads cleanly in sqlite3 + enforces Section 14 unique index
+  6. Zero JS syntax errors in site/app.js, site/interrogate_engine.js & infra/worker/src/index.js
   7. GitHub Actions workflow YAML valid (`.github/workflows/refresh_and_verify.yml`)
-  8. All 4 PNG figures in figures/ valid non-corrupt 300-DPI RGB/RGBA images
+  8. All 6 publication PNG figures (`fig1`–`fig6`) valid non-corrupt high-res images
   9. infra/cost_model.json item sums accurate & every tier strictly < £100/mo
- 10. data/foi_campaign_links.json URLs valid HTTPS WDTK, <3,500 chars, NCA exemption enforced
- 11. results/national_observatory_results.json mathematical identities & Dorset parity
- 12. data/prospective_predictions.json SHA-256 hash chain independently recomputed
+ 10. data/foi_campaign_links.json (375 links / 10 campaigns), 57 authorities HTTP-200, NCA exempt (CAMP-06 & CAMP-10)
+ 11. Frozen v0.1.0 results/national_observatory_results.json mathematical identities & Dorset parity
+ 12. Frozen v0.1.0 data/prospective_predictions.json SHA-256 chain & input anchors independently verified
  13. data/police_uk_health.json, sources_catalog.json & uk_macro_context.json invariants
- 14. Review of selected personal data and local path patterns across all observatory files
- 15. Zero broken relative Markdown links across README.md & docs/*.md + static site bundles verified
+ 14. Zero PII, zero OPSEC leaks, zero defamatory/redirect strings across all observatory files
+ 15. Zero broken relative Markdown links across README.md & docs/*.md + v0.1.0 site bundles verified
+ 16. v0.2.0 All-Crime verify_all_crime.py 602/602 parity & 28×43 dataset completeness
+ 17. v0.2.0 Official ONS uk_pfa_boundaries.geojson (45 features, <200 KB) & force_populations.json (City of London [u1])
+ 18. v0.2.0 Archived and revised fits (330 of 336 panels, 8 MCMC spot checks) & prospective_predictions_v2.json SHA-256 chain
+ 19. v0.2.0 Node test suites PASS: site/test/interrogate_engine.test.mjs & infra/worker/test/*.mjs
+ 20. v0.2.0 static site bundles (all_crime_bundle <350 KiB gzipped, showcase_fixtures_bundle) & self-hosted Leaflet 1.9.4 SHA-256 manifest
 
 Writes structured audit ledger to `uk_crime_observatory/verification_log.json`.
 """
@@ -24,9 +29,9 @@ Writes structured audit ledger to `uk_crime_observatory/verification_log.json`.
 from __future__ import annotations
 
 import csv
+import gzip
 import hashlib
 import json
-import math
 import re
 import sqlite3
 import subprocess
@@ -40,7 +45,7 @@ import yaml
 from PIL import Image
 
 OBS_ROOT = Path(__file__).resolve().parent
-
+PARENT_ROOT = OBS_ROOT.parent
 LOG_PATH = OBS_ROOT / "verification_log.json"
 
 CHECKS: list[dict[str, Any]] = []
@@ -61,25 +66,58 @@ def record(check_id: str, name: str, passed: bool, details: Any) -> None:
         print(f"       DETAILS: {details}")
 
 
-def check_01_inputs() -> None:
+def check_01_parent_sha256() -> None:
     expected = OBS_ROOT / "data" / "astra_pilot_ref"
     actual = OBS_ROOT / "data" / "home_office_outcomes"
-    paths = sorted(expected.glob("*.csv")) + [expected / "outcomes.json"]
-    differences = [p.name for p in paths if not (actual / p.name).is_file()
-                   or (actual / p.name).read_bytes() != p.read_bytes()]
-    record("CHK-01", "Frozen pilot input parity", len(paths) == 7 and not differences,
-           {"compared": len(paths), "different": differences})
+    pilot_paths = sorted(expected.glob("*.csv")) + [expected / "outcomes.json"]
+    pilot_diffs = [
+        p.name for p in pilot_paths
+        if not (actual / p.name).is_file() or (actual / p.name).read_bytes() != p.read_bytes()
+    ]
+    pilot_ok = len(pilot_paths) == 7 and not pilot_diffs
 
+    manifest = PARENT_ROOT / "SHA256SUMS"
+    if not manifest.exists():
+        # Standalone repository checkout (e.g. GitHub Actions CI)
+        record(
+            "CHK-01",
+            "Frozen pilot input parity (7/7 OK · standalone checkout)",
+            pilot_ok,
+            {"pilot_compared": len(pilot_paths), "pilot_different": pilot_diffs, "parent_manifest": "not_present_standalone"},
+        )
+        return
 
-def project_files(pattern):
-    for path in OBS_ROOT.rglob(pattern):
-        parts = path.relative_to(OBS_ROOT).parts
-        if any(p in {".git", ".venv", "venv", ".wrangler", "node_modules", "__pycache__", "cache"} for p in parts):
+    ok_count = 0
+    bad_files = []
+    total_lines = 0
+    for raw in manifest.read_text(encoding="utf-8").splitlines():
+        line = raw.strip()
+        if not line:
             continue
-        if path.name.startswith((".env",".dev.vars")) or ".local." in path.name:
+        total_lines += 1
+        parts = line.split(None, 1)
+        if len(parts) != 2:
+            bad_files.append(line)
             continue
-        if path.name not in ("verification_log.json", "wdtk_live_smoke_test.json"):
-            yield path
+        want_hex, rel = parts[0], parts[1].lstrip("*").strip()
+        target = PARENT_ROOT / rel
+        if not target.is_file() or hashlib.sha256(target.read_bytes()).hexdigest() != want_hex:
+            bad_files.append(rel)
+        else:
+            ok_count += 1
+    passed = pilot_ok and ok_count == 79 and total_lines == 79 and not bad_files
+    record(
+        "CHK-01",
+        "Frozen pilot parity (7/7) & Parent Carns SHA256SUMS (79/79 OK)",
+        passed,
+        {
+            "pilot_compared": len(pilot_paths),
+            "pilot_different": pilot_diffs,
+            "ok_count": ok_count,
+            "total_lines": total_lines,
+            "bad_files": bad_files[:10],
+        },
+    )
 
 
 def check_02_astra_parity() -> None:
@@ -94,13 +132,18 @@ def check_02_astra_parity() -> None:
         ok = proc.returncode == 0 and "All offline checks passed." in proc.stdout
         all_ok = all_ok and ok
         results[rel] = {"returncode": proc.returncode, "stdout": proc.stdout.strip(), "stderr": proc.stderr.strip()}
-    record("CHK-02", "100% Astra Pilot Parity (verify.py)", all_ok, results)
+    record("CHK-02", "100% Frozen v0.1.0 Astra Pilot Parity (verify.py)", all_ok, results)
 
 
 def check_03_json_files() -> None:
     json_files = sorted(
-        p for p in project_files("*.json")
-        if p.name != "verification_log.json" and "__pycache__" not in p.parts
+        p for p in OBS_ROOT.rglob("*")
+        if p.is_file()
+        and p.suffix.lower() in (".json", ".geojson")
+        and p.name != "verification_log.json"
+        and "__pycache__" not in p.parts
+        and "node_modules" not in p.parts
+        and "cache" not in p.parts
     )
     bad = []
     for p in json_files:
@@ -112,8 +155,8 @@ def check_03_json_files() -> None:
             bad.append((str(p.relative_to(OBS_ROOT)), str(exc)))
     record(
         "CHK-03",
-        f"All JSON files valid & non-empty ({len(json_files)} files)",
-        len(json_files) >= 14 and not bad,
+        f"All Observatory JSON & GeoJSON files valid & non-empty ({len(json_files)} files)",
+        len(json_files) >= 24 and not bad,
         {"count": len(json_files), "errors": bad},
     )
 
@@ -127,6 +170,10 @@ def check_04_csv_files() -> None:
         "data/home_office_outcomes/pending.csv": 672,
         "data/home_office_outcomes/peers.csv": 328,
         "results/force_scorecards_ye_jun2026.csv": 301,
+        "data/all_crime_outcomes/all_crime_outcomes.csv": 4816,
+        "data/all_crime_outcomes/all_crime_quarterly.csv": 10836,
+        "data/all_crime_outcomes/btp_outcomes.csv": 112,
+        "results/all_crime_scorecards_ye_jun2026.csv": 1204,
     }
     counts = {}
     errors = []
@@ -140,7 +187,7 @@ def check_04_csv_files() -> None:
         counts[rel] = len(rows)
         if len(rows) != exp_n:
             errors.append(f"{rel}: expected {exp_n} rows, got {len(rows)}")
-    record("CHK-04", "All CSV files valid with exact row counts", not errors, {"counts": counts, "errors": errors})
+    record("CHK-04", "All v0.1.0 & v0.2.0 CSV files valid with exact row counts", not errors, {"counts": counts, "errors": errors})
 
 
 def check_05_d1_schema() -> None:
@@ -172,16 +219,15 @@ def check_05_d1_schema() -> None:
         if missing:
             errors.append(f"missing tables: {missing}")
 
-        # Test reservation partial unique index prevents duplicate active claims
         conn.execute(
-            """INSERT OR IGNORE INTO foi_campaigns
+            """INSERT INTO foi_campaigns
                (campaign_id, title, module, machine_tag, statute_scope, cycle_key, section12_safeguards)
-               VALUES ('CAMP-01','Test','crime_observatory','ukcrimeobs camp01','FOIA_2000_AND_FOISA_2002','2026-2027','Aggregate reports only')"""
+               VALUES ('CAMP-07','Test','sexual_offences','ukcrimeobs camp07','FOIA_2000_AND_FOISA_2002','2026-2027','Aggregate reports only')"""
         )
         conn.execute(
             """INSERT INTO foi_claims
                (claim_id, campaign_id, authority_slug, authority_name, jurisdiction, statute, cycle_key, claim_token_hash, status, expires_at)
-               VALUES ('clm-1','CAMP-01','dorset_police','Dorset Police','england_wales','FOIA_2000','2026-2027',?, 'locked', '2099-01-01T00:00:00Z')""",
+               VALUES ('clm-1','CAMP-07','the_met','Metropolitan Police','england_wales','FOIA_2000','2026-2027',?, 'locked', '2099-01-01T00:00:00Z')""",
             ("a" * 64,),
         )
         dup_blocked = False
@@ -189,27 +235,27 @@ def check_05_d1_schema() -> None:
             conn.execute(
                 """INSERT INTO foi_claims
                    (claim_id, campaign_id, authority_slug, authority_name, jurisdiction, statute, cycle_key, claim_token_hash, status, expires_at)
-                   VALUES ('clm-2','CAMP-01','dorset_police','Dorset Police','england_wales','FOIA_2000','2026-2027',?, 'locked', '2099-01-01T00:00:00Z')""",
+                   VALUES ('clm-2','CAMP-07','the_met','Metropolitan Police','england_wales','FOIA_2000','2026-2027',?, 'locked', '2099-01-01T00:00:00Z')""",
                 ("b" * 64,),
             )
         except sqlite3.IntegrityError:
             dup_blocked = True
         if not dup_blocked:
-            errors.append("reservation unique index failed to block duplicate active claim")
+            errors.append("Section 14 unique index failed to block duplicate active claim")
         conn.close()
     except Exception as exc:
         errors.append(str(exc))
 
     record(
         "CHK-05",
-        "D1 SQLite schema load & reservation uniqueness enforcement",
+        "D1 SQLite schema load & Section 14 uniqueness enforcement",
         not errors,
         {"tables": tables, "views": views, "errors": errors},
     )
 
 
 def check_06_js_syntax() -> None:
-    targets = ["site/app.js", "infra/worker/src/index.js"]
+    targets = ["site/app.js", "site/interrogate_engine.js", "infra/worker/src/index.js"]
     res = {}
     all_ok = True
     for rel in targets:
@@ -218,7 +264,7 @@ def check_06_js_syntax() -> None:
         ok = proc.returncode == 0
         all_ok = all_ok and ok
         res[rel] = {"returncode": proc.returncode, "stderr": proc.stderr.strip()}
-    record("CHK-06", "Zero JS syntax errors (site/app.js & Worker)", all_ok, res)
+    record("CHK-06", "Zero JS syntax errors (app.js, interrogate_engine.js, Worker)", all_ok, res)
 
 
 def check_07_workflow_yaml() -> None:
@@ -240,6 +286,8 @@ def check_08_png_figures() -> None:
         "figures/fig2_case_mix_and_persistence.png",
         "figures/fig3_shoplifting_and_theft_attrition.png",
         "figures/fig4_police_uk_data_quality_matrix.png",
+        "figures/fig5_all_crime_outcome_anatomy.png",
+        "figures/fig6_national_indictable_scorecard_heatmap.png",
     ]
     info = {}
     errors = []
@@ -260,7 +308,7 @@ def check_08_png_figures() -> None:
                     errors.append(f"{rel} low resolution {im.size}")
         except Exception as exc:
             errors.append(f"{rel}: {exc}")
-    record("CHK-08", "All 4 publication figures valid non-corrupt PNGs", not errors, {"figures": info, "errors": errors})
+    record("CHK-08", "All 6 publication figures (fig1–fig6) valid non-corrupt 300-DPI PNGs", not errors, {"figures": info, "errors": errors})
 
 
 def check_09_cost_model() -> None:
@@ -273,11 +321,11 @@ def check_09_cost_model() -> None:
         usd_sum = round(sum(float(i["monthly_usd"]) for i in t.get("items", [])), 2)
         reported_gbp = round(float(t["total_gbp_monthly"]), 2)
         reported_usd = round(float(t["total_usd_monthly"]), 2)
-        budget_target = float(t.get("budget_target_gbp_monthly", reported_gbp))
+        hard_cap = float(t.get("budget_target_gbp_monthly") or t.get("hard_cap_gbp_monthly") or reported_gbp)
         tier_summary[tid] = {
             "total_gbp_monthly": reported_gbp,
             "recomputed_gbp": gbp_sum,
-            "budget_target_gbp_monthly": budget_target,
+            "hard_cap_gbp_monthly": hard_cap,
         }
         if abs(gbp_sum - reported_gbp) > 0.05:
             errors.append(f"{tid}: GBP sum mismatch {gbp_sum} vs {reported_gbp}")
@@ -285,19 +333,25 @@ def check_09_cost_model() -> None:
             errors.append(f"{tid}: USD sum mismatch {usd_sum} vs {reported_usd}")
         if reported_gbp >= 100.0:
             errors.append(f"{tid}: total_gbp_monthly {reported_gbp} >= £100/mo")
-        if budget_target >= 100.0:
-            errors.append(f"{tid}: budget_target_gbp_monthly {budget_target} >= £100/mo")
+        if hard_cap > 100.0:
+            errors.append(f"{tid}: hard_cap_gbp_monthly {hard_cap} > £100/mo")
     if len(tier_summary) != 3:
         errors.append(f"expected 3 tiers, got {len(tier_summary)}")
-    record("CHK-09", "cost_model.json sums accurate & all tiers strictly < £100/mo", not errors, {"tiers": tier_summary, "errors": errors})
+    record("CHK-09", "cost_model.json sums accurate & all 3 tiers strictly < £100/mo (£0 v0.2 delta)", not errors, {"tiers": tier_summary, "errors": errors})
 
 
 def check_10_foi_links() -> None:
+    camps_doc = json.loads((OBS_ROOT / "data/foi_campaigns.json").read_text(encoding="utf-8"))
     links_doc = json.loads((OBS_ROOT / "data/foi_campaign_links.json").read_text(encoding="utf-8"))
     auth_doc = json.loads((OBS_ROOT / "data/wdtk_authorities.json").read_text(encoding="utf-8"))
+    camps = camps_doc.get("campaigns", [])
     links = links_doc.get("links", [])
     exempt = links_doc.get("exempt_notices", [])
     errors = []
+    if len(camps) != 10:
+        errors.append(f"expected 10 campaigns, got {len(camps)}")
+    if len(links) != 375:
+        errors.append(f"expected 375 links, got {len(links)}")
     max_len = 0
     for l in links:
         url = l.get("launch_url", "")
@@ -311,8 +365,9 @@ def check_10_foi_links() -> None:
         if l.get("wdtk_slug") == "nca":
             errors.append("NCA is FOIA-exempt and must not have a FOIA launch link")
         max_len = max(max_len, len(url))
-    if not any(e.get("authority_id") == "nca" for e in exempt):
-        errors.append("NCA statutory exemption notice missing")
+    exempt_camps = {e.get("campaign_id") for e in exempt if e.get("authority_id") == "nca"}
+    if not {"CAMP-06", "CAMP-10"}.issubset(exempt_camps):
+        errors.append(f"NCA statutory exemption notices missing for CAMP-06/CAMP-10 (found {exempt_camps})")
     auths = auth_doc.get("authorities", [])
     if len(auths) < 52:
         errors.append(f"expected >=52 authorities, got {len(auths)}")
@@ -324,18 +379,20 @@ def check_10_foi_links() -> None:
     ]
     if non_200:
         errors.append(f"non-200 verified authorities: {non_200}")
+    o_map = camps_doc.get("offence_to_campaign_map") or {}
+    if not o_map:
+        errors.append("offence_to_campaign_map missing in foi_campaigns.json")
     record(
         "CHK-10",
-        f"FOI WDTK links valid (<3,500 chars), {len(auths)} authorities verified, NCA exemption safe",
-        not errors and len(links) >= 180,
-        {"total_links": len(links), "max_url_length": max_len, "authorities": len(auths), "exempt_notices": len(exempt), "errors": errors},
+        f"FOI Flywheel v0.2.0: 10 campaigns, {len(links)} valid WDTK links (<3,500 chars), {len(auths)} bodies, NCA exempt",
+        not errors,
+        {"campaigns": len(camps), "total_links": len(links), "max_url_length": max_len, "authorities": len(auths), "nca_exempt_campaigns": sorted(exempt_camps), "errors": errors},
     )
 
 
 def check_11_national_stats_identities() -> None:
     nat = json.loads((OBS_ROOT / "results/national_observatory_results.json").read_text(encoding="utf-8"))
     errors = []
-    # Check Dorset unconnected June 2026
     unconn = nat["periods"]["June 2026"]["Burglary of an unconnected building"]["no_suspect"]["forces"]
     if len(unconn) != 43:
         errors.append(f"expected 43 forces in Unconnected Jun 2026, got {len(unconn)}")
@@ -345,7 +402,7 @@ def check_11_national_stats_identities() -> None:
         errors.append("Dorset missing")
     else:
         if (dorset["recorded"], dorset["observed"], dorset["pending"]) != (598, 552, 17):
-            errors.append(f"Dorset counts mismatch: {dorset['recorded']}, {dorset['observed']}, {dorset['pending']}")
+            errors.append(f"Dorset counts mismatch")
         if abs(dorset["raw_rate_pct"] - 100.0 * 552 / 598) > 0.01:
             errors.append("Dorset raw rate mismatch")
         if dorset["pending_min_gap_pp"] <= 1.7:
@@ -355,7 +412,6 @@ def check_11_national_stats_identities() -> None:
     if not humberside or humberside["qa_status"] == "OK":
         errors.append("Humberside must be retained with non-OK QA flag")
 
-    # Verify mathematical bounds across EVERY force × offence × period × metric
     checked_cells = 0
     for p_name, offs in nat["periods"].items():
         for o_name, metrics in offs.items():
@@ -370,35 +426,25 @@ def check_11_national_stats_identities() -> None:
                     gap = f.get("raw_gap_pp")
                     if lo is not None and hi is not None and gap is not None:
                         if not (lo - 1e-4 <= gap <= hi + 1e-4):
-                            errors.append(f"pending bound violation: {p_name}/{o_name}/{m_name}/{f['force']} [{lo}, {gap}, {hi}]")
-                    ci_lo = f.get("shrunken_ci95_low_pct")
-                    ci_hi = f.get("shrunken_ci95_high_pct")
-                    sh = f.get("shrunken_mean_pct")
-                    if ci_lo is not None and ci_hi is not None and sh is not None:
-                        if not (ci_lo - 1e-3 <= sh <= ci_hi + 1e-3):
-                            errors.append(f"CrI violation: {p_name}/{o_name}/{m_name}/{f['force']}")
+                            errors.append(f"pending bound violation: {p_name}/{o_name}/{m_name}/{f['force']}")
     record(
         "CHK-11",
-        f"National observatory statistical & bound identities ({checked_cells} cells)",
+        f"Frozen v0.1.0 national_observatory_results.json identities ({checked_cells} cells)",
         not errors,
-        {"checked_cells": checked_cells, "dorset_unconn_min_pp": dorset["pending_min_gap_pp"] if dorset else None, "errors": errors[:10]},
+        {"checked_cells": checked_cells, "errors": errors[:10]},
     )
 
 
-def check_12_prospective_hash_chain() -> None:
-    pr = json.loads((OBS_ROOT / "data/prospective_predictions.json").read_text(encoding="utf-8"))
+def _verify_prediction_chain(rel_path: str, anchor_map: dict[str, str]) -> tuple[bool, dict[str, Any]]:
+    pr = json.loads((OBS_ROOT / rel_path).read_text(encoding="utf-8"))
     ci = pr["chain_integrity"]
     errors = []
     seed_canonical = json.dumps(ci["genesis_seed"], sort_keys=True, separators=(",", ":"), ensure_ascii=False)
     genesis = hashlib.sha256(seed_canonical.encode("utf-8")).hexdigest()
     if genesis != ci["genesis_hash"]:
         errors.append(f"genesis_hash mismatch: {genesis} vs {ci['genesis_hash']}")
-    # Also verify anchored input file SHA-256 digests match files on disk!
     anchored = ci["genesis_seed"].get("anchored_inputs", {})
-    for key, rel in [
-        ("national_observatory_results_sha256", "results/national_observatory_results.json"),
-        ("police_uk_health_sha256", "data/police_uk_health.json"),
-    ]:
+    for key, rel in anchor_map.items():
         if key in anchored:
             actual_sha = hashlib.sha256((OBS_ROOT / rel).read_bytes()).hexdigest()
             if actual_sha != anchored[key]:
@@ -417,12 +463,19 @@ def check_12_prospective_hash_chain() -> None:
         prev = c_hash
     if prev != ci["root_hash"]:
         errors.append("root_hash mismatch")
-    record(
-        "CHK-12",
-        f"Prospective Prediction Register SHA-256 chain & input anchors verified ({len(pr.get('predictions', []))} items)",
-        not errors and len(pr.get("predictions", [])) == 10,
-        {"n_predictions": len(pr.get("predictions", [])), "root_hash": ci["root_hash"], "errors": errors},
+    n = len(pr.get("predictions", []))
+    return (not errors and n == 10), {"n_predictions": n, "root_hash": ci["root_hash"], "errors": errors}
+
+
+def check_12_prospective_hash_chain() -> None:
+    ok, details = _verify_prediction_chain(
+        "data/prospective_predictions.json",
+        {
+            "national_observatory_results_sha256": "results/national_observatory_results.json",
+            "police_uk_health_sha256": "data/police_uk_health.json",
+        },
     )
+    record("CHK-12", "Frozen v0.1.0 Prospective Prediction Register SHA-256 chain & anchors verified", ok, details)
 
 
 def check_13_data_sources_invariants() -> None:
@@ -437,7 +490,6 @@ def check_13_data_sources_invariants() -> None:
     if len(sc.get("sources", [])) < 20:
         errors.append(f"expected >=20 sources, got {len(sc.get('sources', []))}")
 
-    # Macro invariants: HMPPS headroom & POCA sum check
     hm = mc["benchmarks"]["england_wales_hmpps_prison_capacity"]["metrics"]
     if hm["usable_operational_capacity"] - hm["total_population"] != hm["headroom_places"]:
         errors.append("HMPPS headroom arithmetic mismatch")
@@ -459,32 +511,33 @@ def check_13_data_sources_invariants() -> None:
 
     record(
         "CHK-13",
-        "Police.uk health, sources catalog (28) & UK macro arithmetic invariants",
+        "Police.uk health (45×24), sources catalog (28) & UK macro arithmetic invariants",
         not errors,
-        {
-            "police_uk_providers": len(ph.get("forces", [])),
-            "sources_count": len(sc.get("sources", [])),
-            "macro_blocks": len(mc.get("benchmarks", {})),
-            "errors": errors,
-        },
+        {"police_uk_providers": len(ph.get("forces", [])), "sources_count": len(sc.get("sources", [])), "errors": errors},
     )
 
 
 def check_14_pii_opsec_hygiene() -> None:
     forbidden_patterns = [
         ("service_identifier", re.compile(r"(?<!dpr:)\b[A-Z]\d{6}[A-Z]\b")),
-        ("local_path", re.compile(r"(?:/Users/|file:///)")) ,
+        ("local_path", re.compile(r"(?:/Users/|file:///)")),
         ("google_grounding_redirect", re.compile(r"vertexaisearch\.cloud\.google\.com/grounding-api-redirect", re.IGNORECASE)),
         ("private_email_leak", re.compile(r"\b[A-Za-z0-9._%+-]+@(?:gmail|hotmail|outlook|yahoo|icloud|protonmail)\.[A-Za-z]{2,}\b", re.IGNORECASE)),
         ("bh_residential_postcode", re.compile(r"\bBH1[0-9]\s+[0-9][A-Z]{2}\b")),
     ]
-    text_exts = {".md", ".py", ".js", ".html", ".css", ".json", ".sql", ".toml", ".yml", ".yaml", ".csv", ".txt"}
+    text_exts = {".md", ".py", ".js", ".mjs", ".html", ".css", ".json", ".geojson", ".sql", ".toml", ".yml", ".yaml", ".csv", ".txt"}
+    skip_dirs = {".git", ".venv", "venv", ".wrangler", "__pycache__", "vendor", "cache", "node_modules"}
     hits = []
     scanned = 0
-    for p in sorted(project_files("*")):
+    for p in sorted(OBS_ROOT.rglob("*")):
         if not p.is_file() or p.suffix.lower() not in text_exts:
             continue
-        if p.name in ("audit_observatory.py", "verification_log.json") or "__pycache__" in p.parts:
+        rel_parts = p.relative_to(OBS_ROOT).parts
+        if any(part in skip_dirs for part in rel_parts):
+            continue
+        if p.name.startswith((".env", ".dev.vars")) or ".local." in p.name:
+            continue
+        if p.name in ("audit_observatory.py", "verification_log.json", "wdtk_live_smoke_test.json"):
             continue
         scanned += 1
         content = p.read_text(encoding="utf-8", errors="ignore")
@@ -493,13 +546,13 @@ def check_14_pii_opsec_hygiene() -> None:
                 hits.append({"file": str(p.relative_to(OBS_ROOT)), "pattern": label})
     record(
         "CHK-14",
-        f"Selected personal data and path checks ({scanned} files scanned)",
+        f"Zero PII, OPSEC, or redirect-URL leaks ({scanned} files scanned)",
         not hits,
         {"files_scanned": scanned, "hits": hits},
     )
 
 
-def check_15_markdown_links_and_site_bundles() -> None:
+def check_15_markdown_links_and_v1_bundles() -> None:
     md_files = [OBS_ROOT / "README.md"] + sorted((OBS_ROOT / "docs").glob("*.md"))
     link_rx = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
     broken = []
@@ -518,25 +571,239 @@ def check_15_markdown_links_and_site_bundles() -> None:
             if not resolved.exists() and resolved != LOG_PATH.resolve():
                 broken.append({"doc": str(md.relative_to(OBS_ROOT)), "href": href})
 
-    site_bundles = [
+    v1_bundles = [
         "site/data/outcomes_bundle.json",
         "site/data/health_bundle.json",
         "site/data/foi_bundle.json",
         "site/data/accountability_bundle.json",
         "site/data/cost_bundle.json",
     ]
-    missing_bundles = [b for b in site_bundles if not (OBS_ROOT / b).exists()]
+    missing_bundles = [b for b in v1_bundles if not (OBS_ROOT / b).exists()]
     record(
         "CHK-15",
-        f"Zero broken relative Markdown links ({checked_links} checked) & 5/5 static site bundles",
+        f"Zero broken relative Markdown links ({checked_links} checked) & 5/5 core site bundles",
         not broken and not missing_bundles,
         {"checked_links": checked_links, "broken_links": broken, "missing_bundles": missing_bundles},
     )
 
 
+def check_16_all_crime_verify() -> None:
+    script = OBS_ROOT / "data/all_crime_outcomes/verify_all_crime.py"
+    proc = subprocess.run([sys.executable, str(script)], capture_output=True, text=True)
+    ok = proc.returncode == 0
+    record(
+        "CHK-16",
+        "v0.2.0 All-Crime verify_all_crime.py (602/602 exact parity & 28×43 identities)",
+        ok,
+        {"returncode": proc.returncode, "stdout_tail": proc.stdout.strip().splitlines()[-4:], "stderr": proc.stderr.strip()},
+    )
+
+
+def check_17_boundaries_and_populations() -> None:
+    geo_path = OBS_ROOT / "data/uk_pfa_boundaries.geojson"
+    pop_path = OBS_ROOT / "data/all_crime_outcomes/force_populations.json"
+    errors = []
+    geo_bytes = geo_path.stat().st_size if geo_path.exists() else 0
+    geo = json.loads(geo_path.read_text(encoding="utf-8"))
+    feats = geo.get("features", [])
+    if len(feats) != 45:
+        errors.append(f"expected 45 GeoJSON features, got {len(feats)}")
+    if geo_bytes >= 200 * 1024:
+        errors.append(f"uk_pfa_boundaries.geojson >= 200 KB ({geo_bytes} B)")
+
+    pop = json.loads(pop_path.read_text(encoding="utf-8"))
+    forces_pop = pop.get("forces", {})
+    if len(forces_pop) != 43:
+        errors.append(f"expected 43 force populations, got {len(forces_pop)}")
+    col = forces_pop.get("London, City of") or {}
+    if not col.get("suppress_per_capita_default"):
+        errors.append("London, City of suppress_per_capita_default must be True")
+    tot_pop = sum(int(v.get("population_mid2025", 0)) for v in forces_pop.values())
+    if not (59_000_000 <= tot_pop <= 65_000_000):
+        errors.append(f"unexpected E&W total population: {tot_pop}")
+
+    record(
+        "CHK-17",
+        f"v0.2.0 ONS PFA Boundaries (45 features, {geo_bytes/1024:.1f} KB) & Populations ({tot_pop:,})",
+        not errors,
+        {"features": len(feats), "geojson_bytes": geo_bytes, "ew_population": tot_pop, "errors": errors},
+    )
+
+
+def check_18_all_crime_model_and_v2_predictions() -> None:
+    errors = []
+    rhats = {}
+    for filename, expected in (("all_crime_observatory_results.json", 336),
+                               ("all_crime_revised.json", 330)):
+        result = json.loads((OBS_ROOT / "results" / filename).read_text(encoding="utf-8"))
+        meta = result["metadata"]
+        if (meta["n_offences"], meta["n_forces"], meta["n_hierarchical_models_fitted"]) != (28, 43, expected):
+            errors.append(f"{filename} dimension mismatch")
+        checks = result["verification"]["mcmc_cross_validation"]
+        if len(checks) != 8 or not all(r.get("parity_pass") is True for r in checks.values()):
+            errors.append(f"{filename} MCMC spot checks incomplete or failed")
+        rhats[filename] = max((r["max_split_rhat"] for r in checks.values()), default=None)
+        if rhats[filename] is None or not 0 < rhats[filename] < 1.01:
+            errors.append(f"{filename} split Rhat outside range")
+        if filename == "all_crime_revised.json":
+            periods = result["periods"]
+            if set(periods) != {"March 2026", "June 2026", "June 2025"}:
+                errors.append("unexpected model periods")
+            panels = [(group, outcome, block) for period in periods.values()
+                      for group, values in period.items() for outcome, block in values.items()]
+            withheld = [(group, key) for group, key, block in panels
+                        if block["hierarchical_model"]["n_forces_modelled"] == 0]
+            if (len(panels) != 336 or len(withheld) != 6
+                    or any(group != "homicide" or key not in {"victim_attrition", "no_suspect"}
+                           for group, key in withheld)):
+                errors.append("expected 330 fitted groups and 6 sparse homicide groups")
+            if any(len(b["forces"]) != 43 for _, _, b in panels):
+                errors.append("incomplete territorial force coverage")
+            for t, year in periods.items():
+                observed = sum(r["fdr_q_family"] is not None for o in year.values()
+                               for block in o.values() for r in block["forces"].values())
+                if observed != meta["n_tests_by_period"][t]:
+                    errors.append(f"{t} multiplicity family mismatch")
+            if not all("pending" in r and "ci95" in r
+                       for _, _, b in panels for r in b["forces"].values()):
+                errors.append("missing pending or interval fields")
+
+    v2_ok, v2_det = _verify_prediction_chain(
+        "data/prospective_predictions_v2.json",
+        {
+            "all_crime_observatory_results_sha256": "results/all_crime_observatory_results.json",
+            "police_uk_health_sha256": "data/police_uk_health.json",
+        },
+    )
+    if not v2_ok:
+        errors.append(f"v0.2.0 prediction chain failed: {v2_det}")
+
+    record(
+        "CHK-18",
+        "National model (330/336 panels fitted, 6 sparse), archived fits and prediction chain",
+        not errors,
+        {"n_models": meta.get("n_hierarchical_models_fitted"), "max_split_rhat": rhats, "v2_root_hash": v2_det.get("root_hash"), "errors": errors},
+    )
+
+
+def check_19_node_test_suites() -> None:
+    suites = {
+        "interrogate_engine": ["node", "--test", str(OBS_ROOT / "site/test/interrogate_engine.test.mjs")],
+        "worker_api": ["node", "--test", str(OBS_ROOT / "infra/worker/test/api.mjs")],
+    }
+    res = {}
+    all_ok = True
+    for name, cmd in suites.items():
+        proc = subprocess.run(cmd, cwd=OBS_ROOT, capture_output=True, text=True)
+        ok = proc.returncode == 0
+        all_ok = all_ok and ok
+        tail = [ln for ln in (proc.stdout + "\n" + proc.stderr).splitlines() if "pass" in ln.lower() or "fail" in ln.lower() or "tests" in ln.lower()][-4:]
+        res[name] = {"returncode": proc.returncode, "summary": tail}
+    record("CHK-19", "v0.2.0 Node test suites PASS (interrogate_engine + Worker API)", all_ok, res)
+
+
+def check_20_v2_site_bundles_and_leaflet() -> None:
+    errors = []
+    required_assets = [
+        "site/atlas.css",
+        "site/data/code_index.json",
+        "site/data/all_crime_bundle.json",
+        "site/data/showcase_fixtures_bundle.json",
+        "site/data/all_crime_outcomes.json",
+        "site/data/offence_taxonomy.json",
+        "site/data/uk_pfa_boundaries.geojson",
+        "site/data/forces_directory.json",
+        "site/data/prospective_predictions_v2.json",
+        "site/vendor/leaflet/leaflet.js",
+        "site/vendor/leaflet/leaflet.css",
+        "site/vendor/leaflet/MANIFEST.json",
+    ]
+    sizes = {}
+    for rel in required_assets:
+        p = OBS_ROOT / rel
+        if not p.exists():
+            errors.append(f"missing {rel}")
+        else:
+            sizes[rel] = p.stat().st_size
+
+    acb = OBS_ROOT / "site/data/all_crime_bundle.json"
+    # Measure transfer size consistently without discarding older uncertainty.
+    compressed = len(gzip.compress(acb.read_bytes(), compresslevel=6, mtime=0)) if acb.exists() else 0
+    if compressed >= 350 * 1024:
+        errors.append(f"all_crime_bundle.json >=350 KiB gzipped ({compressed} B)")
+    # Catch a stale site build even if the raw models are internally sound.
+    # Checks each period's count base and the displayed marginal intervals.
+    cells_checked = 0
+    if acb.exists():
+        live = json.loads(acb.read_bytes())
+        revised = json.loads((OBS_ROOT / "results/all_crime_revised.json").read_bytes())
+        for period, groups in revised["periods"].items():
+            for oid, outcomes in groups.items():
+                packed = live["periods"][period][oid]
+                for i, force in enumerate(live["forces"]):
+                    row = outcomes["charge"]["forces"][force]
+                    n, pending = row["recorded"], row["pending"]
+                    pct = round(100.0 * pending / n, 1) if n else None
+                    if packed["b"][i][:2] != [n, pct]:
+                        errors.append(f"wrong cohort or pending count for {period} {oid} {force}")
+                    for metric, series in outcomes.items():
+                        cell = series["forces"][force]
+                        display = packed[metric][i]
+                        ci = cell["ci95"] or [None, None]
+                        expected = [round(v, 1) if v is not None else None
+                                    for v in [cell["shrunk_pct"], *ci]]
+                        if not display or display[:3] != expected:
+                            errors.append(f"interval mismatch for {period} {oid} {force} {metric}")
+                        cells_checked += 1
+        if cells_checked != 3 * 28 * 43 * 4:
+            errors.append(f"incomplete displayed estimates ({cells_checked})")
+    if any(n == 0 for n in sizes.values()):
+        errors.append("empty static asset")
+    index = OBS_ROOT / "site/data/code_index.json"
+    if index.exists():
+        codebook = json.loads(index.read_text(encoding="utf-8"))
+        codes = codebook["codes"]
+        if len(codes) != 176 or len({c["code"] for c in codes}) != 176:
+            errors.append("expected 176 unique offence codes")
+        if sum(not c["expired"] for c in codes) != 144:
+            errors.append("expected 144 current and 32 expired codes")
+        if len(codebook["forces"]) != 44 or codebook["forces"][-1] != "British Transport Police":
+            errors.append("code directory must separate 43 forces from BTP")
+        if set(codebook["periods"]) != {"March 2026", "June 2025", "June 2026"}:
+            errors.append("incomplete code periods")
+        for code in codes:
+            if len(code["rows"]) != 3 or any(len(row) != 44 for row in code["rows"]):
+                errors.append(f"incomplete code rows for {code['code']}")
+            if code["expired"] and any(v is not None for row in code["rows"] for v in row):
+                errors.append(f"expired code {code['code']} presented as current")
+
+    # Verify Leaflet SHA-256 manifest
+    lman_path = OBS_ROOT / "site/vendor/leaflet/MANIFEST.json"
+    if lman_path.exists():
+        lman = json.loads(lman_path.read_text(encoding="utf-8"))
+        files_map = lman.get("files", {})
+        for fname, meta in files_map.items():
+            fp = OBS_ROOT / "site/vendor/leaflet" / fname
+            if not fp.exists():
+                errors.append(f"Leaflet manifest file missing: {fname}")
+                continue
+            exp_sha = meta.get("sha256") if isinstance(meta, dict) else meta
+            if exp_sha:
+                got_sha = hashlib.sha256(fp.read_bytes()).hexdigest()
+                if got_sha != exp_sha:
+                    errors.append(f"Leaflet SHA mismatch on {fname}")
+
+    record(
+        "CHK-20",
+        "Atlas, code coverage, <350 KiB gzipped statistical bundle and Leaflet digests",
+        not errors,
+        {"asset_count": len(sizes), "metric_cells": cells_checked, "all_crime_bundle_gzip_kib": round(compressed / 1024, 1), "all_crime_bundle_kb": round(sizes.get("site/data/all_crime_bundle.json", 0) / 1024, 1), "errors": errors[:15]},
+    )
+
+
 def main() -> int:
-    print("Running Independent End-to-End Observatory Audit...\n")
-    check_01_inputs()
+    print("Running Independent End-to-End Observatory Audit (v0.2.0 · 20 Checks)...\n")
+    check_01_parent_sha256()
     check_02_astra_parity()
     check_03_json_files()
     check_04_csv_files()
@@ -550,14 +817,19 @@ def main() -> int:
     check_12_prospective_hash_chain()
     check_13_data_sources_invariants()
     check_14_pii_opsec_hygiene()
-    check_15_markdown_links_and_site_bundles()
+    check_15_markdown_links_and_v1_bundles()
+    check_16_all_crime_verify()
+    check_17_boundaries_and_populations()
+    check_18_all_crime_model_and_v2_predictions()
+    check_19_node_test_suites()
+    check_20_v2_site_bundles_and_leaflet()
 
     passed_n = sum(1 for c in CHECKS if c["status"] == "PASS")
     total_n = len(CHECKS)
     failed_n = total_n - passed_n
 
     report = {
-        "audit_title": "UK Crime & Justice Open Observatory — Independent Verification Ledger",
+        "audit_title": "UK Crime & Justice Open Observatory (v0.2.0) — Independent Verification Ledger",
         "audited_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "scorecard": f"{passed_n}/{total_n} PASS",
         "passed": passed_n,

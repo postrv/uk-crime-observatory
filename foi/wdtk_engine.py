@@ -183,18 +183,40 @@ def load_campaigns(path: Path = DEFAULT_CAMPAIGNS_PATH) -> Dict[str, Any]:
 def select_statute_variant(
     campaign: Dict[str, Any], authority: Dict[str, Any]
 ) -> Tuple[str, Dict[str, Any]]:
-    """Select the exact statutory template variant matching authority statute & jurisdiction."""
+    """Select the exact statutory template variant matching authority id, category, statute & jurisdiction."""
     variants = campaign.get("statute_variants", {})
+    auth_id = authority["id"]
+    auth_cat = authority.get("category")
     auth_statute = authority["statutory_regime"]
     auth_juris = authority["jurisdiction"]
 
-    # First pass: exact match on both statute and jurisdiction
+    # Priority 1: Explicit authority_ids match (e.g. CPS in CAMP-07, Home Office in CAMP-10)
     for key, var in variants.items():
+        if auth_id in var.get("authority_ids", []):
+            return key, var
+
+    # Priority 2: Explicit categories + statute + jurisdiction match
+    for key, var in variants.items():
+        cats = var.get("categories")
+        if (
+            cats
+            and auth_cat in cats
+            and var.get("statute") == auth_statute
+            and auth_juris in var.get("jurisdictions", [])
+        ):
+            return key, var
+
+    # Priority 3: Exact match on both statute and jurisdiction (without incompatible authority_ids/categories)
+    for key, var in variants.items():
+        if var.get("authority_ids") or var.get("categories"):
+            continue
         if var.get("statute") == auth_statute and auth_juris in var.get("jurisdictions", []):
             return key, var
 
-    # Second pass: match on statute only
+    # Priority 4: Match on statute only
     for key, var in variants.items():
+        if var.get("authority_ids") or var.get("categories"):
+            continue
         if var.get("statute") == auth_statute:
             return key, var
 
@@ -204,6 +226,59 @@ def select_statute_variant(
         "jurisdictions": [auth_juris],
         "subject_template": campaign["subject_template"],
         "body_template": campaign["body_template"],
+    }
+
+
+def recommend_campaign_for_offence(
+    offence_or_category: str,
+    campaigns_doc: Optional[Dict[str, Any]] = None,
+    links_doc: Optional[Dict[str, Any]] = None,
+    authority_slug: Optional[str] = None,
+) -> Dict[str, Any]:
+    """Resolve any Police.uk street-crime slug or Home Office offence group to its FOI campaign & WDTK link."""
+    if campaigns_doc is None:
+        campaigns_doc = load_campaigns()
+    mapping = campaigns_doc.get("offence_to_campaign_map", {})
+    puk = mapping.get("police_uk_categories", {})
+    ho = mapping.get("home_office_offences", {})
+
+    key_clean = offence_or_category.strip()
+    key_low = key_clean.lower()
+
+    entry = puk.get(key_low) or ho.get(key_clean)
+    matched_source = "police_uk_categories" if key_low in puk else ("home_office_offences" if key_clean in ho else None)
+    if entry is None:
+        for k, v in ho.items():
+            if k.lower() == key_low:
+                entry = v
+                matched_source = "home_office_offences"
+                break
+    if entry is None:
+        entry = {"primary_campaign_id": "CAMP-04", "secondary_campaign_ids": ["CAMP-01"]}
+        matched_source = "fallback"
+
+    primary_id = entry["primary_campaign_id"]
+    secondary_ids = list(entry.get("secondary_campaign_ids", []))
+    matched_link = None
+    if links_doc is not None and authority_slug:
+        links = links_doc.get("links", [])
+        for cid in [primary_id] + secondary_ids:
+            matched_link = next(
+                (l for l in links if l["campaign_id"] == cid and l["wdtk_slug"] == authority_slug),
+                None,
+            )
+            if matched_link is not None:
+                break
+        if matched_link is None:
+            matched_link = next((l for l in links if l["campaign_id"] == primary_id), None)
+
+    return {
+        "query": offence_or_category,
+        "matched_source": matched_source,
+        "primary_campaign_id": primary_id,
+        "secondary_campaign_ids": secondary_ids,
+        "rationale": entry.get("rationale"),
+        "recommended_link": matched_link,
     }
 
 
@@ -1060,10 +1135,18 @@ def parse_disclosure(
     numeric_cols = {
         c for c in expected_schema["required_columns"] + expected_schema.get("optional_columns", [])
         if (
-            any(tok in c for tok in ("count", "gbp", "pct", "shoplifting", "units", "cases", "submissions", "inspected", "breaches", "orders"))
+            any(tok in c for tok in (
+                "count", "gbp", "pct", "shoplifting", "units", "cases",
+                "submissions", "inspected", "breaches", "orders", "days",
+                "referrals", "disrupted", "recovered", "stolen",
+            ))
             or c.startswith("outcome_")
         )
-        and c not in ("unit_type", "formal_value_threshold_policy", "imei_field_held", "tracking_flag_held", "outcome_stage")
+        and c not in (
+            "unit_type", "formal_value_threshold_policy", "imei_field_held",
+            "tracking_flag_held", "tracker_field_held", "outcome_stage",
+            "median_or_band_days", "post_barrier_cleared_latency_band",
+        )
     }
 
     normalized_rows: List[Dict[str, Any]] = []
@@ -1327,6 +1410,58 @@ def run_self_tests() -> Dict[str, Any]:
         scrubbed = sanitise_public_snippet("Dear Jane Doe, email jane@example.com or call 01202 555123.")
         assert "Jane Doe" not in scrubbed and "jane@example.com" not in scrubbed and "01202" not in scrubbed
         results["json_parser_and_pii_scrub"] = {"pass": True, "attachments_extracted": 2}
+
+        # Test 8: v0.2.0 CAMP-07..10 variant routing, NCA exemption & offence_to_campaign_map
+        camps_doc = load_campaigns()
+        auths = load_authorities()
+        camp07 = next(c for c in camps_doc["campaigns"] if c["id"] == "CAMP-07")
+        camp10 = next(c for c in camps_doc["campaigns"] if c["id"] == "CAMP-10")
+        v_cps, _ = select_statute_variant(camp07, auths["cps"])
+        v_ew, _ = select_statute_variant(camp07, auths["west_yorkshire_police"])
+        v_scot, _ = select_statute_variant(camp07, auths["police_scotland"])
+        v_ho10, _ = select_statute_variant(camp10, auths["home_office"])
+        assert v_cps == "FOIA_2000_CPS" and v_ew == "FOIA_2000_EW_POLICE" and v_scot == "FOISA_2002_SCOTLAND"
+        assert v_ho10 == "FOIA_2000_HOME_OFFICE"
+        assert "nca" not in camp10["target_authority_ids"]
+        assert any(e["authority_id"] == "nca" for e in camp10["exempt_authorities_noted"])
+        puk_cats = camps_doc["offence_to_campaign_map"]["police_uk_categories"]
+        ho_offs = camps_doc["offence_to_campaign_map"]["home_office_offences"]
+        assert len(puk_cats) >= 14 and "all-crime" in puk_cats
+        assert recommend_campaign_for_offence("vehicle-crime", camps_doc)["primary_campaign_id"] == "CAMP-09"
+        assert recommend_campaign_for_offence("Rape", camps_doc)["primary_campaign_id"] == "CAMP-07"
+        assert recommend_campaign_for_offence("possession-of-weapons", camps_doc)["primary_campaign_id"] == "CAMP-08"
+        assert recommend_campaign_for_offence("Trafficking of drugs", camps_doc)["primary_campaign_id"] == "CAMP-10"
+        results["v020_variant_routing_and_offence_map"] = {
+            "pass": True,
+            "police_uk_categories_mapped": len(puk_cats),
+            "home_office_offences_mapped": len(ho_offs),
+        }
+
+        # Test 9: Synthetic CAMP-07 RASSO & CAMP-09 Vehicle Recovery CSV parsing
+        rasso_csv = tmp_dir / "wyp_camp07_mock.csv"
+        rasso_csv.write_text(
+            "Offence Group,Recorded,Outcome 1,Outcome 14 16,Outcome 15,Outcome 18,CPS Referrals,Median Days To Referral\n"
+            "Rape,1840,72,980,460,110,195,214\n"
+            "Other Sexual Offences,3120,245,1410,720,380,410,162\n",
+            encoding="utf-8",
+        )
+        r_rasso = parse_disclosure(rasso_csv, "CAMP-07", "west_yorkshire_police")
+        assert r_rasso["status"] == "parsed_clean", r_rasso
+        assert r_rasso["row_count"] == 2 and r_rasso["normalized_rows"][0]["median_days_report_to_referral"] == 214
+        veh_csv = tmp_dir / "wmp_camp09_mock.csv"
+        veh_csv.write_text(
+            "Stolen Vehicles,Vehicles Recovered,Outcome 1,Outcome 18,Chop Shops\n"
+            "7420,2180,142,6110,19\n",
+            encoding="utf-8",
+        )
+        r_veh = parse_disclosure(veh_csv, "CAMP-09", "wmp")
+        assert r_veh["status"] == "parsed_clean", r_veh
+        assert r_veh["normalized_rows"][0]["chop_shops_disrupted_count"] == 19
+        results["v020_camp07_and_camp09_parse"] = {
+            "pass": True,
+            "camp07_rows": r_rasso["row_count"],
+            "camp09_rows": r_veh["row_count"],
+        }
 
     all_passed = all(v.get("pass") for v in results.values())
     return {"all_passed": all_passed, "tests_run": len(results), "results": results}

@@ -1,0 +1,462 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-27T12:08:01Z",
+  "source": {
+    "organisation": "Office for National Statistics (ONS)",
+    "dataset": "Crime in England and Wales: Police Force Area data tables (Year ending June 2026, Table P3)",
+    "landing_url": "https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/datasets/policeforceareadatatables",
+    "xlsx_url": "https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/crimeandjustice/datasets/policeforceareadatatables/yearendingjune2026/pfatablesyejune2026.xlsx",
+    "xlsx_sha256": "d28f75222ae1395cda4c415a20056251744d3b090fdd63c6802de893c2304ef3",
+    "release_date": "2026-10-22",
+    "licence": "Open Government Licence v3.0 (OGL v3.0)",
+    "population_vintage": "ONS Mid-2025 population estimates (rounded to nearest 100)",
+    "households_vintage": "ONS 2025 household projections (rounded to nearest 100)"
+  },
+  "totals": {
+    "england_and_wales_population_mid2025": 62010000,
+    "england_and_wales_sum_43_forces": 62010400,
+    "england_population_mid2025": 58834800,
+    "wales_population_mid2025": 3175200,
+    "england_and_wales_households_2025": 25842000,
+    "england_and_wales_households_sum_43_forces": 25842200,
+    "forces_count": 43
+  },
+  "notes": [
+    "City of London resident population (15,600) severely understates its daytime commuter/financial-district exposure (>500k workers); ONS suppresses City of London per-capita rates ([u1]).",
+    "Use households_2025_proj rather than resident population as the exposure denominator for domestic/residential burglary rates.",
+    "British Transport Police has no territorial resident population and is excluded from per-capita force denominators.",
+    "Scotland and Northern Ireland operate under separate statistical authorities (NRS / NISRA) and separate crime counting rules; do not pool into E&W per-capita rankings."
+  ],
+  "forces": {
+    "Avon and Somerset": {
+      "force_name": "Avon and Somerset",
+      "pfa_code": "E23000036",
+      "police_uk_id": "avon-and-somerset",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 1823100,
+      "households_2025_proj": 768800,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Bedfordshire": {
+      "force_name": "Bedfordshire",
+      "pfa_code": "E23000026",
+      "police_uk_id": "bedfordshire",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 754400,
+      "households_2025_proj": 292500,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Cambridgeshire": {
+      "force_name": "Cambridgeshire",
+      "pfa_code": "E23000023",
+      "police_uk_id": "cambridgeshire",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 941700,
+      "households_2025_proj": 382500,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Cheshire": {
+      "force_name": "Cheshire",
+      "pfa_code": "E23000006",
+      "police_uk_id": "cheshire",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 1146700,
+      "households_2025_proj": 498400,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Cleveland": {
+      "force_name": "Cleveland",
+      "pfa_code": "E23000013",
+      "police_uk_id": "cleveland",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 599200,
+      "households_2025_proj": 257200,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Cumbria": {
+      "force_name": "Cumbria",
+      "pfa_code": "E23000002",
+      "police_uk_id": "cumbria",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 513700,
+      "households_2025_proj": 234800,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Derbyshire": {
+      "force_name": "Derbyshire",
+      "pfa_code": "E23000018",
+      "police_uk_id": "derbyshire",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 1102600,
+      "households_2025_proj": 478000,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Devon and Cornwall": {
+      "force_name": "Devon and Cornwall",
+      "pfa_code": "E23000035",
+      "police_uk_id": "devon-and-cornwall",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 1843500,
+      "households_2025_proj": 822200,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Dorset": {
+      "force_name": "Dorset",
+      "pfa_code": "E23000039",
+      "police_uk_id": "dorset",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 796900,
+      "households_2025_proj": 356000,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Durham": {
+      "force_name": "Durham",
+      "pfa_code": "E23000008",
+      "police_uk_id": "durham",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 652500,
+      "households_2025_proj": 294800,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Dyfed-Powys": {
+      "force_name": "Dyfed-Powys",
+      "pfa_code": "W15000004",
+      "police_uk_id": "dyfed-powys",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 523400,
+      "households_2025_proj": 236200,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Essex": {
+      "force_name": "Essex",
+      "pfa_code": "E23000028",
+      "police_uk_id": "essex",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 1943000,
+      "households_2025_proj": 799800,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Gloucestershire": {
+      "force_name": "Gloucestershire",
+      "pfa_code": "E23000037",
+      "police_uk_id": "gloucestershire",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 671900,
+      "households_2025_proj": 292800,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Greater Manchester": {
+      "force_name": "Greater Manchester",
+      "pfa_code": "E23000005",
+      "police_uk_id": "greater-manchester",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 3017600,
+      "households_2025_proj": 1227700,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Gwent": {
+      "force_name": "Gwent",
+      "pfa_code": "W15000002",
+      "police_uk_id": "gwent",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 601600,
+      "households_2025_proj": 262600,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Hampshire": {
+      "force_name": "Hampshire",
+      "pfa_code": "E23000030",
+      "police_uk_id": "hampshire",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 2063200,
+      "households_2025_proj": 876700,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Hertfordshire": {
+      "force_name": "Hertfordshire",
+      "pfa_code": "E23000027",
+      "police_uk_id": "hertfordshire",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 1239400,
+      "households_2025_proj": 497200,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Humberside": {
+      "force_name": "Humberside",
+      "pfa_code": "E23000012",
+      "police_uk_id": "humberside",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 965100,
+      "households_2025_proj": 422800,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Kent": {
+      "force_name": "Kent",
+      "pfa_code": "E23000032",
+      "police_uk_id": "kent",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 1945500,
+      "households_2025_proj": 793000,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Lancashire": {
+      "force_name": "Lancashire",
+      "pfa_code": "E23000003",
+      "police_uk_id": "lancashire",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 1615900,
+      "households_2025_proj": 676100,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Leicestershire": {
+      "force_name": "Leicestershire",
+      "pfa_code": "E23000021",
+      "police_uk_id": "leicestershire",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 1177200,
+      "households_2025_proj": 465000,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Lincolnshire": {
+      "force_name": "Lincolnshire",
+      "pfa_code": "E23000020",
+      "police_uk_id": "lincolnshire",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 794000,
+      "households_2025_proj": 348600,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "London, City of": {
+      "force_name": "London, City of",
+      "pfa_code": "E23000034",
+      "police_uk_id": "city-of-london",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 15600,
+      "households_2025_proj": 7300,
+      "suppress_per_capita_default": true,
+      "denominator_caveat": "City of London has a very small permanent resident population (15,600 mid-2025) compared with >500,000 daytime commuters, workers, and visitors. ONS suppresses per-1,000 resident crime rates ([u1]); never compare City of London per-100k resident rates directly against residential forces without this warning."
+    },
+    "Merseyside": {
+      "force_name": "Merseyside",
+      "pfa_code": "E23000004",
+      "police_uk_id": "merseyside",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 1479000,
+      "households_2025_proj": 642100,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Metropolitan Police": {
+      "force_name": "Metropolitan Police",
+      "pfa_code": "E23000001",
+      "police_uk_id": "metropolitan",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 9107300,
+      "households_2025_proj": 3568000,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Norfolk": {
+      "force_name": "Norfolk",
+      "pfa_code": "E23000024",
+      "police_uk_id": "norfolk",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 945400,
+      "households_2025_proj": 423800,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "North Wales": {
+      "force_name": "North Wales",
+      "pfa_code": "W15000001",
+      "police_uk_id": "north-wales",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 695500,
+      "households_2025_proj": 309300,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "North Yorkshire": {
+      "force_name": "North Yorkshire",
+      "pfa_code": "E23000009",
+      "police_uk_id": "north-yorkshire",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 848300,
+      "households_2025_proj": 375400,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Northamptonshire": {
+      "force_name": "Northamptonshire",
+      "pfa_code": "E23000022",
+      "police_uk_id": "northamptonshire",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 823800,
+      "households_2025_proj": 336200,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Northumbria": {
+      "force_name": "Northumbria",
+      "pfa_code": "E23000007",
+      "police_uk_id": "northumbria",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 1511000,
+      "households_2025_proj": 669900,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Nottinghamshire": {
+      "force_name": "Nottinghamshire",
+      "pfa_code": "E23000019",
+      "police_uk_id": "nottinghamshire",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 1188100,
+      "households_2025_proj": 501100,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "South Wales": {
+      "force_name": "South Wales",
+      "pfa_code": "W15000003",
+      "police_uk_id": "south-wales",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 1354700,
+      "households_2025_proj": 593600,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "South Yorkshire": {
+      "force_name": "South Yorkshire",
+      "pfa_code": "E23000011",
+      "police_uk_id": "south-yorkshire",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 1434500,
+      "households_2025_proj": 610300,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Staffordshire": {
+      "force_name": "Staffordshire",
+      "pfa_code": "E23000015",
+      "police_uk_id": "staffordshire",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 1185400,
+      "households_2025_proj": 501800,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Suffolk": {
+      "force_name": "Suffolk",
+      "pfa_code": "E23000025",
+      "police_uk_id": "suffolk",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 789900,
+      "households_2025_proj": 348300,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Surrey": {
+      "force_name": "Surrey",
+      "pfa_code": "E23000031",
+      "police_uk_id": "surrey",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 1255300,
+      "households_2025_proj": 500500,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Sussex": {
+      "force_name": "Sussex",
+      "pfa_code": "E23000033",
+      "police_uk_id": "sussex",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 1767300,
+      "households_2025_proj": 767600,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Thames Valley": {
+      "force_name": "Thames Valley",
+      "pfa_code": "E23000029",
+      "police_uk_id": "thames-valley",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 2660700,
+      "households_2025_proj": 1042400,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Warwickshire": {
+      "force_name": "Warwickshire",
+      "pfa_code": "E23000017",
+      "police_uk_id": "warwickshire",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 644000,
+      "households_2025_proj": 267700,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "West Mercia": {
+      "force_name": "West Mercia",
+      "pfa_code": "E23000016",
+      "police_uk_id": "west-mercia",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 1349300,
+      "households_2025_proj": 585400,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "West Midlands": {
+      "force_name": "West Midlands",
+      "pfa_code": "E23000014",
+      "police_uk_id": "west-midlands",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 3027200,
+      "households_2025_proj": 1171200,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "West Yorkshire": {
+      "force_name": "West Yorkshire",
+      "pfa_code": "E23000010",
+      "police_uk_id": "west-yorkshire",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 2424300,
+      "households_2025_proj": 1011100,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    },
+    "Wiltshire": {
+      "force_name": "Wiltshire",
+      "pfa_code": "E23000038",
+      "police_uk_id": "wiltshire",
+      "jurisdiction": "England & Wales",
+      "population_mid2025": 771700,
+      "households_2025_proj": 325500,
+      "suppress_per_capita_default": false,
+      "denominator_caveat": null
+    }
+  }
+}

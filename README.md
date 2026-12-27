@@ -1,37 +1,46 @@
 # UK Crime & Justice Open Observatory
 
-[Open the observatory](https://uk-crime-observatory.laurence-avent.workers.dev) · [Data and privacy](https://uk-crime-observatory.laurence-avent.workers.dev/about/) · [Service health](https://uk-crime-observatory.laurence-avent.workers.dev/v1/health) · [Builds](https://github.com/postrv/uk-crime-observatory/actions)
+[Public site](https://uk-crime-observatory.laurence-avent.workers.dev/) · [Coverage](docs/COVERAGE.md) · [Statistical methods](docs/STATISTICAL_METHODOLOGY.md) · [Source checks](https://github.com/postrv/uk-crime-observatory/tree/public-data)
 
-An independent civic project for comparing police outcomes, checking gaps in official publications and asking better questions about evidence. It started with the [Carns open research project](https://github.com/postrv/carns-burglary-osint-analysis). Nothing here identifies suspects or accepts crime reports. Use [official channels](https://www.police.uk/pu/contact-us/what-and-how-to-report/how-to-report/) for evidence.
+[Version 0.2.0](https://github.com/postrv/uk-crime-observatory/releases/tag/v0.2.0) adds a national map and local analysis to the original outcomes explorer. The public deployment can run a different release. Use the version shown in its footer.
 
-## Explore a finding
+## Start with a question
 
-Dorset recorded 598 burglaries of unconnected residential buildings in the year ending June 2026. The October release shows 552 investigations completed without a suspect, five charges or summonses and 17 pending. At the same mix of offence codes and quarters, the other 41 forces in the comparison panel had a no-suspect rate of 86.7%, compared with Dorset's 92.3%. A local audit could check discovery delays and evidence availability. These data cannot explain the cause.
+- **How often do police charge or summons someone?** Select a group, force and period on the map. Inspect the numerator, denominator, other outcomes and quarterly counts. Change the measure to compare pending cases or cases closed without identifying a suspect. The share charged is a police outcome. Conviction requires court data.
+- **Which specific offences are included?** Search for a Home Office code or title. The [code index](site/data/code_index.json) separates 144 codes carrying counts from 32 expired codes. In the year to June 2026, 129 had positive territorial counts. Map rates are withheld below 20 offences. Models apply to groups.
+- **What happens when the comparison changes?** Compare forces under the same offence mix, using similar forces and after assigning pending investigations in opposite directions. Five of 4,415 eligible comparisons passed the June 2026 exploratory screen. Read the [worked example](docs/STATISTICAL_METHODOLOGY.md) before drawing conclusions.
+- **What was reported near a place?** Local search uses approximate Police.uk coordinates, broader categories and the latest available statuses. Entering a postcode contacts Postcodes.io. Selecting a point contacts Police.uk. The local map requests OpenStreetMap tiles. Saved examples have fixed dates. Missing months are excluded. Check coverage before interpreting a zero.
+- **What can the data leave unanswered?** Ten campaigns provide 375 draft routes. Follow the [FOI playbook](docs/CITIZEN_FOI_PLAYBOOK.md) to check existing disclosures and coordinate requests. A reservation lasts up to 72 hours. The service files no requests. Hosted checks of WhatDoTheyKnow can be blocked.
 
-[See the API result](https://uk-crime-observatory.laurence-avent.workers.dev/v1/outcomes?area=dorset&offence=outbuilding) · [Get the CSV](site/downloads/outcomes.csv) · [Read the methods](docs/STATISTICAL_METHODOLOGY.md)
+## Scope
 
-## What is live
+The reviewed [Home Office release](https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables) of 22 October 2026 covers recorded offences through June 2026. Across 43 territorial forces in England and Wales the total excluding fraud is 5,152,584. British Transport Police contributes a separate 94,066. Scotland and Northern Ireland are separate series. The 28 groups overlap. The serious-offence basket is a custom selection. The workbooks do not establish trial venue or a total of all indictable offences.
 
-- **Outcomes.** Two overlapping annual periods, 43 territorial forces in England and Wales and seven offence selections. The public comparison holds back unreliable input where flagged. England and Wales, Scotland and Northern Ireland have separate definitions. The [source catalogue](data/sources_catalog.json) covers all four nations.
-- **Data quality.** The reviewed October 2026 Police.uk snapshot is preserved. The [latest source checks](https://github.com/postrv/uk-crime-observatory/tree/public-data) have their own history. A missing upload is an unknown.
-- **Freedom of information.** Six campaigns and 193 draft routes. [Check existing answers](docs/CITIZEN_FOI_PLAYBOOK.md) first. Optional 72-hour reservations coordinate drafts across devices. Keep the original title for public link verification. Only the requester's browser can initiate the handoff. The service sends no requests.
-- **Research register.** Six questions and [ten dated forecasts](data/prospective_predictions.json). Their SHA-256 chain protects the recorded order. The public Git history establishes publication independently of local timestamps. A release window can include interim checks. Prediction 05 has conflicting calendar labels. Withhold scoring until an independent clarification has been logged. If the stated success and falsification thresholds leave a gap, record an inconclusive result.
-- **Running costs.** Compare an existing-account deployment with two optional scenarios. The [budget](docs/ARCHITECTURE_AND_BUDGET.md) excludes labour, existing plans and external partnerships. No additional paid products are needed at launch.
+The [downloads](site/downloads/manifest.json) have eleven tables in CSV and Parquet. There are four annual windows for counts, three modelled windows and nine quarters. The March and June 2026 years overlap by nine months. The two years ending in June are disjoint. See the [outcome composition](figures/fig5_all_crime_outcome_anatomy.png), [force comparisons](figures/fig6_national_indictable_scorecard_heatmap.png) and [source catalogue](data/sources_catalog.json).
 
-## Reproduce and run locally
+## Running the site
 
-Use Python 3.12 and Node 24. The [build guide](pipeline/README.md) covers all checks and source refreshes. To regenerate the reviewed release and serve a static preview, run these commands from the root.
+Use Python 3.12 and Node 24. The static preview works without D1. Use local Wrangler for the API. See the [build guide](pipeline/README.md) and [architecture and budget](docs/ARCHITECTURE_AND_BUDGET.md).
 
 ```sh
 python3 -m venv .venv
 .venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python -m unittest discover -s pipeline -p 'test_*.py'
+.venv/bin/python foi/wdtk_engine.py self-test
 .venv/bin/python pipeline/release.py --model
-node --test infra/worker/test/*.mjs
+node --test site/test/*.test.mjs infra/worker/test/*.mjs
 .venv/bin/python audit_observatory.py
 .venv/bin/python -m http.server 8787 --bind 127.0.0.1 -d site
 ```
 
-The static preview can display reviewed data without an API. Use Wrangler for full local testing. Give local simulation its own disposable secret and database. Never copy production secrets into the repository.
+The optional browser regression uses Playwright and locally installed Google Chrome. It intercepts outbound requests and replays a successful and a missing feed. Run in a second shell with the preview running.
+
+```sh
+npm install --prefix .cache/browser --no-save playwright@1.62.1
+OBS_URL=http://127.0.0.1:8787/ NODE_PATH="$PWD/.cache/browser/node_modules" node pipeline/browser-check.cjs
+```
+
+For the full local service, give the simulator its own disposable secret. Use separate configuration and credentials for deployment.
 
 ```sh
 umask 077
@@ -40,35 +49,24 @@ wrangler d1 execute uk-crime-observatory-db --local --config infra/wrangler.toml
 wrangler dev --local --config infra/wrangler.toml --test-scheduled
 ```
 
-## Public API
+## API and publication
 
-| Path | Meaning |
+| Path | Content |
 | --- | --- |
-| /v1/outcomes?area=dorset&offence=home_burglary&basis=recorded&year_end=2026-06 | Counts, rates, definition and source digest. Other bases are assigned and closures. |
-| /v1/health | Latest scheduled checks, including unavailable sources |
-| /v1/gaps | Reviewed gap matrix with a separate update summary |
-| /v1/foi/campaigns | Available campaigns |
-| /v1/foi/claims | Current public reservation status. Use the web interface to manage a draft. |
-| /v1/accountability | Findings, alternative explanations and proposed checks |
-| /v1/predictions | Original forecast register and linked source digests |
-| /downloads/manifest.json | Seven tables, each in CSV and Parquet |
+| /v1/outcomes?area=dorset&offence=home_burglary | Original pilot definitions |
+| /v1/outcomes?scope=all_crime&offence=shoplifting&area=cheshire | Recorded cohort, three denominators and source lineage |
+| /v1/codes?q=stalking | Workbook descriptions and force counts. Use ?code=46 for an exact match |
+| /v1/taxonomy · /v1/boundaries · /v1/forces | Group definitions, map and geography |
+| /v1/health · /v1/gaps | Service checks and reviewed Police.uk matrix |
+| /v1/foi/campaigns · /v1/foi/claims | Campaigns and reservation status |
+| /v1/accountability · /v1/predictions · /v1/predictions?version=v2 | Research questions and forecasts |
 
-## Deployment and maintenance
+Cloudflare checks source health every six hours. GitHub Actions checks source availability daily. A new official release requires review before replacing the statistics. The checked-in Wrangler config has a placeholder database ID. No hosted data, bills or application code are updated by a local preview.
 
-The main branch contains reviewed source code and a pinned release. A scheduled GitHub Actions workflow checks sources at 06:23 UTC and publishes aggregate metadata to a separate public-data branch. The Cloudflare scheduled handler checks service health at 02:31, 08:31, 14:31 and 20:31 UTC and rotates through public feeds. It also expires old slots. Neither schedule depends on a developer laptop. New official statistical releases need review and the application does not deploy unreviewed code automatically.
+Preserve the [original register](data/prospective_predictions.json) and [national register](data/prospective_predictions_v2.json). Both retain their original model inputs and wording. The archived national model is [frozen](results/all_crime_observatory_results.json). The [revised model](results/all_crime_revised.json) powers current comparisons. A hash chain verifies ordering and integrity. It cannot establish publication time. Pilot prediction 05 has conflicting calendar labels and remains on hold.
 
-The checked-in Wrangler configuration has a placeholder database ID. For a separate deployment, use your own Worker name, D1 database and GitHub feed URL. Copy infra/wrangler.toml to infra/wrangler.local.toml and set the D1 ID there. The latter file is ignored. Use Wrangler 4.176.2 or a compatible version. Review account and target before any remote command.
+## Corrections and licence
 
-```sh
-wrangler deploy --dry-run --config infra/wrangler.local.toml
-wrangler d1 execute uk-crime-observatory-db --remote --config infra/wrangler.local.toml --file infra/d1_schema.sql
-wrangler deploy --config infra/wrangler.local.toml
-```
+Report reproducible errors via [GitHub](https://github.com/postrv/uk-crime-observatory/issues) with period, metric, source and expected result. Do not upload case files or correspondence. This project grew from the [Carns research project](https://github.com/postrv/carns-burglary-osint-analysis). The [partnership brief](docs/CRUSH_CRIME_PARTNERSHIP_BRIEF.md) is an independent proposal.
 
-For the first release, supply a freshly generated CLAIM_HMAC_SALT of at least 32 random bytes via Wrangler's secret facility. The reservation service fails closed until this is set. Keep the same value on subsequent releases. No R2, custom domain or additional VPS is required.
-
-## Licence and feedback
-
-Original code uses the [MIT licence](LICENSE). Original documentation, draft letters and charts are available under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Source organisations do not endorse these calculations. Third-party sources retain their own terms. For source details see the [data guide](docs/UK_DATA_SOURCING_GUIDE.md).
-
-Report reproducible issues or corrections via [GitHub](https://github.com/postrv/uk-crime-observatory/issues). Include the metric, reporting period, public source and expected result. Do not upload correspondence, personal data, credentials or case evidence. The [partnership brief](docs/CRUSH_CRIME_PARTNERSHIP_BRIEF.md) is an independent proposal.
+Original code uses the [MIT licence](LICENSE). Original text, letters and figures use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Other sources retain their respective terms.

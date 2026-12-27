@@ -47,12 +47,15 @@ jobs:
       - name: Replay fixture and source-failure tests
         run: |
           python -m unittest discover -s pipeline -p 'test_*.py'
+          python data/all_crime_outcomes/verify_all_crime.py
           python foi/wdtk_engine.py self-test
       - name: Verify pinned release and reproduce all scorecards in isolation
         run: python pipeline/release.py --model
-      - name: Validate application, worker and complete standalone release
+      - name: Validate application, worker, map interrogation engine and complete standalone release
         run: |
           node --check site/app.js
+          node --check site/interrogate_engine.js
+          node --test site/test/interrogate_engine.test.mjs
           node --check infra/worker/src/index.js
           node --test infra/worker/test/*.mjs
           python audit_observatory.py

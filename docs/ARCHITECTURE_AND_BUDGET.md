@@ -23,6 +23,12 @@ Consult [Workers pricing](https://developers.cloudflare.com/workers/platform/pri
 3. Review any paid integration separately. Estimate tax, exchange rates, total usage, egress and failure modes before enabling it. A per-request CPU setting cannot cap total monthly spend.
 4. Back up reviewable inputs via public source control. Keep D1 snapshots private. Rolling a Worker back does not undo database changes. Test migrations locally and retain the previous compatible Worker version.
 
+## Map and local analysis
+
+The national map uses bundled ONS boundaries, local JavaScript and static data. The browser filters groups, individual codes, force areas and reporting windows. The app includes three model windows and the downloads include four annual windows plus nine quarters. The Worker serves the taxonomy, codes, forces, boundaries and outcome API from reviewed assets.
+
+Local search contacts Police.uk, Postcodes.io and OpenStreetMap directly. These providers have their own limits. Keep OpenStreetMap attribution and origin referral, respect caching and avoid preloading or mass tile retrieval. Review the [tile policy](https://operations.osmfoundation.org/policies/tiles/) when traffic grows. A local service outage should leave the national explorer usable. The reviewed example data remain available when the live crime feed fails.
+
 ## Publication boundary
 
 Aggregate data, source links, code and public definitions may be published. The live application accepts reservation actions rather than personal evidence. Keep any returned files in a separate review environment and publish only checked, disclosure-controlled aggregates. Revalidate each source's terms before reuse. Never publish raw correspondence, local operator settings or billing identifiers.

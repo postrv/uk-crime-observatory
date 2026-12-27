@@ -1,45 +1,104 @@
-/* UK Crime & Justice Open Observatory · static releases plus optional shared API */
+/* UK Crime & Justice Open Observatory (v0.2.0) — Zero-Build Static Civic Web App
+ * Self-hosted Leaflet 1.9.4 + Universal Arbitrary-Crime Interrogation Engine
+ * Runs offline via local HTTP server or on Cloudflare Workers Static Assets (<£100/mo).
+ * The national map is local. Street searches use third-party services.
+ */
 (() => {
   "use strict";
 
   const STATE = {
-    activeTab: "outcomes",
-    offence: "Burglary of an unconnected building",
-    metric: "no_suspect",
-    view: "raw",
+    activeTab: "map",
+    mapMode: "choropleth",
+    mapOffence: "all_recorded_crime",
+    mapMetric: "charge",
+    mapPeriod: "June 2026",
+    mapSelectedForce: "England and Wales",
+    // Tab 2 (All-Offence Outcomes)
+    offence: "all_recorded_crime",
+    metric: "charge",
+    view: "shrunken",
     period: "June 2026",
     forceSearch: "",
-    selectedForce: "Dorset",
+    selectedForce: "Metropolitan Police",
     sortKey: "raw_pct",
     sortDir: "desc",
+    // Tab 3 (Health)
     gapsOnly: false,
     sourceModule: "all",
+    daily: null,
+    dailyLoading: false,
+    // Tab 4 (FOI)
     selectedCampaignId: "CAMP-01",
     selectedAuthSlug: "",
     authSearch: "",
     authJurisdiction: "all",
-    selectedTierId: "",
-    localClaims: {},
     claims: null,
+    localClaims: {},
     pendingAction: false,
     claimError: null,
+    // Tab 6 (Cost)
+    selectedTierId: "",
+    // Mode B Interrogation state
+    activeFixtureId: null,
+    intAnchor: null,
+    intDossier: null,
+    intRawIncidents: [],
+    intAllIncidents: null,
+    intOtherSummary: null,
+    intNeighbourhood: null,
+    intQueryMeta: null,
+    intAbort: null,
+    showRings: true,
+    showHotspots: true,
+    // Loaded bundles
     data: {
-      outcomes: null,
+      allCrime: null,
+      boundaries: null,
+      allCrimeRaw: null,
+      showcase: null,
       health: null,
       foi: null,
       accountability: null,
       cost: null,
     },
+    initialized: false,
   };
 
-  const OFFENCE_CAVEATS = {
-    "All burglary": "Includes homes, unconnected buildings, business and community premises and older burglary codes. A force’s mix of offences can change its overall rate.",
-    "Home burglary": "Codes 28I–28L and 29B cover homes and include attempts. Unconnected residential buildings are counted separately.",
-    "Burglary of an unconnected building": "Codes 28M–28P and 29C include attempts and cover detached garages, sheds and other unconnected residential buildings.",
-    "Business and community burglary": "Codes 30C, 30D and 31A include attempts. Differences in reporting practice can affect comparisons.",
-    "Shoplifting": "Code 46 covers recorded offences. These figures omit thefts that stores never report. Compare the pending shares before drawing conclusions.",
-    "Theft from the person": "Code 39 covers bags, wallets, phones and other items. It excludes phones stolen in robberies and burglaries.",
-    "Robbery of personal property": "Code 34B excludes business property. Smaller forces may have few cases and more uncertainty around rates."
+  let LEAFLET_MAP = null;
+  let GEO_LAYER = null;
+  let OVERLAY_GROUP = null;
+  let MARKER_GROUP = null;
+
+  const METRIC_META = {
+    charge: { label: "Charge / Summons (O1)", short: "Charge %", higherIsBetter: true, color: "#047857" },
+    no_suspect: { label: "No Suspect Identified (O18)", short: "No Suspect %", higherIsBetter: false, color: "#b91c1c" },
+    victim_attrition: { label: "No victim support (14 + 16)", short: "No victim support %", higherIsBetter: false, color: "#b45309" },
+    evidential_suspect_id: { label: "Evidential Suspect-ID (O15)", short: "Evidential O15 %", higherIsBetter: false, color: "#6d28d9" },
+    pending: { label: "Pending / Open (O0)", short: "Pending %", higherIsBetter: false, color: "#475569" },
+    shrunk_gap: { label: "Shrunken Gap vs National (pp)", short: "Gap (pp)", higherIsBetter: true, color: "#1d4ed8" },
+    rate_per_100k: { label: "Recorded per 100k pop (ONS)", short: "Per 100k", higherIsBetter: false, color: "#0f4c81" },
+  };
+
+  const GROUP_ORDER = [
+    "Composite",
+    "Violence against the person",
+    "Sexual offences",
+    "Robbery",
+    "Theft offences",
+    "Criminal damage and arson",
+    "Drug offences",
+    "Possession of weapons offences",
+    "Public order offences",
+    "Miscellaneous crimes against society",
+  ];
+
+  const OUTCOME_COLORS = {
+    "No suspect identified": "#dc2626",
+    "Unable to prosecute": "#d97706",
+    "Under investigation": "#64748b",
+    "Awaiting court / Formal": "#047857",
+    "Out-of-court disposal": "#0284c7",
+    "Other / No outcome recorded": "#94a3b8",
   };
 
   const $ = (sel) => document.querySelector(sel);
@@ -72,14 +131,18 @@
     return `${sign}${num.toFixed(digits)} pp`;
   }
 
+  function fmtPVal(p) {
+    if (p === null || p === undefined || Number.isNaN(Number(p))) return "—";
+    const n = Number(p);
+    if (n < 0.0001) return "<0.0001";
+    if (n < 0.01) return n.toFixed(4);
+    return n.toFixed(3);
+  }
+
   function loadLocalClaims() {
     try {
-      const raw = window.localStorage.getItem("uk_obs_foi_claims_v2");
-      STATE.localClaims = {};
-      for (const [key, c] of Object.entries(JSON.parse(raw || "{}"))) {
-        if (c?.token && c?.id && Date.parse(c.expires_at) > Date.now()) STATE.localClaims[key] = c;
-      }
-      saveLocalClaims();
+      const raw = window.localStorage.getItem("uk_obs_foi_claims_v2") || window.localStorage.getItem("uk_obs_foi_claims_v1");
+      if (raw) STATE.localClaims = JSON.parse(raw) || {};
     } catch (_e) {
       STATE.localClaims = {};
     }
@@ -100,22 +163,17 @@
   }
 
   function setActiveTab(tabId, updateHash = true) {
-    const valid = ["outcomes", "health", "foi", "accountability", "architecture"];
-    const target = valid.includes(tabId) ? tabId : "outcomes";
+    const valid = ["map", "outcomes", "health", "foi", "accountability", "architecture"];
+    const target = valid.includes(tabId) ? tabId : "map";
     STATE.activeTab = target;
     $$(".nav-tab").forEach((btn) => {
       const active = btn.dataset.tab === target;
       btn.classList.toggle("is-active", active);
-      btn.setAttribute("aria-controls", "panel-" + btn.dataset.tab);
-      btn.tabIndex = active ? 0 : -1;
       btn.setAttribute("aria-selected", active ? "true" : "false");
     });
     $$(".tab-panel").forEach((panel) => {
       panel.classList.toggle("is-active", panel.id === `panel-${target}`);
     });
-    if (target === "outcomes" && STATE.data.outcomes) renderOutcomesTab();
-    if (target === "foi" && STATE.data.foi) refreshClaims();
-    if (target === "health" && STATE.data.health) refreshHealth();
     if (updateHash && window.location.hash !== `#${target}`) {
       try {
         history.replaceState(null, "", `#${target}`);
@@ -123,71 +181,1326 @@
         window.location.hash = target;
       }
     }
+    if(updateHash)syncLink();
+    const tabButton=$("#tab-btn-"+target);
+    if(tabButton&&window.innerWidth<800)tabButton.parentElement.scrollLeft=tabButton.offsetLeft-tabButton.parentElement.offsetLeft-14;
+    if (target === "map" && LEAFLET_MAP) {
+      setTimeout(() => LEAFLET_MAP.invalidateSize(), 60);
+    }
+    if (target === "health" && STATE.data.health) refreshHealth();
+    if (target === "foi" && STATE.data.foi) refreshClaims();
   }
 
   /* ===================================================================== */
-  /* TAB 1: 43-FORCE OUTCOMES EXPLORER                                     */
+  /* ALL-CRIME BUNDLE UNPACKING HELPERS (28 offences × 43 forces × 4 dims) */
   /* ===================================================================== */
-  function getMetricRow(row) {
-    const isCharge = STATE.metric === "charge";
-    return {
-      force: row.force,
-      qa: row.qa || "OK",
-      recorded: row.recorded,
-      pending: row.pending,
-      pending_pct: row.pending_pct,
-      count: isCharge ? row.charge : row.no_suspect,
-      raw_pct: isCharge ? row.charge_raw_pct : row.no_suspect_raw_pct,
-      assigned_pct: isCharge ? row.charge_assigned_pct : row.no_suspect_assigned_pct,
-      closed_pct: isCharge ? row.charge_closed_pct : row.no_suspect_closed_pct,
-      closures: row.closures,
-      shrunken_pct: isCharge ? row.charge_shrunken_pct : row.no_suspect_shrunken_pct,
-      cri_low: isCharge ? row.charge_cri_low : row.no_suspect_cri_low,
-      cri_high: isCharge ? row.charge_cri_high : row.no_suspect_cri_high,
-      expected_pct: isCharge ? row.charge_expected_pct : row.no_suspect_expected_pct,
-      gap_pp: isCharge ? row.charge_gap_pp : row.no_suspect_gap_pp,
-      z_score: isCharge ? row.charge_z : row.no_suspect_z,
-      q_value: isCharge ? row.charge_q : row.no_suspect_q,
-      msf_expected_pct: isCharge ? row.charge_msf_expected_pct : row.no_suspect_msf_expected_pct,
-      msf_gap_pp: isCharge ? row.charge_msf_gap_pp : row.no_suspect_msf_gap_pp,
-      msf_min_pp: isCharge ? row.charge_msf_min_pp : row.no_suspect_msf_min_pp,
-      msf_max_pp: isCharge ? row.charge_msf_max_pp : row.no_suspect_msf_max_pp,
-      pending_min_pp: isCharge ? row.charge_pending_min_pp : row.no_suspect_pending_min_pp,
-      pending_max_pp: isCharge ? row.charge_pending_max_pp : row.no_suspect_pending_max_pp,
-      persistent_2yr: isCharge ? row.charge_persistent_2yr : row.no_suspect_persistent_2yr,
-      prev_yr_gap_pp: isCharge ? row.charge_prev_yr_gap_pp : row.no_suspect_prev_yr_gap_pp,
-      direction: isCharge ? row.charge_outlier_class : row.no_suspect_outlier_class,
-      same_mix_pct: isCharge ? row.charge_same_mix_pct : row.no_suspect_same_mix_pct,
-      pooled_mix_pct: isCharge ? row.charge_pooled_mix_pct : row.no_suspect_pooled_mix_pct,
-      n_peers: row.n_peers,
-      msf_peers:
-        row.msf_peers ||
-        (STATE.data.outcomes && STATE.data.outcomes.msf_peers && STATE.data.outcomes.msf_peers[row.force]) ||
-        [],
+  function getTaxonomyById(oid) {
+    const list = STATE.data.allCrime?.taxonomy || [];
+    return list.find((t) => t.id === oid) || list[0] || null;
+  }
+
+  function populateGroupedOffenceSelect(selectEl, defaultId) {
+    const tax = STATE.data.allCrime?.taxonomy || [];
+    if (!selectEl || !tax.length) return;
+    const buckets = new Map();
+    for (const t of tax) {
+      const g = t.is_composite ? "Composite" : (t.group || "Other");
+      if (!buckets.has(g)) buckets.set(g, []);
+      buckets.get(g).push(t);
+    }
+    const groups = Array.from(buckets.keys()).sort((a, b) => {
+      const ia = GROUP_ORDER.indexOf(a);
+      const ib = GROUP_ORDER.indexOf(b);
+      return (ia === -1 ? 99 : ia) - (ib === -1 ? 99 : ib);
+    });
+    selectEl.innerHTML = groups
+      .map((g) => {
+        const label = g === "Composite" ? "National Composites" : g;
+        const opts = buckets
+          .get(g)
+          .map((t) => `<option value="${esc(t.id)}">${esc(displayOffence(t))}</option>`)
+          .join("");
+        return `<optgroup label="${esc(label)}">${opts}</optgroup>`;
+      })
+      .join("");
+    if (tax.some((t) => t.id === defaultId)) selectEl.value = defaultId;
+  }
+
+  function unpackAllCrimeRows(period, oid, metric) {
+    const ac = STATE.data.allCrime;
+    if (!ac) return [];
+    const forces = ac.forces || [];
+    const pBlock = ac.periods?.[period]?.[oid];
+    if (!pBlock) return [];
+    const base = pBlock.b || [];
+    const mArr = pBlock[metric] || [];
+    const anat = ac.ye26_anatomy?.[oid] || [];
+    const isCharge = metric === "charge";
+
+    return forces.map((fname, idx) => {
+      const b = base[idx] || [0, null, 1];
+      const cell = mArr[idx];
+      const a = anat[idx] || [];
+      const prof = ac.force_profiles?.[fname] || {};
+      const source = rawRow(period,oid,fname);
+      const qa = !source?.at(-1)?.startsWith("Negative") ? "OK" : "Negative pending cell — comparison withheld";
+
+      let raw = null, asg = null, cl = null, shrunk = null, ciLo = null, ciHi = null;
+      let exp = null, msfExp = null, pMin = null, pMax = null, flag = 0;
+
+      if(Array.isArray(cell)) [shrunk,ciLo,ciHi,exp,msfExp,pMin,pMax,flag]=cell;
+      const pos={charge:2,no_suspect:6,victim_attrition:4,evidential_suspect_id:5}[metric];
+      if(source) {
+        raw=source[0]>0 ? 100*source[pos]/source[0] : null;
+        asg=source[0]>source[1]&&!source.at(-1).startsWith("Negative")?100*source[pos]/(source[0]-source[1]):null;
+        cl=source[8]>0?100*source[pos+7]/source[8]:null;
+      }
+      const gap = raw !== null && exp !== null ? Number((raw - exp).toFixed(1)) : null;
+      const shrunkGap = shrunk !== null && exp !== null ? Number((shrunk - exp).toFixed(1)) : null;
+      const msfGap = raw !== null && msfExp !== null ? Number((raw - msfExp).toFixed(1)) : null;
+
+      let direction = "normal";
+      if (flag === 1 || flag === 3) direction = "worst";
+      else if (flag === 2 || flag === 4) direction = "best";
+
+      return {
+        force: fname,
+        qa,
+        qa_ok: !source?.at(-1)?.startsWith("Negative"),
+        recorded: b[0],
+        pending_pct: source?.[0]&&!source.at(-1).startsWith("Negative")?100*source[1]/source[0]:null,
+        rate_per_100k: prof.suppress_pc||!prof.pop ? null : source?.[0]*100000/prof.pop,
+        suppress_pc: Boolean(prof.suppress_pc),
+        raw_pct: raw,
+        assigned_pct: asg,
+        closed_pct: cl,
+        shrunken_pct: shrunk,
+        cri_low: ciLo,
+        cri_high: ciHi,
+        expected_pct: exp,
+        gap_pp: gap,
+        shrunk_gap_pp: cell?.[10]??shrunkGap,
+        family_q:cell?.[8], fallback_n:cell?.[9],
+        msf_expected_pct: msfExp,
+        msf_gap_pp: msfGap,
+        pending_min_pp: pMin,
+        pending_max_pp: pMax,
+        flag,
+        persistent_2yr: flag === 1 || flag === 2,
+        direction,
+        is_charge: isCharge,
+        msf_peers: ac.msf_peers?.[fname] || [],
+        buckets_ye26: a.length >= 8 ? {
+          charge: a[1], oocd: a[2], va: a[3], sid: a[4], ns: a[5], oth: a[6], pend: a[7],
+        } : null,
+        yoy_vol: a[8] ?? null,
+        chg_slope: a[9] ?? null,
+      };
+    });
+  }
+
+  /* ===================================================================== */
+  /* TAB 1: INTERACTIVE UK MAP & ARBITRARY-CRIME INTERROGATION WORKBENCH   */
+  /* ===================================================================== */
+  function interpolateColor(t, palette) {
+    const clamped = Math.max(0, Math.min(1, t));
+    const idx = clamped * (palette.length - 1);
+    const lo = Math.floor(idx);
+    const hi = Math.min(palette.length - 1, Math.ceil(idx));
+    const frac = idx - lo;
+    const hex = (h) => [parseInt(h.slice(1, 3), 16), parseInt(h.slice(3, 5), 16), parseInt(h.slice(5, 7), 16)];
+    const c1 = hex(palette[lo]);
+    const c2 = hex(palette[hi]);
+    const rgb = c1.map((v, i) => Math.round(v + (c2[i] - v) * frac));
+    return `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+  }
+
+  // Use the original recorded-cohort counts, never rounded percentages, for totals.
+  const NATIONAL = "England and Wales";
+  const BUCKETS = [
+    ["charge","Charge or summons", "#087c77"],
+    ["oocd","Out-of-court disposal", "#4fa6ac"],
+    ["victim_attrition","No victim support (14 + 16)", "#9972b2"],
+    ["evidential_suspect_id","Evidence difficulties (15)", "#cd9354"],
+    ["no_suspect","No suspect identified", "#395b89"],
+    ["other","Other outcomes", "#abb4c6"],
+    ["pending","Pending", "#9fc6d5"]
+  ];
+  const SEQUENTIAL = ["#d6f3e7","#86dac3","#36adab","#177995","#143e71","#112748"];
+  const DIVERGING = ["#9e4c18","#e7a961","#f7f5e8","#6fc5ba","#105576"];
+  let TILE_LAYER, CITY_LAYER;
+  function chosenCode() {
+    return STATE.codes?.codes.find(c=>!c.expired && c.code===STATE.code);
+  }
+  function rawRow(period,oid,force) {
+    return STATE.data.allCrimeRaw.periods[period]?.[getTaxonomyById(oid)?.name]?.[force];
+  }
+  function getCounts(force,period=STATE.mapPeriod) {
+    const code=chosenCode();
+    if(code) {
+      const y=STATE.codes.periods.indexOf(period), f=STATE.codes.forces.indexOf(force);
+      const v=force===NATIONAL ? code.totals[y] : code.rows[y]?.[f];
+      if(!v) return null;
+      return {n:v[0], counts:[v[2],v[3],v[4]+v[6],v[5],v[7],v[8],v[1]],ok:!code.qa[y].includes(f)};
+    }
+    const forces=force===NATIONAL?STATE.data.allCrime.forces:[force];
+    const rows=forces.map(f=>rawRow(period,STATE.mapOffence,f));
+    if(rows.some(r=>!r))return null;
+    const sum=i=>rows.reduce((n,r)=>n+r[i],0);
+    return {n:sum(0),counts:[2,3,4,5,6,7,1].map(sum),ok:force===NATIONAL||!rows[0].at(-1).startsWith("Negative")};
+  }
+  function mapMeasure() {
+    return ({rate_per_100k:"Offences per 100,000",shrunk_gap:"Adjusted charge gap"})[STATE.mapMetric] ||
+      BUCKETS.find(([id])=>id===STATE.mapMetric)[1];
+  }
+  function measureValue(force,raw,model) {
+    if(!raw?.ok||raw.n<20)return null;
+    const profile=STATE.data.allCrime.force_profiles[force];
+    if(STATE.mapMetric==="rate_per_100k") {
+      const pop=force===NATIONAL ? 62010000 : profile?.pop;
+      return pop&&!profile?.suppress_pc ? raw.n*1e5/pop : null;
+    }
+    if(STATE.mapMetric==="shrunk_gap")return model?.shrunk_gap_pp??null;
+    return 100*raw.counts[BUCKETS.findIndex(([id])=>id===STATE.mapMetric)]/raw.n;
+  }
+  function mapFormat(v) {
+    return v==null?"—":STATE.mapMetric==="rate_per_100k"?Number(v.toFixed(1)).toLocaleString("en-GB"):
+      STATE.mapMetric==="shrunk_gap"?fmtSignedPP(v):fmtPct(v, v>0&&v<1?2:1);
+  }
+  function getChoroplethValueMap() {
+    const byForce=new Map(),vals=[];
+    for(const row of unpackAllCrimeRows(STATE.mapPeriod,STATE.mapOffence,"charge")) {
+      const raw=getCounts(row.force),val=measureValue(row.force,raw,row);
+      byForce.set(row.force,{val,raw,row});
+      if(Number.isFinite(val))vals.push(val);
+    }
+    let min=vals.length?Math.min(...vals):0,max=vals.length?Math.max(...vals):0;
+    const gap=STATE.mapMetric==="shrunk_gap";
+    if(gap){max=Math.max(Math.abs(min),Math.abs(max));min=-max;}
+    return {byForce,min,max,palette:gap?DIVERGING:SEQUENTIAL};
+  }
+  function resetMap() {
+    if(!LEAFLET_MAP)return;
+    LEAFLET_MAP.invalidateSize({pan:false});
+    const local=STATE.mapMode==="interrogate";
+    const narrow=LEAFLET_MAP.getSize().x<500&&!local;
+    LEAFLET_MAP.fitBounds(local?[[49.85,-7.86],[58.70,1.85]]:[[49.88,-6.43],[55.94,1.88]],
+      {paddingTopLeft:[16,18],paddingBottomRight:narrow?[36,104]:[16,18],animate:false});
+  }
+  function initLeafletMap() {
+    if(LEAFLET_MAP||!window.L)return;
+    LEAFLET_MAP=L.map("uk-map",{center:[53,-2],zoom:6,zoomSnap:0.1,minZoom:4,maxZoom:18,preferCanvas:true,scrollWheelZoom:false});
+    LEAFLET_MAP.attributionControl.setPrefix(false);
+    LEAFLET_MAP.attributionControl.addAttribution('Boundaries © <a href="/about/">ONS · OS</a>');
+    TILE_LAYER=L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png",{
+      attribution:'© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap contributors</a>',maxZoom:19,
+      referrerPolicy:"strict-origin"
+    });
+    CITY_LAYER=L.layerGroup();
+    for(const [name,lat,lng] of [["London",51.5,-.13],["Cardiff",51.48,-3.18],["Birmingham",52.48,-1.89],["Manchester",53.48,-2.24],["Newcastle",54.97,-1.61],["Plymouth",50.37,-4.14],["Norwich",52.63,1.29],["Edinburgh",55.95,-3.19],["Belfast",54.6,-5.93],["Hull",53.74,-.34]]) {
+      L.marker([lat,lng],{interactive:false,keyboard:false,icon:L.divIcon({className:"city-label",html:"<i></i>"+name,iconSize:[0,0],iconAnchor:[0,0]})}).addTo(CITY_LAYER);
+    }
+    CITY_LAYER.addTo(LEAFLET_MAP);
+    OVERLAY_GROUP=L.layerGroup().addTo(LEAFLET_MAP);
+    MARKER_GROUP=L.layerGroup().addTo(LEAFLET_MAP);
+    $("#map-reset").addEventListener("click",resetMap);
+    LEAFLET_MAP.on("click",ev=>{
+      if(STATE.mapMode==="interrogate") {
+        $("#int-postcode").value="";
+        runLiveInterrogationAt(ev.latlng.lat,ev.latlng.lng);
+      }
+    });
+    resetMap();renderChoroplethLayer();
+  }
+  function renderChoroplethLayer() {
+    if(!LEAFLET_MAP)return;
+    GEO_LAYER?.remove();
+    const {byForce,min,max,palette}=getChoroplethValueMap(),local=STATE.mapMode==="interrogate";
+    $("#map-key").hidden=local;
+    $("#legend-title").textContent=mapMeasure();
+    $("#map-legend-bar").innerHTML=max===min ?
+      '<span>'+ (Array.from(byForce.values()).some(x=>x.val!=null)?mapFormat(min):"No comparable rates")+'</span>' :
+      '<div class="legend-ramp" style="background:linear-gradient(90deg,'+palette.join(",")+')"></div><div class="legend-ticks"><span>'+mapFormat(min)+'</span><span>'+mapFormat(max)+'</span></div>';
+    const features=[...STATE.data.boundaries.features].sort((a,b)=>
+      Number(a.properties.force_name==="London, City of")-Number(b.properties.force_name==="London, City of"));
+    GEO_LAYER=L.geoJSON({type:"FeatureCollection",features},{
+      interactive:!local,
+      style:({properties:p})=>{
+        const name=p.force_name,selected=STATE.mapSelectedForce===name;
+        const rec=byForce.get(name);
+        if(local)return {color:"#557284",weight:1,opacity:.65,fillOpacity:0,interactive:false};
+        return {color:selected?"#ffac36":(rec?"#ffffff":"#b3c4cb"),weight:selected?3.5:1.25,
+          fillColor:rec?.val!=null?interpolateColor(max===min?.5:(rec.val-min)/(max-min),palette):"#cbd6db",
+          fillOpacity:1,dashArray:rec?.val==null?"3 3":null};
+      },
+      onEachFeature:({properties:p},layer)=>{
+        if(local)return;
+        const name=p.force_name,rec=byForce.get(name);
+        const label=!rec?"Separate series":rec.val!=null?mapMeasure()+" · "+mapFormat(rec.val):
+          !rec.raw?.ok?"Data quality warning":rec.raw?.n<20?"Fewer than 20 offences":"Estimate unavailable";
+        layer.bindTooltip('<strong>'+esc(name)+'</strong><br>'+esc(label)+(rec?'<br>'+fmtInt(rec.raw?.n)+' recorded':''),{sticky:true});
+        layer.on("click",()=>selectArea(name));
+      }
+    }).addTo(LEAFLET_MAP);
+  }
+  function selectArea(force){
+    STATE.mapSelectedForce=force;
+    $("#map-force-jump").value=force;
+    renderChoroplethLayer();renderForceScorecardDrawer(force);
+  }
+  function renderDevolvedDrawer(props) {
+    const isScot = props.jurisdiction === "Scotland";
+    $("#map-force-drawer").innerHTML = `
+      <div class="drawer-head">
+        <p class="eyebrow">${esc(props.jurisdiction)} · Separate Statutory Regime</p>
+        <h3>${esc(props.force_name)}</h3>
+        <p class="card-sub">${isScot ? "FOISA 2002 (£600 / OSIC) · SCRS counting rules" : "FOIA 2000 (£450 / ICO) · PSNI separate series"}</p>
+      </div>
+      <div class="guardrail-strip">
+        <strong>Non-mergeable jurisdiction:</strong> ${
+          isScot
+            ? "Scotland uses Scots criminal law, SCRS counting rules, and clear-up rates (333,115 crimes, 7,533 housebreaking in YE Sep 2026; 56.7% overall clear-up). Police.uk only covers British Transport Police records in Scotland."
+            : "Northern Ireland publishes separate PSNI recorded-crime and annual outcome tables (95,513 crimes to Nov 2026; 20.6% all-crime / 15.0% burglary charge in FY 2025/26). PSNI street feeds are available on Police.uk."
+        }
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn btn-primary" id="btn-drawer-foi-devolved">Draft Local FOI (${esc(props.wdtk_slug)}) →</button>
+        ${!isScot ? `<button type="button" class="btn btn-outline" id="btn-drawer-int-ni">Local search →</button>` : ""}
+      </div>
+    `;
+    $("#btn-drawer-foi-devolved")?.addEventListener("click", () => {
+      jumpToFoi(props.wdtk_slug, "CAMP-01");
+    });
+    $("#btn-drawer-int-ni")?.addEventListener("click", () => {
+      const c = props.centroid || [54.5973, -5.9301];
+      setMapMode("interrogate");
+      runLiveInterrogationAt(c[0], c[1], null);
+    });
+  }
+
+  function displayOffence(t) {
+    return t.id==="indictable_serious_composite"?"Selected serious offences (custom)":t.name;
+  }
+  function renderQuarters(){
+    const target=$("#quarters"),data=STATE.quarters;
+    const area=STATE.mapSelectedForce, group=data?.groups[STATE.mapOffence];
+    target.hidden=!group||!!chosenCode()||STATE.mapMode!=="choropleth"||(!group[area]&&area!==NATIONAL);
+    if(target.hidden)return;
+    const counts=group[area]||data.dates.map((_,i)=>Object.values(group).reduce((n,row)=>n+row[i],0));
+    const maximum=Math.max(1,...counts);
+    const start={"June 2025":1,"March 2026":4,"June 2026":5}[STATE.mapPeriod];
+    const labels=data.dates.map(date=>new Date(date+"-01T00:00Z").toLocaleDateString("en-GB",{month:"short",year:"2-digit",timeZone:"UTC"}));
+    target.innerHTML=`
+      <div class="card-head"><div><h3>Recorded offences by quarter</h3>
+      <p class="card-sub">${esc(area)} · ${esc(displayOffence(getTaxonomyById(STATE.mapOffence)))}</p></div>
+      <span class="quarter-key">Year ending ${esc(STATE.mapPeriod)}</span></div>
+      <div class="quarter-chart">${counts.map((n,i)=>`<div class="quarter ${i>=start&&i<start+4?"in-year":""}">
+        <strong>${fmtInt(n)}</strong><div style="height:${n*92/maximum}px;--share:${n*100/maximum}%"></div><span>${labels[i]}</span></div>`).join("")}</div>
+      <p class="card-sub">Each bar covers three months. The years to March and June 2026 share nine months. Compare June 2025 with June 2026 for separate years. <a href="/downloads/all_crime_quarterly.csv">Quarterly CSV ↓</a></p>`;
+  }
+  function renderForceScorecardDrawer(fname) {
+    renderQuarters();syncLink();
+    const isNat=fname===NATIONAL;
+    const feat=STATE.data.boundaries.features.find(f=>f.properties.force_name===fname);
+    if(feat&&feat.properties.jurisdiction!=="England & Wales")return renderDevolvedDrawer(feat.properties);
+    const code=chosenCode(),tax=getTaxonomyById(STATE.mapOffence),period=STATE.mapPeriod;
+    const raw=getCounts(fname);
+    const row=unpackAllCrimeRows(period,tax.id,"charge").find(r=>r.force===fname);
+    const value=measureValue(fname,raw,row);
+    const title=code?code.code+" · "+code.title:displayOffence(tax);
+    const ok=raw?.ok&&raw.n>=20;
+    const pct=i=>ok?raw.counts[i]*100/raw.n:null;
+    const metric=BUCKETS.findIndex(([id])=>id===STATE.mapMetric);
+    const reference=getCounts(NATIONAL);
+    const pop=STATE.data.allCrime.force_profiles[fname]?.pop;
+    const base=value==null?(raw?.n<20?"Below 20 records":isNat?"Force level only":"Comparison withheld"):
+      metric>=0?fmtInt(raw.counts[metric])+" of "+fmtInt(raw.n)+" offences":
+      STATE.mapMetric==="rate_per_100k"?"Mid-2025 population · "+fmtInt(isNat?62010000:pop):
+      "Smoothed rate less expected rate";
+    const previous=period==="June 2026"?getCounts(fname,"June 2025"):null;
+    const volume=previous?.n&&raw?100*(raw.n-previous.n)/previous.n:null;
+    const caption=STATE.mapMetric==="shrunk_gap"?(isNat?"Choose a force to compare with its expected charge rate.":value==null?"Adjusted charge comparison unavailable for this selection.":"Gap in percentage points against the expected rate for this force’s mix of offences."):
+      !raw?.ok?"Negative pending count in source data. Rates withheld.":
+      !ok?"Rates are withheld below 20 recorded offences.":
+      STATE.mapMetric==="rate_per_100k"&&value==null?"The resident population is unsuitable for this area.":
+      isNat?"Includes all 43 territorial forces. British Transport Police is separate.":
+      "England and Wales · "+mapMeasure().toLowerCase()+" "+mapFormat(measureValue(NATIONAL,reference));
+    const parts=BUCKETS.map(([id,label,color],i)=>({id,label,color,i,value:raw?.counts[i]})).sort((a,b)=>b.value-a.value);
+    $("#map-force-drawer").innerHTML=`
+      <div class="overview-head">
+        <div class="overview-date">${isNat?"National overview":"Force overview"} · Year to ${esc(period)}</div>
+        <h3>${esc(fname)}</h3><p>${esc(title)}</p>
+      </div>
+      <div class="measure-pair">
+        <div><span>Recorded offences</span><strong>${fmtInt(raw?.n)}</strong>
+          <small>${volume!=null?(volume>0?"+":"")+volume.toFixed(1)+"% vs year to June 2025":"Recorded in this period"}</small>
+        </div>
+        <div><span>${esc(mapMeasure())}</span><strong>${mapFormat(value)}</strong><small>${esc(base)}</small></div>
+      </div>
+      <div class="breakdown">
+        <h4>Investigation outcomes</h4>
+        ${ok?`<div class="outcome-strip" aria-hidden="true">${parts.map(x=>`<i style="background:${x.color};flex:${x.value}"></i>`).join("")}</div>`:""}
+        ${parts.map(({color,label,i,value,id})=>`<div class="split-row${STATE.mapMetric===id?" current":""}">
+          <span><i style="background:${color}"></i>${esc(label)}</span><span>${fmtInt(value)}</span><b>${fmtPct(pct(i))}</b></div>`).join("")}
+        <p class="overview-caption">${esc(caption)}</p>
+      </div>
+      <div class="drawer-actions"><button type="button" class="btn btn-primary" id="btn-drawer-open-outcomes">${code?"Compare parent group":"Compare forces"} <span>→</span></button>
+        <button type="button" class="btn btn-outline" id="btn-drawer-interrogate">Local search</button>
+      </div>`;
+    $("#map-force-drawer").scrollTop=0;
+    $("#btn-drawer-interrogate").onclick=()=>{
+      const category=tax.police_uk;
+      $("#int-category").value=Array.from($("#int-category").options).some(o=>o.value===category)?category:"all-crime";
+      clearLocal();
+      $("#int-postcode").value="";
+      setMapMode("interrogate");
+      if(feat)LEAFLET_MAP.fitBounds(L.geoJSON(feat).getBounds(),{padding:[15,15]});
+    };
+    $("#btn-drawer-open-outcomes").onclick=()=>{
+      STATE.selectedForce=isNat?"Metropolitan Police":fname;
+      STATE.offence=STATE.mapOffence;
+      STATE.period=period;
+      STATE.metric=["charge","no_suspect","victim_attrition","evidential_suspect_id"].includes(STATE.mapMetric)?STATE.mapMetric:"charge";
+      STATE.view=STATE.mapMetric==="shrunk_gap"?"casemix":"raw";
+      STATE.forceSearch=$("#inp-force-search").value="";
+      applyControls("outcomes");renderOutcomesTab();setActiveTab("outcomes");
+      window.scrollTo(0,0);
     };
   }
+  function syncLink(){
+    if(!STATE.initialized)return;
+    let q=new URLSearchParams();
+    if(STATE.activeTab==="outcomes"){
+      q=new URLSearchParams({force:STATE.selectedForce,offence:STATE.offence,metric:STATE.metric,year:STATE.period,view:STATE.view});
+    }else if(STATE.activeTab==="map"){
+      if(STATE.mapMode==="interrogate"){
+        q.set("mode","interrogate");
+        if(STATE.activeFixtureId)q.set("fx",STATE.activeFixtureId);
+      }else{
+        q=new URLSearchParams({force:STATE.mapSelectedForce,offence:STATE.mapOffence,metric:STATE.mapMetric,year:STATE.mapPeriod});
+        if(STATE.code)q.set("code",STATE.code);
+      }
+    }
+    const next=location.pathname+(q.size?"?"+q:"")+"#"+STATE.activeTab;
+    if(next!==location.pathname+location.search+location.hash)history.replaceState(null,"",next);
+  }
+  function applyControls(tab,q=null){
+    const pairs=tab==="map"?[["force","map-force-jump","mapSelectedForce"],["offence","map-offence","mapOffence"],["metric","map-metric","mapMetric"],["year","map-period","mapPeriod"]]:
+      [["force","sel-force","selectedForce"],["offence","sel-offence","offence"],["metric","sel-metric","metric"],["year","sel-period","period"],["view","sel-view","view"]];
+    for(const [key,id,k] of pairs){
+      const el=$("#"+id),v=q?.get(key);
+      const item=Array.from(el.options).find(o=>o.value===v||o.label===v);
+      if(item)STATE[k]=item.value;
+      el.value=STATE[k];
+    }
+  }
+  function setCode(c) {
+    STATE.code=c?.code||null;
+    $("#code-query").value=c?c.code:"";
+    const note=$("#code-note");
+    note.hidden=!c;
+    const option=$('#map-metric option[value="shrunk_gap"]');
+    option.disabled=!!c;
+    if(c){
+      if(STATE.mapMetric==="shrunk_gap")STATE.mapMetric="charge";
+      STATE.mapOffence=c.category_ids.findLast(id=>getTaxonomyById(id)?.id===id)||"all_recorded_crime";
+      note.innerHTML='<strong>'+esc(c.code)+" · "+esc(c.title)+'</strong> Individual codes show recorded counts and rates. Models apply to groups. <button class="btn btn-outline" type="button">Clear code ×</button>';
+      note.querySelector("button").onclick=()=>setCode(null);
+    }
+    applyControls("map");selectArea(STATE.mapSelectedForce);
+  }
+  async function bindCodeLookup(initialCode) {
+    const input=$("#code-query"),box=$("#code-results");
+    const close=()=>{box.hidden=true;input.setAttribute("aria-expanded","false");};
+    let active=-1;
+    const choose=button=>{if(button){setCode(STATE.codes.codes[Number(button.dataset.index)]);close();}};
+    function show() {
+      if(!STATE.codes)return;
+      const value=input.value.trim().toLowerCase();
+      const found=STATE.codes.codes.map((c,i)=>({...c,i})).filter(c=>!c.expired&&
+        (c.code+" "+c.title).toLowerCase().includes(value)).sort((a,b)=>Number(b.code.toLowerCase()===value)-Number(a.code.toLowerCase()===value));
+      active=-1;
+      box.innerHTML=found.map(c=>'<button type="button" tabindex="-1" role="option" data-index="'+c.i+'"><b>'+esc(c.code)+'</b> '+esc(c.title)+'</button>').join("")||"<p>No matching recordable code</p>";
+      box.hidden=false;input.setAttribute("aria-expanded","true");
+    }
+    box.addEventListener("click",e=>choose(e.target.closest("button")));
+    input.addEventListener("focus",show);
+    input.addEventListener("input",()=>{if(!input.value&&STATE.code)setCode(null);show();});
+    input.addEventListener("keydown",e=>{
+      if(e.key==="Escape")return close();
+      if(!["Enter","ArrowDown","ArrowUp"].includes(e.key))return;
+      e.preventDefault();if(box.hidden)show();
+      const opts=Array.from(box.querySelectorAll("button"));
+      if(e.key==="Enter")return choose(opts[Math.max(0,active)]);
+      if(!opts.length)return;
+      active=(active+opts.length+(e.key==="ArrowDown"?1:-1))%opts.length;
+      opts.forEach((o,i)=>o.setAttribute("aria-selected",String(i===active)));
+      opts[active].scrollIntoView({block:"nearest"});
+    });
+    document.addEventListener("pointerdown",e=>{if(!e.target.closest(".code-picker"))close();});
+    document.addEventListener("focusin",e=>{if(!e.target.closest(".code-picker"))close();});
+    try{
+      STATE.codes=await fetchJson("./data/code_index.json");
+      if(initialCode&&STATE.codes.codes.some(c=>!c.expired&&c.code===initialCode))setCode(STATE.codes.codes.find(c=>c.code===initialCode));
+      if(document.activeElement===input)show();
+    }catch(e){input.disabled=true;input.placeholder="Codes unavailable";console.warn(e);}
+  }
+  function setMapMode(mode) {
+    STATE.mapMode = mode === "interrogate" ? "interrogate" : "choropleth";
+    const isInt = STATE.mapMode === "interrogate";
 
-  function classifyGapColor(r) {
-    if (r.qa !== "OK") return "qa";
-    if (r.force === STATE.selectedForce) return "selected";
-    if (r.direction === "worst") return "worst";
-    if (r.direction === "best") return "best";
-    return "normal";
+    $("#btn-mode-choropleth").classList.toggle("is-active", !isInt);
+    $("#btn-mode-choropleth").setAttribute("aria-pressed", String(!isInt));
+    $("#btn-mode-interrogate").classList.toggle("is-active", isInt);
+    $("#btn-mode-interrogate").setAttribute("aria-pressed", String(isInt));
+
+    $("#map-controls-choropleth").hidden = isInt;
+    $("#map-controls-interrogate").hidden = !isInt;
+    $("#map-overlay-toggles").hidden = !isInt;
+    $("#interrogate-dossier").hidden = !isInt || !STATE.intDossier;
+
+    $("#map-hint-bar").hidden=!isInt;
+    $("#map-link").hidden=isInt;
+    $("#map-notes").hidden=isInt;
+    renderQuarters();
+    $("#code-note").hidden=isInt||!STATE.code;
+    $("#map-title").textContent=isInt?"Local crime search":"Crime outcomes map";
+    $("#map-kicker").textContent=isInt?"Police.uk · Approximate locations · Coverage varies by area and month":"England and Wales · 43 police forces · Home Office release of 22 October 2026";
+    $("#map-hint-text").textContent="Select a point on the map or enter a postcode.";
+    if(isInt){if(!STATE.daily&&!STATE.dailyLoading)loadDaily();CITY_LAYER.remove();TILE_LAYER.addTo(LEAFLET_MAP);}
+    else {TILE_LAYER.remove();CITY_LAYER.addTo(LEAFLET_MAP);STATE.intAbort?.abort();$("#map-progress").hidden=true;}
+    syncLink();
+    renderChoroplethLayer();
+    if (!isInt) {
+      OVERLAY_GROUP?.clearLayers();
+      MARKER_GROUP?.clearLayers();
+      renderForceScorecardDrawer(STATE.mapSelectedForce);
+      resetMap();
+    } else {
+      if (!STATE.intDossier) {
+        // Default immediately to first showcase or welcome state
+        renderInterrogateWelcomeDrawer();
+      } else {
+        renderInterrogateMapOverlays();
+        renderInterrogateAnchorDrawer();
+      }
+    }
+    if (LEAFLET_MAP) setTimeout(() => LEAFLET_MAP.invalidateSize(), 60);
   }
 
-  function getActiveRows() {
-    const bundle = STATE.data.outcomes;
-    if (!bundle || !bundle.periods) return [];
-    const periodBlock = bundle.periods[STATE.period];
-    if (!periodBlock) return [];
-    const rawRows = periodBlock[STATE.offence] || [];
-    return rawRows.map(getMetricRow);
+  function clearLocal(){
+    STATE.intAbort?.abort(); STATE.activeFixtureId=null; STATE.intAnchor=null;
+    STATE.intDossier=null;STATE.intQueryMeta=null;STATE.intRawIncidents=[];STATE.intAllIncidents=null;
+    $("#interrogate-dossier").hidden=true;
+    $("#map-progress").hidden=true;
+    OVERLAY_GROUP?.clearLayers();MARKER_GROUP?.clearLayers();
+    renderShowcasePills();
+  }
+  function renderInterrogateWelcomeDrawer() {
+    $("#map-force-drawer").innerHTML=`
+      <div class="drawer-head"><p class="eyebrow">Police.uk street records</p>
+        <h3>Choose a location</h3></div>
+      <p>Search a postcode or click the map to examine nearby reports. Start with a saved example to see the analysis without querying a location.</p>
+      <p><strong>What you can learn</strong></p>
+      <p>See which months have data, compare counts over time and explore where reports are concentrated. Locations are anonymised and may combine many incidents at one point.</p>
+      <p><strong>Limits of the data</strong></p><p>Street categories are broader than Home Office codes. Coverage varies in Northern Ireland. Only British Transport Police supplies Scottish street data. Missing uploads can hide activity.</p>
+      <a href="/about/">Read the methods and privacy notes ↗</a>`;
+  }
+  function inflatePackedFixture(fx) {
+    if (Array.isArray(fx.target_incidents)) return fx;
+    const pk = fx.packed || {};
+    const months = pk.months || [];
+    const streets = pk.streets || [];
+    const outcomes = pk.outcomes || [];
+    const cat = fx.police_uk_category;
+    const incidents = (pk.rows || []).map((row) => {
+      const st = streets[row[4]] || [null, ""];
+      const oc = row[5] >= 0 ? { category: outcomes[row[5]] } : null;
+      return {
+        id: row[0],
+        category: cat,
+        month: months[row[1]] || "",
+        location: {
+          latitude: row[2] != null ? String(row[2]) : null,
+          longitude: row[3] != null ? String(row[3]) : null,
+          street: { id: st[0], name: st[1] },
+        },
+        outcome_status: oc,
+      };
+    });
+    return { ...fx, target_incidents: incidents };
+  }
+
+  async function ensureShowcaseLoaded() {
+    if (!STATE.data.showcase) {
+      STATE.data.showcase = await fetchJson("./data/showcase_fixtures_bundle.json");
+    }
+    if (!STATE.data.allCrimeRaw) {
+      STATE.data.allCrimeRaw = await fetchJson("./data/all_crime_outcomes.json");
+    }
+    return STATE.data.showcase;
+  }
+
+  function renderShowcasePills() {
+    const wrap = $("#showcase-pills");
+    if (!wrap) return;
+    const pills = [
+      { id: "westminster_oxford_st_theft_person", label: "Westminster · Theft from the person" },
+      { id: "birmingham_digbeth_vehicle_crime", label: "Birmingham · Vehicle Crime" },
+      { id: "leeds_centre_violent_crime", label: "Leeds · Violent Crime" },
+      { id: "bristol_broadmead_shoplifting", label: "Bristol · Shoplifting" },
+      { id: "newcastle_centre_robbery", label: "Newcastle · Robbery" },
+      { id: "manchester_piccadilly_gmp_missing_gate", label: "Manchester · Missing data", alert: true },
+    ];
+    wrap.innerHTML = pills
+      .map(
+        (p) =>
+          `<button type="button" class="showcase-pill ${p.alert ? "is-alert" : ""} ${STATE.activeFixtureId === p.id ? "is-active" : ""}" data-fixture="${esc(p.id)}">${esc(p.label)}</button>`
+      )
+      .join("");
+    $$("#showcase-pills .showcase-pill").forEach((btn) => {
+      btn.addEventListener("click", () => runShowcaseById(btn.dataset.fixture));
+    });
+  }
+
+  async function runShowcaseById(fixtureId) {
+    const eng = window.UKCrimeInterrogator;
+    if (!eng) return;
+    clearLocal();
+    const controller=STATE.intAbort=new AbortController();
+    setMapMode("interrogate");
+    const prog = $("#map-progress");
+    prog.hidden = false;
+    prog.textContent = "Analysing the saved six-month sample…";
+    try {
+      const sc = await ensureShowcaseLoaded();
+      if(controller.signal.aborted)return;
+      const rawFx = (sc.fixtures || []).find((x) => x.fixture_id === fixtureId);
+      if (!rawFx) throw new Error("Showcase fixture not found");
+      const fx = inflatePackedFixture(rawFx);
+      STATE.activeFixtureId = fixtureId; syncLink();
+      $("#int-radius").value="1.609";
+      renderShowcasePills();
+
+      // Sync controls
+      $("#int-postcode").value = fx.postcode || "";
+      if (fx.police_uk_category) $("#int-category").value = fx.police_uk_category;
+      if (fx.target_month) $("#int-month").value = fx.target_month;
+      $("#int-window").value = String((fx.window_months || []).length || 6);
+
+      const startIso = $("#int-start").value ? $("#int-start").value : null;
+      const endIso = $("#int-end").value ? $("#int-end").value : null;
+
+      const dossier = eng.runShowcaseFixture(
+        fx,
+        {
+          boundariesGeoJson: STATE.data.boundaries,
+          healthBundle: STATE.data.health,
+          allCrimeOutcomesBundle: STATE.data.allCrimeRaw,
+          foiCampaignsBundle: STATE.data.foi,
+        },
+        {startISO:startIso,endISO:endIso}
+      );
+
+      STATE.intAnchor = { lat: fx.lat, lng: fx.lng, label: $(".showcase-pill.is-active")?.textContent||fx.postcode, incidentId: null };
+      STATE.intRawIncidents = fx.target_incidents.filter(i=>!dossier.coverage||dossier.coverage.included_months.includes(i.month));
+      STATE.intAllIncidents = null;
+      STATE.intOtherSummary = fx.summary?.other_crimes_outcomes_6m || null;
+      STATE.intNeighbourhood = fx.neighbourhood || null;
+      STATE.intQueryMeta = {
+        lat: fx.lat,
+        lng: fx.lng,
+        postcode: fx.postcode,
+        category: fx.police_uk_category,
+        homeOfficeOffence: fx.home_office_offence,
+        targetMonth: fx.target_month,
+        months: fx.window_months,
+        radiusKm: 1.609344,
+        startISO:startIso,
+        endISO:endIso,
+      };
+      STATE.intDossier = dossier;
+      prog.hidden = true;
+      renderInterrogateMapOverlays();
+      renderInterrogateAnchorDrawer();
+      renderInterrogateDossier();
+    } catch (err) {
+      prog.textContent = `Showcase error: ${err.message}`;
+    }
+  }
+
+  async function runLiveInterrogationAt(lat, lng, postcode = null) {
+    const eng = window.UKCrimeInterrogator;
+    if (!eng) return;
+    if(!Number.isFinite(lat)||!Number.isFinite(lng)||lat<49||lat>61.5||lng< -9||lng>2.5){
+      $("#map-progress").hidden=false;$("#map-progress").textContent="Please choose a point within the UK.";return;
+    }
+    clearLocal(); renderInterrogateWelcomeDrawer(); syncLink();
+    const controller=STATE.intAbort=new AbortController();
+    const category = $("#int-category").value || "all-crime";
+    const targetMonth = $("#int-month").value || STATE.data.health?.police_uk?.latest_month || "2026-10";
+    const winN = Number($("#int-window").value || 6);
+    const radiusKm = Number($("#int-radius").value || 1.609344);
+    const months = eng.generateMonthRange(targetMonth, winN);
+    const startIso = $("#int-start").value ? $("#int-start").value : null;
+    const endIso = $("#int-end").value ? $("#int-end").value : null;
+
+    const prog = $("#map-progress");
+    prog.hidden = false;
+    prog.textContent = `Querying live data.police.uk (${months.length}m × ${category}) at ${lat.toFixed(4)}, ${lng.toFixed(4)}…`;
+
+    try {
+      if(!STATE.daily&&!STATE.dailyLoading)await loadDaily();
+      if(controller.signal.aborted)return;
+      const fetched = await eng.fetchLocalCrimeWindow({
+        lat,
+        lng,
+        category,
+        months,
+        radiusKm: Math.abs(radiusKm - 1.609) < 0.02 ? null : radiusKm,
+        signal: controller.signal,
+        onProgress: (ev) => {
+          if (!controller.signal.aborted && ev && ev.completed != null && ev.total != null) {
+            prog.textContent = `Fetching live Police.uk window: ${ev.completed}/${ev.total} requests (${ev.month || ""})…`;
+          }
+        },
+      });
+
+      if(controller.signal.aborted)return;
+      const query = {
+        lat,
+        lng,
+        postcode,
+        category,
+        targetMonth,
+        months,
+        radiusKm,
+        startISO:startIso,
+        endISO:endIso,
+      };
+      const dossier = eng.buildStatisticalDossier({
+        query,
+        boundariesGeoJson: STATE.data.boundaries,
+        healthBundle: STATE.daily?{police_uk:STATE.daily}:STATE.data.health,
+        allCrimeOutcomesBundle: STATE.data.allCrimeRaw,
+        foiCampaignsBundle: STATE.data.foi,
+        targetIncidents: fetched.target_incidents || [],
+        allIncidents: fetched.all_incidents || null,
+        neighbourhood: fetched.neighbourhood || null,
+        fetchMeta: fetched,
+      });
+
+      STATE.intAnchor = { lat, lng, label: postcode || `${lat.toFixed(4)}, ${lng.toFixed(4)}`, incidentId: null };
+      STATE.intRawIncidents = (fetched.target_incidents||[]).filter(i=>!dossier.coverage||dossier.coverage.included_months.includes(i.month));
+      STATE.intAllIncidents = fetched.all_incidents || null;
+      STATE.intOtherSummary = null;
+      STATE.intNeighbourhood = fetched.neighbourhood || null;
+      STATE.intQueryMeta = query;
+      STATE.intDossier = dossier;
+
+      prog.hidden = true;
+      renderInterrogateMapOverlays();
+      renderInterrogateAnchorDrawer();
+      renderInterrogateDossier();
+    } catch (err) {
+      if (controller.signal.aborted||err.name === "AbortError") return;
+      prog.textContent = `Live Police.uk query notice: ${err.message}. You can retry or click any UK showcase above.`;
+    }
+  }
+
+  function reanchorOnIncident(inc) {
+    const eng = window.UKCrimeInterrogator;
+    if (!eng || !STATE.intDossier || !STATE.intRawIncidents.length) return;
+    const lat = Number(inc.lat ?? inc.location?.latitude);
+    const lng = Number(inc.lng ?? inc.location?.longitude);
+    if (!Number.isFinite(lat) || !Number.isFinite(lng)) return;
+
+    const normAnchor = {
+      id: inc.id,
+      lat,
+      lng,
+      month: inc.month || STATE.intQueryMeta?.targetMonth,
+      street_id: inc.street_id ?? inc.location?.street?.id ?? null,
+      street_name: inc.street_name ?? inc.location?.street?.name ?? "",
+      category: inc.category || STATE.intQueryMeta?.category,
+    };
+
+    const prox = eng.analyzeProximityAndSensitivity(
+      normAnchor,
+      STATE.intRawIncidents,
+      { topN: 10 }
+    );
+    STATE.intDossier = { ...STATE.intDossier, proximity_sensitivity: prox };
+    STATE.intAnchor = {
+      lat,
+      lng,
+      label: `Incident #${inc.id} (${normAnchor.street_name || normAnchor.month})`,
+      incidentId: inc.id,
+    };
+    renderInterrogateAnchorDrawer();
+    renderInterrogateDossier();
+  }
+
+  function renderInterrogateMapOverlays() {
+    if (!LEAFLET_MAP || !STATE.intDossier) return;
+    OVERLAY_GROUP.clearLayers();
+    MARKER_GROUP.clearLayers();
+
+    const q = STATE.intDossier.query;
+    const lat = q.lat;
+    const lng = q.lng;
+    const L = window.L;
+
+    const limit=Math.round(1000*q.radius_km);
+    // For polygon searches this is the circumscribed radius, not a circular search.
+
+    // Concentric distance rings
+    if (STATE.showRings) {
+      const custom=limit!==1609;
+      if(custom){
+        const boundary=window.UKCrimeInterrogator.buildOctagonPolygon?.(lat,lng,q.radius_km);
+        if(boundary?.vertices)L.polygon(boundary.vertices,{color:"#1e3a5f",weight:1.5,dashArray:"5 4",fillOpacity:.02,interactive:false}).addTo(OVERLAY_GROUP);
+      }
+      for (const meters of [250,500,1000,1500,2000].filter(m=>m<limit-150).concat(custom?[]:[limit])) {
+        L.circle([lat, lng], {
+          radius: meters,
+          color: meters === limit ? "#1e3a5f" : "#64748b",
+          weight: meters === limit ? 1.5 : 1,
+          dashArray: meters === limit ? "5 4" : "3 3",
+          fillOpacity: 0.02,
+          interactive: false,
+        }).addTo(OVERLAY_GROUP);
+      }
+    }
+
+    // Top hotspot intensity circles
+    if (STATE.showHotspots) {
+      const hotspots = STATE.intDossier.spatial?.top_hotspots || [];
+      for (const h of hotspots.slice(0, 8)) {
+        if (h.lat == null || h.lng == null) continue;
+        const rad = Math.min(180, Math.max(35, Math.sqrt(h.count) * 14));
+        L.circle([h.lat, h.lng], {
+          radius: rad,
+          color: "#b91c1c",
+          weight: 1,
+          fillColor: "#ef4444",
+          fillOpacity: 0.22,
+        })
+          .bindTooltip(
+            `<strong>Hotspot #${h.rank}: ${esc(h.street_name)}</strong><br>${fmtInt(h.count)} incidents (${fmtPct(h.share_pct)}) · No suspect: ${fmtPct(h.no_suspect_rate_pct)}`
+          )
+          .addTo(OVERLAY_GROUP);
+      }
+    }
+
+    // Street-crime markers (cap at 350 nearest to keep Leaflet crisp while engine analyses 100%)
+    const eng = window.UKCrimeInterrogator;
+    const withDist = [];
+    for (const raw of STATE.intRawIncidents) {
+      if ((raw.location?.latitude??raw.lat)==null||(raw.location?.longitude??raw.lng)==null)continue;
+      const ilat = Number(raw.location?.latitude ?? raw.lat);
+      const ilng = Number(raw.location?.longitude ?? raw.lng);
+      if (!Number.isFinite(ilat) || !Number.isFinite(ilng)) continue;
+      withDist.push({ raw, ilat, ilng, d: eng.haversineKm(lat, lng, ilat, ilng) });
+    }
+    withDist.sort((a, b) => a.d - b.d);
+    for (const item of withDist.slice(0, 350)) {
+      const bucket = eng.classifyPoliceUkOutcome(item.raw.outcome_status);
+      const fill = OUTCOME_COLORS[bucket] || "#64748b";
+      const streetName = item.raw.location?.street?.name || "Anonymised street";
+      const m = L.circleMarker([item.ilat, item.ilng], {
+        radius: 5,
+        color: "#ffffff",
+        weight: 1,
+        fillColor: fill,
+        fillOpacity: 0.85,
+      });
+      m.bindTooltip(
+        `<strong>${esc(streetName)}</strong> (${esc(item.raw.month)})<br>Outcome: ${esc(bucket)} · ${(item.d * 1000).toFixed(0)}m<br><em>Click to re-anchor proximity sensitivity</em>`
+      );
+      m.on("click", (ev) => {
+        L.DomEvent.stopPropagation(ev);
+        reanchorOnIncident(item.raw);
+      });
+      m.addTo(MARKER_GROUP);
+    }
+
+    // Anchor pin
+    L.circleMarker([lat, lng], {
+      radius: 9,
+      color: "#ffffff",
+      weight: 2.5,
+      fillColor: "#1d4ed8",
+      fillOpacity: 1,
+    })
+      .bindTooltip(`<strong>Interrogation Anchor</strong><br>${esc(STATE.intAnchor?.label || "")}`)
+      .addTo(OVERLAY_GROUP);
+
+    LEAFLET_MAP.fitBounds(L.latLng(lat,lng).toBounds(limit*2),{padding:[6,6],maxZoom:16});
+  }
+
+  function renderInterrogateAnchorDrawer() {
+    const d = STATE.intDossier;
+    if (!d) return;
+    const jf = d.jurisdiction_and_force || {};
+    const gate = d.data_health_gate || {};
+    if(d.coverage?.unavailable){
+      $("#map-force-drawer").innerHTML=`<div class="drawer-head"><p class="eyebrow">Coverage unavailable</p><h3>${esc(jf.force_name||"Local search")}</h3></div>
+       <p>${esc(gate.summary_message||"No usable months for this location.")}</p><p>Missing reports cannot establish that no offences occurred. Try another period or area.</p>
+       <button class="btn btn-outline" id="view-health">View data quality →</button>`;
+      $("#view-health").onclick=()=>setActiveTab("health");
+      $("#interrogate-dossier").hidden=true;
+      return;
+    }
+    const sp = d.spatial || {};
+    const tp = d.temporal || {};
+    const oc = d.outcomes?.summary || {};
+    const gateCls = gate.severity === "critical" ? "pill-crimson" : gate.severity === "warning" ? "pill-amber" : "pill-emerald";
+
+    $("#map-force-drawer").innerHTML = `
+      <div class="drawer-head">
+        <p class="eyebrow">${STATE.activeFixtureId?"Saved example":"Police.uk search"} · ${esc(d.query.category_label || d.query.category)}</p>
+        <h3>${esc(STATE.intAnchor?.label || jf.force_name || "UK Location")}</h3>
+        <p class="card-sub">${esc(jf.force_name || "Unresolved")} · ${esc(d.query.months?.[0] || "")}–${esc(d.query.target_month || "")}</p>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap">
+        <span class="pill ${gateCls}">${d.coverage.included_months.length} of ${d.query.months.length} months available</span>
+        <span class="pill pill-navy">${fmtInt(sp.n_total)} incidents</span>
+        ${d.neighbourhood?.neighbourhood ? `<span class="pill pill-slate">Beat: ${esc(d.neighbourhood.neighbourhood)}</span>` : ""}
+      </div>
+      <div class="mini-kpi-grid">
+        <div class="mini-kpi">
+          <span class="lbl">Monthly count ratio</span>
+          <span class="val">${tp.irr != null ? `${tp.irr.toFixed(2)}×` : "—"}</span>
+          <span class="det">NB2 CI: ${tp.nb2_ci95 && tp.nb2_ci95[0] != null && tp.nb2_ci95[1] != null ? `[${tp.nb2_ci95[0].toFixed(2)}, ${tp.nb2_ci95[1].toFixed(2)}]` : "—"}</span>
+        </div>
+        <div class="mini-kpi">
+          <span class="lbl">Local No-Suspect</span>
+          <span class="val">${fmtPct(oc.no_suspect_rate_pct)}</span>
+          <span class="det">Formal: ${fmtPct(oc.formal_rate_pct)} · Open: ${fmtPct(oc.under_investigation_rate_pct)}</span>
+        </div>
+        <div class="mini-kpi">
+          <span class="lbl">Street Concentration</span>
+          <span class="val">Gini ${sp.concentration?.gini != null ? sp.concentration.gini.toFixed(2) : "—"}</span>
+          <span class="det">Top 10% streets = ${fmtPct(sp.concentration?.top_10pct_streets_share_pct)}</span>
+        </div>
+        <div class="mini-kpi">
+          <span class="lbl">Illustrative scenario</span>
+          <span class="val" style="font-size:13.5px">${esc(d.evidential_voi?.rankings?.[0]?.name?.split(",")[0] || "—")}</span>
+          <span class="det">${d.evidential_voi?.rankings?.[0]?.scenario_score != null ? `${d.evidential_voi.rankings[0].scenario_score.toFixed(2)} score` : ""}</span>
+        </div>
+      </div>
+      <p class="card-sub">The map shows up to 350 nearby records with approximate locations. Select a marker to explore proximity. All eligible records enter the analysis.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <button type="button" class="btn btn-primary" id="btn-drawer-scroll-dossier">View analysis ↓</button>
+        <button type="button" class="btn btn-outline" id="btn-drawer-foi-quick">Draft Local FOI →</button>
+      </div>
+    `;
+    $("#btn-drawer-scroll-dossier")?.addEventListener("click", () => {
+      $("#interrogate-dossier")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
+    $("#btn-drawer-foi-quick")?.addEventListener("click", () => {
+      const rec = d.recommended_foi || {};
+      jumpToFoi(rec.wdtk_slug || jf.wdtk_slug, rec.campaign_id || "CAMP-01");
+    });
+  }
+
+  function renderDistanceBandsSvg(bands) {
+    if (!bands || !bands.length) return `<p class="muted-note">No geolocated incidents.</p>`;
+    const W = 460, H = 148, pad = { l: 76, r: 96, t: 10, b: 18 };
+    const maxC = Math.max(1, ...bands.map((b) => b.count));
+    const pw = W - pad.l - pad.r;
+    const rowH = (H - pad.t - pad.b) / bands.length;
+    const bars = bands
+      .map((b, i) => {
+        const y = pad.t + i * rowH;
+        const bw = (b.count / maxC) * pw;
+        return `<text x="${pad.l - 6}" y="${(y + rowH * 0.65).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#334155">${esc(b.label)}</text>
+          <rect x="${pad.l}" y="${(y + 3).toFixed(1)}" width="${Math.max(2, bw).toFixed(1)}" height="${Math.max(8, rowH - 7).toFixed(1)}" rx="2" fill="#1e40af" opacity="0.85"/>
+          <text x="${(pad.l + bw + 5).toFixed(1)}" y="${(y + rowH * 0.65).toFixed(1)}" font-size="10" font-weight="700" fill="#0f172a">${fmtInt(b.count)} (${b.share_pct.toFixed(0)}%)</text>`;
+      })
+      .join("");
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Distance bands histogram">${bars}</svg>`;
+  }
+
+  function renderTemporalSvg(series, baselineMean) {
+    if (!series || !series.length) return `<p class="muted-note">No monthly counts available.</p>`;
+    const W = 460, H = 165, pad = { l: 38, r: 14, t: 16, b: 30 };
+    const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
+    const maxV = Math.max(4, baselineMean || 0, ...series.map((s) => s.count || 0)) * 1.15;
+    const step = pw / series.length;
+    const bw = Math.max(12, step * 0.58);
+    const yS = (v) => pad.t + ph * (1 - v / maxV);
+
+    const bars = series
+      .map((s, i) => {
+        const x = pad.l + i * step + (step - bw) / 2;
+        const y = yS(s.count || 0);
+        const h = pad.t + ph - y;
+        const fill = s.is_missing_upload ? "#fca5a5" : s.is_target ? "#1d4ed8" : "#64748b";
+        return `<rect x="${x.toFixed(1)}" y="${y.toFixed(1)}" width="${bw.toFixed(1)}" height="${Math.max(2, h).toFixed(1)}" rx="2" fill="${fill}">
+          <title>${esc(s.month)}: ${fmtInt(s.count)}${s.is_missing_upload ? " (MISSING UPLOAD)" : ""}</title>
+        </rect>
+        <text x="${(x + bw / 2).toFixed(1)}" y="${(y - 3).toFixed(1)}" text-anchor="middle" font-size="9.5" font-weight="700" fill="#0f172a">${s.is_missing_upload ? "MISS" : s.count}</text>
+        <text x="${(x + bw / 2).toFixed(1)}" y="${H - 10}" text-anchor="middle" font-size="9.5" fill="#475569">${esc(s.month.slice(2))}</text>`;
+      })
+      .join("");
+
+    const meanLine =
+      baselineMean != null && baselineMean > 0
+        ? `<line x1="${pad.l}" y1="${yS(baselineMean).toFixed(1)}" x2="${W - pad.r}" y2="${yS(baselineMean).toFixed(1)}" stroke="#b45309" stroke-width="1.5" stroke-dasharray="4,3"/>`
+        : "";
+
+    return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Monthly crime count trajectory">
+      <rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="#fbfcfd" stroke="#e2e8f0"/>
+      ${meanLine}
+      ${bars}
+    </svg>`;
+  }
+
+  function cohortTable(curve) {
+    const points=[...(curve?.points||[])].sort((a,b)=>a.cohort_month.localeCompare(b.cohort_month));
+    if(!points.length)return '<p class="muted-note">No cohort data available.</p>';
+    return `<div class="table-scroll"><table class="data-table"><thead><tr>
+      <th>Month</th><th>Reports</th><th>Unknown</th><th>Investigating</th><th>95% Wilson</th></tr></thead>
+      <tbody>${points.map(r=>`<tr><td>${esc(r.cohort_month)}</td><td>${fmtInt(r.n_cohort)}</td>
+        <td>${fmtInt(r.n_no_outcome_recorded)}</td><td>${fmtPct(r.under_investigation_pct)}</td>
+        <td>${fmtPct(r.ci95_low_pct)} – ${fmtPct(r.ci95_high_pct)}</td></tr>`).join("")}</tbody></table></div>
+      <p class="muted-note">Each month contains different reports. These are latest published statuses. Unknown statuses count separately. Wilson intervals assume independent reports.</p>`;
+  }
+
+  function renderInterrogateDossier() {
+    const d = STATE.intDossier;
+    const wrap = $("#interrogate-dossier");
+    if (!d || !wrap||d.coverage?.unavailable) return;
+    wrap.hidden = false;
+
+    const gate = d.data_health_gate || {};
+    const jf = d.jurisdiction_and_force || {};
+    const ho = d.home_office_benchmark;
+    const sp = d.spatial || {};
+    const ce = sp.clark_evans || {};
+    const conc = sp.concentration || {};
+    const tp = d.temporal || {};
+    const oc = d.outcomes || {};
+    const os = oc.summary || {};
+    const bt = oc.benchmark_test;
+    const mc = oc.matched_control;
+    const pr = d.proximity_sensitivity || {};
+    const aor = d.aoristic;
+    const voi = d.evidential_voi || {};
+    const foiRec = d.recommended_foi || {};
+
+    const gateCls = gate.severity === "critical" ? "gate-critical" : gate.severity === "warning" ? "gate-warn" : "gate-ok";
+
+    // Card 2: Home Office Baseline
+    const hoCardHtml = ho
+      ? `
+        <div class="mini-kpi-grid" style="grid-template-columns:repeat(3,minmax(0,1fr));margin-bottom:8px">
+          <div class="mini-kpi"><span class="lbl">Force Charge (O1)</span><span class="val">${fmtPct(ho.charge_pct)}</span><span class="det">${fmtInt(ho.recorded)} recorded</span></div>
+          <div class="mini-kpi"><span class="lbl">No Suspect (O18)</span><span class="val">${fmtPct(ho.no_suspect_pct)}</span><span class="det">Pending: ${fmtPct(ho.pending_pct)}</span></div>
+          <div class="mini-kpi"><span class="lbl">Victim / Evid. (O14–16)</span><span class="val">${fmtPct(ho.victim_nosupport_pct==null||ho.suspect_id_pct==null?null:ho.victim_nosupport_pct+ho.suspect_id_pct)}</span><span class="det">O14+16 ${fmtPct(ho.victim_nosupport_pct)} · O15 ${fmtPct(ho.suspect_id_pct)}</span></div>
+        </div>
+        <p class="card-sub"><strong>Mapped Home Office Offence:</strong> ${esc(ho.offence_name)} (${esc(ho.force_name)}, YE ${esc(ho.period)}, QA: ${esc(ho.qa_status)})</p>`
+      : `<p class="muted-note">No matched E&amp;W Home Office force benchmark for this jurisdiction/category (${esc(jf.jurisdiction || "Unmatched")}).</p>`;
+
+    // Card 3: Spatial Hotspots
+    const hotspotsRows = (sp.top_hotspots || [])
+      .slice(0, 5)
+      .map(
+        (h) => `<tr>
+          <td>#${h.rank} ${esc(h.street_name)}</td>
+          <td class="num">${(h.distance_km * 1000).toFixed(0)}m</td>
+          <td class="num"><strong>${fmtInt(h.count)}</strong> (${fmtPct(h.share_pct)})</td>
+          <td class="num">${fmtPct(h.no_suspect_rate_pct)}</td>
+        </tr>`
+      )
+      .join("");
+
+    // Card 5: Outcomes stacked bar + Matched Control
+    const bucketBar = (os.buckets || [])
+      .map(
+        (b) => `<span style="width:${b.share_pct}%;background:${OUTCOME_COLORS[b.bucket] || "#94a3b8"}" title="${esc(b.bucket)}: ${fmtInt(b.count)} (${fmtPct(b.share_pct)})"></span>`
+      )
+      .join("");
+
+    const mcHtml = mc && mc.no_suspect
+      ? `<div class="mini-kpi-grid" style="margin-top:8px">
+          <div class="mini-kpi">
+            <span class="lbl">No suspect · unadjusted difference</span>
+            <span class="val">${fmtSignedPP(mc.no_suspect?.diff_pp, 1)}</span>
+            <span class="det">Target ${fmtPct(mc.no_suspect?.target_rate_pct)} vs Other ${fmtPct(mc.no_suspect?.control_rate_pct)} (OR ${mc.no_suspect?.odds_ratio != null ? mc.no_suspect.odds_ratio.toFixed(2) : "—"}, Fisher p=${fmtPVal(mc.no_suspect?.p_value)})</span>
+          </div>
+          <div class="mini-kpi">
+            <span class="lbl">Formal · unadjusted difference</span>
+            <span class="val">${fmtSignedPP(mc.formal?.diff_pp, 1)}</span>
+            <span class="det">Target ${fmtPct(mc.formal?.target_rate_pct)} vs Other ${fmtPct(mc.formal?.control_rate_pct)} (n_ctrl=${fmtInt(mc.control_n)}, excl. ${fmtInt(mc.excluded_asb_count)} ASB)</span>
+          </div>
+        </div>`
+      : `<p class="muted-note" style="margin-top:8px">A comparison requires other local offence categories in the same months. Anti-social behaviour is excluded.</p>`;
+
+    // Card 6: Proximity Sensitivity Table
+    const proxRows = (pr.top_neighbours || [])
+      .slice(0, 8)
+      .map(
+        (n) => `<tr>
+          <td><strong>${esc(n.street_name || "Anonymised street")}</strong><br><span class="muted-note">${esc(n.month)} · ${esc(n.outcome_bucket)}</span></td>
+          <td class="num">${n.distance_m != null ? `${n.distance_m.toFixed(0)}m` : "—"}</td>
+          <td class="num">${n.delta_months}m</td>
+          <td class="num"><strong>${esc(n.top5_stability_label)}</strong> (${fmtPct(n.top5_stability_pct, 0)})</td>
+          <td class="num">#${n.median_rank} [${n.min_rank}–${n.max_rank}]</td>
+        </tr>`
+      )
+      .join("");
+
+    // Card 7: Aoristic + VoI
+    const aorHtml = aor && aor.shifts
+      ? `<div>
+          <span class="control-label-static">Aoristic 4-Shift Overlap (${aor.duration_hours?.toFixed(1)}h window · Weekend ${fmtPct(aor.weekend_pct)})</span>
+          <div class="anatomy-bar-stack" style="margin-top:5px">
+            ${aor.shifts
+              .map((s, idx) => {
+                const cols = ["#1e293b", "#0284c7", "#d97706", "#7c3aed"];
+                return `<span style="width:${s.share_pct}%;background:${cols[idx % 4]}" title="${esc(s.label)}: ${fmtPct(s.share_pct)}"></span>`;
+              })
+              .join("")}
+          </div>
+          <div class="anatomy-legend-mini">${aor.shifts.map((s) => `<span><strong>${esc(s.label)}:</strong> ${fmtPct(s.share_pct)}</span>`).join("")}</div>
+        </div>`
+      : `<p class="card-sub">Enter an optional earliest/latest occurrence window in the controls above to compute exact 4-shift Aoristic weights.</p>`;
+
+    const voiRows = (voi.rankings || [])
+      .map(
+        (v) => `<div class="voi-row">
+          <div><strong>#${v.rank} ${esc(v.name)}</strong><br><span class="muted-note">${esc(v.action_window)}</span></div>
+          <div class="voi-bar-track"><div class="voi-bar-fill" style="width:${Math.min(100, v.normalized_score_100 || 0)}%"></div></div>
+          <div class="num mono"><strong>${v.scenario_score.toFixed(2)} score</strong><br><span class="muted-note">${v.scenario_score_low.toFixed(2)}–${v.scenario_score_high.toFixed(2)}</span></div>
+        </div>`
+      )
+      .join("");
+
+    wrap.innerHTML = `
+      <!-- CARD 1: JURISDICTION & DATA-HEALTH GATE -->
+      <div class="gate-banner ${gateCls}">
+        <div>
+          <p class="section-kicker" style="color:inherit">Police.uk upload coverage</p>
+          <h3>${esc(jf.force_name || "UK Coordinate")} · ${esc(gate.status || "OK")}</h3>
+          <p>${esc(gate.summary_message || "Police.uk upload coverage verified for queried window.")}</p>
+        </div>
+        <div style="display:flex;gap:6px;flex-wrap:wrap">
+          <span class="pill pill-slate">${d.query.lat.toFixed(4)}, ${d.query.lng.toFixed(4)}</span>
+          ${d.query.postcode ? `<span class="pill pill-navy">${esc(d.query.postcode)}</span>` : ""}
+          <span class="pill ${gate.allow_zero_crime_interpretation === false ? "pill-crimson" : "pill-emerald"}">
+            ${gate.allow_zero_crime_interpretation === false ? "Check missing months" : "Uploads available"}
+          </span>
+        </div>
+      </div>
+
+      <div class="dossier-grid-2">
+        <!-- CARD 2: FORCE & NATIONAL HOME OFFICE BASELINE -->
+        <article class="card dossier-card">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">Home Office · force context</p>
+              <h3>Outcomes across the force area</h3>
+            </div>
+          </div>
+          ${hoCardHtml}
+        </article>
+
+        <!-- CARD 4: TEMPORAL ANOMALY, OVERDISPERSION & POWER -->
+        <article class="card dossier-card">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">Monthly counts</p>
+              <h3>Latest month compared with earlier months</h3>
+            </div>
+            ${tp.power?.small_n_warning ? `<span class="pill pill-amber">Small-n Power Warning</span>` : `<span class="pill pill-emerald">80% MDE: ${tp.power?.min_detectable_irr_80?.toFixed(2) || "—"}×</span>`}
+          </div>
+          ${renderTemporalSvg(tp.series, tp.baseline_mean)}
+          <div class="mini-kpi-grid" style="margin-top:8px">
+            <div class="mini-kpi">
+              <span class="lbl">Monthly count ratio (${esc(tp.target_month)})</span>
+              <span class="val">${tp.irr != null ? `${tp.irr.toFixed(2)}×` : "—"}</span>
+              <span class="det">Poisson CI: ${tp.poisson_ci95 && tp.poisson_ci95[0] != null && tp.poisson_ci95[1] != null ? `[${tp.poisson_ci95[0].toFixed(2)}, ${tp.poisson_ci95[1].toFixed(2)}]` : "—"}<br>NB2 CI: <strong>${tp.nb2_ci95 && tp.nb2_ci95[0] != null && tp.nb2_ci95[1] != null ? `[${tp.nb2_ci95[0].toFixed(2)}, ${tp.nb2_ci95[1].toFixed(2)}]` : "—"}</strong></span>
+            </div>
+            <div class="mini-kpi">
+              <span class="lbl">Overdispersion &amp; CUSUM</span>
+              <span class="val">φ̂ = ${tp.dispersion_phi != null ? tp.dispersion_phi.toFixed(2) : "—"}</span>
+              <span class="det">CUSUM score = ${tp.cusum?.cusum_z != null ? tp.cusum.cusum_z.toFixed(2) : "—"} · Poisson p = ${fmtPVal(tp.poisson_p_value)}</span>
+            </div>
+          </div>
+          <p class="card-sub">Daily rate ratio · ${tp.daily_irr==null?"Unavailable":tp.daily_irr.toFixed(2)+"×"}. ${esc(tp.caveat||"")} A missing month is excluded, even when the other months have data.</p>
+          ${tp.power?.warning_message ? `<p class="muted-note" style="margin-top:6px;color:#b45309">${esc(tp.power.warning_message)}</p>` : ""}
+        </article>
+      </div>
+
+      <div class="dossier-grid-2">
+        <!-- CARD 3: SPATIAL POINT-PROCESS & REPEAT-STREET CONCENTRATION -->
+        <article class="card dossier-card">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">Approximate locations</p>
+              <h3>Clustering and concentration</h3>
+            </div>
+          </div>
+          <div class="mini-kpi-grid" style="margin-bottom:8px">
+            <div class="mini-kpi">
+              <span class="lbl">Clark–Evans R (All vs Unique)</span>
+              <span class="val">${ce.R != null ? ce.R.toFixed(2) : "—"} / ${ce.unique_snapped_streets_R != null ? ce.unique_snapped_streets_R.toFixed(2) : "—"}</span>
+              <span class="det">Zero-dist ties: ${fmtPct(ce.zero_distance_ties_pct)}</span>
+            </div>
+            <div class="mini-kpi">
+              <span class="lbl">Repeat-Street Pareto / Gini</span>
+              <span class="val">Gini ${conc.gini != null ? conc.gini.toFixed(2) : "—"}</span>
+              <span class="det">${fmtInt(conc.unique_streets)} snapped streets · Top 10% = ${fmtPct(conc.top_10pct_streets_share_pct)}</span>
+            </div>
+          </div>
+          ${renderDistanceBandsSvg(sp.distance_bands?.filter(b=>b.min_km<d.query.radius_km||b.count))}
+          <p class="muted-note" style="margin:6px 0">${esc(ce.discretization_caveat || "")}</p>
+          ${hotspotsRows ? `<div class="table-scroll"><table class="data-table"><thead><tr><th>Top Hotspot Snapped Street</th><th class="num">Dist</th><th class="num">Count</th><th class="num">No Suspect</th></tr></thead><tbody>${hotspotsRows}</tbody></table></div>` : ""}
+        </article>
+
+        <!-- CARD 5: HYPER-LOCAL OUTCOME ATTRITION, SURVIVAL & MATCHED CONTROL -->
+        <article class="card dossier-card">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">Local outcomes</p>
+              <h3>Published status by recording month</h3>
+            </div>
+          </div>
+          <div class="anatomy-bar-stack">${bucketBar}</div>
+          <div class="anatomy-legend-mini" style="margin-bottom:8px">
+            <span><strong>No suspect:</strong> ${fmtPct(os.no_suspect_rate_pct)}</span>
+            <span><strong>Unable to pros.:</strong> ${fmtPct(os.unable_to_prosecute_rate_pct)}</span>
+            <span><strong>Open:</strong> ${fmtPct(os.under_investigation_rate_pct)}</span>
+            <span><strong>Formal:</strong> ${fmtPct(os.formal_rate_pct)}</span>
+          </div>
+          <p class="card-sub">${fmtInt(os.n)} eligible records · ${fmtInt(os.unknown_status_count)} unknown statuses. Anti-social behaviour is excluded from outcomes.</p>
+          ${bt?`<p class="card-sub"><strong>No suspect identified</strong> · ${fmtPct(bt.observed_rate_pct)} locally, 95% Wilson interval ${fmtPct(bt.ci95_low_pct)} to ${fmtPct(bt.ci95_high_pct)}. ${esc(bt.caveat)}</p>`:""}
+          ${os.no_suspect_sensitivity_pct?.[0]!=null?`<p class="card-sub">If none or all of the unknown and open reports end with no suspect, this share ranges from ${fmtPct(os.no_suspect_sensitivity_pct[0])} to ${fmtPct(os.no_suspect_sensitivity_pct[1])}.</p>`:""}
+          <h4>Compared with other local categories</h4>
+          ${mcHtml}
+          ${mc?.month_standardised_no_suspect?.diff_pp!=null?`<p class="card-sub">No-suspect difference after weighting other categories to the same month mix · ${fmtSignedPP(mc.month_standardised_no_suspect.diff_pp)}. Offence and evidence differences remain.</p>`:""}
+          <div style="margin-top:10px">
+            <span class="control-label-static">Share marked under investigation</span>
+            ${cohortTable(oc.survival_curve)}
+          </div>
+        </article>
+      </div>
+
+      <div class="dossier-grid-2">
+        <!-- CARD 6: EXPLORATORY PROXIMITY & 18-CONFIG SPECIFICATION CURVE -->
+        <article class="card dossier-card">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">Proximity sensitivity</p>
+              <h3>Nearby Incident Rank Stability Across Model Specifications</h3>
+            </div>
+          </div>
+          <div class="guardrail-strip"><strong>Guardrail:</strong> ${esc(pr.guardrail_notice || "")}</div>
+          ${
+            proxRows
+              ? `<div class="table-scroll"><table class="data-table"><thead><tr><th>Nearby Snapped Incident</th><th class="num">Dist</th><th class="num">ΔMo</th><th class="num">Top-5 Stability</th><th class="num">Rank</th></tr></thead><tbody>${proxRows}</tbody></table></div>`
+              : `<p class="muted-note">No candidate incidents within the window to rank (e.g. missing upload or zero incidents).</p>`
+          }
+        </article>
+
+        <!-- CARD 7: AORISTIC, BAYESIAN VOI & ACTIONS -->
+        <article class="card dossier-card">
+          <div class="card-head">
+            <div>
+              <p class="section-kicker">Timing and evidence</p>
+              <h3>Illustrative evidence scenarios</h3>
+            </div>
+            <span class="pill pill-navy">Bottleneck: ${esc((voi.dominant_force_bottleneck || "mixed").replace(/_/g, " "))}</span>
+          </div>
+          ${aorHtml}
+          <div style="margin-top:10px">${voiRows}</div>
+          <p class="muted-note" style="margin-top:6px">${esc(voi.guardrail_notice || "")}</p>
+          <div class="dossier-actions">
+            <button type="button" class="btn btn-primary" id="btn-dos-foi">
+              Draft Local FOI (${esc(foiRec.campaign_id || "CAMP-01")} · ${esc(foiRec.authority_name || jf.force_name || "Force")}) →
+            </button>
+            <button type="button" class="btn btn-outline" id="btn-dos-md">↓ Markdown Dossier</button>
+            <button type="button" class="btn btn-outline" id="btn-dos-json">↓ JSON Dossier</button>
+            <button type="button" class="btn btn-outline" id="btn-dos-print">Print / PDF</button>
+            <button type="button" class="btn btn-outline" id="btn-dos-link">Copy Permalink</button>
+          </div>
+        </article>
+      </div>
+    `;
+
+    $("#btn-dos-foi")?.addEventListener("click", () => {
+      jumpToFoi(foiRec.wdtk_slug || jf.wdtk_slug, foiRec.campaign_id || "CAMP-01");
+    });
+    $("#btn-dos-md")?.addEventListener("click", () => {
+      const md = window.UKCrimeInterrogator.dossierToMarkdown(STATE.intDossier);
+      downloadBlob(md, `uk-crime-dossier-${d.query.category}-${d.query.target_month}.md`, "text/markdown");
+    });
+    $("#btn-dos-json")?.addEventListener("click", () => {
+      downloadBlob(JSON.stringify(STATE.intDossier, null, 2), `uk-crime-dossier-${d.query.category}-${d.query.target_month}.json`, "application/json");
+    });
+    $("#btn-dos-print")?.addEventListener("click", () => window.print());
+    $("#btn-dos-link")?.addEventListener("click", async () => {
+      const u = new URL(window.location.href);
+      u.search="";u.hash = "#map";
+      u.searchParams.set("mode", "interrogate");
+      if (STATE.activeFixtureId) {
+        u.searchParams.set("fx", STATE.activeFixtureId);
+      } else {
+        u.searchParams.set("lat", d.query.lat.toFixed(5));
+        u.searchParams.set("lng", d.query.lng.toFixed(5));
+        u.searchParams.set("cat", d.query.category);
+        u.searchParams.set("month",d.query.target_month);
+        u.searchParams.set("window",String(STATE.intQueryMeta.months.length));
+        u.searchParams.set("radius",String(STATE.intQueryMeta.radiusKm));
+      }
+      try {
+        await navigator.clipboard.writeText(u.toString());
+        $("#btn-dos-link").textContent = "Permalink Copied ✓";
+        setTimeout(() => { $("#btn-dos-link").textContent = "Copy Permalink"; }, 1800);
+      } catch (_e) {
+        window.prompt("Copy this link. It includes the selected location.",u.toString());
+      }
+    });
+  }
+
+  function downloadBlob(content, filename, mime) {
+    const blob = new Blob([content], { type: mime });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement("a");
+    a.href = url;
+    a.download = filename;
+    document.body.appendChild(a);
+    a.click();
+    a.remove();
+    setTimeout(() => URL.revokeObjectURL(url), 1000);
+  }
+
+  function jumpToFoi(wdtkSlug, campaignId) {
+    if (campaignId) STATE.selectedCampaignId = campaignId;
+    if (wdtkSlug) STATE.selectedAuthSlug = wdtkSlug;
+    STATE.authSearch = $("#inp-auth-search").value = "";
+    STATE.authJurisdiction = $("#sel-auth-jurisdiction").value = "all";
+    setActiveTab("foi");
+    renderFoiTab();
+    $("#foi-preview-card")?.scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+
+  /* ===================================================================== */
+  /* TAB 2: ALL-OFFENCE NATIONAL OUTCOMES EXPLORER (28 CATEGORIES)         */
+  /* ===================================================================== */
+  function getActiveOutcomeRows() {
+    return unpackAllCrimeRows(STATE.period, STATE.offence, STATE.metric);
   }
 
   function renderOutcomesTab() {
-    const rows = getActiveRows();
-    const caveat = OFFENCE_CAVEATS[STATE.offence] || "";
-    $("#offence-caveat-strip").textContent = caveat;
+    syncLink();
+    const rows = getActiveOutcomeRows();
+    const tax = getTaxonomyById(STATE.offence);
+    const caveats = (tax?.caveats || []).join(" ");
+    $("#offence-caveat-strip").innerHTML = `<strong>${esc(displayOffence(tax))} (${esc(STATE.period)}):</strong> ${esc(caveats || "Compare raw recorded, assigned-only, and closed cohorts alongside pending bounds and MSF peers.")}`;
 
     if (!rows.length) {
       $("#funnel-svg-wrap").innerHTML = `<p class="muted-note">No rows loaded for this selection.</p>`;
@@ -197,84 +1510,146 @@
     }
 
     if (!rows.some((r) => r.force === STATE.selectedForce)) {
-      STATE.selectedForce = rows[0].force;
+      STATE.selectedForce = "Metropolitan Police";
     }
+    if ($("#sel-force")) $("#sel-force").value = STATE.selectedForce;
 
-    $("#sel-force").value = STATE.selectedForce;
-    if (STATE.activeTab==="outcomes" && STATE.initialized) {
-      const q = new URLSearchParams({force:STATE.selectedForce,offence:STATE.offence,metric:STATE.metric,year:STATE.period,view:STATE.view});
-      history.replaceState(null,"","?"+q.toString()+location.hash);
-    }
+    renderNationalAnatomySvg();
     renderFunnelPlot(rows);
     renderAnomalyBarChart(rows);
     renderForceInspector(rows);
     renderOutcomesTable(rows);
   }
 
+  function renderNationalAnatomySvg() {
+    const wrap = $("#anatomy-svg-wrap");
+    const list = (STATE.data.allCrime?.national_anatomy || []).filter(
+      (a) => !a.is_composite || a.id === "all_recorded_crime" || a.id === "indictable_serious_composite"
+    );
+    if (!wrap || !list.length) return;
+
+    // Show 14 highest-impact / diverse offences cleanly sorted by charge rate
+    const picks = [
+      "all_recorded_crime",
+      "indictable_serious_composite",
+      "homicide",
+      "possession_of_weapons",
+      "shoplifting",
+      "trafficking_of_drugs",
+      "violence_with_injury",
+      "violence_without_injury",
+      "robbery_personal",
+      "home_burglary",
+      "stalking_and_harassment",
+      "rape",
+      "vehicle_offences",
+      "theft_from_person",
+    ];
+    if(!picks.includes(STATE.offence))picks.push(STATE.offence);
+    const items = picks.map(id=>STATE.data.allCrime.national_anatomy.find(x=>x.id===id)).filter(Boolean);
+    const W = 980, rowH = 22, pad = { l: 215, r: 95, t: 10, b: 18 };
+    const H = pad.t + pad.b + items.length * rowH;
+    const pw = W - pad.l - pad.r;
+
+    const bars = items
+      .map((a, i) => {
+        const y = pad.t + i * rowH;
+        const active = a.id === STATE.offence;
+        const segs = [
+          { w: a.chg, c: "#087c77", n: "Charge" },
+          { w: a.oocd, c: "#4fa6ac", n: "OOCD" },
+          { w: a.va, c: "#9972b2", n: "O14+16 Victim" },
+          { w: a.sid, c: "#cd9354", n: "O15 Evid." },
+          { w: a.ns, c: "#395b89", n: "O18 No Suspect" },
+          { w: a.oth, c: "#abb4c6", n: "Other" },
+          { w: a.pend, c: "#9fc6d5", n: "Pending" },
+        ];
+        let xCur = pad.l;
+        const rects = segs
+          .map((s) => {
+            const sw = (Math.max(0, s.w || 0) / 100) * pw;
+            const out = `<rect x="${xCur.toFixed(1)}" y="${(y + 3).toFixed(1)}" width="${sw.toFixed(1)}" height="14" fill="${s.c}"><title>${esc(displayOffence(a))} — ${s.n}: ${s.w}%</title></rect>`;
+            xCur += sw;
+            return out;
+          })
+          .join("");
+        return `<g class="anat-row" role="button" tabindex="0" data-oid="${esc(a.id)}" style="cursor:pointer">
+          <text x="${pad.l - 8}" y="${(y + 13.5).toFixed(1)}" text-anchor="end" font-size="11" font-weight="${active ? 800 : 600}" fill="${active ? "#1d4ed8" : "#1e293b"}">${esc(a.id==="indictable_serious_composite"?"Selected serious offences":a.name.length > 32 ? a.name.slice(0, 31) + "…" : a.name)}</text>
+          ${rects}
+          ${active ? `<rect x="${pad.l}" y="${(y + 3).toFixed(1)}" width="${pw}" height="14" fill="none" stroke="#0f172a" stroke-width="1.8"/>` : ""}
+          <text x="${pad.l + pw + 7}" y="${(y + 13.5).toFixed(1)}" font-size="10.5" font-weight="700" fill="#334155">${a.chg.toFixed(1)}% chg</text>
+        </g>`;
+      })
+      .join("");
+
+    wrap.innerHTML = `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="National 7-bucket outcome anatomy across major offences">${bars}</svg>`;
+    $$("#anatomy-svg-wrap .anat-row").forEach((g) => {
+      g.addEventListener("keydown",e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();g.dispatchEvent(new MouseEvent("click"));}});
+      g.addEventListener("click", () => {
+        STATE.offence = g.dataset.oid;
+        $("#sel-offence").value = STATE.offence;
+        renderOutcomesTab();
+      });
+    });
+  }
+
   function renderFunnelPlot(rows) {
-    const clean = rows.filter((r) => r.qa === "OK" && r.recorded > 0 && r.raw_pct !== null);
-    if (!clean.length) return;
+    const clean = rows.filter((r) => r.qa_ok && r.recorded > 0 && r.raw_pct !== null);
+    if (!clean.length) {$("#funnel-svg-wrap").textContent="No comparable observations.";return;}
 
     const useShrunken = STATE.view === "shrunken";
+    if(useShrunken&&!clean.some(r=>r.shrunken_pct!=null)){
+      $("#funnel-svg-wrap").innerHTML='<p>Fewer than five outcomes across the comparison panel. Select recorded rates to view the counts.</p>';
+      $("#funnel-title").textContent="Smoothed estimates withheld";$("#funnel-sub").textContent=STATE.period;
+      return;
+    }
     const yKey = useShrunken ? "shrunken_pct" : "raw_pct";
-    const vals = clean.map((r) => (r[yKey] !== null ? r[yKey] : r.raw_pct));
+    const vals = clean.map((r) => r[yKey]).filter(Number.isFinite);
     const totalN = clean.reduce((a, r) => a + r.recorded, 0);
-    const totalC = clean.reduce((a, r) => a + r.count, 0);
-    const pBar = totalN > 0 ? totalC / totalN : 0.5;
+    const totalObs = clean.reduce((a, r) => a + (r.recorded * r.raw_pct) / 100, 0);
+    const pBar = totalN > 0 ? totalObs / totalN : 0.1;
     const pBarPct = pBar * 100;
 
-    const minY = Math.max(0, Math.floor((Math.min(...vals, pBarPct) - 7) / 5) * 5);
-    const maxY = Math.min(100, Math.ceil((Math.max(...vals, pBarPct) + 7) / 5) * 5);
+    const minY = Math.max(0, Math.floor((Math.min(...vals, pBarPct) - 6) / 5) * 5);
+    const maxY = Math.min(100, Math.ceil((Math.max(...vals, pBarPct) + 6) / 5) * 5);
     const maxN = Math.max(...clean.map((r) => r.recorded), 100);
-    const minN = Math.max(10, Math.min(...clean.map((r) => r.recorded)));
+    const minN = Math.max(1, Math.min(...clean.map((r) => r.recorded)));
 
-    const W = Math.max(290, Math.min(670, Math.round($("#funnel-svg-wrap").clientWidth || 620)));
-    const H = W < 400 ? 254 : 310;
-    const pad = { l: 48, r: 22, t: 18, b: 38 };
-    const pw = W - pad.l - pad.r;
-    const ph = H - pad.t - pad.b;
+    const W = 620, H = 310, pad = { l: 48, r: 22, t: 18, b: 38 };
+    const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
 
     const logMin = Math.log10(minN);
     const logMax = Math.log10(maxN * 1.15);
     const xScale = (n) => pad.l + ((Math.log10(Math.max(n, minN)) - logMin) / Math.max(0.01, logMax - logMin)) * pw;
     const yScale = (pct) => pad.t + (1 - (pct - minY) / Math.max(1, maxY - minY)) * ph;
 
-    // Build 95% (z=1.96) & 99.8% (z=3.09) Binomial funnel curves
-    const steps = 60;
-    const c95Hi = [];
-    const c95Lo = [];
-    const c99Hi = [];
-    const c99Lo = [];
+    const steps = 60, c95Hi = [], c95Lo = [], c99Hi = [], c99Lo = [];
     for (let i = 0; i <= steps; i++) {
       const n = Math.pow(10, logMin + (i / steps) * (logMax - logMin));
-      const se = Math.sqrt((pBar * (1 - pBar)) / n) * 100;
+      // Score limits avoid negative probabilities for rare outcomes.
+      const score=(z,sign)=>100*(pBar+z*z/(2*n)+sign*z*Math.sqrt((pBar*(1-pBar)+z*z/(4*n))/n))/(1+z*z/n);
       const x = xScale(n);
-      c95Hi.push(`${x.toFixed(1)},${yScale(Math.min(maxY, pBarPct + 1.96 * se)).toFixed(1)}`);
-      c95Lo.push(`${x.toFixed(1)},${yScale(Math.max(minY, pBarPct - 1.96 * se)).toFixed(1)}`);
-      c99Hi.push(`${x.toFixed(1)},${yScale(Math.min(maxY, pBarPct + 3.09 * se)).toFixed(1)}`);
-      c99Lo.push(`${x.toFixed(1)},${yScale(Math.max(minY, pBarPct - 3.09 * se)).toFixed(1)}`);
+      c95Hi.push(`${x.toFixed(1)},${yScale(Math.min(maxY, score(1.96,+1))).toFixed(1)}`);
+      c95Lo.push(`${x.toFixed(1)},${yScale(Math.max(minY, score(1.96,-1))).toFixed(1)}`);
+      c99Hi.push(`${x.toFixed(1)},${yScale(Math.min(maxY, score(3.09,+1))).toFixed(1)}`);
+      c99Lo.push(`${x.toFixed(1)},${yScale(Math.max(minY, score(3.09,-1))).toFixed(1)}`);
     }
 
     const yTicks = [];
-    const yStep = maxY - minY <= 30 ? 5 : maxY - minY > 70 ? 20 : 10;
+    const yStep = maxY - minY <= 30 ? 5 : 10;
     for (let v = minY; v <= maxY; v += yStep) yTicks.push(v);
 
-    const xTicks = [20, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000].filter(
-      (v) => v >= minN && v <= maxN * 1.15
+    const xTicks = [10, 50, 100, 250, 500, 1000, 2500, 5000, 10000, 25000, 50000, 100000, 250000, 500000].filter(
+      (v) => v >= minN * 0.8 && v <= maxN * 1.15
     );
 
-    if (W < 450 && xTicks.length > 4) {
-      for (let i = xTicks.length - 1; i >= 0; i--) if (i % 2) xTicks.splice(i, 1);
-    }
-
-    const dots = [...clean].sort((a,b)=>Number(a.force===STATE.selectedForce)-Number(b.force===STATE.selectedForce))
+    const dots = clean.filter(r=>r[yKey]!=null)
       .map((r) => {
         const yv = r[yKey] !== null ? r[yKey] : r.raw_pct;
         const cx = xScale(r.recorded);
         const cy = yScale(yv);
-        const cls = classifyGapColor(r);
-        const fill =
-          cls === "selected" ? "#1d4ed8" : cls === "worst" ? "#b91c1c" : cls === "best" ? "#047857" : "#64748b";
+        const cls = r.force === STATE.selectedForce ? "selected" : r.direction;
+        const fill = cls === "selected" ? "#1d4ed8" : cls === "worst" ? "#b91c1c" : cls === "best" ? "#087c77" : "#64748b";
         const rad = cls === "selected" ? 6.5 : cls === "worst" || cls === "best" ? 5 : 3.8;
         const stroke = cls === "selected" ? "#0f172a" : "#ffffff";
         return `<g class="funnel-dot" data-force="${esc(r.force)}" style="cursor:pointer">
@@ -285,72 +1660,54 @@
       })
       .join("");
 
-    // Label selected force + top 2 outliers cleanly without vertical overlap
     const toLabel = [];
     const sel = clean.find((r) => r.force === STATE.selectedForce);
-    if (sel) toLabel.push({ row: sel, priority: 0 });
-    const worstOne = clean
-      .filter((r) => r.direction === "worst" && r.force !== STATE.selectedForce)
-      .sort((a, b) => (b[yKey] || 0) - (a[yKey] || 0))[0];
-    if (worstOne && W > 535) toLabel.push({ row: worstOne, priority: 1 });
-    const bestOne = clean
-      .filter((r) => r.direction === "best" && r.force !== STATE.selectedForce)
-      .sort((a, b) => (a[yKey] || 0) - (b[yKey] || 0))[0];
-    if (bestOne && W > 535) toLabel.push({ row: bestOne, priority: 2 });
+    if (sel&&sel[yKey]!=null) toLabel.push(sel);
+    const sortedByY = [...clean].filter((r) => r.force !== STATE.selectedForce&&r[yKey]!=null).sort((a, b) => (b[yKey] ?? 0) - (a[yKey] ?? 0));
+    if (sortedByY[0]) toLabel.push(sortedByY[0]);
+    if (sortedByY[sortedByY.length - 1]) toLabel.push(sortedByY[sortedByY.length - 1]);
 
     const placed = [];
     const labels = toLabel
-      .map(({ row: r }) => {
+      .map((r) => {
         const yv = r[yKey] !== null ? r[yKey] : r.raw_pct;
         const cx = xScale(r.recorded);
         let cy = yScale(yv) + 3.5;
-        let anchor = cx > (W + pad.l - pad.r) / 2 ? "end" : "start";
-        // Avoid colliding with previously placed label boxes
+        let anchor = cx > W - 165 ? "end" : "start";
         for (const p of placed) {
-          if (Math.abs(cx - p.x) < 145 && Math.abs(cy - p.y) < 14) {
-            if (anchor === "start" && cx > pad.l + 150) {
-              anchor = "end";
-            } else {
-              cy = cy <= p.y ? p.y - 14 : p.y + 14;
-            }
+          if (Math.abs(cx - p.x) < 150 && Math.abs(cy - p.y) < 15) {
+            if (anchor === "start" && cx > pad.l + 150) anchor = "end";
+            else cy = cy <= p.y ? p.y - 15 : p.y + 15;
           }
         }
         cy = Math.max(pad.t + 12, Math.min(H - pad.b - 6, cy));
         placed.push({ x: cx, y: cy });
         const dx = anchor === "end" ? -9 : 9;
-        return `<text x="${(cx + dx).toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="${anchor}" font-size="11.5" font-weight="700" fill="#0f172a" stroke="#fff" stroke-width="3" paint-order="stroke" pointer-events="none">${W < 430 ? fmtPct(yv) : esc(r.force) + " · " + fmtPct(yv)}</text>`;
+        return `<text x="${(cx + dx).toFixed(1)}" y="${cy.toFixed(1)}" text-anchor="${anchor}" font-size="10.5" font-weight="700" fill="#0f172a">${esc(r.force)} (${yv.toFixed(1)}%)</text>`;
       })
       .join("");
 
-    $("#funnel-title").textContent = useShrunken ? "Smoothed rates by volume" : "Recorded rates by volume";
-    $("#funnel-sub").textContent = `${clean.length} forces · Pooled rate ${pBarPct.toFixed(1)}% · ${useShrunken ? "Select a point to see its interval" : "95% and 99.8% reference limits"}`;
+    const tax = getTaxonomyById(STATE.offence);
+    $("#funnel-title").textContent = `${useShrunken ? "Smoothed rates by volume" : "Recorded rates by volume"} · ${displayOffence(tax)}`;
+    $("#funnel-sub").textContent = `${clean.length} eligible forces (${STATE.period}) · Pooled ${pBarPct.toFixed(1)}% · ${METRIC_META[STATE.metric]?.label || STATE.metric}`;
 
+    $("#funnel-sub").textContent+=useShrunken?" · Point estimates only":" · 95% and 99.8% Wilson reference bands around the pooled rate. Flags use a separate adjusted model.";
     $("#funnel-svg-wrap").innerHTML = `
-      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Funnel plot of ${esc(STATE.offence)} outcomes across 42 forces">
+      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Funnel plot across forces">
         <rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="#fbfcfd" stroke="#e2e8f0"/>
-        ${yTicks
-          .map(
-            (t) => `<line x1="${pad.l}" y1="${yScale(t).toFixed(1)}" x2="${W - pad.r}" y2="${yScale(t).toFixed(1)}" stroke="#e2e8f0" stroke-width="1"/>
-            <text x="${pad.l - 7}" y="${(yScale(t) + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#64748b">${t}%</text>`
-          )
-          .join("")}
-        ${xTicks
-          .map(
-            (t) => `<line x1="${xScale(t).toFixed(1)}" y1="${pad.t}" x2="${xScale(t).toFixed(1)}" y2="${H - pad.b}" stroke="#f1f5f9" stroke-width="1"/>
-            <text x="${xScale(t).toFixed(1)}" y="${H - pad.b + 14}" text-anchor="middle" font-size="10" fill="#64748b">${t >= 1000 ? `${t / 1000}k` : t}</text>`
-          )
-          .join("")}
+        ${yTicks.map((t) => `<line x1="${pad.l}" y1="${yScale(t).toFixed(1)}" x2="${W - pad.r}" y2="${yScale(t).toFixed(1)}" stroke="#e2e8f0"/><text x="${pad.l - 7}" y="${(yScale(t) + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#64748b">${t}%</text>`).join("")}
+        ${xTicks.map((t) => `<line x1="${xScale(t).toFixed(1)}" y1="${pad.t}" x2="${xScale(t).toFixed(1)}" y2="${H - pad.b}" stroke="#f1f5f9"/><text x="${xScale(t).toFixed(1)}" y="${H - pad.b + 14}" text-anchor="middle" font-size="10" fill="#64748b">${t >= 1000 ? `${t / 1000}k` : t}</text>`).join("")}
         <line x1="${pad.l}" y1="${yScale(pBarPct).toFixed(1)}" x2="${W - pad.r}" y2="${yScale(pBarPct).toFixed(1)}" stroke="#16324f" stroke-width="1.5" stroke-dasharray="5,3"/>
-        ${useShrunken ? "" : `<polyline points="${c95Hi.join(" ")}" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
-        <polyline points="${c95Lo.join(" ")}" fill="none" stroke="#94a3b8" stroke-width="1.2" stroke-dasharray="4,3"/>
-        <polyline points="${c99Hi.join(" ")}" fill="none" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="2,3"/>
-        <polyline points="${c99Lo.join(" ")}" fill="none" stroke="#cbd5e1" stroke-width="1.1" stroke-dasharray="2,3"/>`}
+        ${useShrunken?"":`        <polyline points="${c95Hi.join(" ")}" fill="none" stroke="#abb4c6" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <polyline points="${c95Lo.join(" ")}" fill="none" stroke="#abb4c6" stroke-width="1.2" stroke-dasharray="4,3"/>
+        <polyline points="${c99Hi.join(" ")}" fill="none" stroke="#9fc6d5" stroke-width="1.1" stroke-dasharray="2,3"/>
+        <polyline points="${c99Lo.join(" ")}" fill="none" stroke="#9fc6d5" stroke-width="1.1" stroke-dasharray="2,3"/>
+`}
         ${dots}
         ${labels}
         <text x="${pad.l + pw / 2}" y="${H - 6}" text-anchor="middle" font-size="11" font-weight="600" fill="#475569">Recorded Offences in Period (log scale)</text>
       </svg>
     `;
-
     $$("#funnel-svg-wrap .funnel-dot").forEach((el) => {
       el.addEventListener("click", () => {
         STATE.selectedForce = el.dataset.force;
@@ -360,46 +1717,26 @@
   }
 
   function renderAnomalyBarChart(rows) {
-    const clean = rows.filter((r) => r.qa === "OK" && r.gap_pp !== null);
+    const clean = rows.filter((r) => r.qa_ok && r.gap_pp !== null);
     if (!clean.length) {
       $("#bar-svg-wrap").innerHTML = `<p class="muted-note">No comparative benchmark available for this selection.</p>`;
       return;
     }
 
     const useMsf = STATE.view === "msf";
-    const displayRates = ["raw", "shrunken"].includes(STATE.view);
-    if (displayRates) {
-      const field = STATE.view === "raw" ? "raw_pct" : "shrunken_pct";
-      const local = clean.find(r => r.force === STATE.selectedForce);
-      const comp = clean.filter(r => r.force !== STATE.selectedForce && local?.msf_peers.includes(r.force));
-      const fallback = !comp.length;
-      const sorted = (fallback ? clean.slice().sort((a,b) => b[field]-a[field]).slice(0,7) : [...comp,local]).sort((a,b) => b[field]-a[field]);
-      $("#bar-title").textContent = fallback ? "Highest rates in this group" : "Comparison with similar forces";
-      $("#bar-sub").textContent = (field==="raw_pct" ? "Recorded rates" : "Smoothed rates") + (fallback ? " · No comparable peer group for this force" : " · Home Office peer group");
-      const max = Math.min(100,Math.max(1,Math.ceil(Math.max(...sorted.map(r=>r[field])) / 5)*5));
-      $("#bar-svg-wrap").innerHTML = sorted.map(r => `<button type="button" class="rate-row" data-force="${esc(r.force)}" aria-pressed="${r.force===STATE.selectedForce}">
-        <span>${esc(r.force)}</span><span class="track"><i style="width:${r[field]/max*100}%"></i></span><strong>${fmtPct(r[field])}</strong></button>`).join("") + `<p class="scale">Scale 0–${max}% · Select a force to inspect it</p>`;
-      $$(".rate-row").forEach(b=>b.addEventListener("click",()=>{STATE.selectedForce=b.dataset.force;renderOutcomesTab();$("#sel-force").focus({preventScroll:true});}));
-      return;
-    }
     const usePending = STATE.view === "pending";
     const gapField = useMsf ? "msf_gap_pp" : "gap_pp";
     const valid = clean.filter((r) => r[gapField] !== null && r[gapField] !== undefined);
     if (!valid.length) {
-      $("#bar-svg-wrap").innerHTML = `<p class="muted-note">MSF peer benchmarks are available for Year Ending June 2026 burglary, shoplifting, theft, and robbery strata with ≥1 peer.</p>`;
+      $("#bar-svg-wrap").innerHTML = `<p class="muted-note">No similar-force comparison available.</p>`;
       return;
     }
 
     const sorted = [...valid].sort((a, b) => b[gapField] - a[gapField]);
-    const top6 = sorted.slice(0, 6);
-    const bot5 = sorted.slice(-5);
     const pick = [];
     const seen = new Set();
-    [...top6, ...bot5].forEach((r) => {
-      if (!seen.has(r.force)) {
-        seen.add(r.force);
-        pick.push(r);
-      }
+    [...sorted.slice(0, 6), ...sorted.slice(-5)].forEach((r) => {
+      if (!seen.has(r.force)) { seen.add(r.force); pick.push(r); }
     });
     const sel = valid.find((r) => r.force === STATE.selectedForce);
     if (sel && !seen.has(sel.force)) pick.splice(6, 0, sel);
@@ -409,23 +1746,21 @@
       allVals.push(r[gapField]);
       if (usePending && r.pending_min_pp !== null && r.pending_max_pp !== null) {
         allVals.push(r.pending_min_pp, r.pending_max_pp);
-      } else if (useMsf && r.msf_min_pp !== null && r.msf_max_pp !== null) {
-        allVals.push(r.msf_min_pp, r.msf_max_pp);
       }
     });
-    const maxAbs = Math.max(8, ...allVals.map((v) => Math.abs(v))) * 1.12;
+    const maxAbs = Math.max(5, ...allVals.map((v) => Math.abs(v))) * 1.14;
 
-    const W = Math.max(290, Math.min(670, Math.round($("#funnel-svg-wrap").clientWidth || 620)));
-    const rowH = 25;
-    const pad = { l: W < 475 ? 118 : 160, r: 59, t: 16, b: 34 };
+    const W = 620, rowH = 22, pad = { l: 156, r: 62, t: 16, b: 34 };
     const H = pad.t + pad.b + pick.length * rowH;
     const pw = W - pad.l - pad.r;
     const xScale = (v) => pad.l + ((v + maxAbs) / (2 * maxAbs)) * pw;
     const x0 = xScale(0);
 
     const isCharge = STATE.metric === "charge";
-    $("#bar-title").textContent = useMsf ? "Gaps from similar forces" : "Gaps adjusted for case mix";
-    $("#bar-sub").textContent = `Largest differences in percentage points · Positive values indicate more ${isCharge ? "charges or summonses" : "cases without an identified suspect"} than expected.`;
+    $("#bar-title").textContent = `${useMsf ? "MSF Peer Gap (pp)" : usePending ? "Gap with Worst-Case Pending Bounds" : "Case-Mix Gap vs 41 Forces (pp)"} — Extremes`;
+    $("#bar-sub").textContent = isCharge
+      ? "Positive values indicate higher charge rates than the comparison group."
+      : "Positive values indicate a higher share of this outcome than the comparison group.";
 
     const bars = pick
       .map((r, i) => {
@@ -434,21 +1769,16 @@
         const bx = v >= 0 ? x0 : xScale(v);
         const bw = Math.max(1.5, Math.abs(xScale(v) - x0));
         const isWorse = isCharge ? v < 0 : v > 0;
-        const fill = r.force === STATE.selectedForce ? "#1d4ed8" : isWorse ? "#b91c1c" : "#047857";
+        const fill = r.force === STATE.selectedForce ? "#1d4ed8" : isWorse ? "#dc2626" : "#059669";
 
         let whisker = "";
-        const lo = useMsf ? r.msf_min_pp : r.pending_min_pp;
-        const hi = useMsf ? r.msf_max_pp : r.pending_max_pp;
-        if ((usePending || useMsf) && lo !== null && hi !== null) {
-          whisker = `<line x1="${xScale(lo).toFixed(1)}" y1="${(y + 10).toFixed(1)}" x2="${xScale(hi).toFixed(1)}" y2="${(y + 10).toFixed(1)}" stroke="#0f172a" stroke-width="1.8"/>
-            <line x1="${xScale(lo).toFixed(1)}" y1="${(y + 6).toFixed(1)}" x2="${xScale(lo).toFixed(1)}" y2="${(y + 14).toFixed(1)}" stroke="#0f172a" stroke-width="1.5"/>
-            <line x1="${xScale(hi).toFixed(1)}" y1="${(y + 6).toFixed(1)}" x2="${xScale(hi).toFixed(1)}" y2="${(y + 14).toFixed(1)}" stroke="#0f172a" stroke-width="1.5"/>`;
+        if (usePending && r.pending_min_pp !== null && r.pending_max_pp !== null) {
+          whisker = `<line x1="${xScale(r.pending_min_pp).toFixed(1)}" y1="${(y + 10).toFixed(1)}" x2="${xScale(r.pending_max_pp).toFixed(1)}" y2="${(y + 10).toFixed(1)}" stroke="#0f172a" stroke-width="1.6"/>`;
         }
-
-        const labelX = W - 2;
-        const anchor = "end";
+        const labelX = v >= 0 ? xScale(v) + 5 : xScale(v) - 5;
+        const anchor = v >= 0 ? "start" : "end";
         return `<g class="bar-row" data-force="${esc(r.force)}" style="cursor:pointer">
-          <text x="${pad.l - 8}" y="${(y + 14).toFixed(1)}" text-anchor="end" font-size="11" font-weight="${r.force === STATE.selectedForce ? 800 : 600}" fill="${r.force === STATE.selectedForce ? "#1d4ed8" : "#1e293b"}">${esc(W<475 ? r.force.replace("Metropolitan Police", "Metropolitan").replace("and", "&").replace("Greater Manchester","Gt Manchester") : r.force)}</text>
+          <text x="${pad.l - 8}" y="${(y + 14).toFixed(1)}" text-anchor="end" font-size="11" font-weight="${r.force === STATE.selectedForce ? 800 : 600}" fill="${r.force === STATE.selectedForce ? "#1d4ed8" : "#1e293b"}">${esc(r.force)}</text>
           <rect x="${bx.toFixed(1)}" y="${(y + 4).toFixed(1)}" width="${bw.toFixed(1)}" height="12" rx="2" fill="${fill}" opacity="0.86"/>
           ${whisker}
           <text x="${labelX.toFixed(1)}" y="${(y + 13.5).toFixed(1)}" text-anchor="${anchor}" font-size="10.5" font-weight="700" fill="#334155">${fmtSignedPP(v, 1)}</text>
@@ -459,17 +1789,11 @@
     const ticks = [-Math.round(maxAbs * 0.7), 0, Math.round(maxAbs * 0.7)];
     $("#bar-svg-wrap").innerHTML = `
       <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Diverging bar chart of force gaps">
-        ${ticks
-          .map(
-            (t) => `<line x1="${xScale(t).toFixed(1)}" y1="${pad.t}" x2="${xScale(t).toFixed(1)}" y2="${H - pad.b}" stroke="${t === 0 ? "#0f172a" : "#e2e8f0"}" stroke-width="${t === 0 ? 1.5 : 1}"/>
-            <text x="${xScale(t).toFixed(1)}" y="${H - pad.b + 14}" text-anchor="middle" font-size="10.5" fill="#64748b">${t > 0 ? `+${t}` : t} pp</text>`
-          )
-          .join("")}
+        ${ticks.map((t) => `<line x1="${xScale(t).toFixed(1)}" y1="${pad.t}" x2="${xScale(t).toFixed(1)}" y2="${H - pad.b}" stroke="${t === 0 ? "#0f172a" : "#e2e8f0"}" stroke-width="${t === 0 ? 1.5 : 1}"/><text x="${xScale(t).toFixed(1)}" y="${H - pad.b + 14}" text-anchor="middle" font-size="10.5" fill="#64748b">${t > 0 ? `+${t}` : t} pp</text>`).join("")}
         ${bars}
-        <text x="${pad.l + pw / 2}" y="${H - 5}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">${useMsf || usePending ? "Whiskers show pending bounds" : "Gap in percentage points"}</text>
+        <text x="${pad.l + pw / 2}" y="${H - 5}" text-anchor="middle" font-size="10.5" font-weight="600" fill="#475569">Percentage-Point Gap vs Benchmark</text>
       </svg>
     `;
-
     $$("#bar-svg-wrap .bar-row").forEach((el) => {
       el.addEventListener("click", () => {
         STATE.selectedForce = el.dataset.force;
@@ -480,142 +1804,164 @@
 
   function renderForceInspector(rows) {
     const r = rows.find((x) => x.force === STATE.selectedForce) || rows[0];
-    const isCharge = STATE.metric === "charge";
-    const metric = isCharge ? "Charge or summons" : "No suspect identified";
-    if (r.qa !== "OK") {
-      $("#force-inspector").innerHTML = `<h3>${esc(r.force)} · comparison withheld</h3>
-        <p>Negative pending counts in source code 28K affect this force’s burglary data. We exclude it from model comparisons across offence groups. The closure-based rate for this selection is ${fmtPct(r.closed_pct)} across ${fmtInt(r.closures)} closures.</p>`;
-      return;
-    }
-    const peer = r.msf_gap_pp != null;
-    const stats = [
-      [metric, fmtPct(r.raw_pct), `${fmtInt(r.count)} of ${fmtInt(r.recorded)} recorded`, `Assigned only ${fmtPct(r.assigned_pct)} · Closed ${fmtPct(r.closed_pct)}`],
-      ["Awaiting outcome", fmtPct(r.pending_pct), `${fmtInt(r.pending)} pending`, `${fmtInt(r.closures)} closures in year`],
-      ["Case-mix gap", fmtSignedPP(r.gap_pp), `Expected ${fmtPct(r.expected_pct)} · 41 forces`, `Bounds ${fmtSignedPP(r.pending_min_pp)} to ${fmtSignedPP(r.pending_max_pp)}`],
-      ["Similar-force gap", fmtSignedPP(r.msf_gap_pp), peer ? `Expected ${fmtPct(r.msf_expected_pct)} · ${r.n_peers} peers` : "No matched group", peer ? `Bounds ${fmtSignedPP(r.msf_min_pp)} to ${fmtSignedPP(r.msf_max_pp)}` : ""],
-      ["Smoothed estimate", fmtPct(r.shrunken_pct), `95% interval ${fmtPct(r.cri_low)}–${fmtPct(r.cri_high)}`, `FDR q-value ${r.q_value == null ? "—" : r.q_value < 0.001 ? "<0.001" : r.q_value.toFixed(3)}`]
-    ];
+    const tax = getTaxonomyById(STATE.offence);
+    const meta = METRIC_META[STATE.metric] || METRIC_META.charge;
+    const qaNote = !r.qa_ok
+      ? `<span class="pill pill-amber">QA Flag: ${esc(r.qa)}</span>`
+      : r.persistent_2yr
+      ? `<span class="pill">Flagged · two years</span>`
+      : `<span class="pill">QA: OK</span>`;
+
+    const peerText = r.msf_peers.length
+      ? `MSF Peers (${r.msf_peers.length}): ${r.msf_peers.join(", ")}`
+      : "No Home Office MSF group (e.g. City of London)";
+
+    const pcStr = r.suppress_pc
+      ? "Suppressed [u1]"
+      : r.rate_per_100k != null
+      ? `${r.rate_per_100k.toFixed(1)} / 100k`
+      : "—";
+
     $("#force-inspector").innerHTML = `
-      <div class="card-head">
-        <h3>${esc(r.force)} <span>· ${esc(STATE.offence)} · Year to ${esc(STATE.period)}</span></h3>
-        ${r.persistent_2yr ? '<span class="pill pill-navy">Flagged in both years to June</span>' : ""}
+      <div class="card-head" style="margin-bottom:10px">
+        <div>
+          <p class="eyebrow">${esc(displayOffence(tax))} · ${esc(STATE.period)} · ${esc(meta.label)}</p>
+          <h3>${esc(r.force)} <span>(${fmtInt(r.recorded)} recorded · ${esc(pcStr)})</span></h3>
+          <p class="adjusted">${esc(peerText)}</p>
+          <p class="adjusted">Multiple comparisons · ${r.family_q==null?"Insufficient data for screening":"BY-adjusted q "+(r.family_q<0.0001?"&lt;0.0001":r.family_q.toFixed(4))}
+          ${r.fallback_n?" · Broader comparison used for "+fmtInt(r.fallback_n)+" records":""} · <a style="color:inherit" href="/about/">How to read this</a></p>
+        </div>
+        <div>${qaNote}</div>
       </div>
       <div class="inspector-grid">
-        ${stats.map(([label,value,detail,sub])=>`<div class="ins-stat"><span class="lbl">${esc(label)}</span><span class="val">${esc(value)}</span><span class="det">${esc(detail)}<br>${esc(sub)}</span></div>`).join("")}
+        <div class="ins-stat">
+          <span class="lbl">Recorded Cohort</span>
+          <span class="val">${fmtPct(r.raw_pct)}</span>
+          <span class="det">Assigned: <strong>${fmtPct(r.assigned_pct)}</strong> · Closed: <strong>${fmtPct(r.closed_pct)}</strong></span>
+        </div>
+        <div class="ins-stat">
+          <span class="lbl">Hierarchical Shrunken</span>
+          <span class="val">${fmtPct(r.shrunken_pct)}</span>
+          <span class="det">95% CrI: ${r.cri_low != null ? `[${fmtPct(r.cri_low)}, ${fmtPct(r.cri_high)}]` : "—"}</span>
+        </div>
+        <div class="ins-stat">
+          <span class="lbl">Case-Mix Gap</span>
+          <span class="val">${fmtSignedPP(r.gap_pp)}</span>
+          <span class="det">Case-mix expectation: <strong>${fmtPct(r.expected_pct)}</strong></span>
+        </div>
+        <div class="ins-stat">
+          <span class="lbl">MSF Peer Gap</span>
+          <span class="val">${fmtSignedPP(r.msf_gap_pp)}</span>
+          <span class="det">MSF peer rate: <strong>${fmtPct(r.msf_expected_pct)}</strong></span>
+        </div>
+        <div class="ins-stat">
+          <span class="lbl">Pending &amp; Bounds</span>
+          <span class="val">${fmtPct(r.pending_pct)}</span>
+          <span class="det">Bounds: <strong>${r.pending_min_pp != null && r.pending_max_pp != null ? `[${fmtSignedPP(r.pending_min_pp)}, ${fmtSignedPP(r.pending_max_pp)}]` : r.pending_min_pp != null ? `min ${fmtSignedPP(r.pending_min_pp)}` : "—"}</strong></span>
+        </div>
       </div>
-      ${STATE.offence==="All burglary" && r.same_mix_pct != null ? `<p class="adjusted">At the pooled mix of three burglary types, ${esc(r.force)}’s rate would be ${fmtPct(r.same_mix_pct)} against a pooled ${fmtPct(r.pooled_mix_pct)}.</p>` : ""}
-      ${r.prev_yr_gap_pp != null ? `<p class="adjusted">The case-mix gap was ${fmtSignedPP(r.prev_yr_gap_pp)} in the year to June 2025.</p>` : ""}
-      ${r.pending_pct > 20 ? '<p class="adjusted">More than one in five offences are still pending. This ranking could change substantially.</p>' : ""}
     `;
   }
 
   function renderOutcomesTable(rows) {
     const q = STATE.forceSearch.trim().toLowerCase();
     const filtered = rows.filter((r) => !q || r.force.toLowerCase().includes(q));
-
     const key = STATE.sortKey;
     const dir = STATE.sortDir === "asc" ? 1 : -1;
+
     filtered.sort((a, b) => {
       if (key === "force") return dir * a.force.localeCompare(b.force);
-      if (key !== "status" && a.qa !== b.qa) return a.qa === "OK" ? -1 : 1;
-      if (key === "status") {
-        const sa = `${a.qa === "OK" ? "0" : "1"}-${a.persistent_2yr ? "0" : "1"}`;
-        const sb = `${b.qa === "OK" ? "0" : "1"}-${b.persistent_2yr ? "0" : "1"}`;
-        return dir * sa.localeCompare(sb);
-      }
-      const va = a[key] === null || a[key] === undefined ? -999999 : Number(a[key]);
-      const vb = b[key] === null || b[key] === undefined ? -999999 : Number(b[key]);
+      if (key === "status") return dir * (a.flag - b.flag);
+      if(a[key]==null||b[key]==null)return Number(a[key]==null)-Number(b[key]==null);
+      const va=Number(a[key]),vb=Number(b[key]);
       return dir * (va - vb);
     });
 
     $("#table-summary-meta").textContent = `Showing ${filtered.length} of ${rows.length} forces`;
-
     const isCharge = STATE.metric === "charge";
+
     const html = filtered
       .map((r) => {
         const rowCls = [
           "clickable",
           r.force === STATE.selectedForce ? "is-selected" : "",
-          r.qa !== "OK" ? "is-qa" : "",
-        ]
-          .filter(Boolean)
-          .join(" ");
+          !r.qa_ok ? "is-qa" : "",
+        ].filter(Boolean).join(" ");
 
-        const msfCls =
-          r.msf_gap_pp === null
-            ? ""
-            : (isCharge ? r.msf_gap_pp > 0 : r.msf_gap_pp < 0)
-            ? "num-pos"
-            : "num-neg";
-
-        let badge = `<span class="pill pill-slate" style="background:#f1f5f9;color:#475569">OK</span>`;
-        if (r.qa !== "OK") {
-          badge = `<span class="pill pill-amber">Withheld · code 28K</span>`;
-        } else if (r.persistent_2yr && r.direction === "worst") {
-          badge = `<span class="pill pill-crimson">Persistent outlier</span>`;
-        } else if (r.persistent_2yr && r.direction === "best") {
-          badge = `<span class="pill pill-emerald">Persistent positive</span>`;
-        } else if (r.direction === "worst") {
-          badge = `<span class="pill pill-amber">Adverse flag</span>`;
-        } else if (r.direction === "best") {
-          badge = `<span class="pill pill-emerald">Favourable flag</span>`;
-        }
+        const msfCls = r.msf_gap_pp === null ? "" : (isCharge ? r.msf_gap_pp > 0 : r.msf_gap_pp < 0) ? "num-pos" : "num-neg";
+        let badge = `<span class="pill pill-slate">${r.family_q==null?"Unscreened":r.family_q<.05?"Pending sensitive":"No flag"}</span>`;
+        if (!r.qa_ok) badge = `<span class="pill pill-amber">QA withheld</span>`;
+        else if (r.flag === 1) badge = `<span class="pill pill-crimson">2-year flag</span>`;
+        else if (r.flag === 2) badge = `<span class="pill pill-emerald">2-year flag</span>`;
+        else if (r.flag === 3) badge = `<span class="pill pill-amber">1-year flag</span>`;
+        else if (r.flag === 4) badge = `<span class="pill pill-emerald">1-year flag</span>`;
 
         const boundsText =
           r.pending_min_pp !== null && r.pending_max_pp !== null
             ? `[${fmtSignedPP(r.pending_min_pp, 1)}, ${fmtSignedPP(r.pending_max_pp, 1)}]`
+            : r.pending_min_pp !== null
+            ? `min ${fmtSignedPP(r.pending_min_pp, 1)}`
             : "—";
 
         const shrunkText =
           r.shrunken_pct !== null
-            ? `${fmtPct(r.shrunken_pct)} <span class="muted-note">(${r.cri_low.toFixed(1)}–${r.cri_high.toFixed(1)})</span>`
+            ? `${fmtPct(r.shrunken_pct)}${r.cri_low != null ? ` <span class="muted-note">(${r.cri_low.toFixed(1)}–${r.cri_high.toFixed(1)})</span>` : ""}`
             : "—";
+
+        const pcText = r.suppress_pc
+          ? `<span class="muted-note">[u1]</span>`
+          : r.rate_per_100k != null
+          ? fmtInt(Math.round(r.rate_per_100k))
+          : "—";
 
         return `<tr class="${rowCls}" data-force="${esc(r.force)}">
           <td><button type="button" class="row-button">${esc(r.force)}</button></td>
           <td class="num">${fmtInt(r.recorded)}</td>
-          <td class="num">${r.qa==="OK" ? fmtPct(r.pending_pct) : "—"}</td>
-          <td class="num"><strong>${r.qa==="OK" ? fmtPct(r.raw_pct) : "—"}</strong></td>
+          <td class="num">${pcText}</td>
+          <td class="num">${fmtPct(r.pending_pct)}</td>
+          <td class="num"><strong>${fmtPct(r.raw_pct)}</strong></td>
           <td class="num">${shrunkText}</td>
           <td class="num">${fmtPct(r.expected_pct)}</td>
           <td class="num ${msfCls}">${fmtSignedPP(r.msf_gap_pp)}</td>
           <td class="num mono">${boundsText}</td>
+          <td class="num">${r.family_q==null?"—":r.family_q<.0001?"&lt;0.0001":r.family_q.toFixed(4)}</td>
           <td>${badge}</td>
         </tr>`;
       })
       .join("");
 
-    $$("#outcomes-table th[data-sort]").forEach(th=>th.setAttribute("aria-sort",th.dataset.sort===key ? (dir===1?"ascending":"descending") : "none"));
-    $("#outcomes-tbody").innerHTML = html || '<tr><td colspan="9">No force matches this search.</td></tr>';
+    $$("#outcomes-table th[data-sort]").forEach((th) =>
+      th.setAttribute("aria-sort", th.dataset.sort === key ? (dir === 1 ? "ascending" : "descending") : "none")
+    );
+    $("#outcomes-tbody").innerHTML = html || '<tr><td colspan="10">No force matches this search.</td></tr>';
     $$("#outcomes-tbody tr[data-force]").forEach((tr) => {
       tr.addEventListener("click", () => {
         STATE.selectedForce = tr.dataset.force;
         renderOutcomesTab();
-        $("#sel-force").focus();
       });
     });
   }
 
   /* ===================================================================== */
-  /* TAB 2: DATA HEALTH & MISSING-UPLOADS MONITOR                          */
+  /* TAB 3: DATA QUALITY & MISSING-UPLOADS MONITOR                         */
   /* ===================================================================== */
   async function refreshHealth() {
     const el = $("#service-health");
     if (!STATE.daily && !STATE.dailyLoading) loadDaily();
     try {
       const h = await fetchJson("/v1/health");
-      const police = h.sources?.find(s => s.source_id === "police_uk_street_dates");
-      const feeds = h.sources?.filter(s => s.source_id.startsWith("wdtk")) || [];
+      const police = h.sources?.find((s) => s.source_id === "police_uk_street_dates");
+      const feeds = h.sources?.filter((s) => s.source_id.startsWith("wdtk")) || [];
       const daily = h.daily_summary;
       const info = [];
       if (h.last_probe_at) info.push("Last automated feed check " + h.last_probe_at + ".");
       if (police) info.push(`Police.uk · ${police.state}${police.latest_period ? " · " + police.latest_period : ""}${police.missing_force_count != null ? " · " + police.missing_force_count + " missing uploads" : ""}.`);
-      if (feeds.length) info.push("WhatDoTheyKnow · " + feeds.map(s=>s.state).join(", ") + ".");
+      if (feeds.length) info.push("WhatDoTheyKnow · " + feeds.map((s) => s.state).join(", ") + ".");
       if (daily?.wdtk?.status === "ok") info.push(`${daily.wdtk.responses} responses in the latest daily feed check.`);
-      if (daily?.home_office?.status === "ok" && daily.home_office.review_required) info.push("A newer Home Office release needs review. The outcomes page still uses the dated release shown there.");
-      el.textContent = (info.join(" ") || "Awaiting the first automated feed check.");
+      if (daily?.home_office?.status === "ok" && daily.home_office.review_required) info.push("A newer Home Office release needs review.");
+      el.textContent = info.join(" ") || "Awaiting the first automated feed check.";
     } catch {
-      el.textContent = "Automated feed status unavailable. The dated snapshot below is still available.";
+      el.textContent = "Automated feed status unavailable locally. The reviewed snapshot below is active.";
     }
   }
 
@@ -624,127 +1970,79 @@
     STATE.dailyLoading = true;
     try {
       const base = "https://raw.githubusercontent.com/postrv/uk-crime-observatory/public-data/";
-      const [summary,matrix] = await Promise.all(["latest.json","police_uk_matrix.json"].map(name=>fetchJson(base+name)));
+      const [summary, matrix] = await Promise.all(["latest.json", "police_uk_matrix.json"].map((n) => fetchJson(base + n)));
       const x = summary.police_uk, orig = STATE.data.health.police_uk;
       const date = Date.parse(matrix.checked_at);
-      if (summary.checked_at!==matrix.checked_at || !Number.isFinite(date) ||
-          Date.now()-date>48*3600000 || date<Date.parse(orig.checked_at) ||
-          date>Date.now()+600000 || x?.status!=="ok" || matrix.months?.length!==24 ||
-          matrix.months[23]!==x.latest_month || x.providers!==orig.force_rows.length ||
-          !matrix.months.every(m=>/^20[0-9]{2}-(0[1-9]|1[0-2])$/.test(m))) throw Error("stale");
-      const labels = {A:"available",B:"backfilled_late",C:"available_with_caveat",M:"missing"};
+      if (summary.checked_at !== matrix.checked_at || !Number.isFinite(date) ||
+          Date.now() - date > 48 * 3600000 || date < Date.parse(orig.checked_at) ||
+          date > Date.now() + 600000 || x?.status !== "ok" || matrix.months?.length !== 24 ||
+          matrix.months[23] !== x.latest_month || x.providers !== orig.force_rows.length) throw Error("stale");
+      const labels = { A: "available", B: "backfilled_late", C: "available_with_caveat", M: "missing" };
       let missing = 0, late = 0;
-      const rows = orig.force_rows.map(row=>{
+      const rows = orig.force_rows.map((row) => {
         const seq = matrix.by_provider[row.id];
-        if (typeof seq!=="string" || !/^[ABCM]{24}$/.test(seq)) throw Error("invalid");
-        const missed = seq.split("M").length-1, backfilled = seq.split("B").length-1;
-        missing+=missed; late+=backfilled;
-        return {...row, missing_count:missed, backfilled_count:backfilled, initial_gap_count:missed+backfilled,
-          has_caveat:seq.includes("C"), by_month:Object.fromEntries(matrix.months.map((m,i)=>[m,{s:labels[seq[i]]}]))};
+        if (typeof seq !== "string" || !/^[ABCM]{24}$/.test(seq)) throw Error("invalid");
+        const missed = seq.split("M").length - 1, backfilled = seq.split("B").length - 1;
+        missing += missed; late += backfilled;
+        return { ...row, missing_count: missed, backfilled_count: backfilled, initial_gap_count: missed + backfilled,
+          has_caveat: seq.includes("C"), by_month: Object.fromEntries(matrix.months.map((m, i) => [m, { s: labels[seq[i]] }])) };
       });
-      if(x.missing_provider_months!==missing || x.backfilled_provider_months!==late) throw Error("totals");
-      STATE.daily = {...orig, checked_at:matrix.checked_at, latest_month:x.latest_month, reporting_lag_days:x.lag_days,
-        total_initial_gaps:missing+late,total_missing_force_months:missing,total_backfilled_late:late,
-        completeness_pct:100*(1-missing/(24*rows.length)),force_rows:rows,months:matrix.months};
-      toggle.disabled=false; toggle.checked=true;
-      note.textContent="Daily check "+matrix.checked_at+" · FOI feeds "+(summary.wdtk?.status || "unknown")+
-        (summary.home_office?.review_required ? " · Home Office update awaiting review" : "");
+      STATE.daily = { ...orig, checked_at: matrix.checked_at, latest_month: x.latest_month, reporting_lag_days: x.lag_days,
+        total_initial_gaps: missing + late, total_missing_force_months: missing, total_backfilled_late: late,
+        completeness_pct: 100 * (1 - missing / (24 * rows.length)), force_rows: rows, months: matrix.months };
+      toggle.disabled = false; toggle.checked = true;
+      const months=$("#int-month"), current=months.value;
+      if(!Array.from(months.options).some(o=>o.value===x.latest_month) && matrix.months.every(m=>/^\d{4}-\d{2}$/.test(m))){
+        months.replaceChildren(...[...matrix.months].reverse().map(m=>new Option(m,m)));
+        if((STATE.intDossier||current!==orig.latest_month)&&matrix.months.includes(current))months.value=current;
+      }
+      note.textContent = "Daily check " + matrix.checked_at;
       renderHealthTab();
     } catch {
-      note.textContent="Daily matrix unavailable, stale or updating. Showing the reviewed release.";
-    } finally { STATE.dailyLoading=false; }
+      note.textContent = "Showing the reviewed release snapshot.";
+    } finally { STATE.dailyLoading = false; }
   }
 
   function renderHealthTab() {
     const h = STATE.data.health;
     if (!h) return;
-
     const p = ($("#use-daily").checked && STATE.daily) || h.police_uk || {};
     $("#health-kpis").innerHTML = `
-      <article class="kpi-card">
-        <span class="kpi-label">Latest Police.uk Month</span>
-        <strong class="kpi-val">${esc(p.latest_month || "—")}</strong>
-        <span class="kpi-sub">Reporting lag: ${esc(p.reporting_lag_days !== undefined ? `${p.reporting_lag_days} days` : "—")}</span>
-      </article>
-      <article class="kpi-card">
-        <span class="kpi-label">Street-Crime Gaps (24m)</span>
-        <strong class="kpi-val" style="color:var(--crimson)">${fmtInt(p.total_initial_gaps)} initial</strong>
-        <span class="kpi-sub">${fmtInt(p.total_missing_force_months)} still missing · ${fmtInt(p.total_backfilled_late)} backfilled late</span>
-      </article>
-      <article class="kpi-card">
-        <span class="kpi-label">Stop &amp; Search Gaps (E&amp;W)</span>
-        <strong class="kpi-val" style="color:var(--amber)">${fmtInt(p.stop_search_missing)} / 1,032</strong>
-        <span class="kpi-sub">${fmtInt(p.stop_search_latest_missing)} / 43 missing in ${esc(h.police_uk.latest_month)} (reviewed)</span>
-      </article>
-      <article class="kpi-card">
-        <span class="kpi-label">Overall Street Completeness</span>
-        <strong class="kpi-val">${fmtPct(p.completeness_pct, 2)}</strong>
-        <span class="kpi-sub">45 providers · Street crime only</span>
-      </article>
+      <article class="kpi-card"><span class="kpi-label">Latest Police.uk Month</span><strong class="kpi-val">${esc(p.latest_month || "—")}</strong><span class="kpi-sub">Reporting lag: ${esc(p.reporting_lag_days != null ? `${p.reporting_lag_days} days` : "—")}</span></article>
+      <article class="kpi-card"><span class="kpi-label">Street-Crime Gaps (24m)</span><strong class="kpi-val" style="color:var(--crimson)">${fmtInt(p.total_initial_gaps)} initial</strong><span class="kpi-sub">${fmtInt(p.total_missing_force_months)} still missing · ${fmtInt(p.total_backfilled_late)} backfilled late</span></article>
+      <article class="kpi-card"><span class="kpi-label">Stop &amp; Search Gaps (E&amp;W)</span><strong class="kpi-val" style="color:var(--amber)">${fmtInt(p.stop_search_missing)} / 1,032</strong><span class="kpi-sub">${fmtInt(p.stop_search_latest_missing)} / 43 missing in ${esc(h.police_uk.latest_month)}</span></article>
+      <article class="kpi-card"><span class="kpi-label">Overall Street Completeness</span><strong class="kpi-val">${fmtPct(p.completeness_pct, 2)}</strong><span class="kpi-sub">45 providers · Court blackout ${fmtInt(p.court_blackout_months)}m</span></article>
     `;
 
     $("#matrix-audit-stamp").textContent = p.checked_at ? `Snapshot taken ${p.checked_at}` : "";
-
     const months = p.months || [];
-    const matrixRows = (p.force_rows || []).filter(
-      (r) => !STATE.gapsOnly || r.initial_gap_count > 0 || r.has_caveat
-    );
-    const thead = `<tr><th class="force-col">Police Provider (${matrixRows.length})</th>${months
-      .map((m) => `<th>${esc(m.slice(2))}</th>`)
-      .join("")}<th>Miss</th><th>Late</th></tr>`;
+    const matrixRows = (p.force_rows || []).filter((r) => !STATE.gapsOnly || r.initial_gap_count > 0 || r.has_caveat);
+    const thead = `<tr><th class="force-col">Police Provider (${matrixRows.length})</th>${months.map((m) => `<th>${esc(m.slice(2))}</th>`).join("")}<th>Miss</th><th>Late</th></tr>`;
     const tbody = matrixRows
       .map((r) => {
         const cells = months
           .map((m) => {
             const cell = (r.by_month && r.by_month[m]) || { s: "missing" };
             const st = typeof cell === "object" ? cell.s : cell ? "available" : "missing";
-            if (st === "available") {
-              return `<td class="cell-ok" title="${esc(r.name)} ${esc(m)}: Uploaded">✓</td>`;
-            }
-            if (st === "available_with_caveat") {
-              return `<td class="cell-caveat" title="${esc(r.name)} ${esc(m)}: Uploaded with Police.uk Known Issue caveat">!</td>`;
-            }
-            if (st === "backfilled_late") {
-              const d = cell.d ? ` (+${cell.d}m late)` : " (late)";
-              return `<td class="cell-late" title="${esc(r.name)} ${esc(m)}: Backfilled late${d}">◷</td>`;
-            }
+            if (st === "available") return `<td class="cell-ok" title="${esc(r.name)} ${esc(m)}: Uploaded">✓</td>`;
+            if (st === "available_with_caveat") return `<td class="cell-caveat" title="${esc(r.name)} ${esc(m)}: Uploaded with Police.uk caveat">!</td>`;
+            if (st === "backfilled_late") return `<td class="cell-late" title="${esc(r.name)} ${esc(m)}: Backfilled late">◷</td>`;
             return `<td class="cell-miss" title="${esc(r.name)} ${esc(m)}: STILL MISSING">✕</td>`;
           })
           .join("");
-        const missCls = r.missing_count > 0 ? "num-neg" : "num-pos";
-        const lateCls = r.backfilled_count > 0 ? "num-neu" : "muted-note";
-        return `<tr><td class="force-col">${esc(r.name)}</td>${cells}<td class="${missCls}">${r.missing_count}</td><td class="${lateCls}">${r.backfilled_count}</td></tr>`;
+        return `<tr><td class="force-col">${esc(r.name)}</td>${cells}<td class="${r.missing_count > 0 ? "num-neg" : "num-pos"}">${r.missing_count}</td><td class="${r.backfilled_count > 0 ? "num-neu" : "muted-note"}">${r.backfilled_count}</td></tr>`;
       })
       .join("");
-
     $("#police-matrix-wrap").innerHTML = `<table class="gap-matrix"><thead>${thead}</thead><tbody>${tbody}</tbody></table>`;
 
-    const qaFlags = h.home_office_qa || [];
-    $("#ho-qa-list").innerHTML = qaFlags
-      .map(
-        (q) => `<div class="qa-item">
-          <h4>${esc(q.title)} <span class="pill pill-amber">${esc(q.tag)}</span></h4>
-          <p>${esc(q.detail)}</p>
-        </div>`
-      )
+    $("#ho-qa-list").innerHTML = (h.home_office_qa || [])
+      .map((q) => `<div class="qa-item"><h4>${esc(q.title)} <span class="pill pill-amber">${esc(q.tag)}</span></h4><p>${esc(q.detail)}</p></div>`)
       .join("");
 
-    const nations = h.four_nations || [];
-    $("#nations-comparability").innerHTML = nations
+    $("#nations-comparability").innerHTML = (h.four_nations || [])
       .map((n) => {
-        const pCls =
-          n.comparability === "exact"
-            ? "pill-emerald"
-            : n.comparability === "partial"
-            ? "pill-amber"
-            : "pill-crimson";
-        return `<div class="nation-card">
-          <div class="nation-top">
-            <strong>${esc(n.jurisdiction)}</strong>
-            <span class="pill ${pCls}">${esc(n.comparability)}</span>
-          </div>
-          <p>${esc(n.summary)}</p>
-        </div>`;
+        const pCls = n.comparability === "exact" ? "pill-emerald" : n.comparability === "partial" ? "pill-amber" : "pill-crimson";
+        return `<div class="nation-card"><div class="nation-top"><strong>${esc(n.jurisdiction)}</strong><span class="pill ${pCls}">${esc(n.comparability)}</span></div><p>${esc(n.summary)}</p></div>`;
       })
       .join("");
 
@@ -752,26 +2050,16 @@
     $("#sources-count").textContent = String(sources.length);
     const modSel = $("#sel-source-module");
     if (modSel && modSel.options.length <= 1) {
-      const mods = Array.from(new Set(sources.map((s) => s.module).filter(Boolean))).sort();
-      mods.forEach((m) => {
+      Array.from(new Set(sources.map((s) => s.module).filter(Boolean))).sort().forEach((m) => {
         const opt = document.createElement("option");
-        opt.value = m;
-        opt.textContent = m.replace(/_/g, " ");
+        opt.value = m; opt.textContent = m.replace(/_/g, " ");
         modSel.appendChild(opt);
       });
     }
-
-    const filteredSources = sources.filter(
-      (s) => STATE.sourceModule === "all" || s.module === STATE.sourceModule
-    );
+    const filteredSources = sources.filter((s) => STATE.sourceModule === "all" || s.module === STATE.sourceModule);
     $("#sources-tbody").innerHTML = filteredSources
       .map((s) => {
-        const compCls =
-          s.comparability_tag === "exact"
-            ? "pill-emerald"
-            : s.comparability_tag === "partial"
-            ? "pill-amber"
-            : "pill-crimson";
+        const compCls = s.comparability_tag === "exact" ? "pill-emerald" : s.comparability_tag === "partial" ? "pill-amber" : "pill-crimson";
         const okStatus = String(s.http_verified_status || "").startsWith("2");
         return `<tr>
           <td><a href="${esc(s.url)}" target="_blank" rel="noopener noreferrer"><strong>${esc(s.name)}</strong></a><br><span class="muted-note">${esc(s.licence)}</span></td>
@@ -787,12 +2075,11 @@
   }
 
   /* ===================================================================== */
-  /* TAB 3: CITIZEN FOI CAMPAIGN LAUNCHER                                  */
+  /* TAB 4: CITIZEN FOI CAMPAIGN LAUNCHER (10 CAMPAIGNS / 375 LINKS)       */
   /* ===================================================================== */
   function renderFoiTab() {
     const f = STATE.data.foi;
     if (!f || !f.campaigns || !f.campaigns.length) return;
-
     if (!f.campaigns.some((c) => c.id === STATE.selectedCampaignId)) {
       STATE.selectedCampaignId = f.campaigns[0].id;
     }
@@ -821,26 +2108,21 @@
         STATE.authJurisdiction = $("#sel-auth-jurisdiction").value = "all";
         renderFoiTab();
         list.scrollTop = 0;
-        $("#inp-auth-search").focus();
       });
     });
 
     const camp = f.campaigns.find((c) => c.id === STATE.selectedCampaignId) || f.campaigns[0];
     const campLinks = (f.links || []).filter((l) => l.campaign_id === camp.id);
-
     const search = STATE.authSearch.trim().toLowerCase();
     const filteredAuths = campLinks.filter((l) => {
       const okJ = STATE.authJurisdiction === "all" || l.jurisdiction === STATE.authJurisdiction;
-      const okQ =
-        !search ||
-        l.authority_name.toLowerCase().includes(search) ||
-        l.authority_slug.toLowerCase().includes(search);
+      const okQ = !search || l.authority_name.toLowerCase().includes(search) || l.authority_slug.toLowerCase().includes(search);
       return okJ && okQ;
     });
 
     if (!filteredAuths.some((a) => a.authority_slug === STATE.selectedAuthSlug)) {
-      const dorset = filteredAuths.find((a) => a.authority_slug.includes("dorset"));
-      STATE.selectedAuthSlug = dorset ? dorset.authority_slug : filteredAuths[0] ? filteredAuths[0].authority_slug : "";
+      const met = filteredAuths.find((a) => a.authority_slug === "the_met");
+      STATE.selectedAuthSlug = met ? met.authority_slug : filteredAuths[0] ? filteredAuths[0].authority_slug : "";
     }
 
     $("#foi-auth-sub").textContent = `${filteredAuths.length} of ${campLinks.length} authorities match`;
@@ -867,7 +2149,6 @@
           b.classList.toggle("is-active", b.dataset.slug === STATE.selectedAuthSlug);
           b.setAttribute("aria-pressed", String(b.dataset.slug === STATE.selectedAuthSlug));
         });
-        if (window.innerWidth <= 1120) $("#foi-preview-card").scrollIntoView({block:"start"});
       });
     });
     list.scrollTop = y;
@@ -877,10 +2158,8 @@
   function renderFoiPreview(camp, campLinks) {
     const linkObj = campLinks.find((l) => l.authority_slug === STATE.selectedAuthSlug);
     $("#foi-preview-card").hidden = !linkObj;
-    if (!linkObj) {
-      $("#foi-authority-list").textContent = "No matches. Clear the search or choose a different jurisdiction.";
-      return;
-    }
+    if (!linkObj) return;
+
     const claimKey = `${camp.id}::${linkObj.authority_slug}`;
     const existing = STATE.claims?.[claimKey];
     const mine = existing && existing.claim_id === STATE.localClaims[claimKey]?.id;
@@ -895,17 +2174,19 @@
       $("#manual-letter").hidden = true;
       $("#manual-letter").value = "";
     }
+
     $("#foi-prev-kicker").textContent = "3. Review the draft · " + camp.id;
     $("#foi-prev-title").textContent = linkObj.authority_name;
     const statBadge = $("#foi-prev-statute");
     statBadge.textContent = linkObj.statutory_regime;
-    statBadge.className = "pill pill-navy";
-    $("#foi-claim-box").classList.toggle("is-claimed",Boolean(existing) || !STATE.claims);
+    statBadge.className = `pill ${linkObj.statutory_regime.includes("FOISA") ? "pill-emerald" : "pill-navy"}`;
+    $("#foi-claim-box").classList.toggle("is-claimed", Boolean(existing) || !STATE.claims);
     const status = $("#foi-claim-status");
-    if (!STATE.claims) status.textContent = "Shared reservations unavailable. Check previous requests on WhatDoTheyKnow before submitting.";
+    if (!STATE.claims) status.textContent = "Shared reservations unavailable locally. Check previous requests on WhatDoTheyKnow before submitting.";
     else if (locked) status.textContent = (mine ? "Reserved in this browser until " : "Another visitor has reserved this until ") + new Date(existing.expires_at).toLocaleString("en-GB") + ".";
     else if (existing) status.textContent = "A request is already on file for this topic and authority.";
     else status.textContent = "No shared reservation found. Check previous requests before reserving.";
+
     btn.textContent = mine && locked ? "Release reservation" : "Reserve for 72 hours";
     btn.disabled = STATE.pendingAction || !STATE.claims || Boolean(busy);
     btn.hidden = Boolean(busy);
@@ -924,6 +2205,7 @@
     $("#btn-copy-letter").hidden = Boolean(busy);
     $("#foi-actions-note").hidden = Boolean(busy);
     if (busy) $("#manual-letter").hidden = true;
+
     const exBanner = $("#foi-exempt-banner");
     const matchingExempt = ((STATE.data.foi && STATE.data.foi.exempt_notices) || []).filter(
       (n) => n.campaign_id === camp.id
@@ -931,7 +2213,9 @@
     if (exBanner) {
       if (matchingExempt.length) {
         exBanner.hidden = false;
-        exBanner.textContent = "There is no National Crime Agency template. Choose a participating authority and request only its own aggregate records.";
+        exBanner.innerHTML = matchingExempt
+          .map((n) => `<strong>Statutory Exemption (${esc(n.official_name)}):</strong> ${esc(n.reason)} Lawful routing: ${esc((n.alternative_routes || []).join(" · "))}.`)
+          .join("<br>");
       } else {
         exBanner.hidden = true;
       }
@@ -942,31 +2226,19 @@
       <div class="foi-meta-cell"><span>Request archive</span><a href="https://www.whatdotheyknow.com/body/${encodeURIComponent(linkObj.authority_slug)}" target="_blank" rel="noopener noreferrer">View authority ↗</a></div>
       <div class="foi-meta-cell"><span>Cost Limit / Regulator</span><strong>£${esc(linkObj.cost_limit_gbp || 450)} · ${esc(linkObj.regulator || "ICO")}</strong></div>
     `;
-
     $("#foi-prev-subject").textContent = linkObj.subject || camp.subject_template;
     $("#foi-prev-body").textContent = linkObj.body || camp.body_template;
+    $("#btn-wdtk-launch").href = linkObj.wdtk_url;
+    $("#btn-wdtk-precheck").href = linkObj.precheck_url || `https://www.whatdotheyknow.com/body/${encodeURIComponent(linkObj.authority_slug)}`;
 
-    const launchBtn = $("#btn-wdtk-launch");
-    launchBtn.href = linkObj.wdtk_url;
-    const preBtn = $("#btn-wdtk-precheck");
-    if (preBtn) {
-      preBtn.href = linkObj.precheck_url || "https://www.whatdotheyknow.com/body/" + encodeURIComponent(linkObj.authority_slug);
-    }
-
-
-    const safeguards = (camp.section12_safeguards || [])
-      .map((s) => `<li>${esc(s)}</li>`)
-      .join("");
+    const safeguards = (camp.section12_safeguards || []).map((s) => `<li>${esc(s)}</li>`).join("");
     const cols = (camp.expected_schema || []).map((c) => `<code>${esc(c)}</code>`).join(" ");
-    $("#foi-safeguards-body").innerHTML = `
-      <ul class="bullet-tight">${safeguards}</ul>
-      <p style="margin:6px 0 0"><strong>Expected CSV/JSON Return Columns:</strong> ${cols}</p>
-    `;
+    $("#foi-safeguards-body").innerHTML = `<ul class="bullet-tight">${safeguards}</ul><p style="margin:6px 0 0"><strong>Expected CSV/JSON Return Columns:</strong> ${cols}</p>`;
 
     const playbooks = {
-      "Cost": "Ask which part requires the most work and narrow the time period or request an existing table.",
+      Cost: "Ask which part requires the most work and narrow the time period or request an existing table.",
       "Already published": "Ask for the exact dataset, release and table.",
-      "Other grounds": "Review the reason and appeal instructions in the response. Check deadlines with the relevant information commissioner."
+      "Other grounds": "Review the reason and appeal instructions in the response. Check deadlines with the ICO / OSIC.",
     };
     $("#foi-refusal-body").innerHTML = Object.entries(playbooks)
       .map(([k, v]) => `<p style="margin:6px 0"><strong>${esc(k)}:</strong> ${esc(v)}</p>`)
@@ -978,9 +2250,9 @@
     if (STATE.pendingAction) return;
     const id = ++claimSequence;
     try {
-      const {claims} = await fetchJson("/v1/foi/claims");
+      const { claims } = await fetchJson("/v1/foi/claims");
       if (id !== claimSequence) return;
-      STATE.claims = Object.fromEntries(claims.map(c => [c.campaign_id+"::"+c.authority_slug,c]));
+      STATE.claims = Object.fromEntries(claims.map((c) => [`${c.campaign_id}::${c.authority_slug}`, c]));
     } catch {
       if (id !== claimSequence) return;
       STATE.claims = null;
@@ -993,15 +2265,15 @@
     const creatingLink = event.type === "submit";
     const campaign_id = STATE.selectedCampaignId;
     const authority_slug = STATE.selectedAuthSlug;
-    const key = campaign_id + "::" + authority_slug;
+    const key = `${campaign_id}::${authority_slug}`;
     if (!STATE.claims || !authority_slug || STATE.pendingAction) return;
     const existing = STATE.claims[key];
     const local = STATE.localClaims[key];
     if (existing && (existing.status !== "locked" || local?.id !== existing.claim_id)) return;
     if (creatingLink && !existing) return;
-    const body = existing ? {claim_id:existing.claim_id} : {campaign_id,authority_slug};
+    const body = existing ? { claim_id: existing.claim_id } : { campaign_id, authority_slug };
     if (creatingLink) body.wdtk_request_url = $("#published-request").value.trim();
-    const headers = {"Content-Type":"application/json"};
+    const headers = { "Content-Type": "application/json" };
     if (existing) headers["X-Claim-Token"] = local.token;
     STATE.pendingAction = true;
     STATE.claimError = null;
@@ -1010,32 +2282,74 @@
     try {
       const resp = await fetch("/v1/foi/claims", {
         method: !existing ? "POST" : creatingLink ? "PATCH" : "DELETE",
-        headers,body: JSON.stringify(body)
+        headers,
+        body: JSON.stringify(body),
       });
-      const result = await resp.json().catch(()=>null);
-      if (!resp.ok) throw new Error(result?.error?.message || "Unable to update this reservation. Check its status and try again.");
+      const result = await resp.json().catch(() => null);
+      if (!resp.ok) throw new Error(result?.error?.message || "Unable to update this reservation.");
       if (existing) {
         if (result?.status !== (creatingLink ? "submitted" : "released")) throw new Error("Could not confirm this update.");
         delete STATE.localClaims[key];
       } else {
         if (!result?.claim_id || !result.claim_token || !result.expires_at) throw new Error("Could not confirm this reservation.");
-        STATE.localClaims[key] = {id:result.claim_id, token:result.claim_token, expires_at:result.expires_at};
+        STATE.localClaims[key] = { id: result.claim_id, token: result.claim_token, expires_at: result.expires_at };
       }
       saveLocalClaims();
     } catch (e) {
-      STATE.claimError = {key,text:e.message};
+      STATE.claimError = { key, text: e.message };
     } finally {
       STATE.pendingAction = false;
       await refreshClaims();
     }
   }
 
+  /* ===================================================================== */
+  /* TAB 5: NATIONAL RESEARCH REGISTER & PREDICTIONS (v0.2.0 + v0.1.0)     */
+  /* ===================================================================== */
+  function renderPredictionRows(predObj, tbodySel, hashSel, label) {
+    if (!predObj) return;
+    const hEl = $(hashSel);
+    if (hEl) {
+      hEl.textContent = `${label} SHA-256: ${(predObj.chain_root_sha256 || "—").slice(0, 24)}…`;
+      hEl.title = predObj.chain_root_sha256 || "";
+    }
+    const tb = $(tbodySel);
+    if (tb) {
+      tb.innerHTML = (predObj.items || [])
+        .map(
+          (p) => `<tr>
+            <td class="mono"><strong>${esc(p.id)}</strong>${p.id==="PRED-2026-05"?"<br>Scoring on hold · conflicting year labels":""}</td>
+            <td>${esc(p.target_release)}<br><span class="muted-note">${esc(p.metric)}</span></td>
+            <td><strong>${esc(p.statement)}</strong><br><span class="muted-note">${esc(p.quantitative_bound)}</span></td>
+            <td>${esc(p.falsification_rule)}</td>
+            <td class="mono" title="${esc(p.entry_sha256)}">${esc((p.entry_sha256 || "").slice(0, 16))}…</td>
+          </tr>`
+        )
+        .join("");
+    }
+  }
+
   function renderAccountabilityTab() {
     const acc = STATE.data.accountability;
     if (!acc) return;
-
-    const macros = acc.macro_cards || [];
-    $("#macro-context-grid").innerHTML = macros
+    const signals=[];
+    for(const t of STATE.data.allCrime.taxonomy){
+      for(const metric of ["charge","no_suspect","victim_attrition","evidential_suspect_id"]){
+        for(const row of unpackAllCrimeRows("June 2026",t.id,metric)){
+          if(row.family_q!=null&&row.family_q<.05)signals.push({t,metric,row});
+        }
+      }
+    }
+    signals.sort((a,b)=>a.row.family_q-b.row.family_q||a.row.force.localeCompare(b.row.force));
+    $("#screen-results").innerHTML=signals.map(({t,metric,row:r})=>{
+      const query=new URLSearchParams({force:r.force,offence:t.id,metric,year:"June 2026",view:"pending"});
+      const stable=r.persistent_2yr?"Same direction both years":r.pending_min_pp>0||r.pending_max_pp<0?"Same direction this year":"Could reverse";
+      return `<tr><td>${esc(r.force)}</td><td><a href="?${esc(query.toString())}#outcomes">${esc(displayOffence(t))}</a></td>
+        <td>${esc(METRIC_META[metric].label)}</td><td class="num">${fmtSignedPP(r.shrunk_gap_pp,2)}</td>
+        <td class="num">${fmtSignedPP(r.pending_min_pp)} to ${fmtSignedPP(r.pending_max_pp)}</td>
+        <td class="num">${r.family_q.toFixed(4)}</td><td>${stable}</td></tr>`;
+    }).join("");
+    $("#macro-context-grid").innerHTML = (acc.macro_cards || [])
       .map(
         (m) => `<article class="macro-card">
           <div class="macro-mod">${esc(m.module)} · ${esc(m.jurisdiction)}</div>
@@ -1046,11 +2360,10 @@
       )
       .join("");
 
-    const entries = acc.register || [];
-    $("#accountability-tbody").innerHTML = entries
+    $("#accountability-tbody").innerHTML = (acc.register || [])
       .map((e) => {
         const stCls =
-          e.status === "Resolved"
+          e.status === "Positive Benchmark" || e.status === "Resolved"
             ? "pill-emerald"
             : e.status === "Null Confirmed"
             ? "pill-navy"
@@ -1066,46 +2379,36 @@
       })
       .join("");
 
-    const pred = acc.predictions || {};
-    $("#pred-root-hash").textContent = `Chain Root SHA-256: ${(pred.chain_root_sha256 || "—").slice(0, 24)}…`;
-    $("#pred-root-hash").title = pred.chain_root_sha256 || "";
-
-    $("#predictions-tbody").innerHTML = (pred.items || [])
-      .map(
-        (p) => `<tr>
-          <td class="mono"><strong>${esc(p.id)}</strong></td>
-          <td>${esc(p.target_release)}<br><span class="muted-note">${esc(p.metric)}</span></td>
-          <td><strong>${esc(p.statement)}</strong><br><span class="muted-note">${esc(p.quantitative_bound)}</span></td>
-          <td>${esc(p.falsification_rule)}</td>
-          <td class="mono" title="${esc(p.entry_sha256)}">${esc((p.entry_sha256 || "").slice(0, 16))}…</td>
-        </tr>`
-      )
-      .join("");
+    renderPredictionRows(acc.predictions_v2, "#predictions-v2-tbody", "#pred-v2-root-hash", "v0.2.0 Root");
+    renderPredictionRows(acc.predictions, "#predictions-tbody", "#pred-root-hash", "v0.1.0 Root");
   }
 
   /* ===================================================================== */
-  /* TAB 5: SUB-£100/MO ARCHITECTURE & COST CALCULATOR                     */
+  /* TAB 6: RUNNING COSTS & CIRCUIT BREAKERS                               */
   /* ===================================================================== */
   function renderArchitectureTab() {
     const cost = STATE.data.cost;
     if (!cost || !cost.tiers || !cost.tiers.length) return;
-
     if (!cost.tiers.some((t) => t.id === STATE.selectedTierId)) {
-      const rec = cost.tiers.find((t) => t.recommended) || cost.tiers[1] || cost.tiers[0];
+      const rec = cost.tiers.find((t) => t.recommended) || cost.tiers[0];
       STATE.selectedTierId = rec.id;
     }
 
-    const labels = ["Launch", "Solo operation", "Larger archive"];
-    const summaries = ["Static hosting and shared reservations", "Illustrative paid compute and storage", "Optional backups, processing and alerts"];
+    const labels = ["Launch (£0.00/mo)", "Solo operation", "Larger archive"];
+    const summaries = [
+      "Static hosting, all 28 offences, self-hosted Leaflet & client-side browser map interrogation",
+      "Illustrative paid compute, D1 reservations, R2 archive & capped FOI PDF extraction",
+      "Optional off-site backups, heavy OCR waves & email alerts (hard-capped <£100/mo)",
+    ];
     $("#tier-selector").innerHTML = cost.tiers
-      .map((t,i) => {
+      .map((t, i) => {
         const active = t.id === STATE.selectedTierId ? "is-active" : "";
         return `<button type="button" class="tier-card ${active}" data-tier="${esc(t.id)}" role="radio" aria-checked="${active ? "true" : "false"}">
           <div class="tier-head">
-            <span class="tier-name">${esc(labels[i])}</span>
+            <span class="tier-name">${esc(labels[i] || t.name)}</span>
             <span class="tier-price">£${Number(t.total_gbp_monthly).toFixed(2)}/mo</span>
           </div>
-          <p class="tier-desc">${esc(summaries[i])}</p>
+          <p class="tier-desc">${esc(summaries[i] || t.summary)}</p>
         </button>`;
       })
       .join("");
@@ -1114,13 +2417,12 @@
       btn.addEventListener("click", () => {
         STATE.selectedTierId = btn.dataset.tier;
         renderArchitectureTab();
-        $(".tier-card.is-active").focus({preventScroll:true});
       });
     });
 
     const tier = cost.tiers.find((t) => t.id === STATE.selectedTierId) || cost.tiers[0];
-    $("#cost-table-title").textContent = `${labels[cost.tiers.indexOf(tier)]} · monthly estimate`;
-    $("#cost-table-sub").textContent = cost.fx_note || "Estimated exchange rates";
+    $("#cost-table-title").textContent = `${tier.short_name || tier.name} · monthly estimate`;
+    $("#cost-table-sub").textContent = `${cost.fx_note || ""} · v0.2.0 All-Crime & Map upgrade: +£0.00/mo`;
     $("#cost-total-badge").textContent = `£${Number(tier.total_gbp_monthly).toFixed(2)} / mo ($${Number(tier.total_usd_monthly).toFixed(2)})`;
 
     $("#cost-tbody").innerHTML = (tier.items || [])
@@ -1130,129 +2432,196 @@
           <td>${esc(it.provider.split(" (")[0])}</td>
           <td class="num">$${Number(it.usd_monthly).toFixed(2)}</td>
           <td class="num"><strong>£${Number(it.gbp_monthly).toFixed(2)}</strong></td>
-
         </tr>`
       )
       .join("");
 
+    const cbBody = $("#circuit-breakers-tbody");
+    if (cbBody) {
+      cbBody.innerHTML = (cost.circuit_breakers || [])
+        .map(
+          (cb) => `<tr>
+            <td><strong>${esc(cb.layer)}</strong></td>
+            <td>${esc(cb.mechanism)}</td>
+            <td class="mono">${esc(cb.threshold_tier1)}</td>
+            <td class="mono">${esc(cb.threshold_tier2)}</td>
+            <td>${esc(cb.graceful_degradation)}</td>
+          </tr>`
+        )
+        .join("");
+    }
     updateBudget();
   }
 
   function updateBudget() {
-    const tier = STATE.data.cost?.tiers.find(t => t.id===STATE.selectedTierId);
+    const tier = STATE.data.cost?.tiers.find((t) => t.id === STATE.selectedTierId);
     if (!tier) return;
     const field = $("#extra-cost");
-    const total = Math.round((Number(tier.total_gbp_monthly) + Number(field.value))*100);
+    const total = Math.round((Number(tier.total_gbp_monthly) + Number(field.value)) * 100);
     const result = $("#cost-compare-bar");
     if (!field.validity.valid || !Number.isFinite(total)) {
       result.textContent = "Enter a non-negative amount in pounds and pence.";
       return;
     }
-    result.innerHTML = `<strong>£${(total/100).toFixed(2)} per month</strong><p>£${(12*total/100).toFixed(2)} annually · ${total===10000 ? "At the £100 target" : "£"+(Math.abs(10000-total)/100).toFixed(2)+(total>10000?" over":" under")+" the monthly target"}</p>`;
+    result.innerHTML = `<strong>£${(total / 100).toFixed(2)} per month</strong><p>£${((12 * total) / 100).toFixed(2)} annually · ${total === 10000 ? "At the £100 target" : "£" + (Math.abs(10000 - total) / 100).toFixed(2) + (total > 10000 ? " over" : " under") + " the £100/mo ceiling"}</p>`;
   }
 
-  function hydrateHero() {
-    const meta = STATE.data.outcomes.meta;
-    $("#badge-vintage").textContent = meta.release_label || "Home Office data";
-    $("#footer-build-meta").textContent = "Statistical release compiled " + meta.built_at;
-  }
+  /* ===================================================================== */
+  /* BOOTSTRAP & EVENT WIRING                                              */
+  /* ===================================================================== */
+  function populateSelectors() {
+    const ac = STATE.data.allCrime;
+    const forces = ac?.forces || [];
 
-  function populateOffenceSelector() {
-    const o = STATE.data.outcomes;
-    const sel = $("#sel-offence");
-    if (!o || !sel) return;
-    const offences = o.offences || Object.keys((o.periods && o.periods["June 2026"]) || {});
-    const forces = o.periods[STATE.period][STATE.offence].map(r=>r.force).sort();
-    $("#sel-force").innerHTML=forces.map(f=>`<option>${esc(f)}</option>`).join("");
-    sel.innerHTML = offences.map((name) => `<option value="${esc(name)}">${esc(name)}</option>`).join("");
-    if (offences.includes(STATE.offence)) sel.value = STATE.offence;
-    else if (offences.length) {
-      STATE.offence = offences[0];
-      sel.value = STATE.offence;
-    }
+    populateGroupedOffenceSelect($("#map-offence"), STATE.mapOffence);
+    populateGroupedOffenceSelect($("#sel-offence"), STATE.offence);
+
+    const forceOpts = forces.map((f) => `<option value="${esc(f)}">${esc(f)}</option>`).join("");
+    const other=STATE.data.boundaries.features.map(f=>f.properties).filter(f=>f.jurisdiction!=="England & Wales");
+    $("#map-force-jump").innerHTML = "<option>England and Wales</option>"+forceOpts+'<optgroup label="Separate series">'+other.map(p=>'<option value="'+esc(p.force_name)+'">'+esc(p.jurisdiction)+'</option>').join("")+'</optgroup>';
+    $("#map-force-jump").value = STATE.mapSelectedForce;
+    $("#sel-force").innerHTML = forceOpts;
+    $("#sel-force").value = STATE.selectedForce;
+
+    // Mode B Police.uk categories & available months
+    const catsRaw = window.UKCrimeInterrogator?.POLICE_UK_CATEGORIES || {};
+    const cats = Array.isArray(catsRaw) ? catsRaw : Object.values(catsRaw);
+    $("#int-category").innerHTML = cats
+      .map((c) => `<option value="${esc(c.slug)}">${esc(c.label)}</option>`)
+      .join("");
+    $("#int-category").value = "theft-from-the-person";
+
+    const months = [...(STATE.data.health?.police_uk?.months || ["2026-10"])].reverse();
+    $("#int-month").innerHTML = months.map((m) => `<option value="${esc(m)}">${esc(m)}</option>`).join("");
+    $("#int-month").value = months[0];
+
+    $("#badge-vintage").textContent = ac?.meta?.release_label || "Home Office 22 Oct 2026";
+    $("#footer-build-meta").textContent = `v0.2.0 · Compiled ${ac?.meta?.built_at || "2026-12-27"} · ${ac.meta.n_models} models`;
   }
 
   function bindEvents() {
     $$(".nav-tab").forEach((btn) => {
       btn.addEventListener("click", () => setActiveTab(btn.dataset.tab));
-      btn.addEventListener("keydown",e=>{
-        const tabs=$$(".nav-tab"),i=tabs.indexOf(btn);
-        const index={ArrowLeft:(i+tabs.length-1)%tabs.length,ArrowRight:(i+1)%tabs.length,Home:0,End:tabs.length-1}[e.key];
-        if(index==null)return;
+      btn.addEventListener("keydown", (e) => {
+        const tabs = $$(".nav-tab"), i = tabs.indexOf(btn);
+        const idx = { ArrowLeft: (i + tabs.length - 1) % tabs.length, ArrowRight: (i + 1) % tabs.length, Home: 0, End: tabs.length - 1 }[e.key];
+        if (idx == null) return;
         e.preventDefault();
-        tabs[index].focus();
-        setActiveTab(tabs[index].dataset.tab);
+        tabs[idx].focus();
+        setActiveTab(tabs[idx].dataset.tab);
       });
     });
 
-    $("#sel-force").addEventListener("change",e=>{STATE.selectedForce=e.target.value;renderOutcomesTab();});
-    $("#extra-cost").addEventListener("input", updateBudget);
-    $("#foi-confirm").addEventListener("submit",handleClaimToggle);
-    $("#sel-offence").addEventListener("change", (e) => {
-      STATE.offence = e.target.value;
-      renderOutcomesTab();
+    // Tab 1 Map controls
+    $("#btn-mode-choropleth").addEventListener("click", () => setMapMode("choropleth"));
+    $("#btn-mode-interrogate").addEventListener("click", () => setMapMode("interrogate"));
+    $("#map-offence").addEventListener("change", (e) => {
+      STATE.mapOffence = e.target.value; if(STATE.code)return setCode(null);
+      renderChoroplethLayer();
+      renderForceScorecardDrawer(STATE.mapSelectedForce);
     });
-    $("#sel-metric").addEventListener("change", (e) => {
-      STATE.metric = e.target.value;
-      renderOutcomesTab();
+    $("#map-metric").addEventListener("change", (e) => {
+      STATE.mapMetric = e.target.value;
+      renderChoroplethLayer();
+      renderForceScorecardDrawer(STATE.mapSelectedForce);
     });
-    $("#sel-view").addEventListener("change", (e) => {
-      STATE.view = e.target.value;
-      renderOutcomesTab();
+    $("#map-period").addEventListener("change", (e) => {
+      STATE.mapPeriod = e.target.value;
+      renderChoroplethLayer();
+      renderForceScorecardDrawer(STATE.mapSelectedForce);
     });
-    $("#sel-period").addEventListener("change", (e) => {
-      STATE.period = e.target.value;
-      renderOutcomesTab();
+    $("#map-force-jump").addEventListener("change", (e) => {
+      selectArea(e.target.value);
+      const f=STATE.data.boundaries.features.find(x=>x.properties.force_name===STATE.mapSelectedForce);
+      if(!f)resetMap();
+      else if(f.properties.jurisdiction!=="England & Wales"||!LEAFLET_MAP.getBounds().contains(f.properties.centroid) || LEAFLET_MAP.getZoom()>8)
+        LEAFLET_MAP.fitBounds(L.geoJSON(f).getBounds(),{padding:[35,35],maxZoom:10});
     });
-    $("#inp-force-search").addEventListener("input", (e) => {
-      STATE.forceSearch = e.target.value;
-      renderOutcomesTable(getActiveRows());
+    $("#map-link").onclick=async()=>{
+      syncLink();
+      try {await navigator.clipboard.writeText(location.href);
+        $("#map-link span").textContent="Copied";
+        setTimeout(()=>$("#map-link span").textContent="Share",1500);
+      }catch {window.prompt("Copy this map link",location.href);}
+    };
+
+    $("#chk-map-rings").addEventListener("change", (e) => {
+      STATE.showRings = e.target.checked;
+      renderInterrogateMapOverlays();
     });
+    $("#chk-map-hotspots").addEventListener("change", (e) => {
+      STATE.showHotspots = e.target.checked;
+      renderInterrogateMapOverlays();
+    });
+
+    $("#btn-int-go").addEventListener("click", async () => {
+      const raw = $("#int-postcode").value.trim();
+      if (!raw) return;
+      const prog = $("#map-progress");
+      prog.hidden = false;
+      STATE.intAbort?.abort();
+      const lookup=STATE.intAbort=new AbortController();
+      prog.textContent = `Looking up postcode "${raw}" via api.postcodes.io…`;
+      try {
+        const geo = await window.UKCrimeInterrogator.lookupPostcode(raw,{signal:lookup.signal});
+        if(lookup.signal.aborted)return;
+        if(!geo.ok)throw Error(geo.error||"Postcode unavailable");
+        await runLiveInterrogationAt(geo.lat, geo.lng, geo.postcode);
+      } catch (err) {
+        prog.textContent = `Postcode error: ${err.message}`;
+      }
+    });
+    $("#int-postcode").addEventListener("keydown", (e) => {
+      if (e.key === "Enter") { e.preventDefault(); $("#btn-int-go").click(); }
+    });
+    $("#btn-int-run").addEventListener("click", () => {
+      if($("#int-postcode").value.trim())$("#btn-int-go").click();
+      else if(STATE.intQueryMeta)runLiveInterrogationAt(STATE.intQueryMeta.lat,STATE.intQueryMeta.lng);
+      else {$("#map-progress").hidden=false;$("#map-progress").textContent="Enter a postcode or select a point on the map.";}
+    });
+    $("#btn-int-clear-window").addEventListener("click", () => {
+      $("#int-start").value = "";
+      $("#int-end").value = "";
+    });
+
+    // Tab 2 Outcomes controls
+    $("#sel-force").addEventListener("change", (e) => { STATE.selectedForce = e.target.value; renderOutcomesTab(); });
+    $("#sel-offence").addEventListener("change", (e) => { STATE.offence = e.target.value; renderOutcomesTab(); });
+    $("#sel-metric").addEventListener("change", (e) => { STATE.metric = e.target.value; renderOutcomesTab(); });
+    $("#sel-view").addEventListener("change", (e) => { STATE.view = e.target.value; renderOutcomesTab(); });
+    $("#sel-period").addEventListener("change", (e) => { STATE.period = e.target.value; renderOutcomesTab(); });
+    $("#inp-force-search").addEventListener("input", (e) => { STATE.forceSearch = e.target.value; renderOutcomesTable(getActiveOutcomeRows()); });
 
     $$("#outcomes-table thead th[data-sort]").forEach((th) => {
       const button = document.createElement("button");
-      button.type="button";
-      button.textContent=th.textContent;
+      button.type = "button";
+      button.textContent = th.textContent;
       th.replaceChildren(button);
       th.addEventListener("click", () => {
         const k = th.dataset.sort;
         if (STATE.sortKey === k) STATE.sortDir = STATE.sortDir === "desc" ? "asc" : "desc";
-        else {
-          STATE.sortKey = k;
-          STATE.sortDir = k === "force" ? "asc" : "desc";
-        }
-        renderOutcomesTable(getActiveRows());
+        else { STATE.sortKey = k; STATE.sortDir = k === "force" ? "asc" : "desc"; }
+        renderOutcomesTable(getActiveOutcomeRows());
       });
     });
 
-    $("#use-daily").addEventListener("change",renderHealthTab);
-    $("#chk-gaps-only").addEventListener("change", (e) => {
-      STATE.gapsOnly = e.target.checked;
-      renderHealthTab();
-    });
-    $("#sel-source-module").addEventListener("change", (e) => {
-      STATE.sourceModule = e.target.value;
-      renderHealthTab();
-    });
+    // Tab 3 Health
+    $("#use-daily").addEventListener("change", renderHealthTab);
+    $("#chk-gaps-only").addEventListener("change", (e) => { STATE.gapsOnly = e.target.checked; renderHealthTab(); });
+    $("#sel-source-module").addEventListener("change", (e) => { STATE.sourceModule = e.target.value; renderHealthTab(); });
 
-    $("#inp-auth-search").addEventListener("input", (e) => {
-      STATE.authSearch = e.target.value;
-      renderFoiTab();
-    });
-    $("#sel-auth-jurisdiction").addEventListener("change", (e) => {
-      STATE.authJurisdiction = e.target.value;
-      renderFoiTab();
-    });
+    // Tab 4 FOI
+    $("#inp-auth-search").addEventListener("input", (e) => { STATE.authSearch = e.target.value; renderFoiTab(); });
+    $("#sel-auth-jurisdiction").addEventListener("change", (e) => { STATE.authJurisdiction = e.target.value; renderFoiTab(); });
     $("#btn-claim-slot").addEventListener("click", handleClaimToggle);
+    $("#foi-confirm").addEventListener("submit", handleClaimToggle);
     $("#btn-copy-letter").addEventListener("click", async () => {
       const txt = `Subject: ${$("#foi-prev-subject").textContent}\n\n${$("#foi-prev-body").textContent}`;
       try {
         await navigator.clipboard.writeText(txt);
         $("#manual-letter").hidden = true;
         $("#btn-copy-letter").textContent = "Copied ✓";
-        setTimeout(() => {
-          $("#btn-copy-letter").textContent = "Copy Letter Text";
-        }, 1600);
+        setTimeout(() => { $("#btn-copy-letter").textContent = "Copy Letter"; }, 1600);
       } catch (_e) {
         const manual = $("#manual-letter");
         manual.value = txt;
@@ -1262,17 +2631,9 @@
       }
     });
 
-    let resize;
-    window.addEventListener("resize",()=> {
-      clearTimeout(resize);
-      resize=setTimeout(()=>{if(STATE.data.outcomes && STATE.activeTab==="outcomes")renderOutcomesTab();},120);
-    });
-    window.addEventListener("storage",event=>{
-      if (event.key === "uk_obs_foi_claims_v2" && !STATE.pendingAction && STATE.data.foi) {
-        loadLocalClaims();
-        if (STATE.activeTab === "foi") refreshClaims();
-      }
-    });
+    // Tab 6 Costs
+    $("#extra-cost").addEventListener("input", updateBudget);
+
     window.addEventListener("hashchange", () => {
       const hash = window.location.hash.replace(/^#/, "");
       if (hash) setActiveTab(hash, false);
@@ -1283,32 +2644,53 @@
     loadLocalClaims();
     const hash = window.location.hash.replace(/^#/, "");
     try {
-      const [outcomes, health, foi, accountability, cost] = await Promise.all([
-        fetchJson("./data/outcomes_bundle.json"),
+      const [allCrime, boundaries, health, foi, accountability, cost,allCrimeRaw] = await Promise.all([
+        fetchJson("./data/all_crime_bundle.json"),
+        fetchJson("./data/uk_pfa_boundaries.geojson"),
         fetchJson("./data/health_bundle.json"),
         fetchJson("./data/foi_bundle.json"),
         fetchJson("./data/accountability_bundle.json"),
         fetchJson("./data/cost_bundle.json"),
+        fetchJson("./data/all_crime_outcomes.json"),
       ]);
-      STATE.data = { outcomes, health, foi, accountability, cost };
+      STATE.data = { ...STATE.data, allCrime, boundaries, health, foi, accountability, cost,allCrimeRaw };
+
       bindEvents();
-      hydrateHero();
-      populateOffenceSelector();
-      const q = new URLSearchParams(location.search);
-      for (const [key,name,field] of [["force","selectedForce","force"],["offence","offence","offence"],
-           ["metric","metric","metric"],["year","period","period"],["view","view","view"]]) {
-        const el = $("#sel-"+field);
-        if (q.has(key) && Array.from(el.options).some(o=>o.value===q.get(key))) {
-          el.value = STATE[name] = q.get(key);
-        }
-      }
-      setActiveTab(hash, false);
-      requestAnimationFrame(()=>{STATE.initialized=true;});
+      populateSelectors();
+      const q = new URLSearchParams(window.location.search);
+      applyControls(hash==="outcomes"?"outcomes":"map",q);
+      $("#map-hint-bar").hidden=true;
+      bindCodeLookup(q.get("code"));
+      fetchJson("./data/quarterly_counts.json").then(data=>{STATE.quarters=data; renderQuarters();})
+        .catch(()=>{$("#quarters").hidden=false;$("#quarters").textContent="Quarterly chart unavailable. Download the data from Methods.";});
+      renderShowcasePills();
+      initLeafletMap();
+      $$(".mode-btn").forEach(b=>b.disabled=false);
+      renderForceScorecardDrawer(STATE.mapSelectedForce);
       renderOutcomesTab();
       renderHealthTab();
       renderFoiTab();
       renderAccountabilityTab();
       renderArchitectureTab();
+
+      // URL parameters & hash routing
+      const startTab = hash || "map";
+      setActiveTab(startTab, false);
+
+      if (q.get("mode") === "interrogate") {
+        setActiveTab("map", false);
+        setMapMode("interrogate");
+        if (q.get("fx")) {
+          await runShowcaseById(q.get("fx"));
+        } else if (q.has("lat") && q.has("lng")) {
+          for(const [k,id] of [["cat","category"],["month","month"],["window","window"],["radius","radius"]]){
+            const el=$("#int-"+id);
+            if(Array.from(el.options).some(o=>o.value===q.get(k)))el.value=q.get(k);
+          }
+          await runLiveInterrogationAt(Number(q.get("lat")), Number(q.get("lng")), null);
+        }
+      }
+      STATE.initialized = true;
     } catch (err) {
       const banner = $("#load-status");
       banner.hidden = false;

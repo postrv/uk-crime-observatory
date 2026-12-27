@@ -1,24 +1,17 @@
 #!/usr/bin/env python3
 """Build slim, fast static JSON bundles in uk_crime_observatory/site/data/.
 
-Reads the real verified outputs produced by the Observatory pipelines:
-  - results/national_observatory_results.json
-  - data/police_uk_health.json
-  - data/sources_catalog.json
-  - data/uk_macro_context.json
-  - data/wdtk_authorities.json
-  - data/foi_campaigns.json
-  - data/foi_campaign_links.json
-  - data/prospective_predictions.json
-  - infra/cost_model.json
-
-Produces 5 compact static JSON bundles so the
-observatory web app can serve the pinned statistics
-offline via `python3 -m http.server`.
+Preserves 100% backwards-compatibility with v0.1.0 bundles while adding full
+v0.2.0 National All-Indictable-Crime (28 offences × 43 forces × 4 outcomes),
+10-campaign / 375-link Citizen FOI Flywheel + offence_to_campaign_map,
+National-First Research Register (v0.1.0 + v0.2.0 SHA-256 predictions), and
+compact 6-city live Police.uk Showcase Fixtures for the Map Interrogation Workbench.
 """
 
 from __future__ import annotations
 
+import csv
+import gzip
 import json
 from pathlib import Path
 from typing import Any
@@ -31,31 +24,34 @@ def load_json(rel: str) -> Any:
     return json.loads((ROOT / rel).read_text(encoding="utf-8"))
 
 
-def write_json(name: str, payload: Any) -> int:
+def write_json(name: str, payload: Any) -> tuple[int, int]:
     SITE_DATA.mkdir(parents=True, exist_ok=True)
     out = SITE_DATA / name
     text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
-    out.write_text(text, encoding="utf-8")
-    return len(text.encode("utf-8"))
+    raw = text.encode("utf-8")
+    out.write_bytes(raw)
+    gz = len(gzip.compress(raw, compresslevel=6))
+    return len(raw), gz
 
 
 def r(val: Any, ndigits: int = 2) -> Any:
     if val is None:
         return None
     try:
-        return round(float(val), ndigits)
+        v = round(float(val), ndigits)
+        return int(v) if ndigits == 0 else v
     except (TypeError, ValueError):
         return val
 
 
 def build_outcomes_bundle() -> dict[str, Any]:
+    """Preserved v0.1.0 7-offence bundle (required for release.py & legacy API parity)."""
     nat = load_json("results/national_observatory_results.json")
     mix_all = {
         row["force"]: row
         for row in nat.get("case_mix_reversal_analysis", {}).get("all_forces", [])
     }
 
-    # Build quick lookup of flagged worst persistent anomalies and positive deviants
     worst_set = {
         (x["force"], x["offence"], x.get("metric", "no_suspect"))
         for x in nat.get("national_anomaly_discovery", {}).get(
@@ -87,14 +83,8 @@ def build_outcomes_bundle() -> dict[str, Any]:
             if offence_name not in offences_map:
                 continue
             off_block = offences_map[offence_name]
-            ns_forces = {
-                f["force"]: f
-                for f in off_block.get("no_suspect", {}).get("forces", [])
-            }
-            ch_forces = {
-                f["force"]: f
-                for f in off_block.get("charge", {}).get("forces", [])
-            }
+            ns_forces = {f["force"]: f for f in off_block.get("no_suspect", {}).get("forces", [])}
+            ch_forces = {f["force"]: f for f in off_block.get("charge", {}).get("forces", [])}
             all_force_names = sorted(set(ns_forces.keys()) | set(ch_forces.keys()))
             rows = []
             for fname in all_force_names:
@@ -109,7 +99,6 @@ def build_outcomes_bundle() -> dict[str, Any]:
                 ns_tier = ns_p.get("persistence_tier") or ""
                 ch_tier = ch_p.get("persistence_tier") or ""
 
-                # Classify visual highlight for no_suspect & charge
                 ns_class = "normal"
                 if (fname, offence_name, "no_suspect") in worst_set or ns_tier == "PERSISTENT_PENDING_ROBUST_OUTLIER":
                     ns_class = "worst"
@@ -221,9 +210,289 @@ def build_outcomes_bundle() -> dict[str, Any]:
     }
 
 
+def _pack_metric_cell(cell: dict[str, Any] | None, metric: str) -> list[Any] | None:
+    """Pack a hierarchical metric force cell into an compact array.
+    0-2 smoothed and CI, 3-4 expected and peer, 5-6 pending bounds.
+    7 flag, 8 BY q, 9 fallback size, 10 smoothed gap.
+    Displayed recorded, assigned and closure rates use original count vectors.
+    """
+    if not cell:
+        return None
+    qa_ok = cell.get("qa_status") == "OK"
+    p2 = cell.get("persistence_2yr") or {}
+    # Screen all eligible force × metric × offence contrasts within a period.
+    if not qa_ok:
+        flag = -1
+    elif not cell.get("family_flag"):
+        flag = 0
+    elif p2.get("pr_worse_2yr"):
+        flag = 1
+    elif p2.get("pr_better_2yr"):
+        flag = 2
+    elif cell.get("pend_robust_worse"):
+        flag = 3
+    elif cell.get("pend_robust_better"):
+        flag = 4
+    else:
+        flag = 0
+
+    ci = cell.get("ci95") or [None, None]
+    return [
+        r(cell.get("shrunk_pct"), 1),
+        r(ci[0], 1),
+        r(ci[1], 1),
+        r(cell.get("exp_pct"), 1),
+        r(cell.get("msf_exp_pct"), 1),
+        r(cell.get("pend_min_pp"), 1),
+        r(cell.get("pend_max_pp"), 1),
+        flag,
+        r(cell.get("fdr_q_family"), 5),
+        cell.get("n_fallback") or 0,
+        r(cell.get("shrunk_gap_pp"), 2),
+    ]
+
+
+def build_all_crime_bundle() -> dict[str, Any]:
+    """Three modelled windows with identical uncertainty and quality fields."""
+    res = load_json("results/all_crime_revised.json")
+    tax = res.get("offence_taxonomy", [])
+    profiles_raw = res.get("force_profiles", {})
+    forces_sorted = sorted(profiles_raw.keys())
+    force_idx = {f: i for i, f in enumerate(forces_sorted)}
+
+    msf_peers = {f: profiles_raw[f].get("msf_peers") or [] for f in forces_sorted}
+    force_profiles = {}
+    for f in forces_sorted:
+        p = profiles_raw[f]
+        arc = p.get("all_recorded_crime_ye26") or {}
+        ind = p.get("indictable_serious_ye26") or {}
+        force_profiles[f] = {
+            "pfa_code": p.get("pfa_code"),
+            "police_uk_id": p.get("police_uk_id"),
+            "pop": p.get("population_mid2025"),
+            "hh": p.get("households_2025_proj"),
+            "suppress_pc": bool(p.get("suppress_per_capita_default")),
+            "caveat": p.get("denominator_caveat"),
+            "all": {
+                "rec": arc.get("recorded"),
+                "pc": r(arc.get("rate_per_100k"), 1),
+                "chg": r(arc.get("charge_pct"), 1),
+                "ns": r(arc.get("no_suspect_pct"), 1),
+                "va": r(arc.get("victim_attrition_pct"), 1),
+                "sid": r(arc.get("evidential_suspect_id_pct"), 1),
+                "pend": r(arc.get("pending_pct"), 1),
+                "yoy": r(arc.get("yoy_volume_change_pct"), 1),
+                "slope": r(arc.get("charge_closures_slope_pp_yr"), 2),
+                "qa": arc.get("qa_status", "OK"),
+            },
+            "ind": {
+                "rec": ind.get("recorded"),
+                "pc": r(ind.get("rate_per_100k"), 1),
+                "chg": r(ind.get("charge_pct"), 1),
+                "ns": r(ind.get("no_suspect_pct"), 1),
+                "va": r(ind.get("victim_attrition_pct"), 1),
+                "sid": r(ind.get("evidential_suspect_id_pct"), 1),
+                "pend": r(ind.get("pending_pct"), 1),
+                "yoy": r(ind.get("yoy_volume_change_pct"), 1),
+                "slope": r(ind.get("charge_closures_slope_pp_yr"), 2),
+            },
+            "top_adverse": (p.get("top_persistent_adverse") or [])[:4],
+            "top_positive": (p.get("top_persistent_positive") or [])[:4],
+        }
+
+    # National 7-bucket anatomy for all 28 offences
+    nat_anatomy = []
+    for a in res.get("national_outcome_anatomy_ye_jun2026", []):
+        bp = a.get("buckets_pct") or {}
+        nat_anatomy.append(
+            {
+                "id": a["offence_id"],
+                "name": a["offence"],
+                "group": a.get("ho_offence_group"),
+                "scope": a.get("indictable_scope"),
+                "is_composite": bool(a.get("is_composite")),
+                "police_uk": a.get("police_uk_category"),
+                "rec": a.get("territorial_43_recorded"),
+                "chg": r(bp.get("charge_pct"), 2),
+                "oocd": r(bp.get("oocd_pct"), 2),
+                "va": r(bp.get("evidential_victim_nosupport_pct"), 2),
+                "sid": r(bp.get("evidential_suspect_id_pct"), 2),
+                "ns": r(bp.get("no_suspect_pct"), 2),
+                "oth": r(bp.get("other_outcomes_pct"), 2),
+                "pend": r(bp.get("pending_pct"), 2),
+                "driver": a.get("dominant_attrition_driver"),
+                "btp_rec": a.get("btp_recorded"),
+            }
+        )
+
+    # Compact per-force YE26 anatomy: ye26_anatomy[oid][force_i] = [rate_100k, chg, oocd, va, sid, ns, oth, pend, yoy_vol, chg_slope]
+    ye26_anatomy: dict[str, list[list[Any]]] = {}
+    raw_anat = res.get("ye26_force_anatomy", {})
+    for t in tax:
+        oid = t["id"]
+        fmap = raw_anat.get(oid, {})
+        arr = []
+        for f in forces_sorted:
+            c = fmap.get(f) or {}
+            bp = c.get("buckets_pct") or {}
+            tr = c.get("trend_9q") or {}
+            arr.append(
+                [
+                    r(c.get("rate_per_100k"), 1),
+                    r(bp.get("charge"), 1),
+                    r(bp.get("oocd"), 1),
+                    r(bp.get("evidential_victim_nosupport"), 1),
+                    r(bp.get("evidential_suspect_id"), 1),
+                    r(bp.get("no_suspect"), 1),
+                    r(bp.get("other_outcomes"), 1),
+                    r(bp.get("pending"), 1),
+                    r(tr.get("yoy_vol_pct"), 1),
+                    r(tr.get("charge_cl_slope_pp_yr"), 2),
+                ]
+            )
+        ye26_anatomy[oid] = arr
+
+    # Every modelled period includes both pending endpoints and credible intervals.
+    periods_compact: dict[str, dict[str, Any]] = {}
+    metrics_list = ("charge", "no_suspect", "victim_attrition", "evidential_suspect_id")
+    for pname in ("June 2026", "March 2026", "June 2025"):
+        p_raw = res.get("periods", {}).get(pname, {})
+        periods_compact[pname] = {}
+        for t in tax:
+            oid = t["id"]
+            ob = p_raw.get(oid, {})
+            ch_forces = (ob.get("charge") or {}).get("forces") or {}
+            base_rows = []
+            for f in forces_sorted:
+                cf = ch_forces.get(f) or {}
+                rec = cf.get("recorded") or 0
+                pend = cf.get("pending") or 0
+                pp = round(100.0 * pend / rec, 1) if rec > 0 else None
+                qa_ok = 1 if cf.get("qa_status") == "OK" else 0
+                base_rows.append([rec, pp, qa_ok])
+
+            entry: dict[str, Any] = {"b": base_rows}
+            for m in metrics_list:
+                fmap = (ob.get(m) or {}).get("forces") or {}
+                entry[m] = [_pack_metric_cell(fmap.get(f), m) for f in forces_sorted]
+            periods_compact[pname][oid] = entry
+
+    meta = res.get("metadata", {})
+    return {
+        "schema_version": "0.2.0",
+        "meta": {
+            "release_label": "Home Office · 22 October 2026 · England and Wales",
+            "built_at": (meta.get("generated_at_utc") or "2026-12-27")[:10],
+            "seed": meta.get("deterministic_seed", 20261227),
+            "runtime_seconds": r(meta.get("runtime_seconds"), 2),
+            "n_offences": len(tax),
+            "n_forces": len(forces_sorted),
+            "n_models": meta.get("n_hierarchical_models_fitted", 336),
+            "total_recorded_ye26": nat_anatomy[0]["rec"] if nat_anatomy else 5152584,
+        },
+        "forces": forces_sorted,
+        "msf_peers": msf_peers,
+        "taxonomy": [
+            {
+                "id": t["id"],
+                "name": t["name"],
+                "group": t.get("ho_offence_group"),
+                "scope": t.get("indictable_scope"),
+                "police_uk": t.get("police_uk_category"),
+                "is_composite": bool(t.get("is_composite")),
+                "codes_count": t.get("offence_codes_count"),
+                "caveats": (t.get("caveats") or [])[:2],
+            }
+            for t in tax
+        ],
+        "national_anatomy": nat_anatomy,
+        "force_profiles": force_profiles,
+        "ye26_anatomy": ye26_anatomy,
+        "anomaly_counts": res.get("national_anomaly_discovery", {}).get("counts", {}),
+        "periods": periods_compact,
+    }
+
+
+def build_showcase_fixtures_bundle() -> dict[str, Any]:
+    """Lossless compact web bundle of all 6 real Police.uk showcase fixtures.
+
+    Deduplicates repeated street & outcome strings per fixture into lookup tables
+    so all ~9,940 real incidents load in <550 KB raw / <115 KB gzipped with
+    100% exact statistical parity to data/interrogate_showcase_fixtures.json.
+    """
+    raw = load_json("data/interrogate_showcase_fixtures.json")
+    out_fixtures = []
+    for fx in raw.get("fixtures", []):
+        months_lut: list[str] = []
+        month_idx: dict[str, int] = {}
+        streets_lut: list[list[Any]] = []
+        street_idx: dict[tuple[Any, str], int] = {}
+        outcomes_lut: list[str] = []
+        outcome_idx: dict[str, int] = {}
+
+        packed_incidents = []
+        for inc in fx.get("target_incidents", []):
+            m = inc.get("month") or ""
+            if m not in month_idx:
+                month_idx[m] = len(months_lut)
+                months_lut.append(m)
+            loc = inc.get("location") or {}
+            st = loc.get("street") or {}
+            skey = (st.get("id"), st.get("name") or "")
+            if skey not in street_idx:
+                street_idx[skey] = len(streets_lut)
+                streets_lut.append([skey[0], skey[1]])
+            oc = inc.get("outcome_status")
+            oc_cat = oc.get("category") if isinstance(oc, dict) else None
+            if oc_cat is None:
+                oi = -1
+            else:
+                if oc_cat not in outcome_idx:
+                    outcome_idx[oc_cat] = len(outcomes_lut)
+                    outcomes_lut.append(oc_cat)
+                oi = outcome_idx[oc_cat]
+            lat_f = round(float(loc["latitude"]), 5) if loc.get("latitude") is not None else None
+            lng_f = round(float(loc["longitude"]), 5) if loc.get("longitude") is not None else None
+            packed_incidents.append([inc.get("id"), month_idx[m], lat_f, lng_f, street_idx[skey], oi])
+
+        out_fixtures.append(
+            {
+                "fixture_id": fx["fixture_id"],
+                "title": fx["title"],
+                "subtitle": fx.get("subtitle", ""),
+                "postcode": fx.get("postcode"),
+                "lat": fx["lat"],
+                "lng": fx["lng"],
+                "force_name": fx["force_name"],
+                "police_uk_force_id": fx["police_uk_force_id"],
+                "police_uk_category": fx["police_uk_category"],
+                "home_office_offence": fx.get("home_office_offence"),
+                "recommended_foi_campaign": fx.get("recommended_foi_campaign"),
+                "expected_data_health_gate": fx.get("expected_data_health_gate"),
+                "window_months": fx.get("window_months", []),
+                "target_month": fx.get("target_month"),
+                "neighbourhood": fx.get("neighbourhood"),
+                "summary": fx.get("summary"),
+                "all_crime_monthly": fx.get("all_crime_monthly"),
+                "packed": {
+                    "months": months_lut,
+                    "streets": streets_lut,
+                    "outcomes": outcomes_lut,
+                    "rows": packed_incidents,
+                },
+            }
+        )
+    return {
+        "schema_version": raw.get("schema_version", "0.2.0"),
+        "generated_at_utc": raw.get("generated_at_utc"),
+        "fixtures": out_fixtures,
+    }
+
+
 def build_health_bundle() -> dict[str, Any]:
     ph = load_json("data/police_uk_health.json")
     sc = load_json("data/sources_catalog.json")
+    ac = load_json("data/all_crime_outcomes/all_crime_outcomes.json")
 
     meta = ph.get("metadata", {})
     s45 = ph.get("summary", {}).get("providers_45_scope", {})
@@ -236,10 +505,7 @@ def build_health_bundle() -> dict[str, Any]:
         for m in months:
             cell = (f.get("months") or {}).get(m) or {}
             st = cell.get("street_crime") or "missing"
-            m_map[m] = {
-                "s": st,
-                "d": cell.get("delay_months"),
-            }
+            m_map[m] = {"s": st, "d": cell.get("delay_months")}
         force_rows.append(
             {
                 "id": f.get("id"),
@@ -254,7 +520,6 @@ def build_health_bundle() -> dict[str, Any]:
             }
         )
 
-    # Sort with missing/backfilled/caveat forces first, then alphabetical
     force_rows.sort(
         key=lambda x: (-x["missing_count"], -x["backfilled_count"], -int(x["has_caveat"]), x["name"])
     )
@@ -263,20 +528,35 @@ def build_health_bundle() -> dict[str, Any]:
     still_missing = s45.get("street_crime_still_missing_provider_months", 0)
     completeness_pct = round(100.0 * (total_cells - still_missing) / max(1, total_cells), 2)
 
+    qa_anoms = ac.get("qa_anomalies", [])
+    qa_codes = sorted({str(x.get("offence_code")) for x in qa_anoms if x.get("offence_code")})
+
     qa_flags = [
         {
-            "title": f"{q.get('force')} — {q.get('offence_code')}",
-            "tag": (q.get("severity") or "QA").replace("_", " "),
-            "detail": q.get("detail") or "",
-        }
-        for q in ph.get("home_office_companion_qa_flags", [])
+            "title": f"Humberside — {len(qa_anoms)} Negative-Pending Cells Across {len(qa_codes)} Offence Codes",
+            "tag": "critical withhold comparison",
+            "detail": (
+                f"Full v0.2.0 scan across 1,748,736 Home Office rows flagged {len(qa_anoms)} negative Outcome 0 pending cells — 100% in Humberside across codes "
+                f"{', '.join(qa_codes)} (2024/25–Q1 2026/27, incl. 28K burglary, 8R stalking/harassment up to -150, 5E violence, 88C/88E sexual, 56B arson, 62A public order). "
+                "Signed raw counts are retained transparently while affected leave-one-out expectations are withheld."
+            ),
+        },
+        *[
+            {
+                "title": f"{q.get('force')} — {q.get('offence_code')}",
+                "tag": (q.get("severity") or "QA").replace("_", " "),
+                "detail": q.get("detail") or "",
+            }
+            for q in ph.get("home_office_companion_qa_flags", [])
+            if q.get("force") != "Humberside"
+        ],
     ]
 
     four_nations = [
         {
             "jurisdiction": "England & Wales (43 Territorial Forces)",
             "comparability": "exact",
-            "summary": "Unified Home Office Counting Rules (HOCR) & Outcomes Framework (OGL v3.0). British Transport Police separated due to non-territorial denominator; Humberside retained with QA caveat.",
+            "summary": "Unified Home Office Counting Rules (HOCR) & Outcomes Framework (OGL v3.0) covering all 28 active non-fraud categories (5,152,584 offences in YE Jun 2026). BTP separated due to non-territorial denominator; Humberside retained with QA flags.",
         },
         {
             "jurisdiction": "Scotland (Police Scotland / Scottish Government)",
@@ -286,7 +566,7 @@ def build_health_bundle() -> dict[str, Any]:
         {
             "jurisdiction": "Northern Ireland (PSNI)",
             "comparability": "partial",
-            "summary": "Distinct PSNI monthly recorded-crime & annual outcomes publications (charge/summons = 15.0% burglary FY 2025/26). Anti-double-count warning: PSNI street-level data also appears on Police.uk.",
+            "summary": "Distinct PSNI monthly recorded-crime & annual outcomes publications (charge/summons = 15.0% burglary, 20.6% all-crime FY 2025/26). Anti-double-count warning: PSNI street-level data also appears on Police.uk.",
         },
         {
             "jurisdiction": "England & Wales Courts / Prisons (MoJ, CPS, HMPPS)",
@@ -338,6 +618,7 @@ def build_health_bundle() -> dict[str, Any]:
             "force_rows": force_rows,
         },
         "home_office_qa": qa_flags,
+        "all_crime_qa_count": len(qa_anoms),
         "four_nations": four_nations,
         "sources": sources_slim,
     }
@@ -377,6 +658,7 @@ def build_foi_bundle() -> dict[str, Any]:
             "campaign_id": l["campaign_id"],
             "authority_slug": l["wdtk_slug"],
             "authority_name": l["official_name"],
+            "home_office_force_name": l.get("home_office_force_name"),
             "jurisdiction": l["jurisdiction"],
             "statutory_regime": l["statutory_regime"],
             "cost_limit_gbp": l.get("cost_limit_gbp"),
@@ -399,15 +681,53 @@ def build_foi_bundle() -> dict[str, Any]:
             "max_url_length": links_doc.get("summary", {}).get("max_url_length", 0),
             "url_limit": links_doc.get("url_length_limit", 3500),
         },
+        "offence_to_campaign_map": camps_doc.get("offence_to_campaign_map", {}),
         "exempt_notices": links_doc.get("exempt_notices", []),
         "campaigns": campaigns_slim,
         "links": links_slim,
     }
 
 
+def _pack_predictions(pr: dict[str, Any]) -> dict[str, Any]:
+    ci = pr.get("chain_integrity", {})
+    pred_items = []
+    for p in pr.get("predictions", []):
+        spec = p.get("prediction_spec", {})
+        qp = spec.get("quantitative_prediction", {})
+        wins = spec.get("target_release_windows") or []
+        bound_str = qp.get("threshold_rule") or json.dumps(qp)
+        pred_items.append(
+            {
+                "id": p["id"],
+                "target_release": (
+                    "Dates conflict. Scoring on hold."
+                    if p["id"] == "PRED-2026-05"
+                    else " · ".join(wins)
+                )
+                if wins
+                else spec.get("target_dataset", "Upcoming release"),
+                "metric": f"{spec.get('force') or spec.get('category', '')} · {spec.get('offence') or spec.get('metric', '')}",
+                "statement": spec.get("title", ""),
+                "quantitative_bound": bound_str,
+                "falsification_rule": spec.get("falsification_rule", ""),
+                "entry_sha256": p.get("chain_hash", ""),
+                "status": p.get("status", "PRE_REGISTERED_OPEN"),
+            }
+        )
+    return {
+        "title": pr.get("title", ""),
+        "genesis_hash": ci.get("genesis_hash", ""),
+        "chain_root_sha256": ci.get("root_hash", ""),
+        "self_verified": bool(ci.get("self_verified")),
+        "n_predictions": ci.get("n_predictions", len(pred_items)),
+        "items": pred_items,
+    }
+
+
 def build_accountability_bundle() -> dict[str, Any]:
     mc = load_json("data/uk_macro_context.json")
-    pr = load_json("data/prospective_predictions.json")
+    pr_v1 = load_json("data/prospective_predictions.json")
+    pr_v2 = load_json("data/prospective_predictions_v2.json")
     b = mc.get("benchmarks", {})
 
     def get_m(key: str) -> dict[str, Any]:
@@ -434,6 +754,14 @@ def build_accountability_bundle() -> dict[str, Any]:
     ch_m = ch.get("metrics", {})
 
     macro_cards = [
+        {
+            "module": "All E&W Recorded Crime",
+            "jurisdiction": "43 Territorial Forces (YE Jun 2026)",
+            "headline_value": "5,152,584 offences (8.8% charge)",
+            "title": "Full Non-Fraud National Picture (28 Categories)",
+            "caveat": "1,597,768 indictable/serious (7.4% charge). Interpersonal crime fails via O14+16/O15 (Rape 40.7% O14+16); volume theft fails via O18 (Vehicle 82.9%).",
+            "source_url": get_m("england_wales_home_office_outcomes").get("source_url", ""),
+        },
         {
             "module": "Justice & Prisons",
             "jurisdiction": "England & Wales (21 Dec 2026)",
@@ -463,7 +791,7 @@ def build_accountability_bundle() -> dict[str, Any]:
             "jurisdiction": "UK-Wide (YE Sep 2026)",
             "headline_value": f"{fn_m['fno_returns_total']:,} FNO returns (+{fn_m['fno_returns_yoy_pct']:.0f}% YoY)",
             "title": "Foreign National Offender Returns (All Routes)",
-            "caveat": "Deportations are a subset of returns. The eligible cohort is unknown. CAMP-05 requests aggregate processing times.",
+            "caveat": "Deportation orders are a subset of returns; published flows lack the legally eligible cohort denominator. CAMP-05 audits institutional stage latency.",
             "source_url": fno.get("source_url", ""),
         },
         {
@@ -491,122 +819,42 @@ def build_accountability_bundle() -> dict[str, Any]:
             "source_url": ons.get("source_url", ""),
         },
         {
-            "module": "Company register",
-            "jurisdiction": "UK-Wide (26 Dec 2026)",
-            "headline_value": f"{ch_m.get('advertised_zip_size', '469Mb')} bulk CSV (£0)",
-            "title": "Companies House bulk data availability",
-            "caveat": "File availability only. Register coverage excludes sole traders and cannot establish criminal conduct.",
-            "source_url": ch.get("source_url", ""),
-        },
-        {
             "module": "Personal Theft Gap",
             "jurisdiction": "England & Wales (YE Jun 2026)",
-            "headline_value": "0.94% charge or summons (43 forces, 104,330 thefts)",
+            "headline_value": "0.94% charge (104,330 offences)",
             "title": "Theft from the Person — Missing Phone Property Flag",
             "caveat": "Code 39 mixes wallets/bags/phones and omits phone robbery/burglary. CAMP-03 requests cross-offence phone property-flag totals nationwide.",
             "source_url": get_m("england_wales_home_office_outcomes").get("source_url", ""),
         },
     ]
 
-    register = [
-        {
-            "id": "ACC-2026-01",
-            "area": "Dorset Police",
-            "module": "Unconnected Buildings (28M–28P, 29C)",
-            "finding": "92.3% Outcome 18 (552/598, 5 charges) in YE Jun 2026 vs 86.7% 41-force local-mix & 85.0% 7-MSF peers. Persisted across 2 disjoint years with >+1.7pp worst-case pending lower bound.",
-            "denominator": "598 recorded offences (17 pending); HO 22 Oct 2026",
-            "alternative_explanations": "Delayed discovery of shed/outbuilding break-ins, rural camera absence, or local premises classification habits — directly tested by FOI CAMP-01.",
-            "status": "Open · Right of Reply",
-            "right_of_reply": "Reporting delay request drafted. No reply has been recorded.",
-            "retest_date": "HO YE Sep 2026 (Jan 2027)",
-        },
-        {
-            "id": "ACC-2026-02",
-            "area": "Metropolitan Police",
-            "module": "Shoplifting (46) & Home Burglary (28I–28L, 29B)",
-            "finding": "Shoplifting 69.0% no-suspect (+21.5pp shrunk gap, pending floor +16.1pp, 11.0% charge across 93,195 offences); Home Burglary 76.8% no-suspect (+10.8pp, pending floor +3.7pp, 2.8% charge across 23,051 offences).",
-            "denominator": "93,195 shoplifting & 23,051 home burglaries; HO 22 Oct 2026",
-            "alternative_explanations": "High urban retail reporting volume without CCTV packages, screening thresholds, and London-specific transient suspect identification difficulty.",
-            "status": "Open · Right of Reply",
-            "right_of_reply": "Attendance and CCTV request drafted. No reply has been recorded.",
-            "retest_date": "HO YE Sep 2026 (Jan 2027)",
-        },
-        {
-            "id": "ACC-2026-03",
-            "area": "Northamptonshire Police",
-            "module": "Unconnected Buildings (28M–28P, 29C)",
-            "finding": "92.6% Outcome 18 (#1 widest worst-case pending floor nationwide at +2.0pp across 419 recorded offences), persistent across YE Jun 2025 & YE Jun 2026.",
-            "denominator": "419 recorded offences; HO 22 Oct 2026",
-            "alternative_explanations": "Rural outbuilding reporting lag, low forensic yield, or recording practice differences.",
-            "status": "Open · Right of Reply",
-            "right_of_reply": "Reporting delay request drafted. No reply has been recorded.",
-            "retest_date": "HO YE Sep 2026 (Jan 2027)",
-        },
-        {
-            "id": "ACC-2026-04",
-            "area": "Greater Manchester Police & BTP",
-            "module": "Data Health (Police.uk Street Crime)",
-            "finding": "GMP absent for 24/24 months and BTP absent for 20/24 months on Police.uk street-level crime feeds (part of 48 unresolved provider-month gaps nationwide).",
-            "denominator": "45 providers × 24 months (2024-11 to 2026-10); live API 27 Dec 2026",
-            "alternative_explanations": "Force records management system (RMS) migration and national data-feed schema incompatibilities documented on Police.uk changelog.",
-            "status": "Active Monitoring",
-            "right_of_reply": "See the Police.uk changelog for missing releases and corrections.",
-            "retest_date": "Police.uk 2026-11 release",
-        },
-        {
-            "id": "ACC-2026-05",
-            "area": "Cheshire, Cambridgeshire & GMP (Comparison cases)",
-            "module": "Shoplifting, Home & Outbuilding Charge Rates",
-            "finding": "Positive-deviant benchmarks: Cheshire #1 shoplifting charge (36.7%, +12.6pp) & #1 home burglary charge (12.8%); Cambridgeshire 36.4% shoplifting (0.9% pending); GMP 14.5% outbuilding charge (6× national rate).",
-            "denominator": "YE Jun 2026 recorded cohorts; HO 22 Oct 2026",
-            "alternative_explanations": "Possible proactive retailer evidence portals, targeted repeat-offender teams, or higher reporting thresholds filtering out unsolvable incidents.",
-            "status": "Positive Benchmark",
-            "right_of_reply": "Proposed follow-up on evidence workflows. No reply has been recorded.",
-            "retest_date": "HO YE Sep 2026 (Jan 2027)",
-        },
-        {
-            "id": "ACC-2026-06",
-            "area": "Dorset All-Burglary & Poole Dec Surge (Null Audit)",
-            "module": "Mandatory Null-Result Disclosure",
-            "finding": "Naive Dorset all-burglary excess (74.4% raw) flips sign after direct case-mix standardisation (71.3% vs 71.9% pooled). Carns Phase 4 hierarchical NB2 also retired the Dec Poole surge (IRR 0.883 [0.561, 1.123]).",
-            "denominator": "217,482 E&W current-code burglaries & 36m Police.uk Dorset series",
-            "alternative_explanations": "Demonstrates why raw composite headlines and unpooled small-n rates require case-mix and hierarchical adjustment before public claims.",
-            "status": "Unconfirmed pattern",
-            "right_of_reply": "Retain this result when the next cohort is reviewed.",
-            "retest_date": "Continuous",
-        },
+    # Derive headline rates from the unrounded counts to keep every denominator visible.
+    raw = load_json("data/all_crime_outcomes/all_crime_outcomes.json")["periods"]["June 2026"]
+    register = []
+    reviews = [
+        ("Rape", None, 1, "Pending at publication", "Examine delays between recording and the next published outcome. Open cases have had different amounts of follow-up.", "CAMP-07"),
+        ("Vehicle offences", None, 6, "No suspect identified", "Check discovery delays, recording practice and whether usable footage was available in time.", "CAMP-09"),
+        ("Possession of weapons offences", "Metropolitan Police", 2, "Charge or summons", "Compare the mix of searches, arrests and other evidence before drawing conclusions about practice.", "CAMP-08"),
+        ("Shoplifting", "Cheshire", 2, "Charge or summons", "Check whether reports with a detained suspect or CCTV are overrepresented.", "CAMP-02"),
+        ("Theft from the person", None, 2, "Charge or summons", "The category covers many types of property. Obtain a property breakdown before interpreting it as phone theft.", "CAMP-03"),
+        ("Burglary of an unconnected building", "Greater Manchester", 2, "Charge or summons", "Compare premises coding and the share with immediate evidence. Missing street uploads prevent an independent local check.", "CAMP-01"),
     ]
-
-    ci = pr.get("chain_integrity", {})
-    pred_items = []
-    for p in pr.get("predictions", []):
-        spec = p.get("prediction_spec", {})
-        qp = spec.get("quantitative_prediction", {})
-        wins = spec.get("target_release_windows") or []
-        bound_str = qp.get("threshold_rule") or json.dumps(qp)
-        pred_items.append(
-            {
-                "id": p["id"],
-                "target_release": ("Dates conflict. Scoring on hold." if p["id"] == "PRED-2026-05" else " · ".join(wins)) if wins else spec.get("target_dataset", "Upcoming release"),
-                "metric": f"{spec.get('force') or spec.get('category', '')} · {spec.get('offence') or spec.get('metric', '')}",
-                "statement": spec.get("title", ""),
-                "quantitative_bound": bound_str,
-                "falsification_rule": spec.get("falsification_rule", ""),
-                "entry_sha256": p.get("chain_hash", ""),
-                "status": p.get("status", "PRE_REGISTERED_OPEN"),
-            }
-        )
+    for i, (category, force, idx, label, check, campaign) in enumerate(reviews, 1):
+        rows = [raw[category][force]] if force else list(raw[category].values())
+        n, k = sum(r[0] for r in rows), sum(r[idx] for r in rows)
+        register.append({
+            "id": f"ACC-V2-{i:02d}", "area": force or "England and Wales · 43 forces",
+            "module": category, "finding": f"{label} · {k:,} of {n:,} ({100*k/n:.2f}%).",
+            "denominator": "Offences recorded in the year to June 2026",
+            "alternative_explanations": check, "status": "Open question",
+            "right_of_reply": campaign + " draft available", "retest_date": "Next reviewed release",
+        })
 
     return {
         "macro_cards": macro_cards,
         "register": register,
-        "predictions": {
-            "genesis_hash": ci.get("genesis_hash", ""),
-            "chain_root_sha256": ci.get("root_hash", ""),
-            "self_verified": bool(ci.get("self_verified")),
-            "n_predictions": ci.get("n_predictions", len(pred_items)),
-            "items": pred_items,
-        },
+        "predictions": _pack_predictions(pr_v1),
+        "predictions_v2": _pack_predictions(pr_v2),
     }
 
 
@@ -625,14 +873,14 @@ def build_cost_bundle() -> dict[str, Any]:
                 "total_gbp_monthly": r(t["total_gbp_monthly"], 2),
                 "total_usd_monthly": r(t["total_usd_monthly"], 2),
                 "annual_gbp": r(t["annual_gbp"], 2),
-                "budget_target_gbp_monthly": t.get("budget_target_gbp_monthly"),
+                "budget_target_gbp_monthly": t.get("budget_target_gbp_monthly") or t.get("hard_cap_gbp_monthly"),
                 "items": [
                     {
                         "component": it["component"],
                         "provider": f"{it['provider']} ({it['plan']})",
                         "usd_monthly": r(it["monthly_usd"], 2),
                         "gbp_monthly": r(it["monthly_gbp"], 2),
-                        "notes": f"{it.get('free_allowance', '')} · {it.get('overage_threshold', '')}".strip(" —"),
+                        "notes": f"{it.get('free_allowance', '')} · {it.get('overage_threshold', '')}".strip(" —·"),
                     }
                     for it in t.get("items", [])
                 ],
@@ -641,6 +889,7 @@ def build_cost_bundle() -> dict[str, Any]:
 
     return {
         "verified_date": cm.get("verified_date", "2026-12-27"),
+        "v02_incremental_cost_gbp": 0.0,
         "fx_note": f"FX £{fx.get('usd_to_gbp', 0.78)}/$1, £{fx.get('eur_to_gbp', 0.84)}/€1 · incl. {int(round(fx.get('uk_vat_rate', 0.2)*100))}% UK VAT",
         "enterprise_comparison": cm.get("enterprise_baseline_comparison", {}),
         "circuit_breakers": cm.get("circuit_breakers", []),
@@ -648,19 +897,46 @@ def build_cost_bundle() -> dict[str, Any]:
     }
 
 
+def quarter_series() -> dict[str, Any]:
+    """Quarterly recorded counts in calendar order. Reconcile all four annual windows."""
+    series = {}
+    with (ROOT / "data/all_crime_outcomes/all_crime_quarterly.csv").open() as stream:
+        for row in csv.DictReader(stream):
+            group = series.setdefault(row["offence_id"], {})
+            periods = group.setdefault(row["force"], {})
+            assert row["quarter_end"] not in periods
+            periods[row["quarter_end"]] = int(row["recorded"])
+    dates = sorted(series["all_recorded_crime"]["Cheshire"])
+    assert len(dates) == 9
+    with (ROOT / "data/all_crime_outcomes/all_crime_outcomes.csv").open() as stream:
+        for row in csv.DictReader(stream):
+            i = {"March 2025": 0, "June 2025": 1, "March 2026": 4, "June 2026": 5}[row["year_ending"]]
+            quarters = series[row["offence_id"]][row["force"]]
+            assert sum(quarters[q] for q in dates[i:i+4]) == int(row["recorded"])
+    return {"dates": dates, "groups": {g: {f: [counts[d] for d in dates] for f, counts in forces.items()}
+                                      for g, forces in series.items()}}
+
+
 def main() -> None:
-    sizes = {
-        "outcomes_bundle.json": write_json("outcomes_bundle.json", build_outcomes_bundle()),
-        "health_bundle.json": write_json("health_bundle.json", build_health_bundle()),
-        "foi_bundle.json": write_json("foi_bundle.json", build_foi_bundle()),
-        "accountability_bundle.json": write_json("accountability_bundle.json", build_accountability_bundle()),
-        "cost_bundle.json": write_json("cost_bundle.json", build_cost_bundle()),
+    bundles = {
+        "outcomes_bundle.json": build_outcomes_bundle(),
+        "all_crime_bundle.json": build_all_crime_bundle(),
+        "quarterly_counts.json": quarter_series(),
+        "showcase_fixtures_bundle.json": build_showcase_fixtures_bundle(),
+        "health_bundle.json": build_health_bundle(),
+        "foi_bundle.json": build_foi_bundle(),
+        "accountability_bundle.json": build_accountability_bundle(),
+        "cost_bundle.json": build_cost_bundle(),
     }
-    total = sum(sizes.values())
     print("Built static site bundles in site/data/:")
-    for name, sz in sizes.items():
-        print(f"  {name:28s} {sz:>9,d} B ({sz/1024:.1f} KB)")
-    print(f"  {'TOTAL':28s} {total:>9,d} B ({total/1024:.1f} KB)")
+    tot_raw = 0
+    tot_gz = 0
+    for name, payload in bundles.items():
+        raw_sz, gz_sz = write_json(name, payload)
+        tot_raw += raw_sz
+        tot_gz += gz_sz
+        print(f"  {name:32s} {raw_sz/1024:7.1f} KB raw | {gz_sz/1024:6.1f} KB gz")
+    print(f"  {'TOTAL':32s} {tot_raw/1024:7.1f} KB raw | {tot_gz/1024:6.1f} KB gz")
 
 
 if __name__ == "__main__":

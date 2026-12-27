@@ -1,4 +1,6 @@
 build_site_data.py
+test/**
+**/*.test.mjs
 **/*.py
 **/*.pyc
 .DS_Store

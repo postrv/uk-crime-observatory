@@ -1,0 +1,482 @@
+{
+  "schema_version": "2.0.0",
+  "title": "UK Crime & Justice Open Observatory (v0.2.0) \u2014 National All-Crime Prospective Prediction Register",
+  "registered_at_utc": "2026-12-27T12:22:00Z",
+  "governance_commitment": "Additive v0.2.0 national register (leaving v0.1.0 data/prospective_predictions.json frozen and untouched). All 10 predictions span major England & Wales indictable offences and are cryptographically committed prior to Home Office YE September 2026 (Jan 2027), YE December 2026 (Apr 2027), and YE June 2027 (Oct 2027) releases. Falsified predictions are never deleted or edited; adjudications are appended as hash-chained records.",
+  "chain_integrity": {
+    "algorithm": "SHA-256",
+    "genesis_seed": {
+      "register_name": "UK Crime & Justice Open Observatory (v0.2.0) \u2014 National All-Crime Prospective Prediction Register",
+      "version": "2.0.0",
+      "registered_at_utc": "2026-12-27T12:22:00Z",
+      "companion_frozen_v01_register": "data/prospective_predictions.json",
+      "anchored_inputs": {
+        "all_crime_observatory_results_sha256": "1d49bc9c94c58525d78df16f9a628a0623948326159e8c780ac456877cbcf537",
+        "police_uk_health_sha256": "798e9b2a6b2ad79667e92fc0c0eaef5b6c7b6b59266c1ab2b87f80a83fead24e"
+      },
+      "protocol": "SHA-256 linear hash chain: chain_i = SHA256(chain_{i-1} + '|' + SHA256(canonical_json(spec_i)))"
+    },
+    "genesis_hash": "7080aebd1f3abf4b7888dcc2a3d0e923a24e91b4596d55de62c0f0034f0942ef",
+    "n_predictions": 10,
+    "root_hash": "1e529a26db5cdd1fbadb2b0b53b5ed725aaa6bf3280a216cb192f84fcbf19b75",
+    "self_verified": true
+  },
+  "predictions": [
+    {
+      "seq": 1,
+      "id": "PRED-V2-01",
+      "status": "PRE_REGISTERED_OPEN",
+      "registered_at_utc": "2026-12-27T12:22:00Z",
+      "prev_chain_hash": "7080aebd1f3abf4b7888dcc2a3d0e923a24e91b4596d55de62c0f0034f0942ef",
+      "payload_sha256": "4d62a58ab530b9b24a2ddf85d3b7c71d9e84c76e2cada00468979255b22c2351",
+      "chain_hash": "79fa601059320cb4d9f2ec9f10d15788775fd3bd3954fb7710f8b6378b3fa14f",
+      "prediction_spec": {
+        "id": "PRED-V2-01",
+        "title": "Rape Victim-Attrition Dominance (O14+16) & YE26 Cohort Maturation Lift",
+        "category": "sexual_offences_attrition",
+        "target_dataset": "Home Office Police Recorded Crime & Outcomes Open Data Tables",
+        "target_release_windows": [
+          "YE September 2026 (Jan 2027)",
+          "YE December 2026 (Apr 2027)"
+        ],
+        "force": "England & Wales (43 forces) + Bedfordshire / Met Police benchmarks",
+        "offence_id": "rape",
+        "metric": "Outcomes 14+16 (victim non-support) share & Outcome 1 (charge) cohort maturation",
+        "baseline_ye_jun2026": {
+          "national_recorded": 74424,
+          "national_charge_pct": 3.3968,
+          "national_o14_16_pct": 40.6858,
+          "national_o15_pct": 11.1752,
+          "national_pending_pct": 34.1086,
+          "bedfordshire_o14_16_pct": 59.7139
+        },
+        "quantitative_prediction": {
+          "ye_dec2026_national_o14_16_interval_pct": [
+            36.0,
+            46.0
+          ],
+          "ye_jun2026_cohort_matured_charge_lift_pp": [
+            1.5,
+            4.5
+          ],
+          "threshold_rule": "(a) National YE Dec 2026 Rape O14+16 share remains > 36.0% (and > 3x O18 no-suspect share); (b) As the YE June 2026 Rape cohort matures (pending dropping from 34.1% to < 15%), its recorded-cohort charge rate rises by >= +1.5pp above 3.40%."
+        },
+        "falsification_rule": "Falsified if YE Dec 2026 national Rape O14+16 drops <= 33.0%, OR if the matured YE June 2026 Rape cohort reaches < 15% pending with charge rate staying <= 4.5%.",
+        "rationale": "Exposes both the structural dominance of victim withdrawal (40.7%) over O18 (8.8%) and the mandatory pending-maturation warning on 34.1%-pending Rape cohorts."
+      },
+      "adjudication": {
+        "resolved_at_utc": null,
+        "observed_value": null,
+        "outcome": "PENDING_RELEASE",
+        "adjudication_notes": null
+      }
+    },
+    {
+      "seq": 2,
+      "id": "PRED-V2-02",
+      "status": "PRE_REGISTERED_OPEN",
+      "registered_at_utc": "2026-12-27T12:22:00Z",
+      "prev_chain_hash": "79fa601059320cb4d9f2ec9f10d15788775fd3bd3954fb7710f8b6378b3fa14f",
+      "payload_sha256": "0ea729b716deee75eefac7a1f403a646045d19c74059668c5e10482c7f37d747",
+      "chain_hash": "ade5b8cdb722f95f2b18cfb4509ca754d8af072e6e273926d112713660a1cc27",
+      "prediction_spec": {
+        "id": "PRED-V2-02",
+        "title": "Vehicle Offences National Outcome 18 Collapse & Met/Sussex >88% Persistence",
+        "category": "acquisitive_attrition",
+        "target_dataset": "Home Office Police Recorded Crime & Outcomes Open Data Tables",
+        "target_release_windows": [
+          "YE September 2026",
+          "YE December 2026"
+        ],
+        "force": "England & Wales (43 forces); spotlight Metropolitan Police & Sussex",
+        "offence_id": "vehicle_offences",
+        "metric": "Outcome 18 (No suspect identified) & Outcome 1 (Charge) rates",
+        "baseline_ye_jun2026": {
+          "national_recorded": 310913,
+          "national_o18_pct": 82.8746,
+          "national_charge_pct": 2.8169,
+          "met_o18_pct": 90.1245,
+          "met_pend_min_pp": 5.6379,
+          "sussex_o18_pct": 86.9268,
+          "sussex_pend_min_pp": 1.0981
+        },
+        "quantitative_prediction": {
+          "national_o18_interval_pct": [
+            79.5,
+            86.0
+          ],
+          "national_charge_interval_pct": [
+            2.0,
+            4.0
+          ],
+          "threshold_rule": "National YE Dec 2026 Vehicle Offences O18 remains >= 80.0% (charge <= 4.0%) AND both Metropolitan Police and Sussex remain >= 88.0% O18."
+        },
+        "falsification_rule": "Falsified if national Vehicle Offences O18 drops < 78.0% or charge rises > 4.5% in YE Dec 2026.",
+        "rationale": "Second-largest acquisitive volume (310,913 offences) with low pending (3.3%) and 2-year pending-robust Met (+6.21pp floor) and Sussex (+3.24pp floor) excesses."
+      },
+      "adjudication": {
+        "resolved_at_utc": null,
+        "observed_value": null,
+        "outcome": "PENDING_RELEASE",
+        "adjudication_notes": null
+      }
+    },
+    {
+      "seq": 3,
+      "id": "PRED-V2-03",
+      "status": "PRE_REGISTERED_OPEN",
+      "registered_at_utc": "2026-12-27T12:22:00Z",
+      "prev_chain_hash": "ade5b8cdb722f95f2b18cfb4509ca754d8af072e6e273926d112713660a1cc27",
+      "payload_sha256": "2bb54fc97ac13d778dfe97f3b06bd0af6b4dc45603ddad1bec4f01708beb953d",
+      "chain_hash": "ea267562a8d6ba2bd795040bf24eec2669941dcb796287df3d88611a37b355e9",
+      "prediction_spec": {
+        "id": "PRED-V2-03",
+        "title": "Theft from the Person Sub-1.5% National Charge Ceiling",
+        "category": "acquisitive_attrition",
+        "target_dataset": "Home Office Police Recorded Crime & Outcomes Open Data Tables",
+        "target_release_windows": [
+          "YE September 2026",
+          "YE December 2026"
+        ],
+        "force": "England & Wales (43 forces; 72.7% in Metropolitan Police)",
+        "offence_id": "theft_from_person",
+        "metric": "Outcome 1 (Charge) & Outcome 18 (No suspect) rates",
+        "baseline_ye_jun2026": {
+          "national_recorded": 104330,
+          "national_charge_pct": 0.9355,
+          "national_o18_pct": 84.181,
+          "met_charge_pct": 0.6797
+        },
+        "quantitative_prediction": {
+          "national_charge_interval_pct": [
+            0.55,
+            1.45
+          ],
+          "threshold_rule": "YE Dec 2026 E&W pooled Theft from the Person charge rate remains < 1.50%"
+        },
+        "falsification_rule": "Falsified if YE Dec 2026 pooled E&W Theft from the Person charge rate reaches >= 1.75%.",
+        "rationale": "Tests whether urban street snatch-theft enforcement lifts national code 39 charge rates off their 0.93% floor (while tracking CAMP-03 FOI requests for a dedicated mobile-phone flag)."
+      },
+      "adjudication": {
+        "resolved_at_utc": null,
+        "observed_value": null,
+        "outcome": "PENDING_RELEASE",
+        "adjudication_notes": null
+      }
+    },
+    {
+      "seq": 4,
+      "id": "PRED-V2-04",
+      "status": "PRE_REGISTERED_OPEN",
+      "registered_at_utc": "2026-12-27T12:22:00Z",
+      "prev_chain_hash": "ea267562a8d6ba2bd795040bf24eec2669941dcb796287df3d88611a37b355e9",
+      "payload_sha256": "6000679ce529239f53683535ab5e623842e8d1411bdb734e755a4c3d182e197c",
+      "chain_hash": "15e72586e8fc1871c537cbc89ed33ad65d37dd374f8f121ada34d4a311d08ab6",
+      "prediction_spec": {
+        "id": "PRED-V2-04",
+        "title": "Metropolitan Police Intra-Force Divergence: Weapons Leader vs Shoplifting & Drug Trafficking Deficit",
+        "category": "intra_force_divergence",
+        "target_dataset": "Home Office Police Recorded Crime & Outcomes Open Data Tables",
+        "target_release_windows": [
+          "YE September 2026",
+          "YE December 2026"
+        ],
+        "force": "Metropolitan Police",
+        "offence_id": "possession_of_weapons / shoplifting / trafficking_of_drugs",
+        "metric": "Outcome 1 (Charge) shrunken gaps across three contrasting Met offence portfolios",
+        "baseline_ye_jun2026": {
+          "met_weapons_charge_pct": 50.1836,
+          "met_weapons_shrunk_gap_pp": 22.1477,
+          "met_shoplifting_charge_pct": 10.9502,
+          "met_shoplifting_shrunk_gap_pp": -16.3319,
+          "met_trafficking_charge_pct": 9.8772,
+          "met_trafficking_shrunk_gap_pp": -9.5087
+        },
+        "quantitative_prediction": {
+          "met_weapons_gap_interval_pp": [
+            12.0,
+            27.0
+          ],
+          "met_trafficking_gap_interval_pp": [
+            -14.0,
+            -4.0
+          ],
+          "threshold_rule": "In YE Dec 2026, Met Police remains >= +12.0pp above expected on Weapons Possession charge while simultaneously remaining <= -5.0pp below expected on BOTH Shoplifting and Drug Trafficking."
+        },
+        "falsification_rule": "Falsified if Met Police Weapons charge excess drops < +8.0pp OR if EITHER Shoplifting or Drug Trafficking charge deficit narrows to > -3.0pp in YE Dec 2026.",
+        "rationale": "Tests our core anti-caricature discovery: the same force can be #1 positive deviant in one indictable domain (+22.1pp Weapons) and #1 adverse outlier in another (-16.3pp Shoplifting)."
+      },
+      "adjudication": {
+        "resolved_at_utc": null,
+        "observed_value": null,
+        "outcome": "PENDING_RELEASE",
+        "adjudication_notes": null
+      }
+    },
+    {
+      "seq": 5,
+      "id": "PRED-V2-05",
+      "status": "PRE_REGISTERED_OPEN",
+      "registered_at_utc": "2026-12-27T12:22:00Z",
+      "prev_chain_hash": "15e72586e8fc1871c537cbc89ed33ad65d37dd374f8f121ada34d4a311d08ab6",
+      "payload_sha256": "57ae87496da5ad23c8053ce687a011387455d20f7cbc5a560d4b573bd1eefa34",
+      "chain_hash": "47cae1d4e35a62d9f8e0b8d6c76e602529db873b1420c1da24e9b0400c36a63d",
+      "prediction_spec": {
+        "id": "PRED-V2-05",
+        "title": "Cheshire Cross-Offence Positive-Deviant Charge Leadership",
+        "category": "positive_deviant_persistence",
+        "target_dataset": "Home Office Police Recorded Crime & Outcomes Open Data Tables",
+        "target_release_windows": [
+          "YE September 2026",
+          "YE December 2026"
+        ],
+        "force": "Cheshire",
+        "offence_id": "indictable_serious_composite / violence_with_injury / shoplifting / home_burglary",
+        "metric": "Outcome 1 (Charge) shrunken gap & national rank across 42/43 forces",
+        "baseline_ye_jun2026": {
+          "indictable_charge_pct": 14.1884,
+          "indictable_shrunk_gap_pp": 5.928,
+          "violence_injury_charge_pct": 13.9709,
+          "home_burglary_charge_pct": 12.8278,
+          "shoplifting_charge_pct": 36.7368
+        },
+        "quantitative_prediction": {
+          "indictable_charge_gap_interval_pp": [
+            3.0,
+            8.0
+          ],
+          "threshold_rule": "Cheshire ranks in the Top 3 territorial forces nationwide on Indictable & Serious Composite charge rate AND maintains >= +3.0pp gap on Violence with Injury in YE Dec 2026."
+        },
+        "falsification_rule": "Falsified if Cheshire falls outside the Top 6 forces on Indictable Composite charge rate OR its Violence with Injury charge excess drops < +1.5pp in YE Dec 2026.",
+        "rationale": "Cheshire ranks #1 nationally on All Recorded Crime charge (14.3%), Indictable Composite (14.2%), Violence with Injury (14.0%), Home Burglary (12.8%), and Shoplifting (36.7%) with low pending (5.1%)."
+      },
+      "adjudication": {
+        "resolved_at_utc": null,
+        "observed_value": null,
+        "outcome": "PENDING_RELEASE",
+        "adjudication_notes": null
+      }
+    },
+    {
+      "seq": 6,
+      "id": "PRED-V2-06",
+      "status": "PRE_REGISTERED_OPEN",
+      "registered_at_utc": "2026-12-27T12:22:00Z",
+      "prev_chain_hash": "47cae1d4e35a62d9f8e0b8d6c76e602529db873b1420c1da24e9b0400c36a63d",
+      "payload_sha256": "fc03b772f077745588c073cf8f6da53da6889ac40443c6b31c583662b5ad0d44",
+      "chain_hash": "cce14c00dd635392a3038f13dbfe080b5fb0d2e11cee110e1e65338e5b1e683a",
+      "prediction_spec": {
+        "id": "PRED-V2-06",
+        "title": "Interpersonal Violence & Stalking Evidential/Victim Attrition Persistence",
+        "category": "violence_attrition",
+        "target_dataset": "Home Office Police Recorded Crime & Outcomes Open Data Tables",
+        "target_release_windows": [
+          "YE September 2026",
+          "YE December 2026"
+        ],
+        "force": "England & Wales + Merseyside / Warwickshire / North Yorkshire O14+16 spotlights",
+        "offence_id": "violence_without_injury / stalking_and_harassment",
+        "metric": "Combined O14+16 + O15 share nationally & force-level O14+16 gaps",
+        "baseline_ye_jun2026": {
+          "vwo_o14_16_plus_o15_pct": 61.0,
+          "stalking_o14_16_plus_o15_pct": 65.53,
+          "merseyside_vwo_o14_16_pct": 59.7231,
+          "warwickshire_vwo_o14_16_pct": 58.4214
+        },
+        "quantitative_prediction": {
+          "national_stalking_evidential_interval_pct": [
+            60.0,
+            70.0
+          ],
+          "threshold_rule": "National combined O14+16+O15 remains >= 58% for BOTH Violence without Injury and Stalking, AND both Merseyside and Warwickshire remain >= +8.0pp above expected on Violence without Injury O14+16."
+        },
+        "falsification_rule": "Falsified if national combined O14+16+O15 drops < 55% on either offence OR both Merseyside and Warwickshire O14+16 gaps fall < +5.0pp in YE Dec 2026.",
+        "rationale": "Covers 1.44 million annual recorded offences where evidential/victim attrition (61%\u201366%) dwarfs O18 no-suspect closures (~15%)."
+      },
+      "adjudication": {
+        "resolved_at_utc": null,
+        "observed_value": null,
+        "outcome": "PENDING_RELEASE",
+        "adjudication_notes": null
+      }
+    },
+    {
+      "seq": 7,
+      "id": "PRED-V2-07",
+      "status": "PRE_REGISTERED_OPEN",
+      "registered_at_utc": "2026-12-27T12:22:00Z",
+      "prev_chain_hash": "cce14c00dd635392a3038f13dbfe080b5fb0d2e11cee110e1e65338e5b1e683a",
+      "payload_sha256": "5eb613d9540abf5e48f2debf708b0836cc0b04e21678840660d687a5bf40142a",
+      "chain_hash": "076f12dafa86fd2ebd7007fc3eec2e1c8312b658d83c40f464529d4b731600c2",
+      "prediction_spec": {
+        "id": "PRED-V2-07",
+        "title": "Business Robbery High-Dispersion Persistence Post-April 2025 HOCR Shift",
+        "category": "robbery_dispersion",
+        "target_dataset": "Home Office Police Recorded Crime & Outcomes Open Data Tables",
+        "target_release_windows": [
+          "YE September 2026",
+          "YE December 2026"
+        ],
+        "force": "Humberside, Norfolk, North Yorkshire, Cheshire vs Staffordshire & Metropolitan Police",
+        "offence_id": "robbery_business",
+        "metric": "Outcome 1 (Charge) dispersion & cross-force gap persistence",
+        "baseline_ye_jun2026": {
+          "national_recorded": 30792,
+          "national_charge_pct": 18.521,
+          "humberside_charge_pct": 45.3634,
+          "cheshire_charge_pct": 39.4444,
+          "staffordshire_charge_pct": 8.2996,
+          "met_charge_pct": 10.4043
+        },
+        "quantitative_prediction": {
+          "leaders_vs_laggards_spread_pp": [
+            15.0,
+            35.0
+          ],
+          "threshold_rule": "At least 3 of {Humberside, Norfolk, North Yorkshire, Cheshire} retain >= +10.0pp Business Robbery charge excess while Staffordshire and Met remain <= -5.0pp below expected in YE Dec 2026."
+        },
+        "falsification_rule": "Falsified if fewer than 2 of the 4 leaders stay >= +8.0pp OR both Staffordshire and Met rise within 3.0pp of expected in YE Dec 2026.",
+        "rationale": "Tests whether post-April 2025 retail-violence reclassification into code 34A produces persistent 3x\u20134x charge-rate dispersion across forces."
+      },
+      "adjudication": {
+        "resolved_at_utc": null,
+        "observed_value": null,
+        "outcome": "PENDING_RELEASE",
+        "adjudication_notes": null
+      }
+    },
+    {
+      "seq": 8,
+      "id": "PRED-V2-08",
+      "status": "PRE_REGISTERED_OPEN",
+      "registered_at_utc": "2026-12-27T12:22:00Z",
+      "prev_chain_hash": "076f12dafa86fd2ebd7007fc3eec2e1c8312b658d83c40f464529d4b731600c2",
+      "payload_sha256": "69761396f48abd52f8d0c0712889e32f6fabda6607e5a281c38f58e45a271fac",
+      "chain_hash": "bcbb8618fd1511c86904753bfc521cb7fae14fd0b224587eda47c150985bdf0a",
+      "prediction_spec": {
+        "id": "PRED-V2-08",
+        "title": "Possession of Weapons Charge-Rate Deficit Persistence (Cambridgeshire & Hampshire)",
+        "category": "weapons_enforcement",
+        "target_dataset": "Home Office Police Recorded Crime & Outcomes Open Data Tables",
+        "target_release_windows": [
+          "YE September 2026",
+          "YE December 2026"
+        ],
+        "force": "Cambridgeshire & Hampshire (vs national 31.4% benchmark)",
+        "offence_id": "possession_of_weapons",
+        "metric": "Outcome 1 (Charge) shrunken gap",
+        "baseline_ye_jun2026": {
+          "national_recorded": 62921,
+          "national_charge_pct": 31.3759,
+          "cambridgeshire_charge_pct": 20.3191,
+          "cambridgeshire_shrunk_gap_pp": -11.0395,
+          "hampshire_charge_pct": 20.6729,
+          "hampshire_shrunk_gap_pp": -10.928
+        },
+        "quantitative_prediction": {
+          "deficit_interval_pp": [
+            -14.5,
+            -5.0
+          ],
+          "threshold_rule": "Both Cambridgeshire and Hampshire remain <= -5.0pp below their 42-force case-mix expected Possession of Weapons charge rate in YE Dec 2026."
+        },
+        "falsification_rule": "Falsified if either Cambridgeshire or Hampshire narrows its Weapons Possession charge deficit to > -3.0pp in YE Dec 2026 (which would merit positive case-study follow-up).",
+        "rationale": "Both forces exhibited 2-year pending-robust Weapons charge deficits (-11.0pp and -10.9pp) despite moderate pending (~8\u201311%), pairing directly with Citizen FOI CAMP-08."
+      },
+      "adjudication": {
+        "resolved_at_utc": null,
+        "observed_value": null,
+        "outcome": "PENDING_RELEASE",
+        "adjudication_notes": null
+      }
+    },
+    {
+      "seq": 9,
+      "id": "PRED-V2-09",
+      "status": "PRE_REGISTERED_OPEN",
+      "registered_at_utc": "2026-12-27T12:22:00Z",
+      "prev_chain_hash": "bcbb8618fd1511c86904753bfc521cb7fae14fd0b224587eda47c150985bdf0a",
+      "payload_sha256": "e037ac6998d96993f01da9876d85b9113edd5e049f2545dc04c18da529ff94c9",
+      "chain_hash": "08a8f9144a6015299af8d83bd986676cb8d295c88d78170418639c0a4a46f7f0",
+      "prediction_spec": {
+        "id": "PRED-V2-09",
+        "title": "Drug Trafficking Positive-Deviant Persistence (Suffolk & Merseyside) & Pending Maturation",
+        "category": "drugs_enforcement",
+        "target_dataset": "Home Office Police Recorded Crime & Outcomes Open Data Tables",
+        "target_release_windows": [
+          "YE September 2026",
+          "YE December 2026"
+        ],
+        "force": "Suffolk, Merseyside & England & Wales (43 forces)",
+        "offence_id": "trafficking_of_drugs",
+        "metric": "Outcome 1 (Charge) shrunken gap & YE26 cohort pending maturation",
+        "baseline_ye_jun2026": {
+          "national_recorded": 64529,
+          "national_charge_pct": 16.7537,
+          "national_pending_pct": 20.4265,
+          "suffolk_charge_pct": 49.8382,
+          "merseyside_charge_pct": 39.4915
+        },
+        "quantitative_prediction": {
+          "leaders_gap_floor_pp": 12.0,
+          "national_matured_charge_lift_pp": [
+            3.0,
+            9.0
+          ],
+          "threshold_rule": "(a) Both Suffolk and Merseyside remain >= +12.0pp above case-mix expected Drug Trafficking charge rate in YE Dec 2026; (b) National YE June 2026 cohort charge rate rises >= +3.0pp as 20.4% forensic/phone-download pending backlog clears."
+        },
+        "falsification_rule": "Falsified if either Suffolk or Merseyside drops < +8.0pp above expected in YE Dec 2026 OR the matured YE June 2026 national cohort charge rate rises < +2.0pp once pending drops < 8%.",
+        "rationale": "Pairs directly with CAMP-10 (Drug Trafficking & County Lines) while explicitly separating proactive policing yields from community prevalence."
+      },
+      "adjudication": {
+        "resolved_at_utc": null,
+        "observed_value": null,
+        "outcome": "PENDING_RELEASE",
+        "adjudication_notes": null
+      }
+    },
+    {
+      "seq": 10,
+      "id": "PRED-V2-10",
+      "status": "PRE_REGISTERED_OPEN",
+      "registered_at_utc": "2026-12-27T12:22:00Z",
+      "prev_chain_hash": "08a8f9144a6015299af8d83bd986676cb8d295c88d78170418639c0a4a46f7f0",
+      "payload_sha256": "fd8275d80746304945d8bdf16c4cf9cf716797627594d894077de1eeb5694445",
+      "chain_hash": "1e529a26db5cdd1fbadb2b0b53b5ed725aaa6bf3280a216cb192f84fcbf19b75",
+      "prediction_spec": {
+        "id": "PRED-V2-10",
+        "title": "Full 23-Atomic-Offence INLA-AGHQ Out-of-Sample Calibration & Small-n Shrinkage Audit",
+        "category": "model_calibration",
+        "target_dataset": "Home Office Police Recorded Crime & Outcomes Open Data Tables",
+        "target_release_windows": [
+          "YE June 2027 (next fully disjoint 12-month cohort, due Oct 2027)"
+        ],
+        "force": "All 43 territorial forces (excluding QA-withheld / zero-denominator cells)",
+        "offence_id": "all_23_atomic_offences",
+        "metric": "Out-of-sample RMSE (shrunk vs raw) on small-n cells (<300, incl. Homicide & Unlawful Driving) & 95% predictive coverage",
+        "baseline_ye_jun2026": {
+          "n_atomic_offences": 23,
+          "n_models_fitted": 336,
+          "max_mcmc_split_rhat": 1.00467,
+          "homicide_tau": 0.9481,
+          "unlawful_driving_tau": 1.2359
+        },
+        "quantitative_prediction": {
+          "target_coverage_band_pct": [
+            88.0,
+            99.0
+          ],
+          "threshold_rule": "(a) Across all small-n atomic force-offence cells (n_YE26 < 300), INLA-AGHQ shrunken posterior means achieve strictly lower out-of-sample RMSE against disjoint YE June 2027 realized rates than raw YE26 rates; (b) Posterior predictive 95% intervals (propagating empirical YoY logit drift SD = 0.16) achieve 88%\u201399% empirical coverage across all ~960 atomic cells."
+        },
+        "falsification_rule": "Falsified if unshrunk raw YE26 rates achieve equal or lower RMSE on n < 300 cells, OR if empirical coverage across atomic cells falls below 85.0%.",
+        "rationale": "Strict national-scale scientific accountability across all 23 atomic offences: commits the Observatory to publish calibration errors publicly rather than silently tuning models."
+      },
+      "adjudication": {
+        "resolved_at_utc": null,
+        "observed_value": null,
+        "outcome": "PENDING_RELEASE",
+        "adjudication_notes": null
+      }
+    }
+  ]
+}

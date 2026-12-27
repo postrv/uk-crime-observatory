@@ -1,4 +1,6 @@
-*.csv -text
+*.csv -text whitespace=cr-at-eol
 *.parquet binary
 *.png binary
 *.json -text
+# Preserve published checksums of the vendored files on every platform.
+site/vendor/leaflet/** -text whitespace=cr-at-eol
