@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproducibly package and offline-verify build/review/observatory-analyst-kit.zip (v0.6.0).
+"""Reproducibly package and offline-verify build/review/observatory-analyst-kit.zip (v0.7.0).
 
 Packages all zero-dependency offline police analyst CLIs, statistical engines, protocols,
 synthetic examples and unit tests into a deterministic ZIP archive, then extracts the ZIP

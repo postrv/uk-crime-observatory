@@ -1,6 +1,6 @@
 # Find public reports like yours
 
-[Open the comparison](https://uk-crime-observatory.laurence-avent.workers.dev/find/) · [Appeal sources and withdrawal process](APPEALS.md) · [UK coverage](NATIONS.md) · [Benchmark results](RESEARCH6.md)
+[Open the comparison](https://uk-crime-observatory.laurence-avent.workers.dev/find/) · [Matching](MATCHING7.md) · [Checking and withdrawing appeals](REVIEW7.md) · [UK coverage](NATIONS.md) · [Benchmark results](RESEARCH6.md)
 
 ## A search the visitor controls
 
@@ -22,7 +22,7 @@ The monthly search expands the day window to every month it touches. It withhold
 
 The page saves nothing about the search by default. “Save filters locally” stores the selected force, offence, dates, published appeal place, approved tags, window, result IDs and source versions in local storage. Reopening the page reruns the appeal search against the current published index and reports additions and disappearances. If a saved filter is no longer offered the page stops. The saved search is discarded on the next visit after 30 days or via Clear all or Forget. The calendar download creates six monthly reminders containing only a generic title and site link. No background process reads a person's saved search.
 
-Day-to-day public source checks run independently of visitor activity. The scheduled validation workflow performs discovery against three public listing pages and checks current appeal URLs. It records a count of candidate links and status by entry ID. Newly discovered links require editorial review. No automated extraction publishes names, alleged links, raw articles or unreviewed references. The dated collection is incomplete, and some publishers restrict automated checks. Expiry removes entries from comparison. A frozen release remains an historical snapshot. Remove withdrawn entries from the live index using the source maintenance procedure.
+The scheduled Worker checks eligible public feeds independently of visitors. Its private queue retains routing hashes and status, never visitor input. The comparison fetches the entire active index again before exporting a note. If it changes or cannot be checked, the export pauses. See the [collection policy](INTAKE7.md) and [operator guide](REVIEW7.md).
 
 For a new monthly release, run `python pipeline/public_context.py --refresh YYYY-MM` at the project root. This reads only the required members of the public archive via bounded byte ranges. The source ETag, row counts and paths are checked. Review changes to any overlapping monthly totals against the existing coverage panel before replacing a snapshot. `python pipeline/public_context.py` verifies provider file integrity, coverage, category and source position consistency without network access. The release process requires a reviewed refresh before a new month appears here.
 

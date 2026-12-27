@@ -1,4 +1,5 @@
 build_site_data.py
+data/appeals.json
 test/**
 **/*.test.mjs
 **/*.py

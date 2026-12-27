@@ -25,7 +25,7 @@ Runs 24 independent checks covering v0.1.0 frozen invariants + v0.2.0 All-Crime 
  21. v0.3.0 Historical 9–18 year panels (`data/historical/verify_historical.py` PASS & manifest verified)
  22. v0.3.0 Verified UK Intervention Register (10 entries, Art. 10 offline custody flag) & Causal Engine (48 specs, 0.000000 Python↔Node parity)
  23. v0.3.0 Retrospective Validation (37,311 events, 192 held-out trials), Python `pipeline/test_*.py` suite & JS validation modules
- 24. v0.6.0 Cloudflare `<24 MiB` per-asset cap across all `site/`, `site/downloads/manifest.json` (`schema_version: 3`, 38 artifacts) & `observatory-analyst-kit.zip` integrity
+ 24. v0.7.0 Cloudflare `<24 MiB` per-asset cap across all `site/`, `site/downloads/manifest.json` (`schema_version: 3`, 38 artifacts) & `observatory-analyst-kit.zip` integrity
 
 Writes structured audit ledger to `uk_crime_observatory/verification_log.json`.
 """
@@ -1008,7 +1008,7 @@ def check_24_cloudflare_assets_manifest_v3_and_analyst_kit() -> None:
 
     record(
         "CHK-24",
-        f"v0.6.0 Cloudflare <24 MiB cap (max {largest_file[1]/1048576:.2f} MiB), manifest v3 ({len(files)} files) & Analyst Kit ZIP ({kit_count} files)",
+        f"v0.7.0 Cloudflare <24 MiB cap (max {largest_file[1]/1048576:.2f} MiB), manifest v3 ({len(files)} files) & Analyst Kit ZIP ({kit_count} files)",
         not errors,
         {
             "largest_site_asset": {"path": largest_file[0], "mib": round(largest_file[1] / 1048576, 2)},
@@ -1051,7 +1051,7 @@ def check_evaluation() -> None:
 
 
 def main() -> int:
-    print("Running Independent End-to-End Observatory Audit (v0.6.0 · 26 Checks)...\n")
+    print("Running Independent End-to-End Observatory Audit (v0.7.0 · 26 Checks)...\n")
     check_01_parent_sha256()
     check_02_astra_parity()
     check_03_json_files()
@@ -1084,7 +1084,7 @@ def main() -> int:
     failed_n = total_n - passed_n
 
     report = {
-        "audit_title": "UK Crime & Justice Open Observatory (v0.6.0) — Independent Verification Ledger",
+        "audit_title": "UK Crime & Justice Open Observatory (v0.7.0) — Independent Verification Ledger",
         "audited_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "scorecard": f"{passed_n}/{total_n} PASS",
         "passed": passed_n,

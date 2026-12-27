@@ -1,4 +1,6 @@
-# Comparing public police appeals
+# Historical appeal vocabulary test · v0.6.0
+
+The register below is frozen for reproduction. The live service now uses [v0.7 matching](MATCHING7.md), [independent evaluation](EVALUATION7.md), [force-level discovery](INTAKE7.md) and [D1 decisions and withdrawals](REVIEW7.md). Older releases can include entries that have since expired or been withdrawn.
 
 [Try the private comparison](https://uk-crime-observatory.laurence-avent.workers.dev/find/) · [Reviewed facts and sources](../site/data/appeals.json) · [Search code](../site/appeals.js) · [Benchmark results](../site/data/appeals-benchmark.json)
 
@@ -37,34 +39,3 @@ The [fixed harness](../pipeline/appeals_benchmark.cjs) compares literal BM25 wit
 Both methods failed on both [Cinderford](https://www.gloucestershire.police.uk/news/gloucestershire/2026/may/appeal-for-witnesses-to-two-linked-burglaries-in-the-forest-of-dean/) queries. The reported entry methods differed. The gain in first position came from [East Lothian](https://www.scotland.police.uk/what-s-happening/news/2026/april/appeal-for-information-following-break-ins-in-east-lothian/), while both methods succeeded in Aberdeen. There is no observed top-three advantage. See the [full results](../site/data/appeals-benchmark.json).
 
 This is an exploratory retrospective test using the same published articles to select groups and describe the events. The test has no independent prospective ground truth, and the vocabulary was written with access to this sample. The police’s stated belief can be wrong. Other pairs are unlabelled. These results cannot estimate precision, criminal linkage or investigation outcomes. An independent evaluation would freeze the retrieval rules and use separately published descriptions predating later force statements, keeping later edits and duplicate publications out of the candidate pool.
-
-## Source review and removals
-
-Run commands at the repository root with the project’s Python requirements and Node. Only discovery and probing contact official sources.
-
-```sh
-python pipeline/appeals.py --discover
-python pipeline/appeals.py --stage
-python pipeline/appeals.py --probe
-```
-
-Discovery currently checks the public first pages of [PSNI](https://www.psni.police.uk/latest-news), [Police Scotland](https://www.scotland.police.uk/what-s-happening/news/) and [Avon and Somerset](https://www.avonandsomerset.police.uk/news/category/appeals/). The discovery command prints unseen property-related URLs for local review. The staging command merges them into `build/appeals/reading-list.txt`, ignored by Git and outside the website. It excludes published URLs, external hosts and query strings, and keeps previous candidates if a feed is unavailable. Only URL lines are retained. No articles, people, photographs or metadata are auto-published. A listing can omit relevant pages. The other forces currently need manual discovery.
-
-The probe uses allowlisted article URLs and reports reference checks by entry ID. It returns nonzero when pages need attention. Some force websites block scripted reads. On the initial run, 18 pages returned the reference and 25 required manual inspection. Official source text was checked separately for each entry. A failed probe does not prove withdrawal. A successful string check cannot confirm present case status or renew the expiry. If a page is withdrawn or unsafe to quote, remove all entries for the source promptly, rebuild, deploy and check the public file.
-
-A maintainer reviewing a source should check terms, minimise detail, use the force’s wording for the reference, and compare each fact with the current article. Avoid creating an entry from a publication or report date alone, or inferring what was stolen. Never import names, photos, personal quotations, addresses, registration numbers, distinctive personal allegations, or private submissions. Keep reviewed changes in the same schema as the register in a local JSON array under `build/appeals/`. Preserve existing entry IDs on correction and never reuse them. Recheck all rows from the same article together.
-
-```sh
-python pipeline/appeals.py --merge-reviewed build/appeals/reviewed.json
-```
-
-For removal, `python pipeline/appeals.py --withdraw ENTRY_ID` removes the complete source associated with that ID. Use `python pipeline/appeals.py --prune` to drop expired entries from the snapshot. Search withholds expired entries regardless of pruning. After an edit, regenerate the masked test file with `node pipeline/appeals_benchmark.cjs --write` and review the updated denominator and any eliminated groups. Run the release checks below before publication.
-
-```sh
-python pipeline/appeals.py --check
-python -m unittest discover -s pipeline -p test_appeals.py
-node pipeline/appeals_benchmark.cjs --check
-node --test site/test/appeals.test.mjs
-```
-
-The register is an independently compiled factual index. The source pages and their original material belong to the respective publishers.

@@ -1,4 +1,4 @@
-/* UK Crime & Justice Open Observatory (v0.6.0) — Zero-Build Static Civic Web App
+/* UK Crime & Justice Open Observatory (v0.7.0) — Zero-Build Static Civic Web App
  * Self-hosted Leaflet 1.9.4 + Universal Arbitrary-Crime Interrogation Engine
  * Runs offline via local HTTP server or on Cloudflare Workers Static Assets (<£100/mo).
  * The national map is local. Street searches use third-party services.
@@ -2588,7 +2588,7 @@
     $("#int-month").value = months[0];
 
     $("#badge-vintage").textContent = ac?.meta?.release_label || "Home Office 22 Oct 2026";
-    $("#footer-build-meta").textContent = `v0.6.0 · Compiled ${ac?.meta?.built_at || "2026-12-27"} · ${ac.meta.n_models} models`;
+    $("#footer-build-meta").textContent = `v0.7.0 · Compiled ${ac?.meta?.built_at || "2026-12-27"} · ${ac.meta.n_models} models`;
   }
 
   function bindEvents() {

@@ -20,35 +20,91 @@ const run=async(browser,width)=>{
     await p.waitForSelector("#example");
     await fit();await shot("start");
     await click("#example");await p.waitForSelector(".entry");
-    await includes("#results","Poole");await includes("#results","pressure washer");
+    await includes("#results","FICTIONAL EXAMPLE");await includes("#results","pressure washer");
     await click(".entry input");await p.waitForSelector("#note");
-    assert.match(await p.inputValue("#note"),/EXAMPLE ONLY/);
+    assert.match(await p.inputValue("#note"),/FICTIONAL EXAMPLE/);
+    assert.equal(await p.isDisabled("#save"),true);
+    assert.equal(await p.locator(".aside input").count(),0);
+    await fit();await shot("demo");
+    await click("#clear");
+    // Exercise a controlled changing index with fictional data in this test tab only.
+    await p.clock.setFixedTime(new Date("2026-12-27T12:00:00Z"));
+    const row={force:"dorset",category:"burglary",place:"Test town",id:"SIM-1",
+      start:"2026-12-04",end:"2026-12-04",checked:"2026-12-27",expires:"2027-01-25",
+      ref:"FICTITIOUS-001",refType:"Fictional reference",summary:"Fictional pressure washer taken from a garage.",
+      tags:["pressure washer","garage","window damage"],url:"https://example.police.uk/news/fixture"};
+    const fixture={items:[row],checked:row.checked,expires:row.expires,lineage:{version:"simulated"}};
+    let calls=0,unavailable=false;
+    await p.route("**/v1/appeals",route=>{
+      calls++;return unavailable?route.fulfill({status:503,json:{error:"Unavailable"}}):route.fulfill({json:fixture});
+    });
+    await p.reload();await p.waitForSelector("#grid");
+    assert.equal(await p.locator("#force option").count(),49);
+    await p.selectOption("#force","dorset");
+    await p.fill("#start","2026-12-05");
     await p.fill("#story","A pressure washer was taken after a window was smashed. PRIVATE-DEMO-777");
-    assert.ok(await p.isHidden("#handoff"));assert.equal(await p.inputValue("#note"),"");
     await p.locator('#suggestions input[value="pressure washer"]').check();
-    await click("#search");await click(".entry input");await fit();
+    await click("#search");await includes("#results","No independent comparison");
+    await click(".aside summary");await includes(".aside","FICTITIOUS-001");
+    assert.equal(await p.locator(".entry input").count(),0);
+    await p.fill("#start","2026-12-12");await click("#search");
+    await p.check("#strict");await click("#search");
+    await includes("#results","No eligible entry shares two kinds");
+    await p.uncheck("#strict");await click("#search");
+    await click(".entry input");await fit();
     const note=await p.inputValue("#note");
-    assert.match(note,/news.dorset.police.uk/);assert.ok(!note.includes("PRIVATE-DEMO"));
-    const exported=p.waitForEvent('download');await click('#save');
+    assert.match(note,/FICTITIOUS-001/);assert.ok(!note.includes("PRIVATE-DEMO"));
+    const before=calls,exported=p.waitForEvent('download');await click('#save');
     assert.equal(fs.readFileSync(await (await exported).path(),'utf8'),note);
+    assert.ok(calls>before);
     await click("#remember");
     const calendar=p.waitForEvent("download");await click("#calendar");
     const ics=fs.readFileSync(await (await calendar).path(),"utf8");
     assert.match(ics,/RRULE:FREQ=MONTHLY/);assert.doesNotMatch(ics,/pressure|dorset|20261212|PRIVATE-DEMO/i);
-    assert.doesNotMatch(await p.evaluate(()=>JSON.stringify(localStorage)),/PRIVATE-DEMO/);
+    assert.doesNotMatch(await p.evaluate(()=>JSON.stringify(localStorage)),/PRIVATE-DEMO|FICTITIOUS-001/);
     await p.reload();await p.waitForSelector(".entry");
     await includes("#returning","reapplied");await fit();await shot("matches");
+    await click(".entry input");
+    let saved=0;p.on("download",()=>saved++);
+    unavailable=true;
+    for(const id of ["copy","print","save"]){
+      const previous=calls;
+      await click("#"+id);
+      await p.waitForFunction(()=>document.querySelector("#saved").innerText.includes("Export paused"));
+      assert.equal(calls,previous+1);
+    }
+    unavailable=false;fixture.items=[];
+    await click("#save");
+    await p.waitForFunction(()=>document.querySelector("#results").innerText.includes("index or date changed"));
+    assert.equal(saved,0);assert.equal(await p.inputValue("#note"),"");
+    assert.equal(await p.isHidden("#handoff"),true);
+    await p.reload();await p.waitForSelector("#grid");
+    await includes("#results","No current coverage");assert.equal(await p.locator(".entry").count(),0);
+    fixture.items=[row];
+    await p.reload();await p.waitForSelector(".entry");await click(".entry input");
+    await p.clock.setFixedTime(new Date("2027-01-26T12:00:00Z"));
+    await click("#save");
+    await p.waitForFunction(()=>document.querySelector("#results").innerText.includes("index or date changed"));
+    assert.equal(saved,0);assert.equal(await p.inputValue("#note"),"");
+    await p.reload();await p.waitForSelector("#grid");
+    assert.equal(await p.locator(".entry").count(),0);
+    await click("#example");await p.waitForSelector(".entry");
     await p.fill("#start","2026-09-15");await p.fill("#end","2026-09-15");
-    await click("#load");await p.waitForSelector("#district");
+    await click("#monthly summary");await click("#load");await p.waitForSelector("#district");
     await p.selectOption("#district","Bournemouth, Christchurch and Poole");
     await click("#search");await includes("#results","withheld");await fit();
     await click("#clear");assert.equal(await p.inputValue("#story"),"");assert.equal(await p.inputValue("#note"),"");
     assert.equal(await p.evaluate(()=>localStorage.length),0);
+    await click("#scope summary");await p.selectOption("#force","dorset");
+    await p.check("#neighbours");await includes("#border","Wiltshire");await fit();
     for(const [method,url] of requests){
       const parsed=new URL(url);assert.equal(method,"GET");
       assert.equal(parsed.origin,base.origin);assert.equal(parsed.search,"");
-      assert.ok(/^\/(find\/(index\.html|compare\.js|workspace\.(js|css))?|appeals\.js|data\/(appeals\.json|context\/(dorset\.bin|index\.json))|favicon.ico)$/.test(parsed.pathname),parsed.pathname);
+      assert.ok(/^\/(find\/(index\.html|compare\.js|workspace\.(js|css))?|appeals\.js|v1\/appeals|data\/(uk_pfa_boundaries\.geojson|context\/(dorset\.bin|index\.json))|favicon.ico)$/.test(parsed.pathname),parsed.pathname);
     }
+    if(process.argv.includes("--find-only")){assert.deepEqual(errors,[]);console.log(width,"find passed");return}
+    await p.unroute("**/v1/appeals");
+    await p.clock.setFixedTime(new Date());
     await p.goto(base.href);await p.waitForSelector("#read-map summary");
     await fit();await shot("map");
     await click("#tab-btn-outcomes");

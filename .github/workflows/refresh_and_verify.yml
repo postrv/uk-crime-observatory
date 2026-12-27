@@ -57,6 +57,8 @@ jobs:
           python pipeline/public_context.py
           python pipeline/appeals.py --check
           node pipeline/appeals_benchmark.cjs --check
+          node pipeline/evaluation7.cjs --check
+          node --test pipeline/test_evaluation7.cjs pipeline/test_assist7.cjs
           python pipeline/nations_v6.py --check
           node --check site/reading.js
           node --check site/find/workspace.js
@@ -79,31 +81,16 @@ jobs:
           python audit_observatory.py
 
   appeals_watch:
-    name: Check public appeal sources
+    name: Check public appeal coverage
     if: github.event_name == 'schedule' || github.event_name == 'workflow_dispatch'
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 5
     steps:
       - uses: actions/checkout@v6
         with:
           persist-credentials: false
-      - uses: actions/setup-python@v6
-        with:
-          python-version: '3.12'
-      - run: |
-          python -m pip install --only-binary=:all: -r pipeline/refresh-requirements.txt
-      - name: Compare public pages without publishing unreviewed material
-        run: |
-          python pipeline/appeals.py --check
-          python pipeline/appeals.py --stage
-          if ! python pipeline/appeals.py --probe > "$RUNNER_TEMP/appeal-status"; then
-            echo "::warning::One or more source pages need manual review."
-          fi
-          cat "$RUNNER_TEMP/appeal-status"
-          if test -f build/appeals/reading-list.txt; then
-            echo "New links for review · $(wc -l < build/appeals/reading-list.txt)" >> "$GITHUB_STEP_SUMMARY"
-          fi
-          echo "Run python pipeline/appeals.py --stage locally to review current candidates." >> "$GITHUB_STEP_SUMMARY"
+      - name: Review aggregate coverage and upcoming expiries
+        run: python3 pipeline/verify_deployment.py --appeals-only --url https://uk-crime-observatory.laurence-avent.workers.dev/
 
   publish:
     needs: validate
@@ -147,10 +134,12 @@ jobs:
           git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
           commit=$(git commit-tree "$tree" "${parents[@]}" -m "Refresh public data from $GITHUB_SHA")
           git push origin "$commit:refs/heads/public-data"
-          printf 'Published [%s](https://github.com/%s/tree/%s)\n' "$commit" "$GITHUB_REPOSITORY" "$commit" >> "$GITHUB_STEP_SUMMARY"
-          echo '```json' >> "$GITHUB_STEP_SUMMARY"
-          cat "$RUNNER_TEMP/aggregate/latest.json" >> "$GITHUB_STEP_SUMMARY"
-          echo '```' >> "$GITHUB_STEP_SUMMARY"
+          {
+            printf 'Published [%s](https://github.com/%s/tree/%s)\n' "$commit" "$GITHUB_REPOSITORY" "$commit"
+            echo '```json'
+            cat "$RUNNER_TEMP/aggregate/latest.json"
+            echo '```'
+          } >> "$GITHUB_STEP_SUMMARY"
 
   replay:
     name: Replay ${{ matrix.model }}

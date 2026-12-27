@@ -1,4 +1,4 @@
-# Observatory Offline Police Analyst Kit (v0.6.0)
+# Observatory Offline Police Analyst Kit (v0.7.0)
 
 Open **experiments.html** in a browser to inspect the v0.5 aggregate experiments without a server or network connection. The underlying results are in `data/experiments.json` and `data/experiment_metrics.csv`. The study descriptions are in `docs/EXPERIMENTS.md`. Source links refer to the full repository.
 

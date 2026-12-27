@@ -28,7 +28,29 @@
     result.groups.sort((a,b)=>a.gap-b.gap||a.location.localeCompare(b.location,"en-GB")||a.month.localeCompare(b.month));
     return result;
   }
-  const api={bounds,compare};
+  // Shared vertices in the supplied generalised force boundary file give
+  // indicative neighbours only. London's internal City boundary was omitted
+  // in the simplified outer force geometry. Rail and special forces have no polygon.
+  function borders(geo){
+    const neighbours={},seen=new Map();
+    function connect(a,b){neighbours[a].add(b);neighbours[b].add(a)}
+    for(const feature of geo.features){
+      const k=feature.properties.police_uk_id||"scotland";
+      neighbours[k]=new Set();
+      function visit(x){
+        if(Array.isArray(x[0])){x.forEach(visit);return}
+        const key=x.join(",");
+        if(!seen.has(key))seen.set(key,new Set());
+        const owners=seen.get(key);
+        for(const other of owners)if(other!==k)connect(k,other);
+        owners.add(k);
+      }
+      visit(feature.geometry.coordinates);
+    }
+    if(neighbours.metropolitan&&neighbours["city-of-london"])connect("metropolitan","city-of-london");
+    return Object.fromEntries(Object.entries(neighbours).map(([k,v])=>[k,[...v].sort()]));
+  }
+  const api={bounds,compare,borders};
   if(typeof module==="object")module.exports=api;
   else root.MonthlyContext=api;
 })(globalThis);

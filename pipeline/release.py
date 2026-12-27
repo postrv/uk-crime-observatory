@@ -631,16 +631,16 @@ def export() -> None:
     files.extend(experiments())
     manifest = {
         "schema_version": 3,
-        "observatory_version": "0.6.0",
+        "observatory_version": "0.7.0",
         "home_office_release_date": PIN,
         "source": "https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables",
         "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
         "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-        "methodology": "https://github.com/postrv/uk-crime-observatory/blob/v0.6.0/docs/STATISTICAL_METHODOLOGY.md",
+        "methodology": "https://github.com/postrv/uk-crime-observatory/blob/v0.7.0/docs/STATISTICAL_METHODOLOGY.md",
         "additional_sources": {
             "police_uk": "https://data.police.uk/data/archive/",
-            "historical_provenance": "https://github.com/postrv/uk-crime-observatory/blob/v0.6.0/data/historical/historical_manifest.json",
-            "interventions": "https://github.com/postrv/uk-crime-observatory/blob/v0.6.0/docs/INTERVENTION_REGISTER.md",
+            "historical_provenance": "https://github.com/postrv/uk-crime-observatory/blob/v0.7.0/data/historical/historical_manifest.json",
+            "interventions": "https://github.com/postrv/uk-crime-observatory/blob/v0.7.0/docs/INTERVENTION_REGISTER.md",
         },
         "files": files,
     }

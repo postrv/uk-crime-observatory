@@ -27,35 +27,52 @@
 <p class="muted">No sign-in. Your account of events stays in this tab. Leave out names, addresses, identifying numbers and allegations.</p>
 <label for="force">Police force or nation</label><select autocomplete="off" id="force"></select>
 <label for="category">Offence</label><select autocomplete="off" id="category"></select>
-<div class="pair"><div><label for="start">Incident date</label><input autocomplete="off" id="start" type="date"></div><div><label for="end">End date · optional</label><input autocomplete="off" id="end" type="date"></div></div>
-<label for="days">Check either side of this period</label><select id="days" autocomplete="off"><option value="31">31 days</option><option selected value="90">90 days</option><option value="180">180 days</option></select>
-<label for="place">Limit appeals to a published place</label><select id="place" autocomplete="off"></select>
+<p id="localCoverage" class="muted" role="status"></p>
+<div class="pair"><div><label for="start">Incident or last seen</label><input autocomplete="off" id="start" type="date"></div><div><label for="end">Loss noticed · optional</label><input autocomplete="off" id="end" type="date"></div></div>
+<p class="muted">Use the day it happened or give a range. The day the police recorded it may be different.</p>
+<div class="pair"><div><label for="days">Search either side</label><select id="days" autocomplete="off"><option value="31">31 days</option><option selected value="90">90 days</option><option value="180">180 days</option></select></div>
+<div><label for="margin">Check dates first</label><select id="margin" autocomplete="off"><option value="0">Overlaps only</option><option selected value="1">Within 1 day</option><option value="3">Within 3 days</option><option value="7">Within 7 days</option></select></div></div>
+<p class="muted">Nearby dates could be your own report. Choose a wider caution period if unsure. These results stay separate from your note.</p>
 <label for="story">Property or method <small>· optional</small></label>
 <textarea id="story" rows="3" maxlength="700" autocomplete="off" spellcheck="false" autocorrect="off" placeholder="For example, a window was damaged and tools were taken"></textarea>
-<p class="muted">Confirm only details that apply. A suggested word can appear in a negative statement. Only checked details affect appeal results.</p>
+<p class="muted">Some English and Welsh terms are recognised. Only tick details that apply. Suggestions can misread negative statements.</p>
 <div id="suggestions" class="tags"></div>
 <details id="catalogue"><summary>Choose details from the full list</summary><div class="tags" id="more"></div></details>
-<hr><div class="line"><b>Monthly context</b><span class="k">Optional</span></div>
+<label class="check"><input type="checkbox" id="strict" autocomplete="off">Require two kinds of detail, such as an item and a method</label>
+<details id="differences"><summary>Mark details you can rule out</summary>
+<p>Only choose something you know was different. Silence in an appeal counts as unknown.</p><div class="tags" id="absent"></div></details>
+<hr>
+<details id="scope"><summary>Places and nearby forces <span id="scopeCount"></span></summary>
+<label for="place">Published place in your selected force</label><select id="place" autocomplete="off"></select>
+<label class="check"><input type="checkbox" id="preferPlace" autocomplete="off" checked>Keep other places and favour this one in a tie</label>
+<label class="check"><input type="checkbox" id="neighbours" autocomplete="off">Include bordering police forces</label>
+<p id="border"></p>
+<label for="secondForce">Add another force · optional</label><select id="secondForce" autocomplete="off"></select>
+<p>Extra forces are searched in full. These comparisons cannot measure distance to an incident.</p>
+</details>
+<details id="monthly"><summary>Monthly context by district · optional</summary>
 <div id="availability"></div>
 <button id="load" class="secondary" disabled>Load public area data</button>
 <div id="dataset" hidden>
 <label for="district">District for monthly records</label><select id="district" autocomplete="off"></select>
+<label for="secondDistrict">Compare another district in this file</label><select id="secondDistrict" autocomplete="off"></select>
 <label for="street">Published place contains <small>· optional</small></label><input id="street" autocomplete="off" spellcheck="false" maxlength="65" placeholder="Street name only">
 </div>
+</details>
 <div class="actions"><button id="search">Compare reports →</button><button class="secondary" id="example">Try an example</button></div>
 <p id="message" role="alert"></p>
 </section>
 <div id="output"><div id="results" tabindex="-1" aria-live="polite"></div>
 <section id="handoff" hidden class="paper"><span class="k">For your existing police report</span><h2>Review your note</h2>
-<p>You choose the sources. Check each link before quoting a reference. Edit the note here and share it through an official police channel. Nothing is submitted automatically.</p>
-<textarea id="note" rows="10" spellcheck="false" autocomplete="off" aria-label="Edit your note"></textarea>
+<p>Check each police page. We recheck the full index before export without sending your selections. Nothing is sent to the police. Use an official channel if you decide to share it.</p>
+<textarea id="note" rows="10" readonly spellcheck="false" autocomplete="off" aria-label="Preview your note"></textarea>
 <div class="actions"><button id="save">Download note</button><button class="secondary" id="print">Print</button><button class="secondary" id="copy">Copy</button></div><p id="saved" role="status"></p></section>
 <section class="paper" id="revisit"><h3>Check again after the next release</h3>
 <p>New appeals and monthly records can arrive later. Set a monthly reminder without including any search details.</p>
 <div class="actions"><button id="calendar" class="secondary">Add calendar reminder</button><button id="remember" class="link">Save filters locally</button></div>
-<p class="muted">Saving keeps force, offence, dates, appeal place, confirmed details and window on this browser for up to 30 days. Anyone using it could see them. The written description, street, monthly records and note are never saved.</p>
+<p class="muted">Saving keeps forces, offence, dates, place, confirmed and excluded details, settings and result IDs on this browser. We discard them on the first visit after 30 days. Anyone using it could see them. Your description, street, monthly records and note are never saved.</p>
 <p id="returning" role="status"></p><button class="link" hidden id="forget">Forget saved search</button></section></div>
 </div>
-<footer><a href="https://github.com/postrv/uk-crime-observatory/blob/v0.6.0/docs/PUBLIC_REPORTS.md">How comparison works</a> · <a href="/#research">Test the evidence</a> · <a href="https://data.police.uk/about/">Police.uk data</a> under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Police appeals remain the responsibility of the publishing force.</footer>
+<footer><a href="/sources/">Force coverage</a> · <a href="https://github.com/postrv/uk-crime-observatory/blob/v0.7.0/docs/MATCHING7.md">How comparison works</a> · <a href="/evidence/">Test the evidence</a> · <a href="https://data.police.uk/about/">Police.uk data</a> under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Police appeals remain the responsibility of the publishing force.</footer>
 </main><pre id="printed"></pre>
 </body></html>

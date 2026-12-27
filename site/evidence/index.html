@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>How well does appeal search work? | UK Crime Observatory</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/evidence/evidence.css">
+<script defer src="/evidence/evidence.js"></script>
+</head>
+<body>
+<header><div class="shell"><a href="/" class="brand"><svg aria-hidden="true" viewBox="0 0 36 36" width="33" height="33"><path d="M3 8 13 4v24L3 32Z" fill="#85e6ce"/><path d="M15 4 24 8v24l-9-4Z" fill="#42b3b2"/><path d="M26 8 34 4v24l-9-4Z" fill="#d4f7eb"/><path d="M2 24 12 14l9 5L35 9" fill="none" stroke="#102d3c" stroke-width="2.4"/></svg>UK Crime Observatory</a>
+<nav><a href="/sources/">Source coverage</a><a href="/find/">Find reports →</a></nav></div></header>
+<main class="shell">
+<div class="intro">
+  <div><span class="k">Search evaluation · v0.7.0</span>
+  <h1>How well does appeal search work?</h1>
+  <p>See what a small date error can do, how often the search has anything to compare and how it ranks fictional reports.</p></div>
+  <aside><b>Can the results tell me two crimes are linked?</b> No. Even a close match can occur by chance. Only police can check the underlying reports.</aside>
+</div>
+<noscript>Use the <a href="/data/evaluation7.json">aggregate results</a> or turn on JavaScript for interactive comparisons.</noscript>
+<div id="loading" role="status">Opening the evaluation…</div>
+<div id="panels" hidden>
+<div class="section"><h2>Replaying the public collection</h2><span class="meta" id="stamp"></span></div>
+<div class="pair">
+<section class="panel feature">
+  <span class="k">Possible duplicates</span>
+  <h3>Would I see my own incident?</h3>
+  <div class="options">
+    <label>Dates entered<select id="offset"><option value="-7">7 days earlier</option><option value="-1">1 day earlier</option><option value="0">Exact dates</option><option value="1" selected>1 day later</option><option value="7">7 days later</option></select></label>
+    <label>Set aside in v0.7<select id="margin"><option value="0">Overlaps only</option><option value="1" selected>Within 1 day</option><option value="3">Within 3 days</option><option value="7">Within 7 days</option></select></label>
+  </div>
+  <div id="dates" aria-live="polite"></div>
+  <p class="muted">Each replay used the original details and moved both dates together. We excluded dates after the snapshot. Nearby incidents stay available in a separate section outside the suggested note.</p>
+</section>
+<section class="panel">
+  <span class="k">Available comparisons</span>
+  <h3>How many searches found a result?</h3>
+  <div class="options"><label>Window each side<select id="days"><option value="31">31 days</option><option value="90" selected>90 days</option><option value="180">180 days</option></select></label>
+    <label>Area<select id="area"><option value="wide">Whole force</option><option value="place">Published place</option></select></label></div>
+  <div id="supply" aria-live="polite"></div>
+  <p class="muted">This test uses correct dates and each version’s default exclusions. It counts searches with results, regardless of their usefulness. Several entries can share a page.</p>
+</section>
+</div>
+<details><summary>How representative are these searches?</summary>
+<p>Each indexed entry supplies a query using its force, offence category, occurrence period and all its curated details. We keep the full collection in the search. This selected, mostly burglary sample includes repeated bulletins and unusually complete descriptions. Visitors may see very different results. Withdrawals and later additions to the live index do not change this historical test.</p>
+<p id="vocab"></p>
+</details>
+<section class="panel lab">
+<div class="intro"><div><span class="k">Controlled experiment · Fictional reports</span>
+<h2>Which method finds the planted companion?</h2>
+<p id="simulation"></p></div><aside>Every method receives the same candidates. A method can decline to suggest any. The planted links exist only inside this experiment.</aside></div>
+<div class="options"><label>Scenario<select id="scenario"></select></label>
+<label>Measure<select id="measure"><option value="three">Found in the first three</option><option value="first">Found first</option><option value="none">No suggestions</option><option value="cost">Average pages opened</option></select></label></div>
+<div id="graph" aria-live="polite"></div>
+<p class="muted" id="precision"></p>
+<details><summary>How to read the comparison</summary>
+  <p>Each trial starts with 24 independent background bulletins in six fictional towns. The companion, if present, is deliberately more likely to share details, town and recent dates. Changing the scenario reuses the background. Ties share credit across all possible orders.</p>
+  <p>The old search favours the number of shared terms. The new one accounts for term frequency and groups similar details. A town preference breaks close ties. The stricter rule requires agreement across two kinds of detail. A one-item search cannot meet it. Average pages counts up to three positive-scoring results, even if a companion appears first.</p>
+  <p>The BM25 comparator uses a standard text retrieval formula applied to controlled concepts. The displayed resampling range comes from repeatedly drawing whole trial pairs. It describes variation within these artificial examples. It does not measure real-world reliability.</p>
+</details>
+</section>
+<section class="panel future">
+  <div><span class="k">Independent evidence</span><h2>What we still need to measure</h2>
+  <p>We need separately published appeals with a later police statement linking them. Our protocol freezes the available facts and rankings before scoring. Reviewers can assess the usefulness of each suggestion without seeing the method that selected it.</p></div>
+  <aside><b id="future"></b>Real-world retrieval accuracy remains unknown. An unjudged pair could still be relevant.</aside>
+</section>
+<details id="calendar"><summary id="auditTitle">Discovery audit calendar</summary>
+<p>One weekday and one weekend day per force each week. Reviewers compare qualifying material against the discovery log after 72 hours. These are planned checks. Quiet, unobserved and pending days stay separate.</p>
+<div id="plan"></div></details>
+</div>
+</main>
+<footer class="shell"><a href="/data/evaluation7.json">Aggregate results ↗</a>
+<a href="https://github.com/postrv/uk-crime-observatory/blob/v0.7.0/docs/EVALUATION7.md" rel="noreferrer">Methods and reproducible tests ↗</a>
+<a href="/#research">Wider statistical research →</a></footer>
+</body>
+</html>

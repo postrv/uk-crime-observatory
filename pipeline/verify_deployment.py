@@ -18,13 +18,13 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
-VERSION = "0.6.0"
+VERSION = "0.7.0"
 DOWNLOAD_COUNT = 38
 MANIFEST = "/downloads/manifest.json"
 ENDPOINTS = {
     "/v1/nations": "/data/nations.json",
     "/v1/research": "/data/research6.json",
-    "/v1/appeals": "/data/appeals.json",
+    "/v1/matching": "/data/evaluation7.json",
     "/v1/experiments": "/data/experiments.json",
     "/v1/evaluation": "/data/seasonal_benchmark.json",
     "/v1/prospective": "/data/prospective_events_v4.json",
@@ -49,7 +49,7 @@ def tracked_files():
 
 
 def public_route(path):
-    if (any(part.startswith(".") or part in ("test", "tests", "__pycache__", "node_modules")
+    if (path.as_posix() == "data/appeals.json" or any(part.startswith(".") or part in ("test", "tests", "__pycache__", "node_modules")
             for part in path.parts)
             or path.name in ("_headers", "_redirects", "_routes.json", "_worker.js")
             or path.name.endswith((".py", ".pyc", ".test.mjs", ".test.js"))):
@@ -154,6 +154,46 @@ def check_api(origin, route, asset, expected, digest):
     return {"sha256": digest, "conditional_get": 304}
 
 
+def check_appeals(origin):
+    from datetime import datetime, timezone
+    today = datetime.now(timezone.utc).date().isoformat()
+    data, etag = api_json(origin, "/v1/appeals")
+    require(data == api_json(origin, "/data/appeals.json")[0], "Static alias bypasses the active register")
+    require(etag, "Missing register ETag")
+    fetch(origin, "/v1/appeals", 0, etag)
+    lineage = data.pop("lineage", {})
+    digest = sha(json.dumps(data, ensure_ascii=False, separators=(",", ":")).encode())
+    require(lineage.get("release") == "v" + VERSION and lineage.get("sha256_digest") == digest
+            and lineage.get("object_key") == "d1/appeals_public", "Appeal lineage mismatch")
+    from appeals import validate
+    pages = validate(data)
+    require(all(x["checked"] <= today <= x["expires"] for x in data["items"]), "Stale review")
+    report, _ = api_json(origin, "/v1/appeal-sources")
+    forces = report["forces"]
+    local = json.loads((SITE / "data/appeal-sources.json").read_bytes())["forces"]
+    require(report["as_of"] == today and report["release"] == "v"+VERSION and
+            len(forces) == len(local) == len({s["slug"] for s in forces}) == 48 and
+            sum(f["scope"]=="Territorial" for f in forces)==45, "Force registry mismatch")
+    for row in forces:
+        config = next((f for f in local if row["slug"]==f["slug"]),None)
+        require(config and all(row.get(k)==config[k] for k in ("force","area","listing","adapter","enabled")),
+                "Force registry differs from release")
+        owned = [r for r in data["items"] if r["force"] == row["slug"]]
+        require(len(owned) == row["active"] and row["pages"]==len({r["url"] for r in owned})
+                and row["categories"] == sorted({r["category"] for r in owned}), "Appeals coverage mismatch")
+        require(row["queue"] >= 0 and row["state"] and (row["enabled"] or row["state"]=="manual"),
+                "Unexpected discovery state")
+    due = sum(f["due_pages"] for f in forces)
+    enabled = {x["slug"]:x["state"] for x in forces if x["enabled"]}
+    if due or not pages:
+        print("::warning::Appeal coverage needs review. Pages expiring within a week: "+str(due),file=sys.stderr)
+    if any(x not in ("ok","unchanged") for x in enabled.values()):
+        print("::warning::Check enabled source states on /sources/.",file=sys.stderr)
+    return {"active_entries":len(data["items"]),"pages":len(pages),"sha256":digest,
+            "forces_with_entries":sum(bool(f["active"]) for f in forces),"forces_listed":len(forces),
+            "queue":sum(f["queue"] for f in forces),"discovery":enabled,"due_pages":due}
+
+
 def check_once(origin, assets, data):
     def verify_file(route):
         size, digest = assets[route]
@@ -171,7 +211,7 @@ def check_once(origin, assets, data):
     return {
         "url": origin, "release": "v" + VERSION, "assets_verified": len(assets),
         "downloads_verified": DOWNLOAD_COUNT, "manifest_sha256": assets[MANIFEST][1],
-        "api": api, "health": health,
+        "api": api, "health": health, "appeals": check_appeals(origin),
     }
 
 
@@ -179,6 +219,7 @@ def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--url", required=True, help="Worker origin, e.g. http://localhost:8794/")
     parser.add_argument("--attempts", type=int, default=8, help="Total passes including the first (default 8)")
+    parser.add_argument("--appeals-only", action="store_true")
     args = parser.parse_args(argv)
     if not 1 <= args.attempts <= 20:
         parser.error("--attempts must be between 1 and 20")
@@ -188,14 +229,15 @@ def main(argv=None):
                 and url.path in ("", "/") and not url.query and not url.fragment and url.port != 0,
                 "Supply a bare HTTP(S) origin without credentials, path, query or fragment")
         origin = f"{url.scheme}://{url.netloc}"
-        assets, data = snapshot(tracked_files())
+        if not args.appeals_only:
+            assets, data = snapshot(tracked_files())
     except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
         parser.error(f"Invalid local release or URL ({exc})")
 
     for attempt in range(1, args.attempts + 1):
         try:
-            report = check_once(origin, assets, data)
-        except ValueError as exc:
+            report = check_appeals(origin) if args.appeals_only else check_once(origin, assets, data)
+        except (ValueError, KeyError, TypeError) as exc:
             print(f"Attempt {attempt}/{args.attempts} failed. {exc}", file=sys.stderr)
             if attempt == args.attempts:
                 return 1

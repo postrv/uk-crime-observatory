@@ -2,6 +2,9 @@
  * UK Crime Observatory. Public metadata from static assets, aggregate probes and
  * time-limited shared coordination in D1. No FOI is sent by this application.
  */
+import {activeRegister, expireReviews, publicCoverage} from "./active.js";
+import {intakeStatus, runIntake} from "./intake.js";
+
 const RELEASE = "2026-10-22";
 const HOUR = 3_600_000;
 const WDTK = "https://www.whatdotheyknow.com";
@@ -1595,10 +1598,19 @@ async function api(request, env, url, path) {
   if (path === "/v1/interventions") return interventions(request, env, url.searchParams);
   if (path === "/v1/historical") return historical(request, env, url.searchParams);
   if (path === "/v1/validation") return validation(request, env, url.searchParams);
+  if (path === "/v1/appeals" || path === "/v1/appeal-sources") {
+    if (url.searchParams.size) return errorResponse(request,env,400,"invalid_parameter","No parameters accepted.");
+    const {data,versions} = await activeRegister(env.DB);
+    const payload = path === "/v1/appeals"
+      ? {...data,lineage:{object_key:"d1/appeals_public",release:"v0.7.0",
+          sha256_digest:await sha256Hex(JSON.stringify(data)),version:await sha256Hex(JSON.stringify(versions))}}
+      : publicCoverage(await intakeStatus(env),data);
+    return jsonResponse(request,env,payload,{cacheControl:"no-store"});
+  }
   const evaluationAssets = new Map([
     ["/v1/nations", "nations"],
     ["/v1/research", "research6"],
-    ["/v1/appeals", "appeals"],
+    ["/v1/matching", "evaluation7"],
     ["/v1/evaluation", "seasonal_benchmark"],
     ["/v1/experiments", "experiments"],
     ["/v1/prospective", "prospective_events_v4"],
@@ -1610,7 +1622,7 @@ async function api(request, env, url, path) {
     const { data, raw } = await dataset(env, name);
     return jsonResponse(request, env, {
       ...data,
-      lineage: { object_key: "/data/" + name + ".json", sha256_digest: await sha256Hex(raw), release: "v0.6.0" },
+      lineage: { object_key: "/data/" + name + ".json", sha256_digest: await sha256Hex(raw), release: "v0.7.0" },
     }, { cacheControl: "public, max-age=300, must-revalidate" });
   }
   if (path === "/v1/taxonomy") {
@@ -1722,7 +1734,7 @@ async function api(request, env, url, path) {
 export default {
   async fetch(request, env) {
     const url = new URL(request.url);
-    const path = url.pathname.replace(/\/+$/, "") || "/";
+    const path = url.pathname === "/data/appeals.json" ? "/v1/appeals" : url.pathname.replace(/\/+$/, "") || "/";
     if (!path.startsWith("/v1/")) return env.ASSETS.fetch(request);
     if (request.method === "OPTIONS")
       return new Response(null, { status: 204, headers: buildCorsHeaders(env) });
@@ -1742,6 +1754,12 @@ export default {
     }
   },
   async scheduled(controller, env) {
+    if (controller.cron === "*/5 * * * *") {
+      await expireReviews(env.DB);
+      const result=await runIntake(env);
+      console.log(JSON.stringify({event:"appeals_checked",attempted:result.attempted,successful:result.successful,failed:result.failed}));
+      return;
+    }
     await runProbes(controller, env);
   },
 };

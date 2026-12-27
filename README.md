@@ -2,14 +2,16 @@
 
 [Public site](https://uk-crime-observatory.laurence-avent.workers.dev/) · [Coverage](docs/COVERAGE.md) · [Statistical methods](docs/STATISTICAL_METHODOLOGY.md) · [Source checks](https://github.com/postrv/uk-crime-observatory/tree/public-data)
 
-## [Version 0.6.0](https://github.com/postrv/uk-crime-observatory/releases/tag/v0.6.0)
+## [Version 0.7.0](https://github.com/postrv/uk-crime-observatory/releases/tag/v0.7.0)
 
-- [Find public reports](https://uk-crime-observatory.laurence-avent.workers.dev/find/) with confirmed details from 53 reviewed entries on 43 force pages. Compare seven categories of monthly records separately and prepare an editable police update. [Privacy and scope](docs/PUBLIC_REPORTS.md) · [Appeal review and withdrawal](docs/APPEALS.md)
+- [Compare public reports](https://uk-crime-observatory.laurence-avent.workers.dev/find/) with confirmed property and method details. Check dates, source groups, conflicting evidence and nearby forces before selecting a short note for the investigating officer. [Matching rules](docs/MATCHING7.md) · [Privacy](docs/PUBLIC_REPORTS.md)
+- [Inspect all 48 force routes](https://uk-crime-observatory.laurence-avent.workers.dev/sources/). Three advertised feeds enter a private D1 review queue. Every publication requires human review. [Intake](docs/INTAKE7.md) · [Decisions and withdrawals](docs/REVIEW7.md)
+- [Test the matcher](https://uk-crime-observatory.laurence-avent.workers.dev/evidence/). Explore date errors, no-companion controls, retrieval under missing detail and paired uncertainty. [Prospective protocol](docs/EVALUATION7.md)
 - [Explore local UK trends](https://uk-crime-observatory.laurence-avent.workers.dev/#nations) across seven source panels with source-specific definitions and exportable series. [Coverage and quality checks](docs/NATIONS.md)
 - [Test the evidence](https://uk-crime-observatory.laurence-avent.workers.dev/#research) with publication delays, isolated cases, five annual evaluation periods and correlated alerts. [Design and results](docs/RESEARCH6.md)
 - Open **Explain this view** on the [map](https://uk-crime-observatory.laurence-avent.workers.dev/#map) and outcomes explorer. All chart figures come from the selected data. Questions stay in the browser.
 
-The appeal collection is a dated sample across 17 forces. Read the publishing force’s current page before using a reference. Monthly records can share a location label and cannot establish exact dates, suspects or links. The original 2027 follow-up is still pending.
+At launch 49 entries on 40 pages across 15 forces were eligible. They expire without review. The 53-entry evaluation fixture is separate. The search cannot establish that crimes are linked. Read the publishing force’s current page before using a reference. Monthly records can share a location label and cannot establish exact dates, suspects or links. The original 2027 follow-up is still pending.
 
 [Version 0.5.0](https://github.com/postrv/uk-crime-observatory/releases/tag/v0.5.0) adds [interactive experiments](https://uk-crime-observatory.laurence-avent.workers.dev/#experiments) on monthly review, search radius, trend detection, source revisions and analyst workload. [Study designs and limitations](docs/EXPERIMENTS.md) · [Results JSON](site/downloads/experiments.json) · [Metrics CSV](site/downloads/experiment_metrics.csv)
 
@@ -39,7 +41,7 @@ Open **Interventions** for 48 exploratory comparisons across nine public [regist
 
 The earlier [four-city simulation](docs/RETROSPECTIVE_VALIDATION.md) added synthetic series to backgrounds drawn from 37,311 Police.uk reports across four cities. It excluded the busiest 15% of locations when choosing anchors. That choice can favour recurrence ranking over the busy-location baseline. The [workload model](docs/INVESTIGATIVE_VALUE.md) uses assumed review times. The [benchmark](figures/fig8_validation_and_investigative_value.png) does not measure confirmed links or actual police time saved.
 
-For authorised analysts, the [standalone offline kit](https://github.com/postrv/uk-crime-observatory/releases/download/v0.6.0/observatory-analyst-kit.zip) bundles [aggregate feature review](docs/REVIEW_FEATURES.md), [synthetic-control area comparisons](docs/COMPARE_AREAS.md), partner-series validation (`stats/validate_partner_series.py`) and prospective review-ledger accounting (`stats/review_ledger.py`). Preserve identifiers and operational material within approved systems.
+For authorised analysts, the [standalone offline kit](https://github.com/postrv/uk-crime-observatory/releases/download/v0.7.0/observatory-analyst-kit.zip) bundles [aggregate feature review](docs/REVIEW_FEATURES.md), [synthetic-control area comparisons](docs/COMPARE_AREAS.md), partner-series validation (`stats/validate_partner_series.py`) and prospective review-ledger accounting (`stats/review_ledger.py`). Preserve identifiers and operational material within approved systems.
 
 ## Scope
 
@@ -49,7 +51,7 @@ The [downloads](site/downloads/manifest.json) (`schema_version: 3`, 38 files, ev
 
 ## Running the site
 
-Use Python 3.12 and Node 24. The static preview works without D1. Use local Wrangler for the API. See the [build guide](pipeline/README.md) and [architecture and budget](docs/ARCHITECTURE_AND_BUDGET.md).
+Use Python 3.12 and Node 24. The static preview supports the statistical explorer. The current appeals index and source status require the Worker and D1. Use local Wrangler for the API. See the [build guide](pipeline/README.md) and [architecture and budget](docs/ARCHITECTURE_AND_BUDGET.md).
 
 ```sh
 python3 -m venv .venv
@@ -75,6 +77,12 @@ For the full local service, give the simulator its own disposable secret. Use se
 umask 077
 test -e infra/.dev.vars || .venv/bin/python -c 'import secrets; print("CLAIM_HMAC_SALT=" + secrets.token_hex(48))' > infra/.dev.vars
 wrangler d1 execute uk-crime-observatory-db --local --config infra/wrangler.toml --file infra/d1_schema.sql
+for schema in infra/intake.sql infra/appeals.sql
+do
+  wrangler d1 execute uk-crime-observatory-db --local --config infra/wrangler.toml --file "$schema"
+done
+seed=$(.venv/bin/python pipeline/appeal_review.py --bootstrap)
+wrangler d1 execute uk-crime-observatory-db --local --config infra/wrangler.toml --file "$seed"
 wrangler dev --local --config infra/wrangler.toml --test-scheduled
 ```
 
@@ -86,7 +94,9 @@ wrangler dev --local --config infra/wrangler.toml --test-scheduled
 | /v1/outcomes?scope=all_crime&offence=shoplifting&area=cheshire | Recorded cohort, three denominators and source lineage |
 | /v1/codes?q=stalking | Workbook descriptions and force counts. Use ?code=46 for an exact match |
 | /v1/taxonomy · /v1/boundaries · /v1/forces | Group definitions, map and geography |
-| /v1/appeals | Dated appeal facts, source URLs and review expiries |
+| /v1/appeals | Current reviewed appeals, source URLs, review expiry and catalogue version |
+| /v1/appeal-sources | National registry, last checks, queue counts and review coverage |
+| /v1/matching | Frozen search replay, synthetic controls and audit plan |
 | /v1/nations | UK series register with scopes and versioned data hashes |
 | /v1/research | Publication lag, ambiguity, forecast evaluation and alert sensitivity |
 | /v1/experiments | Eight aggregate studies with a release identifier and content digest |

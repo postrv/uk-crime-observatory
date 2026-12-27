@@ -15,13 +15,13 @@ python3 -B pipeline/verify_deployment.py --url http://localhost:8794/ --attempts
 
 ## What a pass means
 
-- The local `/downloads/manifest.json` declares Observatory version `0.6.0`. Its 38 unique download paths, byte lengths and SHA-256 digests agree with the checkout. The deployed manifest and every download match those same bytes.
-- All other tracked public assets match in length and SHA-256, including the main, methods and private-comparison pages, scripts, styles, vendored assets and data files. Directory indexes are fetched at `/` and `/about/`. Hidden files, tests, Python source and bytecode, dependency directories and Worker routing or header configuration are excluded.
-- Each endpoint below returns JSON equal to its local dataset plus a `lineage` object. Its `object_key` names the matching asset, `release` equals `v0.6.0` and `sha256_digest` matches the asset's bytes. The verifier replays each GET with `If-None-Match` and requires HTTP 304, the same ETag and an empty body.
+- The local `/downloads/manifest.json` declares Observatory version `0.7.0`. Its 38 unique download paths, byte lengths and SHA-256 digests agree with the checkout. The deployed manifest and every download match those same bytes.
+- All other tracked public assets except the frozen offline appeal fixture match in length and SHA-256, including the main, methods and private-comparison pages, scripts, styles, vendored assets and data files. Directory indexes are fetched at `/` and `/about/`. Hidden files, tests, Python source and bytecode, dependency directories and Worker routing or header configuration are excluded.
+- Each endpoint below returns JSON equal to its local dataset plus a `lineage` object. Its `object_key` names the matching asset, `release` equals `v0.7.0` and `sha256_digest` matches the asset's bytes. The verifier replays each GET with `If-None-Match` and requires HTTP 304, the same ETag and an empty body.
 
 | Endpoint | Public dataset |
 | --- | --- |
-| `/v1/appeals` | `/data/appeals.json` |
+| `/v1/matching` | `/data/evaluation7.json` |
 | `/v1/nations` | `/data/nations.json` |
 | `/v1/research` | `/data/research6.json` |
 | `/v1/experiments` | `/data/experiments.json` |
@@ -30,6 +30,8 @@ python3 -B pipeline/verify_deployment.py --url http://localhost:8794/ --attempts
 | `/v1/coverage-audit` | `/data/coverage_audit.json` |
 
 - `/v1/health` responds as the Observatory service with the Home Office release date from the manifest. The JSON report includes service status, probe time, state counts and source statuses. A blocked upstream feed, a degraded status or a new instance awaiting its first probe is visible and can coexist with a matching deployment. Review the `health` section separately.
+
+The current `/v1/appeals` and compatibility route `/data/appeals.json` must return the same active D1 projection. The verifier checks the digest, date eligibility, schema, 304 response and agreement with all 48 rows at `/v1/appeal-sources`. The scheduled `--appeals-only` run emits aggregate renewal and source warnings. An empty reviewed register can be valid.
 
 ## CI and troubleshooting
 

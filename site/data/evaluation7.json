@@ -1,0 +1,1065 @@
+{
+  "schema": 1,
+  "version": "0.7.0",
+  "snapshot": "2026-12-27",
+  "sha256": "ecdc0d17ac4b191d79a82bf01c1db6e18768154557e87db816e562a9b2139d66",
+  "register": {
+    "pages": 43,
+    "entries": 53,
+    "forces": 17
+  },
+  "replay": [
+    {
+      "former": {
+        "offset": 0,
+        "days": 31,
+        "margin": 0,
+        "place": false,
+        "queries": 53,
+        "eligible": 26,
+        "any": 12,
+        "otherPage": 9,
+        "multiplePages": 7,
+        "own": 0,
+        "ownTop": 0,
+        "near": 0
+      },
+      "current": {
+        "offset": 0,
+        "days": 31,
+        "margin": 1,
+        "place": false,
+        "queries": 53,
+        "eligible": 22,
+        "any": 8,
+        "otherPage": 8,
+        "multiplePages": 5,
+        "own": 0,
+        "ownTop": 0,
+        "near": 52
+      }
+    },
+    {
+      "former": {
+        "offset": 0,
+        "days": 31,
+        "margin": 0,
+        "place": true,
+        "queries": 53,
+        "eligible": 4,
+        "any": 2,
+        "otherPage": 2,
+        "multiplePages": 0,
+        "own": 0,
+        "ownTop": 0,
+        "near": 0
+      },
+      "current": {
+        "offset": 0,
+        "days": 31,
+        "margin": 1,
+        "place": true,
+        "queries": 53,
+        "eligible": 4,
+        "any": 2,
+        "otherPage": 2,
+        "multiplePages": 0,
+        "own": 0,
+        "ownTop": 0,
+        "near": 52
+      }
+    },
+    {
+      "former": {
+        "offset": 0,
+        "days": 90,
+        "margin": 0,
+        "place": false,
+        "queries": 53,
+        "eligible": 35,
+        "any": 23,
+        "otherPage": 20,
+        "multiplePages": 7,
+        "own": 0,
+        "ownTop": 0,
+        "near": 0
+      },
+      "current": {
+        "offset": 0,
+        "days": 90,
+        "margin": 1,
+        "place": false,
+        "queries": 53,
+        "eligible": 31,
+        "any": 19,
+        "otherPage": 19,
+        "multiplePages": 5,
+        "own": 0,
+        "ownTop": 0,
+        "near": 52
+      }
+    },
+    {
+      "former": {
+        "offset": 0,
+        "days": 90,
+        "margin": 0,
+        "place": true,
+        "queries": 53,
+        "eligible": 5,
+        "any": 2,
+        "otherPage": 2,
+        "multiplePages": 0,
+        "own": 0,
+        "ownTop": 0,
+        "near": 0
+      },
+      "current": {
+        "offset": 0,
+        "days": 90,
+        "margin": 1,
+        "place": true,
+        "queries": 53,
+        "eligible": 5,
+        "any": 2,
+        "otherPage": 2,
+        "multiplePages": 0,
+        "own": 0,
+        "ownTop": 0,
+        "near": 52
+      }
+    },
+    {
+      "former": {
+        "offset": 0,
+        "days": 180,
+        "margin": 0,
+        "place": false,
+        "queries": 53,
+        "eligible": 43,
+        "any": 31,
+        "otherPage": 28,
+        "multiplePages": 12,
+        "own": 0,
+        "ownTop": 0,
+        "near": 0
+      },
+      "current": {
+        "offset": 0,
+        "days": 180,
+        "margin": 1,
+        "place": false,
+        "queries": 53,
+        "eligible": 43,
+        "any": 27,
+        "otherPage": 27,
+        "multiplePages": 10,
+        "own": 0,
+        "ownTop": 0,
+        "near": 52
+      }
+    },
+    {
+      "former": {
+        "offset": 0,
+        "days": 180,
+        "margin": 0,
+        "place": true,
+        "queries": 53,
+        "eligible": 5,
+        "any": 2,
+        "otherPage": 2,
+        "multiplePages": 0,
+        "own": 0,
+        "ownTop": 0,
+        "near": 0
+      },
+      "current": {
+        "offset": 0,
+        "days": 180,
+        "margin": 1,
+        "place": true,
+        "queries": 53,
+        "eligible": 5,
+        "any": 2,
+        "otherPage": 2,
+        "multiplePages": 0,
+        "own": 0,
+        "ownTop": 0,
+        "near": 52
+      }
+    }
+  ],
+  "dates": [
+    {
+      "offset": -7,
+      "former": {
+        "offset": -7,
+        "days": 90,
+        "margin": 0,
+        "place": false,
+        "queries": 53,
+        "eligible": 53,
+        "any": 52,
+        "otherPage": 22,
+        "multiplePages": 16,
+        "own": 46,
+        "ownTop": 41,
+        "near": 0
+      },
+      "current": [
+        {
+          "offset": -7,
+          "days": 90,
+          "margin": 0,
+          "place": false,
+          "queries": 53,
+          "eligible": 53,
+          "any": 51,
+          "otherPage": 22,
+          "multiplePages": 16,
+          "own": 45,
+          "ownTop": 41,
+          "near": 10
+        },
+        {
+          "offset": -7,
+          "days": 90,
+          "margin": 1,
+          "place": false,
+          "queries": 53,
+          "eligible": 53,
+          "any": 51,
+          "otherPage": 22,
+          "multiplePages": 15,
+          "own": 44,
+          "ownTop": 40,
+          "near": 12
+        },
+        {
+          "offset": -7,
+          "days": 90,
+          "margin": 3,
+          "place": false,
+          "queries": 53,
+          "eligible": 53,
+          "any": 51,
+          "otherPage": 21,
+          "multiplePages": 13,
+          "own": 43,
+          "ownTop": 39,
+          "near": 15
+        },
+        {
+          "offset": -7,
+          "days": 90,
+          "margin": 7,
+          "place": false,
+          "queries": 53,
+          "eligible": 29,
+          "any": 18,
+          "otherPage": 18,
+          "multiplePages": 3,
+          "own": 0,
+          "ownTop": 0,
+          "near": 52
+        }
+      ]
+    },
+    {
+      "offset": -1,
+      "former": {
+        "offset": -1,
+        "days": 90,
+        "margin": 0,
+        "place": false,
+        "queries": 53,
+        "eligible": 48,
+        "any": 43,
+        "otherPage": 20,
+        "multiplePages": 10,
+        "own": 32,
+        "ownTop": 32,
+        "near": 0
+      },
+      "current": [
+        {
+          "offset": -1,
+          "days": 90,
+          "margin": 0,
+          "place": false,
+          "queries": 53,
+          "eligible": 48,
+          "any": 43,
+          "otherPage": 20,
+          "multiplePages": 10,
+          "own": 32,
+          "ownTop": 32,
+          "near": 24
+        },
+        {
+          "offset": -1,
+          "days": 90,
+          "margin": 1,
+          "place": false,
+          "queries": 53,
+          "eligible": 31,
+          "any": 19,
+          "otherPage": 19,
+          "multiplePages": 5,
+          "own": 0,
+          "ownTop": 0,
+          "near": 52
+        },
+        {
+          "offset": -1,
+          "days": 90,
+          "margin": 3,
+          "place": false,
+          "queries": 53,
+          "eligible": 31,
+          "any": 18,
+          "otherPage": 18,
+          "multiplePages": 5,
+          "own": 0,
+          "ownTop": 0,
+          "near": 52
+        },
+        {
+          "offset": -1,
+          "days": 90,
+          "margin": 7,
+          "place": false,
+          "queries": 53,
+          "eligible": 29,
+          "any": 17,
+          "otherPage": 17,
+          "multiplePages": 1,
+          "own": 0,
+          "ownTop": 0,
+          "near": 52
+        }
+      ]
+    },
+    {
+      "offset": 0,
+      "former": {
+        "offset": 0,
+        "days": 90,
+        "margin": 0,
+        "place": false,
+        "queries": 53,
+        "eligible": 35,
+        "any": 23,
+        "otherPage": 20,
+        "multiplePages": 7,
+        "own": 0,
+        "ownTop": 0,
+        "near": 0
+      },
+      "current": [
+        {
+          "offset": 0,
+          "days": 90,
+          "margin": 0,
+          "place": false,
+          "queries": 53,
+          "eligible": 31,
+          "any": 19,
+          "otherPage": 19,
+          "multiplePages": 5,
+          "own": 0,
+          "ownTop": 0,
+          "near": 52
+        },
+        {
+          "offset": 0,
+          "days": 90,
+          "margin": 1,
+          "place": false,
+          "queries": 53,
+          "eligible": 31,
+          "any": 19,
+          "otherPage": 19,
+          "multiplePages": 5,
+          "own": 0,
+          "ownTop": 0,
+          "near": 52
+        },
+        {
+          "offset": 0,
+          "days": 90,
+          "margin": 3,
+          "place": false,
+          "queries": 53,
+          "eligible": 31,
+          "any": 18,
+          "otherPage": 18,
+          "multiplePages": 4,
+          "own": 0,
+          "ownTop": 0,
+          "near": 52
+        },
+        {
+          "offset": 0,
+          "days": 90,
+          "margin": 7,
+          "place": false,
+          "queries": 53,
+          "eligible": 28,
+          "any": 17,
+          "otherPage": 17,
+          "multiplePages": 1,
+          "own": 0,
+          "ownTop": 0,
+          "near": 52
+        }
+      ]
+    },
+    {
+      "offset": 1,
+      "former": {
+        "offset": 1,
+        "days": 90,
+        "margin": 0,
+        "place": false,
+        "queries": 53,
+        "eligible": 49,
+        "any": 43,
+        "otherPage": 23,
+        "multiplePages": 14,
+        "own": 33,
+        "ownTop": 33,
+        "near": 0
+      },
+      "current": [
+        {
+          "offset": 1,
+          "days": 90,
+          "margin": 0,
+          "place": false,
+          "queries": 53,
+          "eligible": 46,
+          "any": 41,
+          "otherPage": 22,
+          "multiplePages": 14,
+          "own": 32,
+          "ownTop": 32,
+          "near": 21
+        },
+        {
+          "offset": 1,
+          "days": 90,
+          "margin": 1,
+          "place": false,
+          "queries": 53,
+          "eligible": 31,
+          "any": 19,
+          "otherPage": 19,
+          "multiplePages": 5,
+          "own": 0,
+          "ownTop": 0,
+          "near": 52
+        },
+        {
+          "offset": 1,
+          "days": 90,
+          "margin": 3,
+          "place": false,
+          "queries": 53,
+          "eligible": 31,
+          "any": 19,
+          "otherPage": 19,
+          "multiplePages": 4,
+          "own": 0,
+          "ownTop": 0,
+          "near": 52
+        },
+        {
+          "offset": 1,
+          "days": 90,
+          "margin": 7,
+          "place": false,
+          "queries": 53,
+          "eligible": 29,
+          "any": 17,
+          "otherPage": 17,
+          "multiplePages": 1,
+          "own": 0,
+          "ownTop": 0,
+          "near": 52
+        }
+      ]
+    },
+    {
+      "offset": 7,
+      "former": {
+        "offset": 7,
+        "days": 90,
+        "margin": 0,
+        "place": false,
+        "queries": 52,
+        "eligible": 52,
+        "any": 51,
+        "otherPage": 23,
+        "multiplePages": 17,
+        "own": 45,
+        "ownTop": 44,
+        "near": 0
+      },
+      "current": [
+        {
+          "offset": 7,
+          "days": 90,
+          "margin": 0,
+          "place": false,
+          "queries": 52,
+          "eligible": 52,
+          "any": 51,
+          "otherPage": 23,
+          "multiplePages": 17,
+          "own": 45,
+          "ownTop": 43,
+          "near": 8
+        },
+        {
+          "offset": 7,
+          "days": 90,
+          "margin": 1,
+          "place": false,
+          "queries": 52,
+          "eligible": 52,
+          "any": 51,
+          "otherPage": 23,
+          "multiplePages": 17,
+          "own": 45,
+          "ownTop": 43,
+          "near": 8
+        },
+        {
+          "offset": 7,
+          "days": 90,
+          "margin": 3,
+          "place": false,
+          "queries": 52,
+          "eligible": 52,
+          "any": 50,
+          "otherPage": 21,
+          "multiplePages": 14,
+          "own": 43,
+          "ownTop": 42,
+          "near": 13
+        },
+        {
+          "offset": 7,
+          "days": 90,
+          "margin": 7,
+          "place": false,
+          "queries": 52,
+          "eligible": 26,
+          "any": 17,
+          "otherPage": 17,
+          "multiplePages": 3,
+          "own": 0,
+          "ownTop": 0,
+          "near": 51
+        }
+      ]
+    }
+  ],
+  "vocabulary": {
+    "queries": 7,
+    "independent": 0,
+    "held": 7,
+    "returned": 0,
+    "groups": 3,
+    "first": 0.714286,
+    "three": 0.714286
+  },
+  "synthetic": {
+    "seed": 70351,
+    "neighbours": 24,
+    "draws": 256,
+    "methods": [
+      "date",
+      "area",
+      "bm25",
+      "former",
+      "newScore",
+      "current",
+      "strict"
+    ],
+    "scenarios": [
+      {
+        "kind": "normal",
+        "name": "Two details may recur",
+        "draws": 256,
+        "companions": 256,
+        "table": {
+          "date": {
+            "first": 0.09375,
+            "three": 0.223958,
+            "none": 0,
+            "cost": 3
+          },
+          "area": {
+            "first": 0.273438,
+            "three": 0.507813,
+            "none": 0,
+            "cost": 3
+          },
+          "bm25": {
+            "first": 0.441541,
+            "three": 0.680399,
+            "none": 0,
+            "cost": 2.976563
+          },
+          "former": {
+            "first": 0.517578,
+            "three": 0.746094,
+            "none": 0,
+            "cost": 2.976563
+          },
+          "newScore": {
+            "first": 0.517578,
+            "three": 0.742188,
+            "none": 0,
+            "cost": 2.976563
+          },
+          "current": {
+            "first": 0.542969,
+            "three": 0.765625,
+            "none": 0,
+            "cost": 2.976563
+          },
+          "strict": {
+            "first": 0.449219,
+            "three": 0.507813,
+            "none": 0.257813,
+            "cost": 1.117188
+          }
+        },
+        "change": "three",
+        "paired": {
+          "newScore": {
+            "delta": -0.003906,
+            "lower": -0.023438,
+            "upper": 0.015625
+          },
+          "current": {
+            "delta": 0.019531,
+            "lower": -0.011719,
+            "upper": 0.048828
+          },
+          "strict": {
+            "delta": -0.238281,
+            "lower": -0.292969,
+            "upper": -0.1875
+          }
+        }
+      },
+      {
+        "kind": "missing",
+        "name": "Only the item is known",
+        "draws": 256,
+        "companions": 256,
+        "table": {
+          "date": {
+            "first": 0.09375,
+            "three": 0.223958,
+            "none": 0,
+            "cost": 3
+          },
+          "area": {
+            "first": 0.273438,
+            "three": 0.507813,
+            "none": 0,
+            "cost": 3
+          },
+          "bm25": {
+            "first": 0.233614,
+            "three": 0.550452,
+            "none": 0.015625,
+            "cost": 2.648438
+          },
+          "former": {
+            "first": 0.363281,
+            "three": 0.732422,
+            "none": 0.015625,
+            "cost": 2.648438
+          },
+          "newScore": {
+            "first": 0.363281,
+            "three": 0.732422,
+            "none": 0.015625,
+            "cost": 2.648438
+          },
+          "current": {
+            "first": 0.478516,
+            "three": 0.724609,
+            "none": 0.015625,
+            "cost": 2.648438
+          },
+          "strict": {
+            "first": 0,
+            "three": 0,
+            "none": 1,
+            "cost": 0
+          }
+        },
+        "change": "three",
+        "paired": {
+          "newScore": {
+            "delta": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "current": {
+            "delta": -0.007813,
+            "lower": -0.039063,
+            "upper": 0.023438
+          },
+          "strict": {
+            "delta": -0.732422,
+            "lower": -0.785156,
+            "upper": -0.679688
+          }
+        }
+      },
+      {
+        "kind": "common",
+        "name": "Only cash is known",
+        "draws": 256,
+        "companions": 256,
+        "table": {
+          "date": {
+            "first": 0.09375,
+            "three": 0.223958,
+            "none": 0,
+            "cost": 3
+          },
+          "area": {
+            "first": 0.273438,
+            "three": 0.507813,
+            "none": 0,
+            "cost": 3
+          },
+          "bm25": {
+            "first": 0.138346,
+            "three": 0.407224,
+            "none": 0,
+            "cost": 2.96875
+          },
+          "former": {
+            "first": 0.292969,
+            "three": 0.740234,
+            "none": 0,
+            "cost": 2.96875
+          },
+          "newScore": {
+            "first": 0.292969,
+            "three": 0.740234,
+            "none": 0,
+            "cost": 2.96875
+          },
+          "current": {
+            "first": 0.482422,
+            "three": 0.730469,
+            "none": 0,
+            "cost": 2.96875
+          },
+          "strict": {
+            "first": 0,
+            "three": 0,
+            "none": 1,
+            "cost": 0
+          }
+        },
+        "change": "three",
+        "paired": {
+          "newScore": {
+            "delta": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "current": {
+            "delta": -0.009766,
+            "lower": -0.050781,
+            "upper": 0.03125
+          },
+          "strict": {
+            "delta": -0.740234,
+            "lower": -0.794922,
+            "upper": -0.683594
+          }
+        }
+      },
+      {
+        "kind": "remote",
+        "name": "Companion in a different town",
+        "draws": 256,
+        "companions": 256,
+        "table": {
+          "date": {
+            "first": 0.09375,
+            "three": 0.223958,
+            "none": 0,
+            "cost": 3
+          },
+          "area": {
+            "first": 0,
+            "three": 0.033203,
+            "none": 0,
+            "cost": 3
+          },
+          "bm25": {
+            "first": 0.441541,
+            "three": 0.680399,
+            "none": 0,
+            "cost": 2.976563
+          },
+          "former": {
+            "first": 0.517578,
+            "three": 0.746094,
+            "none": 0,
+            "cost": 2.976563
+          },
+          "newScore": {
+            "first": 0.517578,
+            "three": 0.742188,
+            "none": 0,
+            "cost": 2.976563
+          },
+          "current": {
+            "first": 0.478516,
+            "three": 0.720703,
+            "none": 0,
+            "cost": 2.976563
+          },
+          "strict": {
+            "first": 0.410156,
+            "three": 0.503906,
+            "none": 0.257813,
+            "cost": 1.117188
+          }
+        },
+        "change": "three",
+        "paired": {
+          "newScore": {
+            "delta": -0.003906,
+            "lower": -0.023438,
+            "upper": 0.015625
+          },
+          "current": {
+            "delta": -0.025391,
+            "lower": -0.050781,
+            "upper": -0.001953
+          },
+          "strict": {
+            "delta": -0.242188,
+            "lower": -0.296875,
+            "upper": -0.191406
+          }
+        }
+      },
+      {
+        "kind": "absent",
+        "name": "No companion exists",
+        "draws": 256,
+        "companions": 0,
+        "table": {
+          "date": {
+            "first": null,
+            "three": null,
+            "none": 0,
+            "cost": 3
+          },
+          "area": {
+            "first": null,
+            "three": null,
+            "none": 0,
+            "cost": 3
+          },
+          "bm25": {
+            "first": null,
+            "three": null,
+            "none": 0.003906,
+            "cost": 2.953125
+          },
+          "former": {
+            "first": null,
+            "three": null,
+            "none": 0.003906,
+            "cost": 2.953125
+          },
+          "newScore": {
+            "first": null,
+            "three": null,
+            "none": 0.003906,
+            "cost": 2.953125
+          },
+          "current": {
+            "first": null,
+            "three": null,
+            "none": 0.003906,
+            "cost": 2.953125
+          },
+          "strict": {
+            "first": null,
+            "three": null,
+            "none": 0.566406,
+            "cost": 0.632813
+          }
+        },
+        "change": "none",
+        "paired": {
+          "newScore": {
+            "delta": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "current": {
+            "delta": 0,
+            "lower": 0,
+            "upper": 0
+          },
+          "strict": {
+            "delta": 0.5625,
+            "lower": 0.503906,
+            "upper": 0.621094
+          }
+        }
+      }
+    ]
+  },
+  "prospective": {
+    "groups": 0,
+    "queries": 0,
+    "first": null,
+    "three": null
+  },
+  "audit": [
+    {
+      "force": "cnc",
+      "day": "2026-12-28",
+      "type": "weekday"
+    },
+    {
+      "force": "cnc",
+      "day": "2027-01-03",
+      "type": "weekend"
+    },
+    {
+      "force": "cnc",
+      "day": "2027-01-07",
+      "type": "weekday"
+    },
+    {
+      "force": "cnc",
+      "day": "2027-01-10",
+      "type": "weekend"
+    },
+    {
+      "force": "cnc",
+      "day": "2027-01-15",
+      "type": "weekday"
+    },
+    {
+      "force": "cnc",
+      "day": "2027-01-17",
+      "type": "weekend"
+    },
+    {
+      "force": "cnc",
+      "day": "2027-01-18",
+      "type": "weekday"
+    },
+    {
+      "force": "cnc",
+      "day": "2027-01-24",
+      "type": "weekend"
+    },
+    {
+      "force": "cumbria",
+      "day": "2026-12-29",
+      "type": "weekday"
+    },
+    {
+      "force": "cumbria",
+      "day": "2027-01-03",
+      "type": "weekend"
+    },
+    {
+      "force": "cumbria",
+      "day": "2027-01-06",
+      "type": "weekday"
+    },
+    {
+      "force": "cumbria",
+      "day": "2027-01-09",
+      "type": "weekend"
+    },
+    {
+      "force": "cumbria",
+      "day": "2027-01-13",
+      "type": "weekday"
+    },
+    {
+      "force": "cumbria",
+      "day": "2027-01-16",
+      "type": "weekend"
+    },
+    {
+      "force": "cumbria",
+      "day": "2027-01-20",
+      "type": "weekday"
+    },
+    {
+      "force": "cumbria",
+      "day": "2027-01-23",
+      "type": "weekend"
+    },
+    {
+      "force": "west-yorkshire",
+      "day": "2026-12-28",
+      "type": "weekday"
+    },
+    {
+      "force": "west-yorkshire",
+      "day": "2027-01-03",
+      "type": "weekend"
+    },
+    {
+      "force": "west-yorkshire",
+      "day": "2027-01-04",
+      "type": "weekday"
+    },
+    {
+      "force": "west-yorkshire",
+      "day": "2027-01-10",
+      "type": "weekend"
+    },
+    {
+      "force": "west-yorkshire",
+      "day": "2027-01-13",
+      "type": "weekday"
+    },
+    {
+      "force": "west-yorkshire",
+      "day": "2027-01-16",
+      "type": "weekend"
+    },
+    {
+      "force": "west-yorkshire",
+      "day": "2027-01-20",
+      "type": "weekday"
+    },
+    {
+      "force": "west-yorkshire",
+      "day": "2027-01-23",
+      "type": "weekend"
+    }
+  ],
+  "scope": "Frozen register replays count available suggestions and known self-returns. Only simulated searches have planted targets. Other public bulletins are unjudged.",
+  "limitation": "No personal data submitted. These tests cannot measure common offending or outcomes of real investigations."
+}

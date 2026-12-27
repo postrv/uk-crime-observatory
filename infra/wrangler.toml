@@ -10,10 +10,10 @@ directory = "../site"
 binding = "ASSETS"
 html_handling = "auto-trailing-slash"
 not_found_handling = "none"
-run_worker_first = ["/v1/*"]
+run_worker_first = ["/v1/*", "/data/appeals.json"]
 
 [triggers]
-crons = ["31 2,8,14,20 * * *"]
+crons = ["31 2,8,14,20 * * *", "*/5 * * * *"]
 
 # Copy to wrangler.local.toml and configure your own D1 ID before deployment.
 [[d1_databases]]

@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<title>Appeals by police force | UK Crime Observatory</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/sources/status.css">
+<script defer src="/sources/status.js"></script>
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="/"><svg width="32" height="32" viewBox="0 0 36 36" aria-hidden="true"><path d="M3 8 13 4v24L3 32Z" fill="#85e6ce"/><path d="M15 4 24 8v24l-9-4Z" fill="#42b3b2"/><path d="M26 8 34 4v24l-8 4Z" fill="#d4f7eb"/><path d="M2 24 12 14l9 5L35 9" fill="none" stroke="#102d3c" stroke-width="2.4"/></svg>UK Crime Observatory</a><a href="/evidence/">Matching tests</a><a class="button" href="/find/">Compare reports →</a></nav></header>
+<main class="wrap">
+<div class="lead"><div><span class="k">Public appeals · Source monitor</span>
+<h1>What can I search?</h1>
+<p>Check which police forces have reviewed appeals in the search and where to look for more. A gap here says nothing about how much crime occurred.</p></div>
+<aside>Coverage includes <strong>45 territorial</strong> and <strong>3 specialist</strong> forces in the <a href="https://www.police.uk/pu/find-a-police-force/">national directory ↗</a>. Only reviewed property appeals appear in comparisons.</aside></div>
+<p id="loading" role="status">Checking the current register…</p>
+<noscript>Enable JavaScript to see the current totals or use the national directory.</noscript>
+<section id="view" hidden>
+<div id="metrics"></div>
+<section class="panel" aria-label="Force directory">
+<div class="filters">
+<label>Find a force<input id="term" type="search" placeholder="e.g. West Yorkshire" autocomplete="off"></label>
+<label>Nation or remit<select id="area"><option value="">All UK forces</option></select></label>
+<label>Show<select id="scope"><option value="">All sources</option><option value="active">Has reviewed entries</option><option value="empty">No current entries</option><option value="enabled">Automated checks</option><option value="issue">Check needs attention</option><option value="manual">Manual route</option><option value="soon">Due within seven days</option></select></label>
+<button id="reset" type="button">Reset</button>
+</div>
+<div class="context"><span id="count" role="status"></span><span id="date"></span></div>
+<div class="columns grid" aria-hidden="true"><span>Police force</span><span>Reviewed entries</span><span>Source checks</span><span>Awaiting review</span><span></span></div>
+<div id="rows"></div>
+</section>
+</section>
+<section class="notes">
+<div><h2>How to read a source check</h2><p>Automated checks look for possible additions and changes. Feed items can include general news. A reviewer checks each source before it enters the comparison. A manual route may mean the publisher restricts automated access or reuse.</p></div>
+<div><h2>When to check again</h2><p>Reviews last up to 30 days. A blocked check or a missing story cannot confirm that an appeal was withdrawn. Read the official page before quoting a reference. <a href="https://www.police.uk/pu/contact-us/">Report or update a crime directly with police ↗</a></p></div>
+</section>
+</main>
+<footer class="wrap"><span>Independent research · v0.7.0</span><a href="/v1/appeal-sources">Source status JSON</a><a href="https://github.com/postrv/uk-crime-observatory/blob/v0.7.0/docs/INTAKE7.md">Collection methods ↗</a></footer>
+</body></html>
