@@ -71,7 +71,12 @@ const run=async(browser,width)=>{
       await click("#tab-btn-"+tab);
       assert.ok(await p.locator("#panel-"+tab).isVisible(),tab);
     }
-    await click("#btn-mode-interrogate");await click(".showcase-pill");
+    const firstMapRequest=requests.length;
+    await p.goto(new URL("?mode=interrogate&lat=50.70001&lng=-2.00001#map",base).href);
+    await p.waitForSelector("#map-controls-interrogate");
+    assert.equal(new URL(p.url()).search,"?mode=interrogate");
+    assert.ok(!requests.slice(firstMapRequest).some(([,url])=>url.includes("/crimes-street/")||url.includes("api.postcodes.io/")));
+    await click(".showcase-pill");
     await p.waitForSelector("#btn-dos-json");await includes("#interrogate-dossier","Browse all");
     await click("#map-controls-interrogate details summary");await click("#btn-int-clear-window");assert.equal(await p.locator("#btn-dos-json").count(),0);
     assert.deepEqual(errors,[]);console.log(width,"passed");

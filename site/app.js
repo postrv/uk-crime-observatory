@@ -2739,6 +2739,13 @@
   }
 
   async function init() {
+    // Remove legacy location parameters before loading a dataset or enabling share controls.
+    const previousURL = new URL(location.href);
+    const legacyLocation = ["lat","lng","lon","postcode"].some(key=>previousURL.searchParams.has(key));
+    if (legacyLocation) {
+      const safe = previousURL.searchParams.get("mode")==="interrogate" ? "?mode=interrogate" : "";
+      history.replaceState(null,"",location.pathname+safe+location.hash);
+    }
     loadLocalClaims();
     const hash = window.location.hash.replace(/^#/, "");
     try {
@@ -2784,12 +2791,7 @@
         setMapMode("interrogate");
         if (q.get("fx")) {
           await runShowcaseById(q.get("fx"));
-        } else if (q.has("lat") && q.has("lng")) {
-          for(const [k,id] of [["cat","category"],["month","month"],["window","window"],["radius","radius"]]){
-            const el=$("#int-"+id);
-            if(Array.from(el.options).some(o=>o.value===q.get(k)))el.value=q.get(k);
-          }
-          syncLink();
+        } else if (legacyLocation) {
           $("#map-progress").hidden=false;
           $("#map-progress").textContent="Old shared coordinates were removed. Choose a point yourself to run a new search.";
         }
