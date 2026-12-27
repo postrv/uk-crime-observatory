@@ -294,7 +294,15 @@ def check_07_workflow_yaml() -> None:
     try:
         doc = yaml.safe_load(wf.read_text(encoding="utf-8"))
         jobs = list((doc.get("jobs") or {}).keys())
-        passed = isinstance(doc, dict) and bool(jobs)
+        events = doc["on"]
+        inputs = events["workflow_dispatch"]["inputs"]
+        passed = (
+            set(events) == {"push", "pull_request", "schedule", "workflow_dispatch"}
+            and set(events["workflow_dispatch"]) == {"inputs"}
+            and set(inputs) == {"publish"} and inputs["publish"]["type"] == "boolean"
+            and {"validate", "appeals_watch", "publish", "replay"} <= set(jobs)
+            and all("steps" in job and "runs-on" in job for job in doc["jobs"].values())
+        )
         details = {"name": doc.get("name"), "jobs": jobs}
     except Exception as exc:
         passed = False
