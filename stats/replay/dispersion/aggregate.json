@@ -1,0 +1,579 @@
+{
+  "areas": 6,
+  "by_nominal_size": {
+    "4": {
+      "1": {
+        "methods": {
+          "count": {
+            "change_vs_one_pp": 0.0,
+            "direct": 400,
+            "direct_rate": 0.833333,
+            "paired_gains": 0,
+            "paired_losses": 0,
+            "two_points": 0,
+            "two_points_rate": 0.0,
+            "two_visible": 403,
+            "two_visible_rate": 0.839583
+          },
+          "current_count": {
+            "change_vs_one_pp": 0.0,
+            "direct": 356,
+            "direct_rate": 0.741667,
+            "paired_gains": 0,
+            "paired_losses": 0,
+            "two_points": 0,
+            "two_points_rate": 0.0,
+            "two_visible": 357,
+            "two_visible_rate": 0.74375
+          },
+          "recurrence": {
+            "change_vs_one_pp": 0.0,
+            "direct": 400,
+            "direct_rate": 0.833333,
+            "paired_gains": 0,
+            "paired_losses": 0,
+            "two_points": 0,
+            "two_points_rate": 0.0,
+            "two_visible": 404,
+            "two_visible_rate": 0.841667
+          },
+          "seasonal": {
+            "change_vs_one_pp": 0.0,
+            "direct": 305,
+            "direct_rate": 0.635417,
+            "paired_gains": 0,
+            "paired_losses": 0,
+            "two_points": 0,
+            "two_points_rate": 0.0,
+            "two_visible": 307,
+            "two_visible_rate": 0.639583
+          }
+        },
+        "occupied_points": {
+          "0": 1,
+          "1": 479
+        },
+        "possible_rate": 0.947917,
+        "structurally_possible": 455
+      },
+      "2": {
+        "methods": {
+          "count": {
+            "change_vs_one_pp": -27.08333,
+            "direct": 270,
+            "direct_rate": 0.5625,
+            "paired_gains": 2,
+            "paired_losses": 132,
+            "two_points": 153,
+            "two_points_rate": 0.31875,
+            "two_visible": 303,
+            "two_visible_rate": 0.63125
+          },
+          "current_count": {
+            "change_vs_one_pp": -32.08333,
+            "direct": 202,
+            "direct_rate": 0.420833,
+            "paired_gains": 2,
+            "paired_losses": 156,
+            "two_points": 123,
+            "two_points_rate": 0.25625,
+            "two_visible": 243,
+            "two_visible_rate": 0.50625
+          },
+          "recurrence": {
+            "change_vs_one_pp": -27.70833,
+            "direct": 267,
+            "direct_rate": 0.55625,
+            "paired_gains": 4,
+            "paired_losses": 137,
+            "two_points": 126,
+            "two_points_rate": 0.2625,
+            "two_visible": 288,
+            "two_visible_rate": 0.6
+          },
+          "seasonal": {
+            "change_vs_one_pp": -29.16667,
+            "direct": 165,
+            "direct_rate": 0.34375,
+            "paired_gains": 10,
+            "paired_losses": 150,
+            "two_points": 76,
+            "two_points_rate": 0.158333,
+            "two_visible": 191,
+            "two_visible_rate": 0.397917
+          }
+        },
+        "occupied_points": {
+          "0": 1,
+          "1": 46,
+          "2": 433
+        },
+        "possible_rate": 0.720833,
+        "structurally_possible": 346
+      },
+      "4": {
+        "methods": {
+          "count": {
+            "change_vs_one_pp": -83.33333,
+            "direct": 0,
+            "direct_rate": 0.0,
+            "paired_gains": 0,
+            "paired_losses": 400,
+            "two_points": 126,
+            "two_points_rate": 0.2625,
+            "two_visible": 126,
+            "two_visible_rate": 0.2625
+          },
+          "current_count": {
+            "change_vs_one_pp": -74.16667,
+            "direct": 0,
+            "direct_rate": 0.0,
+            "paired_gains": 0,
+            "paired_losses": 356,
+            "two_points": 131,
+            "two_points_rate": 0.272917,
+            "two_visible": 131,
+            "two_visible_rate": 0.272917
+          },
+          "recurrence": {
+            "change_vs_one_pp": -83.33333,
+            "direct": 0,
+            "direct_rate": 0.0,
+            "paired_gains": 0,
+            "paired_losses": 400,
+            "two_points": 87,
+            "two_points_rate": 0.18125,
+            "two_visible": 87,
+            "two_visible_rate": 0.18125
+          },
+          "seasonal": {
+            "change_vs_one_pp": -63.54167,
+            "direct": 0,
+            "direct_rate": 0.0,
+            "paired_gains": 0,
+            "paired_losses": 305,
+            "two_points": 93,
+            "two_points_rate": 0.19375,
+            "two_visible": 93,
+            "two_visible_rate": 0.19375
+          }
+        },
+        "occupied_points": {
+          "0": 1,
+          "1": 13,
+          "2": 84,
+          "3": 206,
+          "4": 176
+        },
+        "possible_rate": 0.0,
+        "structurally_possible": 0
+      },
+      "at_least_two_retained": 466,
+      "retained_reports_per_partition": 1503,
+      "trials_per_partition": 480
+    },
+    "8": {
+      "1": {
+        "methods": {
+          "count": {
+            "change_vs_one_pp": 0.0,
+            "direct": 475,
+            "direct_rate": 0.989583,
+            "paired_gains": 0,
+            "paired_losses": 0,
+            "two_points": 0,
+            "two_points_rate": 0.0,
+            "two_visible": 475,
+            "two_visible_rate": 0.989583
+          },
+          "current_count": {
+            "change_vs_one_pp": 0.0,
+            "direct": 470,
+            "direct_rate": 0.979167,
+            "paired_gains": 0,
+            "paired_losses": 0,
+            "two_points": 0,
+            "two_points_rate": 0.0,
+            "two_visible": 470,
+            "two_visible_rate": 0.979167
+          },
+          "recurrence": {
+            "change_vs_one_pp": 0.0,
+            "direct": 476,
+            "direct_rate": 0.991667,
+            "paired_gains": 0,
+            "paired_losses": 0,
+            "two_points": 0,
+            "two_points_rate": 0.0,
+            "two_visible": 476,
+            "two_visible_rate": 0.991667
+          },
+          "seasonal": {
+            "change_vs_one_pp": 0.0,
+            "direct": 453,
+            "direct_rate": 0.94375,
+            "paired_gains": 0,
+            "paired_losses": 0,
+            "two_points": 0,
+            "two_points_rate": 0.0,
+            "two_visible": 453,
+            "two_visible_rate": 0.94375
+          }
+        },
+        "occupied_points": {
+          "1": 480
+        },
+        "possible_rate": 1.0,
+        "structurally_possible": 480
+      },
+      "2": {
+        "methods": {
+          "count": {
+            "change_vs_one_pp": -7.29167,
+            "direct": 440,
+            "direct_rate": 0.916667,
+            "paired_gains": 0,
+            "paired_losses": 35,
+            "two_points": 349,
+            "two_points_rate": 0.727083,
+            "two_visible": 442,
+            "two_visible_rate": 0.920833
+          },
+          "current_count": {
+            "change_vs_one_pp": -8.75,
+            "direct": 428,
+            "direct_rate": 0.891667,
+            "paired_gains": 2,
+            "paired_losses": 44,
+            "two_points": 315,
+            "two_points_rate": 0.65625,
+            "two_visible": 430,
+            "two_visible_rate": 0.895833
+          },
+          "recurrence": {
+            "change_vs_one_pp": -6.45833,
+            "direct": 445,
+            "direct_rate": 0.927083,
+            "paired_gains": 0,
+            "paired_losses": 31,
+            "two_points": 347,
+            "two_points_rate": 0.722917,
+            "two_visible": 446,
+            "two_visible_rate": 0.929167
+          },
+          "seasonal": {
+            "change_vs_one_pp": -8.33333,
+            "direct": 413,
+            "direct_rate": 0.860417,
+            "paired_gains": 7,
+            "paired_losses": 47,
+            "two_points": 250,
+            "two_points_rate": 0.520833,
+            "two_visible": 415,
+            "two_visible_rate": 0.864583
+          }
+        },
+        "occupied_points": {
+          "1": 3,
+          "2": 477
+        },
+        "possible_rate": 0.995833,
+        "structurally_possible": 478
+      },
+      "4": {
+        "methods": {
+          "count": {
+            "change_vs_one_pp": -25.20833,
+            "direct": 354,
+            "direct_rate": 0.7375,
+            "paired_gains": 0,
+            "paired_losses": 121,
+            "two_points": 310,
+            "two_points_rate": 0.645833,
+            "two_visible": 377,
+            "two_visible_rate": 0.785417
+          },
+          "current_count": {
+            "change_vs_one_pp": -32.91667,
+            "direct": 312,
+            "direct_rate": 0.65,
+            "paired_gains": 1,
+            "paired_losses": 159,
+            "two_points": 283,
+            "two_points_rate": 0.589583,
+            "two_visible": 357,
+            "two_visible_rate": 0.74375
+          },
+          "recurrence": {
+            "change_vs_one_pp": -23.33333,
+            "direct": 364,
+            "direct_rate": 0.758333,
+            "paired_gains": 0,
+            "paired_losses": 112,
+            "two_points": 277,
+            "two_points_rate": 0.577083,
+            "two_visible": 377,
+            "two_visible_rate": 0.785417
+          },
+          "seasonal": {
+            "change_vs_one_pp": -37.29167,
+            "direct": 274,
+            "direct_rate": 0.570833,
+            "paired_gains": 5,
+            "paired_losses": 184,
+            "two_points": 199,
+            "two_points_rate": 0.414583,
+            "two_visible": 312,
+            "two_visible_rate": 0.65
+          }
+        },
+        "occupied_points": {
+          "2": 5,
+          "3": 63,
+          "4": 412
+        },
+        "possible_rate": 0.920833,
+        "structurally_possible": 442
+      },
+      "at_least_two_retained": 480,
+      "retained_reports_per_partition": 3062,
+      "trials_per_partition": 480
+    }
+  },
+  "coverage": {
+    "all": {
+      "excluded_panels": 0,
+      "historical_coordinates": 3109,
+      "historical_points": 3109,
+      "panels": 12,
+      "supported_coordinates": 2793,
+      "supported_fraction": 0.89836,
+      "supported_panels": 12
+    },
+    "city": {
+      "excluded_panels": 0,
+      "historical_coordinates": 1929,
+      "historical_points": 1929,
+      "panels": 4,
+      "supported_coordinates": 1921,
+      "supported_fraction": 0.995853,
+      "supported_panels": 4
+    },
+    "rural": {
+      "excluded_panels": 0,
+      "historical_coordinates": 591,
+      "historical_points": 591,
+      "panels": 4,
+      "supported_coordinates": 321,
+      "supported_fraction": 0.543147,
+      "supported_panels": 4
+    },
+    "suburban": {
+      "excluded_panels": 0,
+      "historical_coordinates": 589,
+      "historical_points": 589,
+      "panels": 4,
+      "supported_coordinates": 551,
+      "supported_fraction": 0.935484,
+      "supported_panels": 4
+    }
+  },
+  "input_sha256": "a823398fd9bad53f97599a2109e7f09e85360ab180102f8a8fc63bbea9355259",
+  "leave_one_area_out_four_minus_one_pp": {
+    "count": [
+      -55.375,
+      -52.25
+    ],
+    "current_count": [
+      -55.0,
+      -52.25
+    ],
+    "recurrence": [
+      -54.25,
+      -51.625
+    ],
+    "seasonal": [
+      -52.0,
+      -49.0
+    ]
+  },
+  "monthly_scorer_sha256": "565c61a8be90ed4dde39c1aa08d0db826593fe01ea22a48e6ca0d0f5e43ba70f",
+  "pooled": {
+    "1": {
+      "methods": {
+        "count": {
+          "change_vs_one_pp": 0.0,
+          "direct": 875,
+          "direct_rate": 0.911458,
+          "paired_gains": 0,
+          "paired_losses": 0,
+          "two_points": 0,
+          "two_points_rate": 0.0,
+          "two_visible": 878,
+          "two_visible_rate": 0.914583
+        },
+        "current_count": {
+          "change_vs_one_pp": 0.0,
+          "direct": 826,
+          "direct_rate": 0.860417,
+          "paired_gains": 0,
+          "paired_losses": 0,
+          "two_points": 0,
+          "two_points_rate": 0.0,
+          "two_visible": 827,
+          "two_visible_rate": 0.861458
+        },
+        "recurrence": {
+          "change_vs_one_pp": 0.0,
+          "direct": 876,
+          "direct_rate": 0.9125,
+          "paired_gains": 0,
+          "paired_losses": 0,
+          "two_points": 0,
+          "two_points_rate": 0.0,
+          "two_visible": 880,
+          "two_visible_rate": 0.916667
+        },
+        "seasonal": {
+          "change_vs_one_pp": 0.0,
+          "direct": 758,
+          "direct_rate": 0.789583,
+          "paired_gains": 0,
+          "paired_losses": 0,
+          "two_points": 0,
+          "two_points_rate": 0.0,
+          "two_visible": 760,
+          "two_visible_rate": 0.791667
+        }
+      },
+      "occupied_points": {
+        "0": 1,
+        "1": 959
+      },
+      "possible_rate": 0.973958,
+      "structurally_possible": 935
+    },
+    "2": {
+      "methods": {
+        "count": {
+          "change_vs_one_pp": -17.1875,
+          "direct": 710,
+          "direct_rate": 0.739583,
+          "paired_gains": 2,
+          "paired_losses": 167,
+          "two_points": 502,
+          "two_points_rate": 0.522917,
+          "two_visible": 745,
+          "two_visible_rate": 0.776042
+        },
+        "current_count": {
+          "change_vs_one_pp": -20.41667,
+          "direct": 630,
+          "direct_rate": 0.65625,
+          "paired_gains": 4,
+          "paired_losses": 200,
+          "two_points": 438,
+          "two_points_rate": 0.45625,
+          "two_visible": 673,
+          "two_visible_rate": 0.701042
+        },
+        "recurrence": {
+          "change_vs_one_pp": -17.08333,
+          "direct": 712,
+          "direct_rate": 0.741667,
+          "paired_gains": 4,
+          "paired_losses": 168,
+          "two_points": 473,
+          "two_points_rate": 0.492708,
+          "two_visible": 734,
+          "two_visible_rate": 0.764583
+        },
+        "seasonal": {
+          "change_vs_one_pp": -18.75,
+          "direct": 578,
+          "direct_rate": 0.602083,
+          "paired_gains": 17,
+          "paired_losses": 197,
+          "two_points": 326,
+          "two_points_rate": 0.339583,
+          "two_visible": 606,
+          "two_visible_rate": 0.63125
+        }
+      },
+      "occupied_points": {
+        "0": 1,
+        "1": 49,
+        "2": 910
+      },
+      "possible_rate": 0.858333,
+      "structurally_possible": 824
+    },
+    "4": {
+      "methods": {
+        "count": {
+          "change_vs_one_pp": -54.27083,
+          "direct": 354,
+          "direct_rate": 0.36875,
+          "paired_gains": 0,
+          "paired_losses": 521,
+          "two_points": 436,
+          "two_points_rate": 0.454167,
+          "two_visible": 503,
+          "two_visible_rate": 0.523958
+        },
+        "current_count": {
+          "change_vs_one_pp": -53.54167,
+          "direct": 312,
+          "direct_rate": 0.325,
+          "paired_gains": 1,
+          "paired_losses": 515,
+          "two_points": 414,
+          "two_points_rate": 0.43125,
+          "two_visible": 488,
+          "two_visible_rate": 0.508333
+        },
+        "recurrence": {
+          "change_vs_one_pp": -53.33333,
+          "direct": 364,
+          "direct_rate": 0.379167,
+          "paired_gains": 0,
+          "paired_losses": 512,
+          "two_points": 364,
+          "two_points_rate": 0.379167,
+          "two_visible": 464,
+          "two_visible_rate": 0.483333
+        },
+        "seasonal": {
+          "change_vs_one_pp": -50.41667,
+          "direct": 274,
+          "direct_rate": 0.285417,
+          "paired_gains": 5,
+          "paired_losses": 489,
+          "two_points": 292,
+          "two_points_rate": 0.304167,
+          "two_visible": 405,
+          "two_visible_rate": 0.421875
+        }
+      },
+      "occupied_points": {
+        "0": 1,
+        "1": 13,
+        "2": 89,
+        "3": 269,
+        "4": 588
+      },
+      "possible_rate": 0.460417,
+      "structurally_possible": 442
+    },
+    "at_least_two_retained": 946,
+    "retained_reports_per_partition": 4565,
+    "trials_per_partition": 960
+  },
+  "protocol_sha256": "a33685324b7dac48377cacf1093c7a04c4bb64cd068927bc014f8e38fec6d24d",
+  "radius_m": 450,
+  "replicates": 4,
+  "runner_sha256": "57180b1045bdf4e77127b9b15838865351f9c4816a8eed251c76d85edceb9060",
+  "scope": "Synthetic stress test. Two visible reports across packets do not establish any linkage.",
+  "seed": 20261227,
+  "supported_areas": 6
+}

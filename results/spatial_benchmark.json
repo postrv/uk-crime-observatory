@@ -1,0 +1,3124 @@
+{
+  "archive_sha256": "b7d4fce1167c48fe4fc367fdeda9f495849891cb3e8b89c7c70f166b2d1bcf1a",
+  "areas": 6,
+  "background_reports": 8855,
+  "budgets": [
+    8,
+    16,
+    32
+  ],
+  "by_area": {
+    "Allt-yr-yn, Newport": {
+      "methods": {
+        "m150": {
+          "both_series_trials": 74,
+          "candidates_skipped_for_cost": 1782,
+          "capacity_used": 0.981944,
+          "cumulative": [
+            89,
+            158,
+            186
+          ],
+          "delta_pp": -12.91667,
+          "gains_vs_point": 9,
+          "hours_at_15min": 1414.0,
+          "hours_at_5min": 471.33,
+          "losses_vs_point": 40,
+          "older_openings": 2190,
+          "opened": 5656,
+          "overlap_openings_avoided": 1538,
+          "packets": 1293,
+          "per_100_reports": 3.28854,
+          "recovered": 186,
+          "recovery": 0.775,
+          "selected_radii": {
+            "0": 0,
+            "150": 1293,
+            "400": 0
+          },
+          "slots": 5760
+        },
+        "m400": {
+          "both_series_trials": 42,
+          "candidates_skipped_for_cost": 4030,
+          "capacity_used": 0.985417,
+          "cumulative": [
+            58,
+            116,
+            141
+          ],
+          "delta_pp": -31.66667,
+          "gains_vs_point": 9,
+          "hours_at_15min": 1419.0,
+          "hours_at_5min": 473.0,
+          "losses_vs_point": 85,
+          "older_openings": 2184,
+          "opened": 5676,
+          "overlap_openings_avoided": 1915,
+          "packets": 898,
+          "per_100_reports": 2.48414,
+          "recovered": 141,
+          "recovery": 0.5875,
+          "selected_radii": {
+            "0": 0,
+            "150": 0,
+            "400": 898
+          },
+          "slots": 5760
+        },
+        "multi": {
+          "both_series_trials": 42,
+          "candidates_skipped_for_cost": 5449,
+          "capacity_used": 0.990104,
+          "cumulative": [
+            57,
+            109,
+            137
+          ],
+          "delta_pp": -33.33333,
+          "gains_vs_point": 3,
+          "hours_at_15min": 1425.75,
+          "hours_at_5min": 475.25,
+          "losses_vs_point": 83,
+          "older_openings": 2208,
+          "opened": 5703,
+          "overlap_openings_avoided": 2449,
+          "packets": 887,
+          "per_100_reports": 2.40224,
+          "recovered": 137,
+          "recovery": 0.570833,
+          "selected_radii": {
+            "0": 46,
+            "150": 264,
+            "400": 577
+          },
+          "slots": 5760
+        },
+        "point": {
+          "both_series_trials": 100,
+          "candidates_skipped_for_cost": 792,
+          "capacity_used": 0.88941,
+          "cumulative": [
+            104,
+            194,
+            217
+          ],
+          "delta_pp": 0.0,
+          "gains_vs_point": 0,
+          "hours_at_15min": 1280.75,
+          "hours_at_5min": 426.92,
+          "losses_vs_point": 0,
+          "older_openings": 1670,
+          "opened": 5123,
+          "overlap_openings_avoided": 0,
+          "packets": 1712,
+          "per_100_reports": 4.2358,
+          "recovered": 217,
+          "recovery": 0.904167,
+          "selected_radii": {
+            "0": 1712,
+            "150": 0,
+            "400": 0
+          },
+          "slots": 5760
+        }
+      },
+      "retained_reports": 1550,
+      "series": 240,
+      "trials": 120
+    },
+    "Brighton centre": {
+      "methods": {
+        "m150": {
+          "both_series_trials": 106,
+          "candidates_skipped_for_cost": 2041,
+          "capacity_used": 0.973958,
+          "cumulative": [
+            102,
+            190,
+            224
+          ],
+          "delta_pp": -2.5,
+          "gains_vs_point": 9,
+          "hours_at_15min": 1402.5,
+          "hours_at_5min": 467.5,
+          "losses_vs_point": 15,
+          "older_openings": 2068,
+          "opened": 5610,
+          "overlap_openings_avoided": 759,
+          "packets": 1436,
+          "per_100_reports": 3.99287,
+          "recovered": 224,
+          "recovery": 0.933333,
+          "selected_radii": {
+            "0": 0,
+            "150": 1436,
+            "400": 0
+          },
+          "slots": 5760
+        },
+        "m400": {
+          "both_series_trials": 59,
+          "candidates_skipped_for_cost": 3957,
+          "capacity_used": 0.984375,
+          "cumulative": [
+            77,
+            139,
+            170
+          ],
+          "delta_pp": -25.0,
+          "gains_vs_point": 7,
+          "hours_at_15min": 1417.5,
+          "hours_at_5min": 472.5,
+          "losses_vs_point": 67,
+          "older_openings": 2252,
+          "opened": 5670,
+          "overlap_openings_avoided": 2508,
+          "packets": 953,
+          "per_100_reports": 2.99824,
+          "recovered": 170,
+          "recovery": 0.708333,
+          "selected_radii": {
+            "0": 0,
+            "150": 0,
+            "400": 953
+          },
+          "slots": 5760
+        },
+        "multi": {
+          "both_series_trials": 72,
+          "candidates_skipped_for_cost": 4847,
+          "capacity_used": 0.992535,
+          "cumulative": [
+            83,
+            155,
+            186
+          ],
+          "delta_pp": -18.33333,
+          "gains_vs_point": 8,
+          "hours_at_15min": 1429.25,
+          "hours_at_5min": 476.42,
+          "losses_vs_point": 52,
+          "older_openings": 2237,
+          "opened": 5717,
+          "overlap_openings_avoided": 2661,
+          "packets": 1008,
+          "per_100_reports": 3.25345,
+          "recovered": 186,
+          "recovery": 0.775,
+          "selected_radii": {
+            "0": 59,
+            "150": 168,
+            "400": 781
+          },
+          "slots": 5760
+        },
+        "point": {
+          "both_series_trials": 110,
+          "candidates_skipped_for_cost": 265,
+          "capacity_used": 0.833854,
+          "cumulative": [
+            98,
+            198,
+            230
+          ],
+          "delta_pp": 0.0,
+          "gains_vs_point": 0,
+          "hours_at_15min": 1200.75,
+          "hours_at_5min": 400.25,
+          "losses_vs_point": 0,
+          "older_openings": 1497,
+          "opened": 4803,
+          "overlap_openings_avoided": 0,
+          "packets": 1896,
+          "per_100_reports": 4.78867,
+          "recovered": 230,
+          "recovery": 0.958333,
+          "selected_radii": {
+            "0": 1896,
+            "150": 0,
+            "400": 0
+          },
+          "slots": 5760
+        }
+      },
+      "retained_reports": 1554,
+      "series": 240,
+      "trials": 120
+    },
+    "Hull centre": {
+      "methods": {
+        "m150": {
+          "both_series_trials": 86,
+          "candidates_skipped_for_cost": 2145,
+          "capacity_used": 0.978646,
+          "cumulative": [
+            96,
+            160,
+            203
+          ],
+          "delta_pp": -5.0,
+          "gains_vs_point": 17,
+          "hours_at_15min": 1409.25,
+          "hours_at_5min": 469.75,
+          "losses_vs_point": 29,
+          "older_openings": 1893,
+          "opened": 5637,
+          "overlap_openings_avoided": 949,
+          "packets": 1450,
+          "per_100_reports": 3.60121,
+          "recovered": 203,
+          "recovery": 0.845833,
+          "selected_radii": {
+            "0": 0,
+            "150": 1450,
+            "400": 0
+          },
+          "slots": 5760
+        },
+        "m400": {
+          "both_series_trials": 33,
+          "candidates_skipped_for_cost": 3757,
+          "capacity_used": 0.986632,
+          "cumulative": [
+            51,
+            86,
+            130
+          ],
+          "delta_pp": -35.41667,
+          "gains_vs_point": 9,
+          "hours_at_15min": 1420.75,
+          "hours_at_5min": 473.58,
+          "losses_vs_point": 94,
+          "older_openings": 2360,
+          "opened": 5683,
+          "overlap_openings_avoided": 2828,
+          "packets": 833,
+          "per_100_reports": 2.28752,
+          "recovered": 130,
+          "recovery": 0.541667,
+          "selected_radii": {
+            "0": 0,
+            "150": 0,
+            "400": 833
+          },
+          "slots": 5760
+        },
+        "multi": {
+          "both_series_trials": 39,
+          "candidates_skipped_for_cost": 4591,
+          "capacity_used": 0.992535,
+          "cumulative": [
+            59,
+            96,
+            144
+          ],
+          "delta_pp": -29.58333,
+          "gains_vs_point": 9,
+          "hours_at_15min": 1429.25,
+          "hours_at_5min": 476.42,
+          "losses_vs_point": 80,
+          "older_openings": 2364,
+          "opened": 5717,
+          "overlap_openings_avoided": 2873,
+          "packets": 868,
+          "per_100_reports": 2.5188,
+          "recovered": 144,
+          "recovery": 0.6,
+          "selected_radii": {
+            "0": 72,
+            "150": 83,
+            "400": 713
+          },
+          "slots": 5760
+        },
+        "point": {
+          "both_series_trials": 98,
+          "candidates_skipped_for_cost": 805,
+          "capacity_used": 0.893924,
+          "cumulative": [
+            102,
+            182,
+            215
+          ],
+          "delta_pp": 0.0,
+          "gains_vs_point": 0,
+          "hours_at_15min": 1287.25,
+          "hours_at_5min": 429.08,
+          "losses_vs_point": 0,
+          "older_openings": 1733,
+          "opened": 5149,
+          "overlap_openings_avoided": 0,
+          "packets": 1779,
+          "per_100_reports": 4.17557,
+          "recovered": 215,
+          "recovery": 0.895833,
+          "selected_radii": {
+            "0": 1779,
+            "150": 0,
+            "400": 0
+          },
+          "slots": 5760
+        }
+      },
+      "retained_reports": 1528,
+      "series": 240,
+      "trials": 120
+    },
+    "Keswick and nearby villages": {
+      "methods": {
+        "m150": {
+          "both_series_trials": 120,
+          "candidates_skipped_for_cost": 2,
+          "capacity_used": 0.443229,
+          "cumulative": [
+            144,
+            229,
+            240
+          ],
+          "delta_pp": 3.75,
+          "gains_vs_point": 9,
+          "hours_at_15min": 638.25,
+          "hours_at_5min": 212.75,
+          "losses_vs_point": 0,
+          "older_openings": 823,
+          "opened": 2553,
+          "overlap_openings_avoided": 40,
+          "packets": 822,
+          "per_100_reports": 9.40071,
+          "recovered": 240,
+          "recovery": 1.0,
+          "selected_radii": {
+            "0": 0,
+            "150": 822,
+            "400": 0
+          },
+          "slots": 5760
+        },
+        "m400": {
+          "both_series_trials": 119,
+          "candidates_skipped_for_cost": 8,
+          "capacity_used": 0.53316,
+          "cumulative": [
+            171,
+            234,
+            239
+          ],
+          "delta_pp": 3.33333,
+          "gains_vs_point": 9,
+          "hours_at_15min": 767.75,
+          "hours_at_5min": 255.92,
+          "losses_vs_point": 1,
+          "older_openings": 1082,
+          "opened": 3071,
+          "overlap_openings_avoided": 59,
+          "packets": 780,
+          "per_100_reports": 7.78248,
+          "recovered": 239,
+          "recovery": 0.995833,
+          "selected_radii": {
+            "0": 0,
+            "150": 0,
+            "400": 780
+          },
+          "slots": 5760
+        },
+        "multi": {
+          "both_series_trials": 120,
+          "candidates_skipped_for_cost": 7,
+          "capacity_used": 0.535417,
+          "cumulative": [
+            171,
+            236,
+            240
+          ],
+          "delta_pp": 3.75,
+          "gains_vs_point": 9,
+          "hours_at_15min": 771.0,
+          "hours_at_5min": 257.0,
+          "losses_vs_point": 0,
+          "older_openings": 1087,
+          "opened": 3084,
+          "overlap_openings_avoided": 174,
+          "packets": 825,
+          "per_100_reports": 7.7821,
+          "recovered": 240,
+          "recovery": 1.0,
+          "selected_radii": {
+            "0": 440,
+            "150": 82,
+            "400": 303
+          },
+          "slots": 5760
+        },
+        "point": {
+          "both_series_trials": 111,
+          "candidates_skipped_for_cost": 2,
+          "capacity_used": 0.372049,
+          "cumulative": [
+            122,
+            214,
+            231
+          ],
+          "delta_pp": 0.0,
+          "gains_vs_point": 0,
+          "hours_at_15min": 535.75,
+          "hours_at_5min": 178.58,
+          "losses_vs_point": 0,
+          "older_openings": 671,
+          "opened": 2143,
+          "overlap_openings_avoided": 0,
+          "packets": 722,
+          "per_100_reports": 10.77928,
+          "recovered": 231,
+          "recovery": 0.9625,
+          "selected_radii": {
+            "0": 722,
+            "150": 0,
+            "400": 0
+          },
+          "slots": 5760
+        }
+      },
+      "retained_reports": 1572,
+      "series": 240,
+      "trials": 120
+    },
+    "Louth and nearby villages": {
+      "methods": {
+        "m150": {
+          "both_series_trials": 118,
+          "candidates_skipped_for_cost": 9,
+          "capacity_used": 0.559549,
+          "cumulative": [
+            138,
+            224,
+            238
+          ],
+          "delta_pp": 2.08333,
+          "gains_vs_point": 5,
+          "hours_at_15min": 805.75,
+          "hours_at_5min": 268.58,
+          "losses_vs_point": 0,
+          "older_openings": 1000,
+          "opened": 3223,
+          "overlap_openings_avoided": 53,
+          "packets": 1117,
+          "per_100_reports": 7.38442,
+          "recovered": 238,
+          "recovery": 0.991667,
+          "selected_radii": {
+            "0": 0,
+            "150": 1117,
+            "400": 0
+          },
+          "slots": 5760
+        },
+        "m400": {
+          "both_series_trials": 120,
+          "candidates_skipped_for_cost": 88,
+          "capacity_used": 0.737153,
+          "cumulative": [
+            160,
+            233,
+            240
+          ],
+          "delta_pp": 2.91667,
+          "gains_vs_point": 7,
+          "hours_at_15min": 1061.5,
+          "hours_at_5min": 353.83,
+          "losses_vs_point": 0,
+          "older_openings": 1422,
+          "opened": 4246,
+          "overlap_openings_avoided": 350,
+          "packets": 1157,
+          "per_100_reports": 5.65238,
+          "recovered": 240,
+          "recovery": 1.0,
+          "selected_radii": {
+            "0": 0,
+            "150": 0,
+            "400": 1157
+          },
+          "slots": 5760
+        },
+        "multi": {
+          "both_series_trials": 120,
+          "candidates_skipped_for_cost": 158,
+          "capacity_used": 0.743056,
+          "cumulative": [
+            162,
+            233,
+            240
+          ],
+          "delta_pp": 2.91667,
+          "gains_vs_point": 7,
+          "hours_at_15min": 1070.0,
+          "hours_at_5min": 356.67,
+          "losses_vs_point": 0,
+          "older_openings": 1434,
+          "opened": 4280,
+          "overlap_openings_avoided": 619,
+          "packets": 1245,
+          "per_100_reports": 5.60748,
+          "recovered": 240,
+          "recovery": 1.0,
+          "selected_radii": {
+            "0": 343,
+            "150": 185,
+            "400": 717
+          },
+          "slots": 5760
+        },
+        "point": {
+          "both_series_trials": 113,
+          "candidates_skipped_for_cost": 4,
+          "capacity_used": 0.408681,
+          "cumulative": [
+            115,
+            213,
+            233
+          ],
+          "delta_pp": 0.0,
+          "gains_vs_point": 0,
+          "hours_at_15min": 588.5,
+          "hours_at_5min": 196.17,
+          "losses_vs_point": 0,
+          "older_openings": 700,
+          "opened": 2354,
+          "overlap_openings_avoided": 0,
+          "packets": 849,
+          "per_100_reports": 9.89805,
+          "recovered": 233,
+          "recovery": 0.970833,
+          "selected_radii": {
+            "0": 849,
+            "150": 0,
+            "400": 0
+          },
+          "slots": 5760
+        }
+      },
+      "retained_reports": 1546,
+      "series": 240,
+      "trials": 120
+    },
+    "Mickleover, Derby": {
+      "methods": {
+        "m150": {
+          "both_series_trials": 118,
+          "candidates_skipped_for_cost": 1,
+          "capacity_used": 0.445486,
+          "cumulative": [
+            125,
+            219,
+            238
+          ],
+          "delta_pp": 2.08333,
+          "gains_vs_point": 5,
+          "hours_at_15min": 641.5,
+          "hours_at_5min": 213.83,
+          "losses_vs_point": 0,
+          "older_openings": 946,
+          "opened": 2566,
+          "overlap_openings_avoided": 19,
+          "packets": 792,
+          "per_100_reports": 9.27514,
+          "recovered": 238,
+          "recovery": 0.991667,
+          "selected_radii": {
+            "0": 0,
+            "150": 792,
+            "400": 0
+          },
+          "slots": 5760
+        },
+        "m400": {
+          "both_series_trials": 120,
+          "candidates_skipped_for_cost": 20,
+          "capacity_used": 0.64184,
+          "cumulative": [
+            156,
+            229,
+            240
+          ],
+          "delta_pp": 2.91667,
+          "gains_vs_point": 7,
+          "hours_at_15min": 924.25,
+          "hours_at_5min": 308.08,
+          "losses_vs_point": 0,
+          "older_openings": 1438,
+          "opened": 3697,
+          "overlap_openings_avoided": 165,
+          "packets": 992,
+          "per_100_reports": 6.49175,
+          "recovered": 240,
+          "recovery": 1.0,
+          "selected_radii": {
+            "0": 0,
+            "150": 0,
+            "400": 992
+          },
+          "slots": 5760
+        },
+        "multi": {
+          "both_series_trials": 120,
+          "candidates_skipped_for_cost": 28,
+          "capacity_used": 0.645139,
+          "cumulative": [
+            156,
+            229,
+            240
+          ],
+          "delta_pp": 2.91667,
+          "gains_vs_point": 7,
+          "hours_at_15min": 929.0,
+          "hours_at_5min": 309.67,
+          "losses_vs_point": 0,
+          "older_openings": 1451,
+          "opened": 3716,
+          "overlap_openings_avoided": 327,
+          "packets": 1040,
+          "per_100_reports": 6.45856,
+          "recovered": 240,
+          "recovery": 1.0,
+          "selected_radii": {
+            "0": 249,
+            "150": 101,
+            "400": 690
+          },
+          "slots": 5760
+        },
+        "point": {
+          "both_series_trials": 113,
+          "candidates_skipped_for_cost": 0,
+          "capacity_used": 0.365451,
+          "cumulative": [
+            109,
+            204,
+            233
+          ],
+          "delta_pp": 0.0,
+          "gains_vs_point": 0,
+          "hours_at_15min": 526.25,
+          "hours_at_5min": 175.42,
+          "losses_vs_point": 0,
+          "older_openings": 723,
+          "opened": 2105,
+          "overlap_openings_avoided": 0,
+          "packets": 700,
+          "per_100_reports": 11.06888,
+          "recovered": 233,
+          "recovery": 0.970833,
+          "selected_radii": {
+            "0": 700,
+            "150": 0,
+            "400": 0
+          },
+          "slots": 5760
+        }
+      },
+      "retained_reports": 1552,
+      "series": 240,
+      "trials": 120
+    }
+  },
+  "by_budget": {
+    "16": {
+      "methods": {
+        "m150": {
+          "both_series_trials": 622,
+          "candidates_skipped_for_cost": 5980,
+          "capacity_used": 0.730469,
+          "cumulative": [
+            694,
+            1180,
+            1329
+          ],
+          "delta_pp": -2.08333,
+          "gains_vs_point": 54,
+          "hours_at_15min": 6311.25,
+          "hours_at_5min": 2103.75,
+          "losses_vs_point": 84,
+          "older_openings": 8920,
+          "opened": 25245,
+          "overlap_openings_avoided": 3358,
+          "packets": 6910,
+          "per_100_reports": 5.26441,
+          "recovered": 1329,
+          "recovery": 0.922917,
+          "selected_radii": {
+            "0": 0,
+            "150": 6910,
+            "400": 0
+          },
+          "slots": 34560
+        },
+        "m400": {
+          "both_series_trials": 493,
+          "candidates_skipped_for_cost": 11860,
+          "capacity_used": 0.811429,
+          "cumulative": [
+            673,
+            1037,
+            1160
+          ],
+          "delta_pp": -13.81944,
+          "gains_vs_point": 48,
+          "hours_at_15min": 7010.75,
+          "hours_at_5min": 2336.92,
+          "losses_vs_point": 247,
+          "older_openings": 10738,
+          "opened": 28043,
+          "overlap_openings_avoided": 7825,
+          "packets": 5613,
+          "per_100_reports": 4.1365,
+          "recovered": 1160,
+          "recovery": 0.805556,
+          "selected_radii": {
+            "0": 0,
+            "150": 0,
+            "400": 5613
+          },
+          "slots": 34560
+        },
+        "multi": {
+          "both_series_trials": 513,
+          "candidates_skipped_for_cost": 15080,
+          "capacity_used": 0.816464,
+          "cumulative": [
+            688,
+            1058,
+            1187
+          ],
+          "delta_pp": -11.94444,
+          "gains_vs_point": 43,
+          "hours_at_15min": 7054.25,
+          "hours_at_5min": 2351.42,
+          "losses_vs_point": 215,
+          "older_openings": 10781,
+          "opened": 28217,
+          "overlap_openings_avoided": 9103,
+          "packets": 5873,
+          "per_100_reports": 4.20668,
+          "recovered": 1187,
+          "recovery": 0.824306,
+          "selected_radii": {
+            "0": 1209,
+            "150": 883,
+            "400": 3781
+          },
+          "slots": 34560
+        },
+        "point": {
+          "both_series_trials": 645,
+          "candidates_skipped_for_cost": 1868,
+          "capacity_used": 0.627228,
+          "cumulative": [
+            650,
+            1205,
+            1359
+          ],
+          "delta_pp": 0.0,
+          "gains_vs_point": 0,
+          "hours_at_15min": 5419.25,
+          "hours_at_5min": 1806.42,
+          "losses_vs_point": 0,
+          "older_openings": 6994,
+          "opened": 21677,
+          "overlap_openings_avoided": 0,
+          "packets": 7658,
+          "per_100_reports": 6.26932,
+          "recovered": 1359,
+          "recovery": 0.94375,
+          "selected_radii": {
+            "0": 7658,
+            "150": 0,
+            "400": 0
+          },
+          "slots": 34560
+        }
+      },
+      "retained_reports": 9302,
+      "series": 1440,
+      "trials": 720
+    },
+    "32": {
+      "methods": {
+        "m150": {
+          "both_series_trials": 709,
+          "candidates_skipped_for_cost": 3100,
+          "capacity_used": 0.587109,
+          "cumulative": [
+            815,
+            1331,
+            1429
+          ],
+          "delta_pp": 2.56944,
+          "gains_vs_point": 42,
+          "hours_at_15min": 10145.25,
+          "hours_at_5min": 3381.75,
+          "losses_vs_point": 5,
+          "older_openings": 15081,
+          "opened": 40581,
+          "overlap_openings_avoided": 5983,
+          "packets": 12144,
+          "per_100_reports": 3.52135,
+          "recovered": 1429,
+          "recovery": 0.992361,
+          "selected_radii": {
+            "0": 0,
+            "150": 12144,
+            "400": 0
+          },
+          "slots": 69120
+        },
+        "m400": {
+          "both_series_trials": 589,
+          "candidates_skipped_for_cost": 7628,
+          "capacity_used": 0.660272,
+          "cumulative": [
+            763,
+            1174,
+            1294
+          ],
+          "delta_pp": -6.80556,
+          "gains_vs_point": 41,
+          "hours_at_15min": 11409.5,
+          "hours_at_5min": 3803.17,
+          "losses_vs_point": 139,
+          "older_openings": 19119,
+          "opened": 45638,
+          "overlap_openings_avoided": 30201,
+          "packets": 9168,
+          "per_100_reports": 2.83536,
+          "recovered": 1294,
+          "recovery": 0.898611,
+          "selected_radii": {
+            "0": 0,
+            "150": 0,
+            "400": 9168
+          },
+          "slots": 69120
+        },
+        "multi": {
+          "both_series_trials": 619,
+          "candidates_skipped_for_cost": 9299,
+          "capacity_used": 0.661444,
+          "cumulative": [
+            803,
+            1213,
+            1330
+          ],
+          "delta_pp": -4.30556,
+          "gains_vs_point": 41,
+          "hours_at_15min": 11429.75,
+          "hours_at_5min": 3809.92,
+          "losses_vs_point": 103,
+          "older_openings": 19057,
+          "opened": 45719,
+          "overlap_openings_avoided": 30862,
+          "packets": 9472,
+          "per_100_reports": 2.90908,
+          "recovered": 1330,
+          "recovery": 0.923611,
+          "selected_radii": {
+            "0": 1314,
+            "150": 1104,
+            "400": 7054
+          },
+          "slots": 69120
+        },
+        "point": {
+          "both_series_trials": 673,
+          "candidates_skipped_for_cost": 269,
+          "capacity_used": 0.410098,
+          "cumulative": [
+            679,
+            1248,
+            1392
+          ],
+          "delta_pp": 0.0,
+          "gains_vs_point": 0,
+          "hours_at_15min": 7086.5,
+          "hours_at_5min": 2362.17,
+          "losses_vs_point": 0,
+          "older_openings": 9456,
+          "opened": 28346,
+          "overlap_openings_avoided": 0,
+          "packets": 10625,
+          "per_100_reports": 4.91075,
+          "recovered": 1392,
+          "recovery": 0.966667,
+          "selected_radii": {
+            "0": 10625,
+            "150": 0,
+            "400": 0
+          },
+          "slots": 69120
+        }
+      },
+      "retained_reports": 9302,
+      "series": 1440,
+      "trials": 720
+    },
+    "8": {
+      "methods": {
+        "m150": {
+          "both_series_trials": 470,
+          "candidates_skipped_for_cost": 8727,
+          "capacity_used": 0.852199,
+          "cumulative": [
+            559,
+            966,
+            1149
+          ],
+          "delta_pp": -3.19444,
+          "gains_vs_point": 128,
+          "hours_at_15min": 3681.5,
+          "hours_at_5min": 1227.17,
+          "losses_vs_point": 174,
+          "older_openings": 4639,
+          "opened": 14726,
+          "overlap_openings_avoided": 940,
+          "packets": 4041,
+          "per_100_reports": 7.80253,
+          "recovered": 1149,
+          "recovery": 0.797917,
+          "selected_radii": {
+            "0": 0,
+            "150": 4041,
+            "400": 0
+          },
+          "slots": 17280
+        },
+        "m400": {
+          "both_series_trials": 362,
+          "candidates_skipped_for_cost": 14845,
+          "capacity_used": 0.896412,
+          "cumulative": [
+            525,
+            813,
+            977
+          ],
+          "delta_pp": -15.13889,
+          "gains_vs_point": 115,
+          "hours_at_15min": 3872.5,
+          "hours_at_5min": 1290.83,
+          "losses_vs_point": 333,
+          "older_openings": 5075,
+          "opened": 15490,
+          "overlap_openings_avoided": 1464,
+          "packets": 3463,
+          "per_100_reports": 6.3073,
+          "recovered": 977,
+          "recovery": 0.678472,
+          "selected_radii": {
+            "0": 0,
+            "150": 0,
+            "400": 3463
+          },
+          "slots": 17280
+        },
+        "multi": {
+          "both_series_trials": 450,
+          "candidates_skipped_for_cost": 24540,
+          "capacity_used": 0.914815,
+          "cumulative": [
+            570,
+            924,
+            1124
+          ],
+          "delta_pp": -4.93056,
+          "gains_vs_point": 135,
+          "hours_at_15min": 3952.0,
+          "hours_at_5min": 1317.33,
+          "losses_vs_point": 206,
+          "older_openings": 5018,
+          "opened": 15808,
+          "overlap_openings_avoided": 2015,
+          "packets": 3624,
+          "per_100_reports": 7.11032,
+          "recovered": 1124,
+          "recovery": 0.780556,
+          "selected_radii": {
+            "0": 957,
+            "150": 974,
+            "400": 1693
+          },
+          "slots": 17280
+        },
+        "point": {
+          "both_series_trials": 522,
+          "candidates_skipped_for_cost": 3158,
+          "capacity_used": 0.776273,
+          "cumulative": [
+            536,
+            988,
+            1195
+          ],
+          "delta_pp": 0.0,
+          "gains_vs_point": 0,
+          "hours_at_15min": 3353.5,
+          "hours_at_5min": 1117.83,
+          "losses_vs_point": 0,
+          "older_openings": 3957,
+          "opened": 13414,
+          "overlap_openings_avoided": 0,
+          "packets": 4551,
+          "per_100_reports": 8.9086,
+          "recovered": 1195,
+          "recovery": 0.829861,
+          "selected_radii": {
+            "0": 4551,
+            "150": 0,
+            "400": 0
+          },
+          "slots": 17280
+        }
+      },
+      "retained_reports": 9302,
+      "series": 1440,
+      "trials": 720
+    }
+  },
+  "by_category": {
+    "burglary": {
+      "methods": {
+        "m150": {
+          "both_series_trials": 294,
+          "candidates_skipped_for_cost": 3008,
+          "capacity_used": 0.742303,
+          "cumulative": [
+            327,
+            562,
+            642
+          ],
+          "delta_pp": -3.61111,
+          "gains_vs_point": 30,
+          "hours_at_15min": 3206.75,
+          "hours_at_5min": 1068.92,
+          "losses_vs_point": 56,
+          "older_openings": 4494,
+          "opened": 12827,
+          "overlap_openings_avoided": 2287,
+          "packets": 3371,
+          "per_100_reports": 5.00507,
+          "recovered": 642,
+          "recovery": 0.891667,
+          "selected_radii": {
+            "0": 0,
+            "150": 3371,
+            "400": 0
+          },
+          "slots": 17280
+        },
+        "m400": {
+          "both_series_trials": 238,
+          "candidates_skipped_for_cost": 6265,
+          "capacity_used": 0.803993,
+          "cumulative": [
+            335,
+            510,
+            572
+          ],
+          "delta_pp": -13.33333,
+          "gains_vs_point": 30,
+          "hours_at_15min": 3473.25,
+          "hours_at_5min": 1157.75,
+          "losses_vs_point": 126,
+          "older_openings": 5277,
+          "opened": 13893,
+          "overlap_openings_avoided": 3961,
+          "packets": 2827,
+          "per_100_reports": 4.11718,
+          "recovered": 572,
+          "recovery": 0.794444,
+          "selected_radii": {
+            "0": 0,
+            "150": 0,
+            "400": 2827
+          },
+          "slots": 17280
+        },
+        "multi": {
+          "both_series_trials": 247,
+          "candidates_skipped_for_cost": 8025,
+          "capacity_used": 0.809896,
+          "cumulative": [
+            338,
+            515,
+            581
+          ],
+          "delta_pp": -12.08333,
+          "gains_vs_point": 23,
+          "hours_at_15min": 3498.75,
+          "hours_at_5min": 1166.25,
+          "losses_vs_point": 110,
+          "older_openings": 5297,
+          "opened": 13995,
+          "overlap_openings_avoided": 4705,
+          "packets": 2900,
+          "per_100_reports": 4.15148,
+          "recovered": 581,
+          "recovery": 0.806944,
+          "selected_radii": {
+            "0": 697,
+            "150": 517,
+            "400": 1686
+          },
+          "slots": 17280
+        },
+        "point": {
+          "both_series_trials": 313,
+          "candidates_skipped_for_cost": 1326,
+          "capacity_used": 0.648495,
+          "cumulative": [
+            314,
+            584,
+            668
+          ],
+          "delta_pp": 0.0,
+          "gains_vs_point": 0,
+          "hours_at_15min": 2801.5,
+          "hours_at_5min": 933.83,
+          "losses_vs_point": 0,
+          "older_openings": 3551,
+          "opened": 11206,
+          "overlap_openings_avoided": 0,
+          "packets": 3813,
+          "per_100_reports": 5.96109,
+          "recovered": 668,
+          "recovery": 0.927778,
+          "selected_radii": {
+            "0": 3813,
+            "150": 0,
+            "400": 0
+          },
+          "slots": 17280
+        }
+      },
+      "retained_reports": 4670,
+      "series": 720,
+      "trials": 360
+    },
+    "vehicle-crime": {
+      "methods": {
+        "m150": {
+          "both_series_trials": 328,
+          "candidates_skipped_for_cost": 2972,
+          "capacity_used": 0.718634,
+          "cumulative": [
+            367,
+            618,
+            687
+          ],
+          "delta_pp": -0.55556,
+          "gains_vs_point": 24,
+          "hours_at_15min": 3104.5,
+          "hours_at_5min": 1034.83,
+          "losses_vs_point": 28,
+          "older_openings": 4426,
+          "opened": 12418,
+          "overlap_openings_avoided": 1071,
+          "packets": 3539,
+          "per_100_reports": 5.53229,
+          "recovered": 687,
+          "recovery": 0.954167,
+          "selected_radii": {
+            "0": 0,
+            "150": 3539,
+            "400": 0
+          },
+          "slots": 17280
+        },
+        "m400": {
+          "both_series_trials": 255,
+          "candidates_skipped_for_cost": 5595,
+          "capacity_used": 0.818866,
+          "cumulative": [
+            338,
+            527,
+            588
+          ],
+          "delta_pp": -14.30556,
+          "gains_vs_point": 18,
+          "hours_at_15min": 3537.5,
+          "hours_at_5min": 1179.17,
+          "losses_vs_point": 121,
+          "older_openings": 5461,
+          "opened": 14150,
+          "overlap_openings_avoided": 3864,
+          "packets": 2786,
+          "per_100_reports": 4.15548,
+          "recovered": 588,
+          "recovery": 0.816667,
+          "selected_radii": {
+            "0": 0,
+            "150": 0,
+            "400": 2786
+          },
+          "slots": 17280
+        },
+        "multi": {
+          "both_series_trials": 266,
+          "candidates_skipped_for_cost": 7055,
+          "capacity_used": 0.823032,
+          "cumulative": [
+            350,
+            543,
+            606
+          ],
+          "delta_pp": -11.80556,
+          "gains_vs_point": 20,
+          "hours_at_15min": 3555.5,
+          "hours_at_5min": 1185.17,
+          "losses_vs_point": 105,
+          "older_openings": 5484,
+          "opened": 14222,
+          "overlap_openings_avoided": 4398,
+          "packets": 2973,
+          "per_100_reports": 4.261,
+          "recovered": 606,
+          "recovery": 0.841667,
+          "selected_radii": {
+            "0": 512,
+            "150": 366,
+            "400": 2095
+          },
+          "slots": 17280
+        },
+        "point": {
+          "both_series_trials": 332,
+          "candidates_skipped_for_cost": 542,
+          "capacity_used": 0.605961,
+          "cumulative": [
+            336,
+            621,
+            691
+          ],
+          "delta_pp": 0.0,
+          "gains_vs_point": 0,
+          "hours_at_15min": 2617.75,
+          "hours_at_5min": 872.58,
+          "losses_vs_point": 0,
+          "older_openings": 3443,
+          "opened": 10471,
+          "overlap_openings_avoided": 0,
+          "packets": 3845,
+          "per_100_reports": 6.59918,
+          "recovered": 691,
+          "recovery": 0.959722,
+          "selected_radii": {
+            "0": 3845,
+            "150": 0,
+            "400": 0
+          },
+          "slots": 17280
+        }
+      },
+      "retained_reports": 4632,
+      "series": 720,
+      "trials": 360
+    }
+  },
+  "by_dispersion": {
+    "1": {
+      "methods": {
+        "m150": {
+          "both_series_trials": 325,
+          "candidates_skipped_for_cost": 2913,
+          "capacity_used": 0.758912,
+          "cumulative": [
+            405,
+            619,
+            681
+          ],
+          "delta_pp": -5.27778,
+          "gains_vs_point": 1,
+          "hours_at_15min": 3278.5,
+          "hours_at_5min": 1092.83,
+          "losses_vs_point": 39,
+          "older_openings": 4697,
+          "opened": 13114,
+          "overlap_openings_avoided": 1371,
+          "packets": 3324,
+          "per_100_reports": 5.19292,
+          "recovered": 681,
+          "recovery": 0.945833,
+          "selected_radii": {
+            "0": 0,
+            "150": 3324,
+            "400": 0
+          },
+          "slots": 17280
+        },
+        "m400": {
+          "both_series_trials": 246,
+          "candidates_skipped_for_cost": 5833,
+          "capacity_used": 0.810301,
+          "cumulative": [
+            339,
+            518,
+            579
+          ],
+          "delta_pp": -19.44444,
+          "gains_vs_point": 1,
+          "hours_at_15min": 3500.5,
+          "hours_at_5min": 1166.83,
+          "losses_vs_point": 141,
+          "older_openings": 5353,
+          "opened": 14002,
+          "overlap_openings_avoided": 3600,
+          "packets": 2781,
+          "per_100_reports": 4.13512,
+          "recovered": 579,
+          "recovery": 0.804167,
+          "selected_radii": {
+            "0": 0,
+            "150": 0,
+            "400": 2781
+          },
+          "slots": 17280
+        },
+        "multi": {
+          "both_series_trials": 257,
+          "candidates_skipped_for_cost": 7349,
+          "capacity_used": 0.815162,
+          "cumulative": [
+            351,
+            535,
+            595
+          ],
+          "delta_pp": -17.22222,
+          "gains_vs_point": 0,
+          "hours_at_15min": 3521.5,
+          "hours_at_5min": 1173.83,
+          "losses_vs_point": 124,
+          "older_openings": 5364,
+          "opened": 14086,
+          "overlap_openings_avoided": 4265,
+          "packets": 2911,
+          "per_100_reports": 4.22405,
+          "recovered": 595,
+          "recovery": 0.826389,
+          "selected_radii": {
+            "0": 918,
+            "150": 381,
+            "400": 1612
+          },
+          "slots": 17280
+        },
+        "point": {
+          "both_series_trials": 359,
+          "candidates_skipped_for_cost": 1011,
+          "capacity_used": 0.7011,
+          "cumulative": [
+            474,
+            697,
+            719
+          ],
+          "delta_pp": 0.0,
+          "gains_vs_point": 0,
+          "hours_at_15min": 3028.75,
+          "hours_at_5min": 1009.58,
+          "losses_vs_point": 0,
+          "older_openings": 4123,
+          "opened": 12115,
+          "overlap_openings_avoided": 0,
+          "packets": 3654,
+          "per_100_reports": 5.93479,
+          "recovered": 719,
+          "recovery": 0.998611,
+          "selected_radii": {
+            "0": 3654,
+            "150": 0,
+            "400": 0
+          },
+          "slots": 17280
+        }
+      },
+      "retained_reports": 4651,
+      "series": 720,
+      "trials": 360
+    },
+    "4": {
+      "methods": {
+        "m150": {
+          "both_series_trials": 297,
+          "candidates_skipped_for_cost": 3067,
+          "capacity_used": 0.702025,
+          "cumulative": [
+            289,
+            561,
+            648
+          ],
+          "delta_pp": 1.11111,
+          "gains_vs_point": 53,
+          "hours_at_15min": 3032.75,
+          "hours_at_5min": 1010.92,
+          "losses_vs_point": 45,
+          "older_openings": 4223,
+          "opened": 12131,
+          "overlap_openings_avoided": 1987,
+          "packets": 3586,
+          "per_100_reports": 5.34169,
+          "recovered": 648,
+          "recovery": 0.9,
+          "selected_radii": {
+            "0": 0,
+            "150": 3586,
+            "400": 0
+          },
+          "slots": 17280
+        },
+        "m400": {
+          "both_series_trials": 247,
+          "candidates_skipped_for_cost": 6027,
+          "capacity_used": 0.812558,
+          "cumulative": [
+            334,
+            519,
+            581
+          ],
+          "delta_pp": -8.19444,
+          "gains_vs_point": 47,
+          "hours_at_15min": 3510.25,
+          "hours_at_5min": 1170.08,
+          "losses_vs_point": 106,
+          "older_openings": 5385,
+          "opened": 14041,
+          "overlap_openings_avoided": 4225,
+          "packets": 2832,
+          "per_100_reports": 4.13788,
+          "recovered": 581,
+          "recovery": 0.806944,
+          "selected_radii": {
+            "0": 0,
+            "150": 0,
+            "400": 2832
+          },
+          "slots": 17280
+        },
+        "multi": {
+          "both_series_trials": 256,
+          "candidates_skipped_for_cost": 7731,
+          "capacity_used": 0.817766,
+          "cumulative": [
+            337,
+            523,
+            592
+          ],
+          "delta_pp": -6.66667,
+          "gains_vs_point": 43,
+          "hours_at_15min": 3532.75,
+          "hours_at_5min": 1177.58,
+          "losses_vs_point": 91,
+          "older_openings": 5417,
+          "opened": 14131,
+          "overlap_openings_avoided": 4838,
+          "packets": 2962,
+          "per_100_reports": 4.18937,
+          "recovered": 592,
+          "recovery": 0.822222,
+          "selected_radii": {
+            "0": 291,
+            "150": 502,
+            "400": 2169
+          },
+          "slots": 17280
+        },
+        "point": {
+          "both_series_trials": 286,
+          "candidates_skipped_for_cost": 857,
+          "capacity_used": 0.553356,
+          "cumulative": [
+            176,
+            508,
+            640
+          ],
+          "delta_pp": 0.0,
+          "gains_vs_point": 0,
+          "hours_at_15min": 2390.5,
+          "hours_at_5min": 796.83,
+          "losses_vs_point": 0,
+          "older_openings": 2871,
+          "opened": 9562,
+          "overlap_openings_avoided": 0,
+          "packets": 4004,
+          "per_100_reports": 6.69316,
+          "recovered": 640,
+          "recovery": 0.888889,
+          "selected_radii": {
+            "0": 4004,
+            "150": 0,
+            "400": 0
+          },
+          "slots": 17280
+        }
+      },
+      "retained_reports": 4651,
+      "series": 720,
+      "trials": 360
+    }
+  },
+  "by_dispersion_and_budget": {
+    "1": {
+      "16": {
+        "methods": {
+          "m150": {
+            "both_series_trials": 325,
+            "candidates_skipped_for_cost": 2913,
+            "capacity_used": 0.758912,
+            "cumulative": [
+              405,
+              619,
+              681
+            ],
+            "delta_pp": -5.27778,
+            "gains_vs_point": 1,
+            "hours_at_15min": 3278.5,
+            "hours_at_5min": 1092.83,
+            "losses_vs_point": 39,
+            "older_openings": 4697,
+            "opened": 13114,
+            "overlap_openings_avoided": 1371,
+            "packets": 3324,
+            "per_100_reports": 5.19292,
+            "recovered": 681,
+            "recovery": 0.945833,
+            "selected_radii": {
+              "0": 0,
+              "150": 3324,
+              "400": 0
+            },
+            "slots": 17280
+          },
+          "m400": {
+            "both_series_trials": 246,
+            "candidates_skipped_for_cost": 5833,
+            "capacity_used": 0.810301,
+            "cumulative": [
+              339,
+              518,
+              579
+            ],
+            "delta_pp": -19.44444,
+            "gains_vs_point": 1,
+            "hours_at_15min": 3500.5,
+            "hours_at_5min": 1166.83,
+            "losses_vs_point": 141,
+            "older_openings": 5353,
+            "opened": 14002,
+            "overlap_openings_avoided": 3600,
+            "packets": 2781,
+            "per_100_reports": 4.13512,
+            "recovered": 579,
+            "recovery": 0.804167,
+            "selected_radii": {
+              "0": 0,
+              "150": 0,
+              "400": 2781
+            },
+            "slots": 17280
+          },
+          "multi": {
+            "both_series_trials": 257,
+            "candidates_skipped_for_cost": 7349,
+            "capacity_used": 0.815162,
+            "cumulative": [
+              351,
+              535,
+              595
+            ],
+            "delta_pp": -17.22222,
+            "gains_vs_point": 0,
+            "hours_at_15min": 3521.5,
+            "hours_at_5min": 1173.83,
+            "losses_vs_point": 124,
+            "older_openings": 5364,
+            "opened": 14086,
+            "overlap_openings_avoided": 4265,
+            "packets": 2911,
+            "per_100_reports": 4.22405,
+            "recovered": 595,
+            "recovery": 0.826389,
+            "selected_radii": {
+              "0": 918,
+              "150": 381,
+              "400": 1612
+            },
+            "slots": 17280
+          },
+          "point": {
+            "both_series_trials": 359,
+            "candidates_skipped_for_cost": 1011,
+            "capacity_used": 0.7011,
+            "cumulative": [
+              474,
+              697,
+              719
+            ],
+            "delta_pp": 0.0,
+            "gains_vs_point": 0,
+            "hours_at_15min": 3028.75,
+            "hours_at_5min": 1009.58,
+            "losses_vs_point": 0,
+            "older_openings": 4123,
+            "opened": 12115,
+            "overlap_openings_avoided": 0,
+            "packets": 3654,
+            "per_100_reports": 5.93479,
+            "recovered": 719,
+            "recovery": 0.998611,
+            "selected_radii": {
+              "0": 3654,
+              "150": 0,
+              "400": 0
+            },
+            "slots": 17280
+          }
+        },
+        "retained_reports": 4651,
+        "series": 720,
+        "trials": 360
+      },
+      "32": {
+        "methods": {
+          "m150": {
+            "both_series_trials": 358,
+            "candidates_skipped_for_cost": 1533,
+            "capacity_used": 0.602402,
+            "cumulative": [
+              467,
+              692,
+              718
+            ],
+            "delta_pp": -0.27778,
+            "gains_vs_point": 0,
+            "hours_at_15min": 5204.75,
+            "hours_at_5min": 1734.92,
+            "losses_vs_point": 2,
+            "older_openings": 7803,
+            "opened": 20819,
+            "overlap_openings_avoided": 2626,
+            "packets": 5907,
+            "per_100_reports": 3.44877,
+            "recovered": 718,
+            "recovery": 0.997222,
+            "selected_radii": {
+              "0": 0,
+              "150": 5907,
+              "400": 0
+            },
+            "slots": 34560
+          },
+          "m400": {
+            "both_series_trials": 292,
+            "candidates_skipped_for_cost": 3627,
+            "capacity_used": 0.659433,
+            "cumulative": [
+              384,
+              586,
+              644
+            ],
+            "delta_pp": -10.55556,
+            "gains_vs_point": 0,
+            "hours_at_15min": 5697.5,
+            "hours_at_5min": 1899.17,
+            "losses_vs_point": 76,
+            "older_openings": 9535,
+            "opened": 22790,
+            "overlap_openings_avoided": 14586,
+            "packets": 4531,
+            "per_100_reports": 2.8258,
+            "recovered": 644,
+            "recovery": 0.894444,
+            "selected_radii": {
+              "0": 0,
+              "150": 0,
+              "400": 4531
+            },
+            "slots": 34560
+          },
+          "multi": {
+            "both_series_trials": 310,
+            "candidates_skipped_for_cost": 4602,
+            "capacity_used": 0.660503,
+            "cumulative": [
+              408,
+              610,
+              664
+            ],
+            "delta_pp": -7.77778,
+            "gains_vs_point": 0,
+            "hours_at_15min": 5706.75,
+            "hours_at_5min": 1902.25,
+            "losses_vs_point": 56,
+            "older_openings": 9505,
+            "opened": 22827,
+            "overlap_openings_avoided": 14983,
+            "packets": 4689,
+            "per_100_reports": 2.90884,
+            "recovered": 664,
+            "recovery": 0.922222,
+            "selected_radii": {
+              "0": 986,
+              "150": 488,
+              "400": 3215
+            },
+            "slots": 34560
+          },
+          "point": {
+            "both_series_trials": 360,
+            "candidates_skipped_for_cost": 170,
+            "capacity_used": 0.458941,
+            "cumulative": [
+              490,
+              706,
+              720
+            ],
+            "delta_pp": 0.0,
+            "gains_vs_point": 0,
+            "hours_at_15min": 3965.25,
+            "hours_at_5min": 1321.75,
+            "losses_vs_point": 0,
+            "older_openings": 5518,
+            "opened": 15861,
+            "overlap_openings_avoided": 0,
+            "packets": 5270,
+            "per_100_reports": 4.53944,
+            "recovered": 720,
+            "recovery": 1.0,
+            "selected_radii": {
+              "0": 5270,
+              "150": 0,
+              "400": 0
+            },
+            "slots": 34560
+          }
+        },
+        "retained_reports": 4651,
+        "series": 720,
+        "trials": 360
+      },
+      "8": {
+        "methods": {
+          "m150": {
+            "both_series_trials": 245,
+            "candidates_skipped_for_cost": 4386,
+            "capacity_used": 0.866319,
+            "cumulative": [
+              331,
+              503,
+              587
+            ],
+            "delta_pp": -12.08333,
+            "gains_vs_point": 16,
+            "hours_at_15min": 1871.25,
+            "hours_at_5min": 623.75,
+            "losses_vs_point": 103,
+            "older_openings": 2362,
+            "opened": 7485,
+            "overlap_openings_avoided": 317,
+            "packets": 1886,
+            "per_100_reports": 7.84235,
+            "recovered": 587,
+            "recovery": 0.815278,
+            "selected_radii": {
+              "0": 0,
+              "150": 1886,
+              "400": 0
+            },
+            "slots": 8640
+          },
+          "m400": {
+            "both_series_trials": 181,
+            "candidates_skipped_for_cost": 7060,
+            "capacity_used": 0.893519,
+            "cumulative": [
+              262,
+              399,
+              484
+            ],
+            "delta_pp": -26.38889,
+            "gains_vs_point": 15,
+            "hours_at_15min": 1930.0,
+            "hours_at_5min": 643.33,
+            "losses_vs_point": 205,
+            "older_openings": 2531,
+            "opened": 7720,
+            "overlap_openings_avoided": 665,
+            "packets": 1732,
+            "per_100_reports": 6.26943,
+            "recovered": 484,
+            "recovery": 0.672222,
+            "selected_radii": {
+              "0": 0,
+              "150": 0,
+              "400": 1732
+            },
+            "slots": 8640
+          },
+          "multi": {
+            "both_series_trials": 231,
+            "candidates_skipped_for_cost": 12453,
+            "capacity_used": 0.904398,
+            "cumulative": [
+              295,
+              463,
+              566
+            ],
+            "delta_pp": -15.0,
+            "gains_vs_point": 16,
+            "hours_at_15min": 1953.5,
+            "hours_at_5min": 651.17,
+            "losses_vs_point": 124,
+            "older_openings": 2474,
+            "opened": 7814,
+            "overlap_openings_avoided": 942,
+            "packets": 1785,
+            "per_100_reports": 7.24341,
+            "recovered": 566,
+            "recovery": 0.786111,
+            "selected_radii": {
+              "0": 684,
+              "150": 429,
+              "400": 672
+            },
+            "slots": 8640
+          },
+          "point": {
+            "both_series_trials": 315,
+            "candidates_skipped_for_cost": 1760,
+            "capacity_used": 0.841204,
+            "cumulative": [
+              397,
+              593,
+              674
+            ],
+            "delta_pp": 0.0,
+            "gains_vs_point": 0,
+            "hours_at_15min": 1817.0,
+            "hours_at_5min": 605.67,
+            "losses_vs_point": 0,
+            "older_openings": 2246,
+            "opened": 7268,
+            "overlap_openings_avoided": 0,
+            "packets": 2034,
+            "per_100_reports": 9.27353,
+            "recovered": 674,
+            "recovery": 0.936111,
+            "selected_radii": {
+              "0": 2034,
+              "150": 0,
+              "400": 0
+            },
+            "slots": 8640
+          }
+        },
+        "retained_reports": 4651,
+        "series": 720,
+        "trials": 360
+      }
+    },
+    "4": {
+      "16": {
+        "methods": {
+          "m150": {
+            "both_series_trials": 297,
+            "candidates_skipped_for_cost": 3067,
+            "capacity_used": 0.702025,
+            "cumulative": [
+              289,
+              561,
+              648
+            ],
+            "delta_pp": 1.11111,
+            "gains_vs_point": 53,
+            "hours_at_15min": 3032.75,
+            "hours_at_5min": 1010.92,
+            "losses_vs_point": 45,
+            "older_openings": 4223,
+            "opened": 12131,
+            "overlap_openings_avoided": 1987,
+            "packets": 3586,
+            "per_100_reports": 5.34169,
+            "recovered": 648,
+            "recovery": 0.9,
+            "selected_radii": {
+              "0": 0,
+              "150": 3586,
+              "400": 0
+            },
+            "slots": 17280
+          },
+          "m400": {
+            "both_series_trials": 247,
+            "candidates_skipped_for_cost": 6027,
+            "capacity_used": 0.812558,
+            "cumulative": [
+              334,
+              519,
+              581
+            ],
+            "delta_pp": -8.19444,
+            "gains_vs_point": 47,
+            "hours_at_15min": 3510.25,
+            "hours_at_5min": 1170.08,
+            "losses_vs_point": 106,
+            "older_openings": 5385,
+            "opened": 14041,
+            "overlap_openings_avoided": 4225,
+            "packets": 2832,
+            "per_100_reports": 4.13788,
+            "recovered": 581,
+            "recovery": 0.806944,
+            "selected_radii": {
+              "0": 0,
+              "150": 0,
+              "400": 2832
+            },
+            "slots": 17280
+          },
+          "multi": {
+            "both_series_trials": 256,
+            "candidates_skipped_for_cost": 7731,
+            "capacity_used": 0.817766,
+            "cumulative": [
+              337,
+              523,
+              592
+            ],
+            "delta_pp": -6.66667,
+            "gains_vs_point": 43,
+            "hours_at_15min": 3532.75,
+            "hours_at_5min": 1177.58,
+            "losses_vs_point": 91,
+            "older_openings": 5417,
+            "opened": 14131,
+            "overlap_openings_avoided": 4838,
+            "packets": 2962,
+            "per_100_reports": 4.18937,
+            "recovered": 592,
+            "recovery": 0.822222,
+            "selected_radii": {
+              "0": 291,
+              "150": 502,
+              "400": 2169
+            },
+            "slots": 17280
+          },
+          "point": {
+            "both_series_trials": 286,
+            "candidates_skipped_for_cost": 857,
+            "capacity_used": 0.553356,
+            "cumulative": [
+              176,
+              508,
+              640
+            ],
+            "delta_pp": 0.0,
+            "gains_vs_point": 0,
+            "hours_at_15min": 2390.5,
+            "hours_at_5min": 796.83,
+            "losses_vs_point": 0,
+            "older_openings": 2871,
+            "opened": 9562,
+            "overlap_openings_avoided": 0,
+            "packets": 4004,
+            "per_100_reports": 6.69316,
+            "recovered": 640,
+            "recovery": 0.888889,
+            "selected_radii": {
+              "0": 4004,
+              "150": 0,
+              "400": 0
+            },
+            "slots": 17280
+          }
+        },
+        "retained_reports": 4651,
+        "series": 720,
+        "trials": 360
+      },
+      "32": {
+        "methods": {
+          "m150": {
+            "both_series_trials": 351,
+            "candidates_skipped_for_cost": 1567,
+            "capacity_used": 0.571817,
+            "cumulative": [
+              348,
+              639,
+              711
+            ],
+            "delta_pp": 5.41667,
+            "gains_vs_point": 42,
+            "hours_at_15min": 4940.5,
+            "hours_at_5min": 1646.83,
+            "losses_vs_point": 3,
+            "older_openings": 7278,
+            "opened": 19762,
+            "overlap_openings_avoided": 3357,
+            "packets": 6237,
+            "per_100_reports": 3.59781,
+            "recovered": 711,
+            "recovery": 0.9875,
+            "selected_radii": {
+              "0": 0,
+              "150": 6237,
+              "400": 0
+            },
+            "slots": 34560
+          },
+          "m400": {
+            "both_series_trials": 297,
+            "candidates_skipped_for_cost": 4001,
+            "capacity_used": 0.661111,
+            "cumulative": [
+              379,
+              588,
+              650
+            ],
+            "delta_pp": -3.05556,
+            "gains_vs_point": 41,
+            "hours_at_15min": 5712.0,
+            "hours_at_5min": 1904.0,
+            "losses_vs_point": 63,
+            "older_openings": 9584,
+            "opened": 22848,
+            "overlap_openings_avoided": 15615,
+            "packets": 4637,
+            "per_100_reports": 2.84489,
+            "recovered": 650,
+            "recovery": 0.902778,
+            "selected_radii": {
+              "0": 0,
+              "150": 0,
+              "400": 4637
+            },
+            "slots": 34560
+          },
+          "multi": {
+            "both_series_trials": 309,
+            "candidates_skipped_for_cost": 4697,
+            "capacity_used": 0.662384,
+            "cumulative": [
+              395,
+              603,
+              666
+            ],
+            "delta_pp": -0.83333,
+            "gains_vs_point": 41,
+            "hours_at_15min": 5723.0,
+            "hours_at_5min": 1907.67,
+            "losses_vs_point": 47,
+            "older_openings": 9552,
+            "opened": 22892,
+            "overlap_openings_avoided": 15879,
+            "packets": 4783,
+            "per_100_reports": 2.90931,
+            "recovered": 666,
+            "recovery": 0.925,
+            "selected_radii": {
+              "0": 328,
+              "150": 616,
+              "400": 3839
+            },
+            "slots": 34560
+          },
+          "point": {
+            "both_series_trials": 313,
+            "candidates_skipped_for_cost": 99,
+            "capacity_used": 0.361256,
+            "cumulative": [
+              189,
+              542,
+              672
+            ],
+            "delta_pp": 0.0,
+            "gains_vs_point": 0,
+            "hours_at_15min": 3121.25,
+            "hours_at_5min": 1040.42,
+            "losses_vs_point": 0,
+            "older_openings": 3938,
+            "opened": 12485,
+            "overlap_openings_avoided": 0,
+            "packets": 5355,
+            "per_100_reports": 5.38246,
+            "recovered": 672,
+            "recovery": 0.933333,
+            "selected_radii": {
+              "0": 5355,
+              "150": 0,
+              "400": 0
+            },
+            "slots": 34560
+          }
+        },
+        "retained_reports": 4651,
+        "series": 720,
+        "trials": 360
+      },
+      "8": {
+        "methods": {
+          "m150": {
+            "both_series_trials": 225,
+            "candidates_skipped_for_cost": 4341,
+            "capacity_used": 0.838079,
+            "cumulative": [
+              228,
+              463,
+              562
+            ],
+            "delta_pp": 5.69444,
+            "gains_vs_point": 112,
+            "hours_at_15min": 1810.25,
+            "hours_at_5min": 603.42,
+            "losses_vs_point": 71,
+            "older_openings": 2277,
+            "opened": 7241,
+            "overlap_openings_avoided": 623,
+            "packets": 2155,
+            "per_100_reports": 7.76136,
+            "recovered": 562,
+            "recovery": 0.780556,
+            "selected_radii": {
+              "0": 0,
+              "150": 2155,
+              "400": 0
+            },
+            "slots": 8640
+          },
+          "m400": {
+            "both_series_trials": 181,
+            "candidates_skipped_for_cost": 7785,
+            "capacity_used": 0.899306,
+            "cumulative": [
+              263,
+              414,
+              493
+            ],
+            "delta_pp": -3.88889,
+            "gains_vs_point": 100,
+            "hours_at_15min": 1942.5,
+            "hours_at_5min": 647.5,
+            "losses_vs_point": 128,
+            "older_openings": 2544,
+            "opened": 7770,
+            "overlap_openings_avoided": 799,
+            "packets": 1731,
+            "per_100_reports": 6.34492,
+            "recovered": 493,
+            "recovery": 0.684722,
+            "selected_radii": {
+              "0": 0,
+              "150": 0,
+              "400": 1731
+            },
+            "slots": 8640
+          },
+          "multi": {
+            "both_series_trials": 219,
+            "candidates_skipped_for_cost": 12087,
+            "capacity_used": 0.925231,
+            "cumulative": [
+              275,
+              461,
+              558
+            ],
+            "delta_pp": 5.13889,
+            "gains_vs_point": 119,
+            "hours_at_15min": 1998.5,
+            "hours_at_5min": 666.17,
+            "losses_vs_point": 82,
+            "older_openings": 2544,
+            "opened": 7994,
+            "overlap_openings_avoided": 1073,
+            "packets": 1839,
+            "per_100_reports": 6.98024,
+            "recovered": 558,
+            "recovery": 0.775,
+            "selected_radii": {
+              "0": 273,
+              "150": 545,
+              "400": 1021
+            },
+            "slots": 8640
+          },
+          "point": {
+            "both_series_trials": 207,
+            "candidates_skipped_for_cost": 1398,
+            "capacity_used": 0.711343,
+            "cumulative": [
+              139,
+              395,
+              521
+            ],
+            "delta_pp": 0.0,
+            "gains_vs_point": 0,
+            "hours_at_15min": 1536.5,
+            "hours_at_5min": 512.17,
+            "losses_vs_point": 0,
+            "older_openings": 1711,
+            "opened": 6146,
+            "overlap_openings_avoided": 0,
+            "packets": 2517,
+            "per_100_reports": 8.47706,
+            "recovered": 521,
+            "recovery": 0.723611,
+            "selected_radii": {
+              "0": 2517,
+              "150": 0,
+              "400": 0
+            },
+            "slots": 8640
+          }
+        },
+        "retained_reports": 4651,
+        "series": 720,
+        "trials": 360
+      }
+    }
+  },
+  "by_setting": {
+    "city": {
+      "methods": {
+        "m150": {
+          "both_series_trials": 192,
+          "candidates_skipped_for_cost": 4186,
+          "capacity_used": 0.976302,
+          "cumulative": [
+            198,
+            350,
+            427
+          ],
+          "delta_pp": -3.75,
+          "gains_vs_point": 26,
+          "hours_at_15min": 2811.75,
+          "hours_at_5min": 937.25,
+          "losses_vs_point": 44,
+          "older_openings": 3961,
+          "opened": 11247,
+          "overlap_openings_avoided": 1708,
+          "packets": 2886,
+          "per_100_reports": 3.79657,
+          "recovered": 427,
+          "recovery": 0.889583,
+          "selected_radii": {
+            "0": 0,
+            "150": 2886,
+            "400": 0
+          },
+          "slots": 11520
+        },
+        "m400": {
+          "both_series_trials": 92,
+          "candidates_skipped_for_cost": 7714,
+          "capacity_used": 0.985503,
+          "cumulative": [
+            128,
+            225,
+            300
+          ],
+          "delta_pp": -30.20833,
+          "gains_vs_point": 16,
+          "hours_at_15min": 2838.25,
+          "hours_at_5min": 946.08,
+          "losses_vs_point": 161,
+          "older_openings": 4612,
+          "opened": 11353,
+          "overlap_openings_avoided": 5336,
+          "packets": 1786,
+          "per_100_reports": 2.64247,
+          "recovered": 300,
+          "recovery": 0.625,
+          "selected_radii": {
+            "0": 0,
+            "150": 0,
+            "400": 1786
+          },
+          "slots": 11520
+        },
+        "multi": {
+          "both_series_trials": 111,
+          "candidates_skipped_for_cost": 9438,
+          "capacity_used": 0.992535,
+          "cumulative": [
+            142,
+            251,
+            330
+          ],
+          "delta_pp": -23.95833,
+          "gains_vs_point": 17,
+          "hours_at_15min": 2858.5,
+          "hours_at_5min": 952.83,
+          "losses_vs_point": 132,
+          "older_openings": 4601,
+          "opened": 11434,
+          "overlap_openings_avoided": 5534,
+          "packets": 1876,
+          "per_100_reports": 2.88613,
+          "recovered": 330,
+          "recovery": 0.6875,
+          "selected_radii": {
+            "0": 131,
+            "150": 251,
+            "400": 1494
+          },
+          "slots": 11520
+        },
+        "point": {
+          "both_series_trials": 208,
+          "candidates_skipped_for_cost": 1070,
+          "capacity_used": 0.863889,
+          "cumulative": [
+            200,
+            380,
+            445
+          ],
+          "delta_pp": 0.0,
+          "gains_vs_point": 0,
+          "hours_at_15min": 2488.0,
+          "hours_at_5min": 829.33,
+          "losses_vs_point": 0,
+          "older_openings": 3230,
+          "opened": 9952,
+          "overlap_openings_avoided": 0,
+          "packets": 3675,
+          "per_100_reports": 4.47146,
+          "recovered": 445,
+          "recovery": 0.927083,
+          "selected_radii": {
+            "0": 3675,
+            "150": 0,
+            "400": 0
+          },
+          "slots": 11520
+        }
+      },
+      "retained_reports": 3082,
+      "series": 480,
+      "trials": 240
+    },
+    "rural": {
+      "methods": {
+        "m150": {
+          "both_series_trials": 238,
+          "candidates_skipped_for_cost": 11,
+          "capacity_used": 0.501389,
+          "cumulative": [
+            282,
+            453,
+            478
+          ],
+          "delta_pp": 2.91667,
+          "gains_vs_point": 14,
+          "hours_at_15min": 1444.0,
+          "hours_at_5min": 481.33,
+          "losses_vs_point": 0,
+          "older_openings": 1823,
+          "opened": 5776,
+          "overlap_openings_avoided": 93,
+          "packets": 1939,
+          "per_100_reports": 8.27562,
+          "recovered": 478,
+          "recovery": 0.995833,
+          "selected_radii": {
+            "0": 0,
+            "150": 1939,
+            "400": 0
+          },
+          "slots": 11520
+        },
+        "m400": {
+          "both_series_trials": 239,
+          "candidates_skipped_for_cost": 96,
+          "capacity_used": 0.635156,
+          "cumulative": [
+            331,
+            467,
+            479
+          ],
+          "delta_pp": 3.125,
+          "gains_vs_point": 16,
+          "hours_at_15min": 1829.25,
+          "hours_at_5min": 609.75,
+          "losses_vs_point": 1,
+          "older_openings": 2504,
+          "opened": 7317,
+          "overlap_openings_avoided": 409,
+          "packets": 1937,
+          "per_100_reports": 6.5464,
+          "recovered": 479,
+          "recovery": 0.997917,
+          "selected_radii": {
+            "0": 0,
+            "150": 0,
+            "400": 1937
+          },
+          "slots": 11520
+        },
+        "multi": {
+          "both_series_trials": 240,
+          "candidates_skipped_for_cost": 165,
+          "capacity_used": 0.639236,
+          "cumulative": [
+            333,
+            469,
+            480
+          ],
+          "delta_pp": 3.33333,
+          "gains_vs_point": 16,
+          "hours_at_15min": 1841.0,
+          "hours_at_5min": 613.67,
+          "losses_vs_point": 0,
+          "older_openings": 2521,
+          "opened": 7364,
+          "overlap_openings_avoided": 793,
+          "packets": 2070,
+          "per_100_reports": 6.5182,
+          "recovered": 480,
+          "recovery": 1.0,
+          "selected_radii": {
+            "0": 783,
+            "150": 267,
+            "400": 1020
+          },
+          "slots": 11520
+        },
+        "point": {
+          "both_series_trials": 224,
+          "candidates_skipped_for_cost": 6,
+          "capacity_used": 0.390365,
+          "cumulative": [
+            237,
+            427,
+            464
+          ],
+          "delta_pp": 0.0,
+          "gains_vs_point": 0,
+          "hours_at_15min": 1124.25,
+          "hours_at_5min": 374.75,
+          "losses_vs_point": 0,
+          "older_openings": 1371,
+          "opened": 4497,
+          "overlap_openings_avoided": 0,
+          "packets": 1571,
+          "per_100_reports": 10.31799,
+          "recovered": 464,
+          "recovery": 0.966667,
+          "selected_radii": {
+            "0": 1571,
+            "150": 0,
+            "400": 0
+          },
+          "slots": 11520
+        }
+      },
+      "retained_reports": 3118,
+      "series": 480,
+      "trials": 240
+    },
+    "suburban": {
+      "methods": {
+        "m150": {
+          "both_series_trials": 192,
+          "candidates_skipped_for_cost": 1783,
+          "capacity_used": 0.713715,
+          "cumulative": [
+            214,
+            377,
+            424
+          ],
+          "delta_pp": -5.41667,
+          "gains_vs_point": 14,
+          "hours_at_15min": 2055.5,
+          "hours_at_5min": 685.17,
+          "losses_vs_point": 40,
+          "older_openings": 3136,
+          "opened": 8222,
+          "overlap_openings_avoided": 1557,
+          "packets": 2085,
+          "per_100_reports": 5.1569,
+          "recovered": 424,
+          "recovery": 0.883333,
+          "selected_radii": {
+            "0": 0,
+            "150": 2085,
+            "400": 0
+          },
+          "slots": 11520
+        },
+        "m400": {
+          "both_series_trials": 162,
+          "candidates_skipped_for_cost": 4050,
+          "capacity_used": 0.813628,
+          "cumulative": [
+            214,
+            345,
+            381
+          ],
+          "delta_pp": -14.375,
+          "gains_vs_point": 16,
+          "hours_at_15min": 2343.25,
+          "hours_at_5min": 781.08,
+          "losses_vs_point": 85,
+          "older_openings": 3622,
+          "opened": 9373,
+          "overlap_openings_avoided": 2080,
+          "packets": 1890,
+          "per_100_reports": 4.06487,
+          "recovered": 381,
+          "recovery": 0.79375,
+          "selected_radii": {
+            "0": 0,
+            "150": 0,
+            "400": 1890
+          },
+          "slots": 11520
+        },
+        "multi": {
+          "both_series_trials": 162,
+          "candidates_skipped_for_cost": 5477,
+          "capacity_used": 0.817622,
+          "cumulative": [
+            213,
+            338,
+            377
+          ],
+          "delta_pp": -15.20833,
+          "gains_vs_point": 10,
+          "hours_at_15min": 2354.75,
+          "hours_at_5min": 784.92,
+          "losses_vs_point": 83,
+          "older_openings": 3659,
+          "opened": 9419,
+          "overlap_openings_avoided": 2776,
+          "packets": 1927,
+          "per_100_reports": 4.00255,
+          "recovered": 377,
+          "recovery": 0.785417,
+          "selected_radii": {
+            "0": 295,
+            "150": 365,
+            "400": 1267
+          },
+          "slots": 11520
+        },
+        "point": {
+          "both_series_trials": 213,
+          "candidates_skipped_for_cost": 792,
+          "capacity_used": 0.627431,
+          "cumulative": [
+            213,
+            398,
+            450
+          ],
+          "delta_pp": 0.0,
+          "gains_vs_point": 0,
+          "hours_at_15min": 1807.0,
+          "hours_at_5min": 602.33,
+          "losses_vs_point": 0,
+          "older_openings": 2393,
+          "opened": 7228,
+          "overlap_openings_avoided": 0,
+          "packets": 2412,
+          "per_100_reports": 6.22579,
+          "recovered": 450,
+          "recovery": 0.9375,
+          "selected_radii": {
+            "0": 2412,
+            "150": 0,
+            "400": 0
+          },
+          "slots": 11520
+        }
+      },
+      "retained_reports": 3102,
+      "series": 480,
+      "trials": 240
+    }
+  },
+  "design_sha256": "a9339ab42efa72024ef9c7f69f995b21131d25d8f8ed4a192b7823bc806e3aec",
+  "first_month": "2023-11",
+  "input_sha256": "637c0480c48e61ccac9973781add34e2f8b3526908f33b1a0108c59dd60c4e05",
+  "last_month": "2026-10",
+  "leave_one_area_out_pp": {
+    "Allt-yr-yn, Newport": -7.66667,
+    "Brighton centre": -10.66667,
+    "Hull centre": -8.41667,
+    "Keswick and nearby villages": -15.08333,
+    "Louth and nearby villages": -14.91667,
+    "Mickleover, Derby": -14.91667
+  },
+  "notes": [
+    "Each trial plants two competing synthetic series. Unaltered reports have no link labels.",
+    "Caps apply to report openings per area, offence and month. A later reread is charged again.",
+    "Single archive vintage. No estimate of real case accuracy, time saved or police performance."
+  ],
+  "overall": {
+    "methods": {
+      "m150": {
+        "both_series_trials": 622,
+        "candidates_skipped_for_cost": 5980,
+        "capacity_used": 0.730469,
+        "cumulative": [
+          694,
+          1180,
+          1329
+        ],
+        "delta_pp": -2.08333,
+        "gains_vs_point": 54,
+        "hours_at_15min": 6311.25,
+        "hours_at_5min": 2103.75,
+        "losses_vs_point": 84,
+        "older_openings": 8920,
+        "opened": 25245,
+        "overlap_openings_avoided": 3358,
+        "packets": 6910,
+        "per_100_reports": 5.26441,
+        "recovered": 1329,
+        "recovery": 0.922917,
+        "selected_radii": {
+          "0": 0,
+          "150": 6910,
+          "400": 0
+        },
+        "slots": 34560
+      },
+      "m400": {
+        "both_series_trials": 493,
+        "candidates_skipped_for_cost": 11860,
+        "capacity_used": 0.811429,
+        "cumulative": [
+          673,
+          1037,
+          1160
+        ],
+        "delta_pp": -13.81944,
+        "gains_vs_point": 48,
+        "hours_at_15min": 7010.75,
+        "hours_at_5min": 2336.92,
+        "losses_vs_point": 247,
+        "older_openings": 10738,
+        "opened": 28043,
+        "overlap_openings_avoided": 7825,
+        "packets": 5613,
+        "per_100_reports": 4.1365,
+        "recovered": 1160,
+        "recovery": 0.805556,
+        "selected_radii": {
+          "0": 0,
+          "150": 0,
+          "400": 5613
+        },
+        "slots": 34560
+      },
+      "multi": {
+        "both_series_trials": 513,
+        "candidates_skipped_for_cost": 15080,
+        "capacity_used": 0.816464,
+        "cumulative": [
+          688,
+          1058,
+          1187
+        ],
+        "delta_pp": -11.94444,
+        "gains_vs_point": 43,
+        "hours_at_15min": 7054.25,
+        "hours_at_5min": 2351.42,
+        "losses_vs_point": 215,
+        "older_openings": 10781,
+        "opened": 28217,
+        "overlap_openings_avoided": 9103,
+        "packets": 5873,
+        "per_100_reports": 4.20668,
+        "recovered": 1187,
+        "recovery": 0.824306,
+        "selected_radii": {
+          "0": 1209,
+          "150": 883,
+          "400": 3781
+        },
+        "slots": 34560
+      },
+      "point": {
+        "both_series_trials": 645,
+        "candidates_skipped_for_cost": 1868,
+        "capacity_used": 0.627228,
+        "cumulative": [
+          650,
+          1205,
+          1359
+        ],
+        "delta_pp": 0.0,
+        "gains_vs_point": 0,
+        "hours_at_15min": 5419.25,
+        "hours_at_5min": 1806.42,
+        "losses_vs_point": 0,
+        "older_openings": 6994,
+        "opened": 21677,
+        "overlap_openings_avoided": 0,
+        "packets": 7658,
+        "per_100_reports": 6.26932,
+        "recovered": 1359,
+        "recovery": 0.94375,
+        "selected_radii": {
+          "0": 7658,
+          "150": 0,
+          "400": 0
+        },
+        "slots": 34560
+      }
+    },
+    "retained_reports": 9302,
+    "series": 1440,
+    "trials": 720
+  },
+  "panels": 12,
+  "primary_budget": 16,
+  "radii_m": [
+    0,
+    150,
+    400
+  ],
+  "schema_version": "1.0.0",
+  "scorer_sha256": "8055149edd91eb076c357ffd3bf717fd11295710acbe5aa7a9b2f0c806815902",
+  "seed": 20261227,
+  "settings": [
+    "city",
+    "suburban",
+    "rural"
+  ],
+  "source": "https://data.police.uk/data/archive/2026-10.zip",
+  "support": {
+    "eligible_points": 2436,
+    "excluded_panels": 0,
+    "historical_points": 2698,
+    "neighbour_support": 2440,
+    "share": 0.902891
+  },
+  "support_by_setting": {
+    "city": {
+      "eligible_points": 1483,
+      "excluded_panels": 0,
+      "historical_points": 1491,
+      "neighbour_support": 1483,
+      "share": 0.994634
+    },
+    "rural": {
+      "eligible_points": 143,
+      "excluded_panels": 0,
+      "historical_points": 362,
+      "neighbour_support": 147,
+      "share": 0.395028
+    },
+    "suburban": {
+      "eligible_points": 810,
+      "excluded_panels": 0,
+      "historical_points": 845,
+      "neighbour_support": 810,
+      "share": 0.95858
+    }
+  },
+  "support_panels": [
+    {
+      "category": "burglary",
+      "label": "Brighton centre",
+      "setting": "city",
+      "support": {
+        "eligible_points": 413,
+        "historical_points": 413,
+        "neighbour_support": 413
+      }
+    },
+    {
+      "category": "vehicle-crime",
+      "label": "Brighton centre",
+      "setting": "city",
+      "support": {
+        "eligible_points": 463,
+        "historical_points": 464,
+        "neighbour_support": 463
+      }
+    },
+    {
+      "category": "burglary",
+      "label": "Hull centre",
+      "setting": "city",
+      "support": {
+        "eligible_points": 315,
+        "historical_points": 317,
+        "neighbour_support": 315
+      }
+    },
+    {
+      "category": "vehicle-crime",
+      "label": "Hull centre",
+      "setting": "city",
+      "support": {
+        "eligible_points": 292,
+        "historical_points": 297,
+        "neighbour_support": 292
+      }
+    },
+    {
+      "category": "burglary",
+      "label": "Mickleover, Derby",
+      "setting": "suburban",
+      "support": {
+        "eligible_points": 49,
+        "historical_points": 63,
+        "neighbour_support": 49
+      }
+    },
+    {
+      "category": "vehicle-crime",
+      "label": "Mickleover, Derby",
+      "setting": "suburban",
+      "support": {
+        "eligible_points": 106,
+        "historical_points": 115,
+        "neighbour_support": 106
+      }
+    },
+    {
+      "category": "burglary",
+      "label": "Allt-yr-yn, Newport",
+      "setting": "suburban",
+      "support": {
+        "eligible_points": 286,
+        "historical_points": 294,
+        "neighbour_support": 286
+      }
+    },
+    {
+      "category": "vehicle-crime",
+      "label": "Allt-yr-yn, Newport",
+      "setting": "suburban",
+      "support": {
+        "eligible_points": 369,
+        "historical_points": 373,
+        "neighbour_support": 369
+      }
+    },
+    {
+      "category": "burglary",
+      "label": "Keswick and nearby villages",
+      "setting": "rural",
+      "support": {
+        "eligible_points": 4,
+        "historical_points": 34,
+        "neighbour_support": 8
+      }
+    },
+    {
+      "category": "vehicle-crime",
+      "label": "Keswick and nearby villages",
+      "setting": "rural",
+      "support": {
+        "eligible_points": 9,
+        "historical_points": 30,
+        "neighbour_support": 9
+      }
+    },
+    {
+      "category": "burglary",
+      "label": "Louth and nearby villages",
+      "setting": "rural",
+      "support": {
+        "eligible_points": 67,
+        "historical_points": 179,
+        "neighbour_support": 67
+      }
+    },
+    {
+      "category": "vehicle-crime",
+      "label": "Louth and nearby villages",
+      "setting": "rural",
+      "support": {
+        "eligible_points": 63,
+        "historical_points": 119,
+        "neighbour_support": 63
+      }
+    }
+  ],
+  "unaltered_workload": {
+    "16": {
+      "m150": {
+        "candidates_skipped_for_cost": 297,
+        "capacity_used": 0.528646,
+        "older_openings": 443,
+        "opened": 1218,
+        "overlap_openings_avoided": 212,
+        "packets": 371,
+        "selected_radii": {
+          "0": 0,
+          "150": 371,
+          "400": 0
+        },
+        "slots": 2304
+      },
+      "m400": {
+        "candidates_skipped_for_cost": 764,
+        "capacity_used": 0.576389,
+        "older_openings": 526,
+        "opened": 1328,
+        "overlap_openings_avoided": 524,
+        "packets": 270,
+        "selected_radii": {
+          "0": 0,
+          "150": 0,
+          "400": 270
+        },
+        "slots": 2304
+      },
+      "multi": {
+        "candidates_skipped_for_cost": 870,
+        "capacity_used": 0.580295,
+        "older_openings": 530,
+        "opened": 1337,
+        "overlap_openings_avoided": 581,
+        "packets": 283,
+        "selected_radii": {
+          "0": 34,
+          "150": 39,
+          "400": 210
+        },
+        "slots": 2304
+      },
+      "point": {
+        "candidates_skipped_for_cost": 86,
+        "capacity_used": 0.39974,
+        "older_openings": 281,
+        "opened": 921,
+        "overlap_openings_avoided": 0,
+        "packets": 373,
+        "selected_radii": {
+          "0": 373,
+          "150": 0,
+          "400": 0
+        },
+        "slots": 2304
+      }
+    },
+    "32": {
+      "m150": {
+        "candidates_skipped_for_cost": 116,
+        "capacity_used": 0.46072,
+        "older_openings": 800,
+        "opened": 2123,
+        "overlap_openings_avoided": 337,
+        "packets": 719,
+        "selected_radii": {
+          "0": 0,
+          "150": 719,
+          "400": 0
+        },
+        "slots": 4608
+      },
+      "m400": {
+        "candidates_skipped_for_cost": 326,
+        "capacity_used": 0.532986,
+        "older_openings": 1062,
+        "opened": 2456,
+        "overlap_openings_avoided": 2021,
+        "packets": 540,
+        "selected_radii": {
+          "0": 0,
+          "150": 0,
+          "400": 540
+        },
+        "slots": 4608
+      },
+      "multi": {
+        "candidates_skipped_for_cost": 515,
+        "capacity_used": 0.534071,
+        "older_openings": 1058,
+        "opened": 2461,
+        "overlap_openings_avoided": 2004,
+        "packets": 552,
+        "selected_radii": {
+          "0": 36,
+          "150": 69,
+          "400": 447
+        },
+        "slots": 4608
+      },
+      "point": {
+        "candidates_skipped_for_cost": 0,
+        "capacity_used": 0.255208,
+        "older_openings": 375,
+        "opened": 1176,
+        "overlap_openings_avoided": 0,
+        "packets": 490,
+        "selected_radii": {
+          "0": 490,
+          "150": 0,
+          "400": 0
+        },
+        "slots": 4608
+      }
+    },
+    "8": {
+      "m150": {
+        "candidates_skipped_for_cost": 449,
+        "capacity_used": 0.579861,
+        "older_openings": 209,
+        "opened": 668,
+        "overlap_openings_avoided": 70,
+        "packets": 204,
+        "selected_radii": {
+          "0": 0,
+          "150": 204,
+          "400": 0
+        },
+        "slots": 1152
+      },
+      "m400": {
+        "candidates_skipped_for_cost": 720,
+        "capacity_used": 0.650174,
+        "older_openings": 246,
+        "opened": 749,
+        "overlap_openings_avoided": 116,
+        "packets": 190,
+        "selected_radii": {
+          "0": 0,
+          "150": 0,
+          "400": 190
+        },
+        "slots": 1152
+      },
+      "multi": {
+        "candidates_skipped_for_cost": 1248,
+        "capacity_used": 0.651042,
+        "older_openings": 221,
+        "opened": 750,
+        "overlap_openings_avoided": 122,
+        "packets": 197,
+        "selected_radii": {
+          "0": 35,
+          "150": 54,
+          "400": 108
+        },
+        "slots": 1152
+      },
+      "point": {
+        "candidates_skipped_for_cost": 128,
+        "capacity_used": 0.506944,
+        "older_openings": 164,
+        "opened": 584,
+        "overlap_openings_avoided": 0,
+        "packets": 228,
+        "selected_radii": {
+          "0": 228,
+          "150": 0,
+          "400": 0
+        },
+        "slots": 1152
+      }
+    }
+  }
+}

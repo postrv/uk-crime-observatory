@@ -10,7 +10,7 @@
   const pp = n => n == null ? "—" : (n > 0 ? "+" : "")+(100*n).toFixed(2)+" pp";
   const words = s => s.replace(/[-_]/g, " ").replace(/^./, c => c.toUpperCase());
   const repo = "https://github.com/postrv/uk-crime-observatory";
-  const docs = repo+"/blob/v0.4.0/docs/";
+  const docs = repo+"/blob/v0.5.0/docs/";
   const methods = {
     count: ["Window count","Most reports in the candidate period. This is the reference method."],
     recurrence: ["Recurrence","More pairs than expected after allowing for busy locations and busy months."],
@@ -45,7 +45,7 @@
     const host=$("panel-evaluation");
     host.innerHTML=`
       <div class="ev-head">
-        <div><p class="section-kicker">Analyst workspace · v0.4.0</p>
+        <div><p class="section-kicker">Analyst workspace · v0.5.0</p>
         <h2>Evaluating case review</h2></div>
         <button type="button" class="btn btn-outline" id="ev-print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6zM17 10h1"/></svg>Print brief</button>
       </div>
@@ -53,7 +53,7 @@
         `<button id="ev-btn-${k}" type="button" aria-controls="ev-page-${k}">${v}</button>`).join("")}</div>
       <h3 id="ev-print-title" class="ev-print-only"></h3>
       ${Object.keys(groups).map(k=>`<div hidden id="ev-page-${k}"></div>`).join("")}
-      <p class="ev-print-only">UK Crime Observatory · v0.4.0 · Aggregate public data and simulated series · github.com/postrv/uk-crime-observatory</p>`;
+      <p class="ev-print-only">UK Crime Observatory · v0.5.0 · Aggregate public data and simulated series · github.com/postrv/uk-crime-observatory</p>`;
     for(const key of Object.keys(groups)) $("ev-btn-"+key).onclick=()=>switchView(key);
     $("ev-print").onclick=()=>window.print();
     benchmark(data[0]);
@@ -149,7 +149,7 @@
       <article class="ev-sheet ev-pilot">
       <span class="section-kicker">Fictional rehearsal</span><h4>Why a result can be withheld</h4>
       <p>The example has 24 reviews. After combining linked groups, only three independent blocks remain. That is insufficient for a decision. Reviewers need an approved environment and independent adjudication before using real records.</p>
-      <div class="ev-links">${link(repo+"/releases/download/v0.4.0/observatory-analyst-kit.zip","Download analyst kit")}${link(docs+"BLIND_PILOT.md","Pilot protocol")}</div>
+      <div class="ev-links">${link(repo+"/releases/download/v0.5.0/observatory-analyst-kit.zip","Download analyst kit")}${link(docs+"BLIND_PILOT.md","Pilot protocol")}</div>
       <p>Keep operational records and all identifying information inside the partner’s approved system. This site has no case upload.</p></article>`;
   }
   function coverage(d) {

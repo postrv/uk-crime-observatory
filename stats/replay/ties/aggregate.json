@@ -1,0 +1,632 @@
+{
+  "area": {
+    "great_baddow": {
+      "by_release": {
+        "count": [
+          137.590476,
+          243.811905,
+          301.196825
+        ],
+        "pair_excess": [
+          146.25,
+          253.0,
+          303.583333
+        ],
+        "raw_pairs": [
+          138.090476,
+          244.311905,
+          301.196825
+        ],
+        "recent_tie": [
+          150.716667,
+          246.35,
+          303.211111
+        ]
+      },
+      "excess_over_count_pp": 0.745784,
+      "excess_over_recent_pp": 0.116319,
+      "original_fixed_hits": [
+        305,
+        305
+      ],
+      "series": 320,
+      "successive_pp": [
+        0.629464,
+        -0.629464,
+        0.745784
+      ]
+    },
+    "guildford": {
+      "by_release": {
+        "count": [
+          141.0,
+          269.166667,
+          308.0
+        ],
+        "pair_excess": [
+          143.0,
+          272.333333,
+          310.333333
+        ],
+        "raw_pairs": [
+          141.0,
+          268.833333,
+          308.0
+        ],
+        "recent_tie": [
+          142.166667,
+          266.833333,
+          307.5
+        ]
+      },
+      "excess_over_count_pp": 0.729167,
+      "excess_over_recent_pp": 0.885417,
+      "original_fixed_hits": [
+        306,
+        310
+      ],
+      "series": 320,
+      "successive_pp": [
+        -0.15625,
+        0.15625,
+        0.729167
+      ]
+    },
+    "leicester": {
+      "by_release": {
+        "count": [
+          59.112936,
+          153.8479,
+          209.644112
+        ],
+        "pair_excess": [
+          76.666667,
+          182.166667,
+          241.0
+        ],
+        "raw_pairs": [
+          62.293888,
+          159.151255,
+          213.554979
+        ],
+        "recent_tie": [
+          66.125,
+          158.684524,
+          209.85119
+        ]
+      },
+      "excess_over_count_pp": 9.798715,
+      "excess_over_recent_pp": 9.734003,
+      "original_fixed_hits": [
+        209,
+        245
+      ],
+      "series": 320,
+      "successive_pp": [
+        0.064712,
+        1.157434,
+        8.576569
+      ]
+    },
+    "portsmouth": {
+      "by_release": {
+        "count": [
+          95.129365,
+          201.6,
+          256.676557
+        ],
+        "pair_excess": [
+          111.916667,
+          221.883333,
+          269.966667
+        ],
+        "raw_pairs": [
+          97.579365,
+          207.4,
+          257.428805
+        ],
+        "recent_tie": [
+          108.457576,
+          207.057576,
+          255.259596
+        ]
+      },
+      "excess_over_count_pp": 4.153159,
+      "excess_over_recent_pp": 4.59596,
+      "original_fixed_hits": [
+        254,
+        270
+      ],
+      "series": 320,
+      "successive_pp": [
+        -0.4428,
+        0.677878,
+        3.918082
+      ]
+    },
+    "ross": {
+      "by_release": {
+        "count": [
+          144.5,
+          257.5,
+          311.333333
+        ],
+        "pair_excess": [
+          145.0,
+          257.833333,
+          311.5
+        ],
+        "raw_pairs": [
+          144.5,
+          257.5,
+          311.333333
+        ],
+        "recent_tie": [
+          144.5,
+          256.0,
+          311.666667
+        ]
+      },
+      "excess_over_count_pp": 0.052083,
+      "excess_over_recent_pp": -0.052083,
+      "original_fixed_hits": [
+        311,
+        311
+      ],
+      "series": 320,
+      "successive_pp": [
+        0.104167,
+        -0.104167,
+        0.052083
+      ]
+    },
+    "skipton": {
+      "by_release": {
+        "count": [
+          144.75,
+          265.416667,
+          304.166667
+        ],
+        "pair_excess": [
+          143.833333,
+          264.416667,
+          303.916667
+        ],
+        "raw_pairs": [
+          144.75,
+          265.416667,
+          304.166667
+        ],
+        "recent_tie": [
+          146.5,
+          264.916667,
+          304.75
+        ]
+      },
+      "excess_over_count_pp": -0.078125,
+      "excess_over_recent_pp": -0.260417,
+      "original_fixed_hits": [
+        305,
+        305
+      ],
+      "series": 320,
+      "successive_pp": [
+        0.182292,
+        -0.182292,
+        -0.078125
+      ]
+    }
+  },
+  "category": {
+    "burglary": {
+      "by_release": {
+        "count": [
+          380.654762,
+          703.22587,
+          857.190949
+        ],
+        "pair_excess": [
+          397.25,
+          725.716667,
+          870.716667
+        ],
+        "raw_pairs": [
+          381.654762,
+          708.805037,
+          859.441697
+        ],
+        "recent_tie": [
+          402.316667,
+          705.059524,
+          855.815079
+        ]
+      },
+      "excess_over_count_pp": 1.408929,
+      "excess_over_recent_pp": 1.552249,
+      "original_fixed_hits": [
+        857,
+        873
+      ],
+      "series": 960,
+      "successive_pp": [
+        -0.14332,
+        0.377773,
+        1.174476
+      ]
+    },
+    "vehicle-crime": {
+      "by_release": {
+        "count": [
+          341.428015,
+          688.117268,
+          833.826545
+        ],
+        "pair_excess": [
+          369.416667,
+          725.916667,
+          869.583333
+        ],
+        "raw_pairs": [
+          346.558968,
+          693.808123,
+          836.238913
+        ],
+        "recent_tie": [
+          356.149242,
+          694.782576,
+          836.423485
+        ]
+      },
+      "excess_over_count_pp": 3.724665,
+      "excess_over_recent_pp": 3.454151,
+      "original_fixed_hits": [
+        833,
+        873
+      ],
+      "series": 960,
+      "successive_pp": [
+        0.270515,
+        -0.019226,
+        3.473377
+      ]
+    }
+  },
+  "design": "1d08b37255ce5e49d71caff592a749e4bbfaad4ad675d94e3775fa71e44b210d",
+  "leave_out": {
+    "great_baddow": {
+      "by_release": {
+        "count": [
+          584.492301,
+          1147.531233,
+          1389.820669
+        ],
+        "pair_excess": [
+          620.416667,
+          1198.633333,
+          1436.716667
+        ],
+        "raw_pairs": [
+          590.123254,
+          1158.301255,
+          1394.483785
+        ],
+        "recent_tie": [
+          607.749242,
+          1153.4921,
+          1389.027453
+        ]
+      },
+      "excess_over_count_pp": 2.931,
+      "excess_over_recent_pp": 2.980576,
+      "original_fixed_hits": [
+        1385,
+        1441
+      ],
+      "series": 1600,
+      "successive_pp": [
+        -0.049576,
+        0.341021,
+        2.639555
+      ]
+    },
+    "guildford": {
+      "by_release": {
+        "count": [
+          581.082777,
+          1122.176472,
+          1383.017494
+        ],
+        "pair_excess": [
+          623.666667,
+          1179.3,
+          1429.966667
+        ],
+        "raw_pairs": [
+          587.21373,
+          1133.779827,
+          1387.68061
+        ],
+        "recent_tie": [
+          616.299242,
+          1133.008766,
+          1384.738564
+        ]
+      },
+      "excess_over_count_pp": 2.934323,
+      "excess_over_recent_pp": 2.826756,
+      "original_fixed_hits": [
+        1384,
+        1436
+      ],
+      "series": 1600,
+      "successive_pp": [
+        0.107567,
+        0.183878,
+        2.642879
+      ]
+    },
+    "leicester": {
+      "by_release": {
+        "count": [
+          662.969841,
+          1237.495238,
+          1481.373382
+        ],
+        "pair_excess": [
+          690.0,
+          1269.466667,
+          1499.3
+        ],
+        "raw_pairs": [
+          665.919841,
+          1243.461905,
+          1482.125631
+        ],
+        "recent_tie": [
+          692.340909,
+          1241.157576,
+          1482.387374
+        ]
+      },
+      "excess_over_count_pp": 1.120414,
+      "excess_over_recent_pp": 1.057039,
+      "original_fixed_hits": [
+        1481,
+        1501
+      ],
+      "series": 1600,
+      "successive_pp": [
+        0.063374,
+        -0.016359,
+        1.073398
+      ]
+    },
+    "portsmouth": {
+      "by_release": {
+        "count": [
+          626.953412,
+          1189.743138,
+          1434.340938
+        ],
+        "pair_excess": [
+          654.75,
+          1229.75,
+          1470.333333
+        ],
+        "raw_pairs": [
+          630.634365,
+          1195.21316,
+          1438.251805
+        ],
+        "recent_tie": [
+          650.008333,
+          1192.784524,
+          1436.978968
+        ]
+      },
+      "excess_over_count_pp": 2.249525,
+      "excess_over_recent_pp": 2.084648,
+      "original_fixed_hits": [
+        1436,
+        1476
+      ],
+      "series": 1600,
+      "successive_pp": [
+        0.164877,
+        0.079552,
+        2.005096
+      ]
+    },
+    "ross": {
+      "by_release": {
+        "count": [
+          577.582777,
+          1133.843138,
+          1379.684161
+        ],
+        "pair_excess": [
+          621.666667,
+          1193.8,
+          1428.8
+        ],
+        "raw_pairs": [
+          583.71373,
+          1145.11316,
+          1384.347277
+        ],
+        "recent_tie": [
+          613.965909,
+          1143.8421,
+          1380.571898
+        ]
+      },
+      "excess_over_count_pp": 3.06974,
+      "excess_over_recent_pp": 3.014256,
+      "original_fixed_hits": [
+        1379,
+        1435
+      ],
+      "series": 1600,
+      "successive_pp": [
+        0.055484,
+        0.235961,
+        2.778295
+      ]
+    },
+    "skipton": {
+      "by_release": {
+        "count": [
+          577.332777,
+          1125.926472,
+          1386.850828
+        ],
+        "pair_excess": [
+          622.833333,
+          1187.216667,
+          1436.383333
+        ],
+        "raw_pairs": [
+          583.46373,
+          1137.196493,
+          1391.513943
+        ],
+        "recent_tie": [
+          611.965909,
+          1134.925433,
+          1387.488564
+        ]
+      },
+      "excess_over_count_pp": 3.095782,
+      "excess_over_recent_pp": 3.055923,
+      "original_fixed_hits": [
+        1385,
+        1441
+      ],
+      "series": 1600,
+      "successive_pp": [
+        0.039859,
+        0.251586,
+        2.804337
+      ]
+    }
+  },
+  "monthly_engine": "565c61a8be90ed4dde39c1aa08d0db826593fe01ea22a48e6ca0d0f5e43ba70f",
+  "order": [
+    "count",
+    "recent_tie",
+    "raw_pairs",
+    "pair_excess"
+  ],
+  "overall": {
+    "by_release": {
+      "count": [
+        722.082777,
+        1391.343138,
+        1691.017494
+      ],
+      "pair_excess": [
+        766.666667,
+        1451.633333,
+        1740.3
+      ],
+      "raw_pairs": [
+        728.21373,
+        1402.61316,
+        1695.68061
+      ],
+      "recent_tie": [
+        758.465909,
+        1399.8421,
+        1692.238564
+      ]
+    },
+    "excess_over_count_pp": 2.566797,
+    "excess_over_recent_pp": 2.5032,
+    "original_fixed_hits": [
+      1690,
+      1746
+    ],
+    "series": 1920,
+    "successive_pp": [
+      0.063597,
+      0.179273,
+      2.323927
+    ]
+  },
+  "placement": {
+    "cold": {
+      "by_release": {
+        "count": [
+          358.491796,
+          700.690112,
+          843.033459
+        ],
+        "pair_excess": [
+          396.666667,
+          750.3,
+          879.133333
+        ],
+        "raw_pairs": [
+          362.858463,
+          706.055985,
+          843.502771
+        ],
+        "recent_tie": [
+          378.732576,
+          705.108766,
+          844.930988
+        ]
+      },
+      "excess_over_count_pp": 3.760404,
+      "excess_over_recent_pp": 3.562744,
+      "original_fixed_hits": [
+        851,
+        884
+      ],
+      "series": 960,
+      "successive_pp": [
+        0.197659,
+        -0.148773,
+        3.711517
+      ]
+    },
+    "warm": {
+      "by_release": {
+        "count": [
+          363.590981,
+          690.653027,
+          847.984035
+        ],
+        "pair_excess": [
+          370.0,
+          701.333333,
+          861.166667
+        ],
+        "raw_pairs": [
+          365.355267,
+          696.557175,
+          852.177839
+        ],
+        "recent_tie": [
+          379.733333,
+          694.733333,
+          847.307576
+        ]
+      },
+      "excess_over_count_pp": 1.373191,
+      "excess_over_recent_pp": 1.443655,
+      "original_fixed_hits": [
+        839,
+        862
+      ],
+      "series": 960,
+      "successive_pp": [
+        -0.070465,
+        0.507319,
+        0.936336
+      ]
+    }
+  },
+  "script": "697efba1f659ef2d32bd400c581c40265c981a55ca91100941451cfdffd9c582",
+  "source": "a823398fd9bad53f97599a2109e7f09e85360ab180102f8a8fc63bbea9355259"
+}

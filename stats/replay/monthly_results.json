@@ -1,0 +1,1584 @@
+{
+  "areas": 6,
+  "background_reports": 11343,
+  "by_area": {
+    "great_baddow": {
+      "methods": {
+        "count": {
+          "changed_hit_status_reversed_ties": 15,
+          "changed_share_reversed_ties": 0.522917,
+          "changed_slots_reversed_ties": 3012,
+          "churn": 0.886364,
+          "cumulative_detections": [
+            144,
+            248,
+            305
+          ],
+          "detected": 305,
+          "detected_reversed_ties": 296,
+          "median_lag_when_detected": 1,
+          "missed": 15,
+          "new_slots_vs_unchanged": 643,
+          "occupied_slots": 5760,
+          "recovery": 0.953125,
+          "repeat_share": 0.180208,
+          "repeat_slots": 1038,
+          "unused_slots": 0
+        },
+        "current_count": {
+          "changed_hit_status_reversed_ties": 19,
+          "changed_share_reversed_ties": 0.625,
+          "changed_slots_reversed_ties": 3600,
+          "churn": 0.960985,
+          "cumulative_detections": [
+            157,
+            229,
+            293
+          ],
+          "detected": 293,
+          "detected_reversed_ties": 286,
+          "median_lag_when_detected": 0,
+          "missed": 27,
+          "new_slots_vs_unchanged": 488,
+          "occupied_slots": 5760,
+          "recovery": 0.915625,
+          "repeat_share": 0.085417,
+          "repeat_slots": 492,
+          "unused_slots": 0
+        },
+        "recurrence": {
+          "changed_hit_status_reversed_ties": 4,
+          "changed_share_reversed_ties": 0.259201,
+          "changed_slots_reversed_ties": 1493,
+          "churn": 0.875568,
+          "cumulative_detections": [
+            148,
+            255,
+            305
+          ],
+          "detected": 305,
+          "detected_reversed_ties": 303,
+          "median_lag_when_detected": 1,
+          "missed": 15,
+          "new_slots_vs_unchanged": 649,
+          "occupied_slots": 5760,
+          "recovery": 0.953125,
+          "repeat_share": 0.15434,
+          "repeat_slots": 889,
+          "unused_slots": 0
+        },
+        "seasonal": {
+          "changed_hit_status_reversed_ties": 8,
+          "changed_share_reversed_ties": 0.40191,
+          "changed_slots_reversed_ties": 2315,
+          "churn": 0.972538,
+          "cumulative_detections": [
+            158,
+            216,
+            270
+          ],
+          "detected": 270,
+          "detected_reversed_ties": 268,
+          "median_lag_when_detected": 0.0,
+          "missed": 50,
+          "new_slots_vs_unchanged": 424,
+          "occupied_slots": 5760,
+          "recovery": 0.84375,
+          "repeat_share": 0.068403,
+          "repeat_slots": 394,
+          "unused_slots": 0
+        }
+      },
+      "paired": {
+        "both": 303,
+        "count_only": 2,
+        "neither": 13,
+        "recurrence_only": 2
+      },
+      "paired_gap_pp": 0.0,
+      "panel_months": 1920,
+      "recoverable": 312,
+      "retained_reports": 1571,
+      "series": 320,
+      "trials": 160
+    },
+    "guildford": {
+      "methods": {
+        "count": {
+          "changed_hit_status_reversed_ties": 5,
+          "changed_share_reversed_ties": 0.57234,
+          "changed_slots_reversed_ties": 2872,
+          "churn": 0.879903,
+          "cumulative_detections": [
+            140,
+            270,
+            306
+          ],
+          "detected": 306,
+          "detected_reversed_ties": 311,
+          "median_lag_when_detected": 1.0,
+          "missed": 14,
+          "new_slots_vs_unchanged": 658,
+          "occupied_slots": 5018,
+          "recovery": 0.95625,
+          "repeat_share": 0.165604,
+          "repeat_slots": 831,
+          "unused_slots": 742
+        },
+        "current_count": {
+          "changed_hit_status_reversed_ties": 13,
+          "changed_share_reversed_ties": 0.6112,
+          "changed_slots_reversed_ties": 3067,
+          "churn": 0.92067,
+          "cumulative_detections": [
+            142,
+            252,
+            298
+          ],
+          "detected": 298,
+          "detected_reversed_ties": 301,
+          "median_lag_when_detected": 1.0,
+          "missed": 22,
+          "new_slots_vs_unchanged": 570,
+          "occupied_slots": 5018,
+          "recovery": 0.93125,
+          "repeat_share": 0.135512,
+          "repeat_slots": 680,
+          "unused_slots": 742
+        },
+        "recurrence": {
+          "changed_hit_status_reversed_ties": 1,
+          "changed_share_reversed_ties": 0.258868,
+          "changed_slots_reversed_ties": 1299,
+          "churn": 0.895769,
+          "cumulative_detections": [
+            143,
+            272,
+            310
+          ],
+          "detected": 310,
+          "detected_reversed_ties": 311,
+          "median_lag_when_detected": 1.0,
+          "missed": 10,
+          "new_slots_vs_unchanged": 665,
+          "occupied_slots": 5018,
+          "recovery": 0.96875,
+          "repeat_share": 0.134715,
+          "repeat_slots": 676,
+          "unused_slots": 742
+        },
+        "seasonal": {
+          "changed_hit_status_reversed_ties": 6,
+          "changed_share_reversed_ties": 0.262455,
+          "changed_slots_reversed_ties": 1317,
+          "churn": 0.974879,
+          "cumulative_detections": [
+            132,
+            227,
+            277
+          ],
+          "detected": 277,
+          "detected_reversed_ties": 273,
+          "median_lag_when_detected": 1,
+          "missed": 43,
+          "new_slots_vs_unchanged": 452,
+          "occupied_slots": 5018,
+          "recovery": 0.865625,
+          "repeat_share": 0.058191,
+          "repeat_slots": 292,
+          "unused_slots": 742
+        }
+      },
+      "paired": {
+        "both": 306,
+        "count_only": 0,
+        "neither": 10,
+        "recurrence_only": 4
+      },
+      "paired_gap_pp": 1.25,
+      "panel_months": 1920,
+      "recoverable": 311,
+      "retained_reports": 1524,
+      "series": 320,
+      "trials": 160
+    },
+    "leicester": {
+      "methods": {
+        "count": {
+          "changed_hit_status_reversed_ties": 52,
+          "changed_share_reversed_ties": 0.249306,
+          "changed_slots_reversed_ties": 1436,
+          "churn": 0.672917,
+          "cumulative_detections": [
+            61,
+            151,
+            209
+          ],
+          "detected": 209,
+          "detected_reversed_ties": 217,
+          "median_lag_when_detected": 1,
+          "missed": 111,
+          "new_slots_vs_unchanged": 313,
+          "occupied_slots": 5760,
+          "recovery": 0.653125,
+          "repeat_share": 0.417708,
+          "repeat_slots": 2406,
+          "unused_slots": 0
+        },
+        "current_count": {
+          "changed_hit_status_reversed_ties": 71,
+          "changed_share_reversed_ties": 0.395833,
+          "changed_slots_reversed_ties": 2280,
+          "churn": 0.906061,
+          "cumulative_detections": [
+            90,
+            167,
+            214
+          ],
+          "detected": 214,
+          "detected_reversed_ties": 201,
+          "median_lag_when_detected": 1.0,
+          "missed": 106,
+          "new_slots_vs_unchanged": 261,
+          "occupied_slots": 5760,
+          "recovery": 0.66875,
+          "repeat_share": 0.198785,
+          "repeat_slots": 1145,
+          "unused_slots": 0
+        },
+        "recurrence": {
+          "changed_hit_status_reversed_ties": 13,
+          "changed_share_reversed_ties": 0.057292,
+          "changed_slots_reversed_ties": 330,
+          "churn": 0.845076,
+          "cumulative_detections": [
+            79,
+            185,
+            245
+          ],
+          "detected": 245,
+          "detected_reversed_ties": 238,
+          "median_lag_when_detected": 1,
+          "missed": 75,
+          "new_slots_vs_unchanged": 382,
+          "occupied_slots": 5760,
+          "recovery": 0.765625,
+          "repeat_share": 0.234375,
+          "repeat_slots": 1350,
+          "unused_slots": 0
+        },
+        "seasonal": {
+          "changed_hit_status_reversed_ties": 7,
+          "changed_share_reversed_ties": 0.288194,
+          "changed_slots_reversed_ties": 1660,
+          "churn": 0.959659,
+          "cumulative_detections": [
+            121,
+            195,
+            230
+          ],
+          "detected": 230,
+          "detected_reversed_ties": 229,
+          "median_lag_when_detected": 0.0,
+          "missed": 90,
+          "new_slots_vs_unchanged": 313,
+          "occupied_slots": 5760,
+          "recovery": 0.71875,
+          "repeat_share": 0.040625,
+          "repeat_slots": 234,
+          "unused_slots": 0
+        }
+      },
+      "paired": {
+        "both": 202,
+        "count_only": 7,
+        "neither": 68,
+        "recurrence_only": 43
+      },
+      "paired_gap_pp": 11.25,
+      "panel_months": 1920,
+      "recoverable": 313,
+      "retained_reports": 1533,
+      "series": 320,
+      "trials": 160
+    },
+    "portsmouth": {
+      "methods": {
+        "count": {
+          "changed_hit_status_reversed_ties": 31,
+          "changed_share_reversed_ties": 0.387326,
+          "changed_slots_reversed_ties": 2231,
+          "churn": 0.776705,
+          "cumulative_detections": [
+            100,
+            202,
+            254
+          ],
+          "detected": 254,
+          "detected_reversed_ties": 253,
+          "median_lag_when_detected": 1.0,
+          "missed": 66,
+          "new_slots_vs_unchanged": 458,
+          "occupied_slots": 5760,
+          "recovery": 0.79375,
+          "repeat_share": 0.257465,
+          "repeat_slots": 1483,
+          "unused_slots": 0
+        },
+        "current_count": {
+          "changed_hit_status_reversed_ties": 55,
+          "changed_share_reversed_ties": 0.538194,
+          "changed_slots_reversed_ties": 3100,
+          "churn": 0.925568,
+          "cumulative_detections": [
+            116,
+            186,
+            225
+          ],
+          "detected": 225,
+          "detected_reversed_ties": 232,
+          "median_lag_when_detected": 0,
+          "missed": 95,
+          "new_slots_vs_unchanged": 334,
+          "occupied_slots": 5760,
+          "recovery": 0.703125,
+          "repeat_share": 0.113368,
+          "repeat_slots": 653,
+          "unused_slots": 0
+        },
+        "recurrence": {
+          "changed_hit_status_reversed_ties": 10,
+          "changed_share_reversed_ties": 0.133333,
+          "changed_slots_reversed_ties": 768,
+          "churn": 0.836174,
+          "cumulative_detections": [
+            111,
+            221,
+            270
+          ],
+          "detected": 270,
+          "detected_reversed_ties": 270,
+          "median_lag_when_detected": 1.0,
+          "missed": 50,
+          "new_slots_vs_unchanged": 481,
+          "occupied_slots": 5760,
+          "recovery": 0.84375,
+          "repeat_share": 0.193229,
+          "repeat_slots": 1113,
+          "unused_slots": 0
+        },
+        "seasonal": {
+          "changed_hit_status_reversed_ties": 12,
+          "changed_share_reversed_ties": 0.292361,
+          "changed_slots_reversed_ties": 1684,
+          "churn": 0.961553,
+          "cumulative_detections": [
+            126,
+            200,
+            236
+          ],
+          "detected": 236,
+          "detected_reversed_ties": 240,
+          "median_lag_when_detected": 0.0,
+          "missed": 84,
+          "new_slots_vs_unchanged": 353,
+          "occupied_slots": 5760,
+          "recovery": 0.7375,
+          "repeat_share": 0.066146,
+          "repeat_slots": 381,
+          "unused_slots": 0
+        }
+      },
+      "paired": {
+        "both": 248,
+        "count_only": 6,
+        "neither": 44,
+        "recurrence_only": 22
+      },
+      "paired_gap_pp": 5.0,
+      "panel_months": 1920,
+      "recoverable": 313,
+      "retained_reports": 1523,
+      "series": 320,
+      "trials": 160
+    },
+    "ross": {
+      "methods": {
+        "count": {
+          "changed_hit_status_reversed_ties": 2,
+          "changed_share_reversed_ties": 0.467046,
+          "changed_slots_reversed_ties": 2381,
+          "churn": 0.92291,
+          "cumulative_detections": [
+            144,
+            258,
+            311
+          ],
+          "detected": 311,
+          "detected_reversed_ties": 311,
+          "median_lag_when_detected": 1,
+          "missed": 9,
+          "new_slots_vs_unchanged": 681,
+          "occupied_slots": 5098,
+          "recovery": 0.971875,
+          "repeat_share": 0.144566,
+          "repeat_slots": 737,
+          "unused_slots": 662
+        },
+        "current_count": {
+          "changed_hit_status_reversed_ties": 21,
+          "changed_share_reversed_ties": 0.490192,
+          "changed_slots_reversed_ties": 2499,
+          "churn": 0.950628,
+          "cumulative_detections": [
+            144,
+            235,
+            303
+          ],
+          "detected": 303,
+          "detected_reversed_ties": 300,
+          "median_lag_when_detected": 1,
+          "missed": 17,
+          "new_slots_vs_unchanged": 584,
+          "occupied_slots": 5098,
+          "recovery": 0.946875,
+          "repeat_share": 0.128089,
+          "repeat_slots": 653,
+          "unused_slots": 662
+        },
+        "recurrence": {
+          "changed_hit_status_reversed_ties": 1,
+          "changed_share_reversed_ties": 0.303256,
+          "changed_slots_reversed_ties": 1546,
+          "churn": 0.923127,
+          "cumulative_detections": [
+            145,
+            258,
+            311
+          ],
+          "detected": 311,
+          "detected_reversed_ties": 312,
+          "median_lag_when_detected": 1,
+          "missed": 9,
+          "new_slots_vs_unchanged": 682,
+          "occupied_slots": 5098,
+          "recovery": 0.971875,
+          "repeat_share": 0.12652,
+          "repeat_slots": 645,
+          "unused_slots": 662
+        },
+        "seasonal": {
+          "changed_hit_status_reversed_ties": 4,
+          "changed_share_reversed_ties": 0.314633,
+          "changed_slots_reversed_ties": 1604,
+          "churn": 0.966652,
+          "cumulative_detections": [
+            145,
+            220,
+            286
+          ],
+          "detected": 286,
+          "detected_reversed_ties": 286,
+          "median_lag_when_detected": 0.0,
+          "missed": 34,
+          "new_slots_vs_unchanged": 507,
+          "occupied_slots": 5098,
+          "recovery": 0.89375,
+          "repeat_share": 0.09592,
+          "repeat_slots": 489,
+          "unused_slots": 662
+        }
+      },
+      "paired": {
+        "both": 311,
+        "count_only": 0,
+        "neither": 9,
+        "recurrence_only": 0
+      },
+      "paired_gap_pp": 0.0,
+      "panel_months": 1920,
+      "recoverable": 312,
+      "retained_reports": 1532,
+      "series": 320,
+      "trials": 160
+    },
+    "skipton": {
+      "methods": {
+        "count": {
+          "changed_hit_status_reversed_ties": 0,
+          "changed_share_reversed_ties": 0.570351,
+          "changed_slots_reversed_ties": 3251,
+          "churn": 0.936207,
+          "cumulative_detections": [
+            146,
+            266,
+            305
+          ],
+          "detected": 305,
+          "detected_reversed_ties": 305,
+          "median_lag_when_detected": 1,
+          "missed": 15,
+          "new_slots_vs_unchanged": 651,
+          "occupied_slots": 5700,
+          "recovery": 0.953125,
+          "repeat_share": 0.074386,
+          "repeat_slots": 424,
+          "unused_slots": 60
+        },
+        "current_count": {
+          "changed_hit_status_reversed_ties": 24,
+          "changed_share_reversed_ties": 0.614737,
+          "changed_slots_reversed_ties": 3504,
+          "churn": 0.960153,
+          "cumulative_detections": [
+            147,
+            244,
+            287
+          ],
+          "detected": 287,
+          "detected_reversed_ties": 287,
+          "median_lag_when_detected": 0,
+          "missed": 33,
+          "new_slots_vs_unchanged": 541,
+          "occupied_slots": 5700,
+          "recovery": 0.896875,
+          "repeat_share": 0.055439,
+          "repeat_slots": 316,
+          "unused_slots": 60
+        },
+        "recurrence": {
+          "changed_hit_status_reversed_ties": 1,
+          "changed_share_reversed_ties": 0.394737,
+          "changed_slots_reversed_ties": 2250,
+          "churn": 0.937165,
+          "cumulative_detections": [
+            145,
+            264,
+            305
+          ],
+          "detected": 305,
+          "detected_reversed_ties": 304,
+          "median_lag_when_detected": 1,
+          "missed": 15,
+          "new_slots_vs_unchanged": 646,
+          "occupied_slots": 5700,
+          "recovery": 0.953125,
+          "repeat_share": 0.059825,
+          "repeat_slots": 341,
+          "unused_slots": 60
+        },
+        "seasonal": {
+          "changed_hit_status_reversed_ties": 4,
+          "changed_share_reversed_ties": 0.413684,
+          "changed_slots_reversed_ties": 2358,
+          "churn": 0.977395,
+          "cumulative_detections": [
+            146,
+            226,
+            265
+          ],
+          "detected": 265,
+          "detected_reversed_ties": 265,
+          "median_lag_when_detected": 0,
+          "missed": 55,
+          "new_slots_vs_unchanged": 442,
+          "occupied_slots": 5700,
+          "recovery": 0.828125,
+          "repeat_share": 0.027193,
+          "repeat_slots": 155,
+          "unused_slots": 60
+        }
+      },
+      "paired": {
+        "both": 305,
+        "count_only": 0,
+        "neither": 15,
+        "recurrence_only": 0
+      },
+      "paired_gap_pp": 0.0,
+      "panel_months": 1920,
+      "recoverable": 305,
+      "retained_reports": 1489,
+      "series": 320,
+      "trials": 160
+    }
+  },
+  "by_category": {
+    "burglary": {
+      "methods": {
+        "count": {
+          "changed_hit_status_reversed_ties": 54,
+          "changed_share_reversed_ties": 0.477539,
+          "changed_slots_reversed_ties": 7941,
+          "churn": 0.852722,
+          "cumulative_detections": [
+            386,
+            708,
+            857
+          ],
+          "detected": 857,
+          "detected_reversed_ties": 863,
+          "median_lag_when_detected": 1,
+          "missed": 103,
+          "new_slots_vs_unchanged": 1736,
+          "occupied_slots": 16629,
+          "recovery": 0.892708,
+          "repeat_share": 0.198328,
+          "repeat_slots": 3298,
+          "unused_slots": 651
+        },
+        "current_count": {
+          "changed_hit_status_reversed_ties": 79,
+          "changed_share_reversed_ties": 0.543929,
+          "changed_slots_reversed_ties": 9045,
+          "churn": 0.941471,
+          "cumulative_detections": [
+            413,
+            661,
+            817
+          ],
+          "detected": 817,
+          "detected_reversed_ties": 802,
+          "median_lag_when_detected": 0,
+          "missed": 143,
+          "new_slots_vs_unchanged": 1425,
+          "occupied_slots": 16629,
+          "recovery": 0.851042,
+          "repeat_share": 0.111372,
+          "repeat_slots": 1852,
+          "unused_slots": 651
+        },
+        "recurrence": {
+          "changed_hit_status_reversed_ties": 8,
+          "changed_share_reversed_ties": 0.244994,
+          "changed_slots_reversed_ties": 4074,
+          "churn": 0.868128,
+          "cumulative_detections": [
+            400,
+            729,
+            873
+          ],
+          "detected": 873,
+          "detected_reversed_ties": 871,
+          "median_lag_when_detected": 1,
+          "missed": 87,
+          "new_slots_vs_unchanged": 1774,
+          "occupied_slots": 16629,
+          "recovery": 0.909375,
+          "repeat_share": 0.167659,
+          "repeat_slots": 2788,
+          "unused_slots": 651
+        },
+        "seasonal": {
+          "changed_hit_status_reversed_ties": 21,
+          "changed_share_reversed_ties": 0.355283,
+          "changed_slots_reversed_ties": 5908,
+          "churn": 0.968464,
+          "cumulative_detections": [
+            417,
+            642,
+            788
+          ],
+          "detected": 788,
+          "detected_reversed_ties": 783,
+          "median_lag_when_detected": 0.0,
+          "missed": 172,
+          "new_slots_vs_unchanged": 1223,
+          "occupied_slots": 16629,
+          "recovery": 0.820833,
+          "repeat_share": 0.052679,
+          "repeat_slots": 876,
+          "unused_slots": 651
+        }
+      },
+      "paired": {
+        "both": 849,
+        "count_only": 8,
+        "neither": 79,
+        "recurrence_only": 24
+      },
+      "paired_gap_pp": 1.66667,
+      "panel_months": 5760,
+      "recoverable": 923,
+      "retained_reports": 4574,
+      "series": 960,
+      "trials": 480
+    },
+    "vehicle-crime": {
+      "methods": {
+        "count": {
+          "changed_hit_status_reversed_ties": 51,
+          "changed_share_reversed_ties": 0.439789,
+          "changed_slots_reversed_ties": 7242,
+          "churn": 0.833433,
+          "cumulative_detections": [
+            349,
+            687,
+            833
+          ],
+          "detected": 833,
+          "detected_reversed_ties": 830,
+          "median_lag_when_detected": 1,
+          "missed": 127,
+          "new_slots_vs_unchanged": 1668,
+          "occupied_slots": 16467,
+          "recovery": 0.867708,
+          "repeat_share": 0.219894,
+          "repeat_slots": 3621,
+          "unused_slots": 813
+        },
+        "current_count": {
+          "changed_hit_status_reversed_ties": 124,
+          "changed_share_reversed_ties": 0.546851,
+          "changed_slots_reversed_ties": 9005,
+          "churn": 0.93332,
+          "cumulative_detections": [
+            383,
+            652,
+            803
+          ],
+          "detected": 803,
+          "detected_reversed_ties": 805,
+          "median_lag_when_detected": 1,
+          "missed": 157,
+          "new_slots_vs_unchanged": 1353,
+          "occupied_slots": 16467,
+          "recovery": 0.836458,
+          "repeat_share": 0.126738,
+          "repeat_slots": 2087,
+          "unused_slots": 813
+        },
+        "recurrence": {
+          "changed_hit_status_reversed_ties": 22,
+          "changed_share_reversed_ties": 0.219348,
+          "changed_slots_reversed_ties": 3612,
+          "churn": 0.900646,
+          "cumulative_detections": [
+            371,
+            726,
+            873
+          ],
+          "detected": 873,
+          "detected_reversed_ties": 867,
+          "median_lag_when_detected": 1,
+          "missed": 87,
+          "new_slots_vs_unchanged": 1731,
+          "occupied_slots": 16467,
+          "recovery": 0.909375,
+          "repeat_share": 0.135179,
+          "repeat_slots": 2226,
+          "unused_slots": 813
+        },
+        "seasonal": {
+          "changed_hit_status_reversed_ties": 20,
+          "changed_share_reversed_ties": 0.305459,
+          "changed_slots_reversed_ties": 5030,
+          "churn": 0.968856,
+          "cumulative_detections": [
+            411,
+            642,
+            776
+          ],
+          "detected": 776,
+          "detected_reversed_ties": 778,
+          "median_lag_when_detected": 0.0,
+          "missed": 184,
+          "new_slots_vs_unchanged": 1268,
+          "occupied_slots": 16467,
+          "recovery": 0.808333,
+          "repeat_share": 0.064918,
+          "repeat_slots": 1069,
+          "unused_slots": 813
+        }
+      },
+      "paired": {
+        "both": 826,
+        "count_only": 7,
+        "neither": 80,
+        "recurrence_only": 47
+      },
+      "paired_gap_pp": 4.16667,
+      "panel_months": 5760,
+      "recoverable": 943,
+      "retained_reports": 4598,
+      "series": 960,
+      "trials": 480
+    }
+  },
+  "by_load": {
+    "1": {
+      "methods": {
+        "count": {
+          "changed_hit_status_reversed_ties": 15,
+          "changed_share_reversed_ties": 0.479297,
+          "changed_slots_reversed_ties": 7906,
+          "churn": 0.863368,
+          "cumulative_detections": [
+            187,
+            364,
+            437
+          ],
+          "detected": 437,
+          "detected_reversed_ties": 436,
+          "median_lag_when_detected": 1,
+          "missed": 43,
+          "new_slots_vs_unchanged": 912,
+          "occupied_slots": 16495,
+          "recovery": 0.910417,
+          "repeat_share": 0.193089,
+          "repeat_slots": 3185,
+          "unused_slots": 785
+        },
+        "current_count": {
+          "changed_hit_status_reversed_ties": 43,
+          "changed_share_reversed_ties": 0.561322,
+          "changed_slots_reversed_ties": 9259,
+          "churn": 0.948522,
+          "cumulative_detections": [
+            198,
+            330,
+            416
+          ],
+          "detected": 416,
+          "detected_reversed_ties": 413,
+          "median_lag_when_detected": 1.0,
+          "missed": 64,
+          "new_slots_vs_unchanged": 751,
+          "occupied_slots": 16495,
+          "recovery": 0.866667,
+          "repeat_share": 0.107184,
+          "repeat_slots": 1768,
+          "unused_slots": 785
+        },
+        "recurrence": {
+          "changed_hit_status_reversed_ties": 4,
+          "changed_share_reversed_ties": 0.244316,
+          "changed_slots_reversed_ties": 4030,
+          "churn": 0.90641,
+          "cumulative_detections": [
+            195,
+            376,
+            448
+          ],
+          "detected": 448,
+          "detected_reversed_ties": 446,
+          "median_lag_when_detected": 1.0,
+          "missed": 32,
+          "new_slots_vs_unchanged": 937,
+          "occupied_slots": 16495,
+          "recovery": 0.933333,
+          "repeat_share": 0.133374,
+          "repeat_slots": 2200,
+          "unused_slots": 785
+        },
+        "seasonal": {
+          "changed_hit_status_reversed_ties": 4,
+          "changed_share_reversed_ties": 0.338102,
+          "changed_slots_reversed_ties": 5577,
+          "churn": 0.975291,
+          "cumulative_detections": [
+            208,
+            323,
+            397
+          ],
+          "detected": 397,
+          "detected_reversed_ties": 399,
+          "median_lag_when_detected": 0,
+          "missed": 83,
+          "new_slots_vs_unchanged": 677,
+          "occupied_slots": 16495,
+          "recovery": 0.827083,
+          "repeat_share": 0.051349,
+          "repeat_slots": 847,
+          "unused_slots": 785
+        }
+      },
+      "paired": {
+        "both": 436,
+        "count_only": 1,
+        "neither": 31,
+        "recurrence_only": 12
+      },
+      "paired_gap_pp": 2.29167,
+      "panel_months": 5760,
+      "recoverable": 470,
+      "retained_reports": 2290,
+      "series": 480,
+      "trials": 480
+    },
+    "3": {
+      "methods": {
+        "count": {
+          "changed_hit_status_reversed_ties": 90,
+          "changed_share_reversed_ties": 0.438347,
+          "changed_slots_reversed_ties": 7277,
+          "churn": 0.823033,
+          "cumulative_detections": [
+            548,
+            1031,
+            1253
+          ],
+          "detected": 1253,
+          "detected_reversed_ties": 1257,
+          "median_lag_when_detected": 1,
+          "missed": 187,
+          "new_slots_vs_unchanged": 2492,
+          "occupied_slots": 16601,
+          "recovery": 0.870139,
+          "repeat_share": 0.224926,
+          "repeat_slots": 3734,
+          "unused_slots": 679
+        },
+        "current_count": {
+          "changed_hit_status_reversed_ties": 160,
+          "changed_share_reversed_ties": 0.529546,
+          "changed_slots_reversed_ties": 8791,
+          "churn": 0.92639,
+          "cumulative_detections": [
+            598,
+            983,
+            1204
+          ],
+          "detected": 1204,
+          "detected_reversed_ties": 1194,
+          "median_lag_when_detected": 1.0,
+          "missed": 236,
+          "new_slots_vs_unchanged": 2027,
+          "occupied_slots": 16601,
+          "recovery": 0.836111,
+          "repeat_share": 0.130775,
+          "repeat_slots": 2171,
+          "unused_slots": 679
+        },
+        "recurrence": {
+          "changed_hit_status_reversed_ties": 26,
+          "changed_share_reversed_ties": 0.220228,
+          "changed_slots_reversed_ties": 3656,
+          "churn": 0.862344,
+          "cumulative_detections": [
+            576,
+            1079,
+            1298
+          ],
+          "detected": 1298,
+          "detected_reversed_ties": 1292,
+          "median_lag_when_detected": 1.0,
+          "missed": 142,
+          "new_slots_vs_unchanged": 2568,
+          "occupied_slots": 16601,
+          "recovery": 0.901389,
+          "repeat_share": 0.169508,
+          "repeat_slots": 2814,
+          "unused_slots": 679
+        },
+        "seasonal": {
+          "changed_hit_status_reversed_ties": 37,
+          "changed_share_reversed_ties": 0.322932,
+          "changed_slots_reversed_ties": 5361,
+          "churn": 0.962074,
+          "cumulative_detections": [
+            620,
+            961,
+            1167
+          ],
+          "detected": 1167,
+          "detected_reversed_ties": 1162,
+          "median_lag_when_detected": 0,
+          "missed": 273,
+          "new_slots_vs_unchanged": 1814,
+          "occupied_slots": 16601,
+          "recovery": 0.810417,
+          "repeat_share": 0.066141,
+          "repeat_slots": 1098,
+          "unused_slots": 679
+        }
+      },
+      "paired": {
+        "both": 1239,
+        "count_only": 14,
+        "neither": 128,
+        "recurrence_only": 59
+      },
+      "paired_gap_pp": 3.125,
+      "panel_months": 5760,
+      "recoverable": 1396,
+      "retained_reports": 6882,
+      "series": 1440,
+      "trials": 480
+    }
+  },
+  "by_placement": {
+    "cold": {
+      "methods": {
+        "count": {
+          "changed_hit_status_reversed_ties": 55,
+          "changed_share_reversed_ties": 0.460404,
+          "changed_slots_reversed_ties": 7616,
+          "churn": 0.845252,
+          "cumulative_detections": [
+            367,
+            715,
+            851
+          ],
+          "detected": 851,
+          "detected_reversed_ties": 842,
+          "median_lag_when_detected": 1,
+          "missed": 109,
+          "new_slots_vs_unchanged": 1698,
+          "occupied_slots": 16542,
+          "recovery": 0.886458,
+          "repeat_share": 0.206263,
+          "repeat_slots": 3412,
+          "unused_slots": 738
+        },
+        "current_count": {
+          "changed_hit_status_reversed_ties": 104,
+          "changed_share_reversed_ties": 0.547213,
+          "changed_slots_reversed_ties": 9052,
+          "churn": 0.939743,
+          "cumulative_detections": [
+            400,
+            666,
+            811
+          ],
+          "detected": 811,
+          "detected_reversed_ties": 795,
+          "median_lag_when_detected": 1,
+          "missed": 149,
+          "new_slots_vs_unchanged": 1373,
+          "occupied_slots": 16542,
+          "recovery": 0.844792,
+          "repeat_share": 0.116008,
+          "repeat_slots": 1919,
+          "unused_slots": 738
+        },
+        "recurrence": {
+          "changed_hit_status_reversed_ties": 18,
+          "changed_share_reversed_ties": 0.235522,
+          "changed_slots_reversed_ties": 3896,
+          "churn": 0.882863,
+          "cumulative_detections": [
+            401,
+            756,
+            884
+          ],
+          "detected": 884,
+          "detected_reversed_ties": 878,
+          "median_lag_when_detected": 1.0,
+          "missed": 76,
+          "new_slots_vs_unchanged": 1797,
+          "occupied_slots": 16542,
+          "recovery": 0.920833,
+          "repeat_share": 0.152339,
+          "repeat_slots": 2520,
+          "unused_slots": 738
+        },
+        "seasonal": {
+          "changed_hit_status_reversed_ties": 27,
+          "changed_share_reversed_ties": 0.332245,
+          "changed_slots_reversed_ties": 5496,
+          "churn": 0.965369,
+          "cumulative_detections": [
+            448,
+            692,
+            833
+          ],
+          "detected": 833,
+          "detected_reversed_ties": 834,
+          "median_lag_when_detected": 0,
+          "missed": 127,
+          "new_slots_vs_unchanged": 1383,
+          "occupied_slots": 16542,
+          "recovery": 0.867708,
+          "repeat_share": 0.062628,
+          "repeat_slots": 1036,
+          "unused_slots": 738
+        }
+      },
+      "paired": {
+        "both": 848,
+        "count_only": 3,
+        "neither": 73,
+        "recurrence_only": 36
+      },
+      "paired_gap_pp": 3.4375,
+      "panel_months": 5760,
+      "recoverable": 931,
+      "retained_reports": 4614,
+      "series": 960,
+      "trials": 480
+    },
+    "warm": {
+      "methods": {
+        "count": {
+          "changed_hit_status_reversed_ties": 50,
+          "changed_share_reversed_ties": 0.45711,
+          "changed_slots_reversed_ties": 7567,
+          "churn": 0.841008,
+          "cumulative_detections": [
+            368,
+            680,
+            839
+          ],
+          "detected": 839,
+          "detected_reversed_ties": 851,
+          "median_lag_when_detected": 1,
+          "missed": 121,
+          "new_slots_vs_unchanged": 1706,
+          "occupied_slots": 16554,
+          "recovery": 0.873958,
+          "repeat_share": 0.211852,
+          "repeat_slots": 3507,
+          "unused_slots": 726
+        },
+        "current_count": {
+          "changed_hit_status_reversed_ties": 99,
+          "changed_share_reversed_ties": 0.543554,
+          "changed_slots_reversed_ties": 8998,
+          "churn": 0.935093,
+          "cumulative_detections": [
+            396,
+            647,
+            809
+          ],
+          "detected": 809,
+          "detected_reversed_ties": 812,
+          "median_lag_when_detected": 1,
+          "missed": 151,
+          "new_slots_vs_unchanged": 1405,
+          "occupied_slots": 16554,
+          "recovery": 0.842708,
+          "repeat_share": 0.122025,
+          "repeat_slots": 2020,
+          "unused_slots": 726
+        },
+        "recurrence": {
+          "changed_hit_status_reversed_ties": 12,
+          "changed_share_reversed_ties": 0.228948,
+          "changed_slots_reversed_ties": 3790,
+          "churn": 0.885735,
+          "cumulative_detections": [
+            370,
+            699,
+            862
+          ],
+          "detected": 862,
+          "detected_reversed_ties": 860,
+          "median_lag_when_detected": 1.0,
+          "missed": 98,
+          "new_slots_vs_unchanged": 1708,
+          "occupied_slots": 16554,
+          "recovery": 0.897917,
+          "repeat_share": 0.150658,
+          "repeat_slots": 2494,
+          "unused_slots": 726
+        },
+        "seasonal": {
+          "changed_hit_status_reversed_ties": 14,
+          "changed_share_reversed_ties": 0.328742,
+          "changed_slots_reversed_ties": 5442,
+          "churn": 0.971947,
+          "cumulative_detections": [
+            380,
+            592,
+            731
+          ],
+          "detected": 731,
+          "detected_reversed_ties": 727,
+          "median_lag_when_detected": 0,
+          "missed": 229,
+          "new_slots_vs_unchanged": 1108,
+          "occupied_slots": 16554,
+          "recovery": 0.761458,
+          "repeat_share": 0.054911,
+          "repeat_slots": 909,
+          "unused_slots": 726
+        }
+      },
+      "paired": {
+        "both": 827,
+        "count_only": 12,
+        "neither": 86,
+        "recurrence_only": 35
+      },
+      "paired_gap_pp": 2.39583,
+      "panel_months": 5760,
+      "recoverable": 935,
+      "retained_reports": 4558,
+      "series": 960,
+      "trials": 480
+    }
+  },
+  "by_size": {
+    "4": {
+      "methods": {
+        "count": {
+          "changed_hit_status_reversed_ties": 85,
+          "changed_share_reversed_ties": 0.475439,
+          "changed_slots_reversed_ties": 7859,
+          "churn": 0.864347,
+          "cumulative_detections": [
+            205,
+            540,
+            755
+          ],
+          "detected": 755,
+          "detected_reversed_ties": 758,
+          "median_lag_when_detected": 1,
+          "missed": 205,
+          "new_slots_vs_unchanged": 1259,
+          "occupied_slots": 16530,
+          "recovery": 0.786458,
+          "repeat_share": 0.19274,
+          "repeat_slots": 3186,
+          "unused_slots": 750
+        },
+        "current_count": {
+          "changed_hit_status_reversed_ties": 165,
+          "changed_share_reversed_ties": 0.561343,
+          "changed_slots_reversed_ties": 9279,
+          "churn": 0.955003,
+          "cumulative_detections": [
+            224,
+            479,
+            692
+          ],
+          "detected": 692,
+          "detected_reversed_ties": 683,
+          "median_lag_when_detected": 1.0,
+          "missed": 268,
+          "new_slots_vs_unchanged": 977,
+          "occupied_slots": 16530,
+          "recovery": 0.720833,
+          "repeat_share": 0.102299,
+          "repeat_slots": 1691,
+          "unused_slots": 750
+        },
+        "recurrence": {
+          "changed_hit_status_reversed_ties": 28,
+          "changed_share_reversed_ties": 0.239383,
+          "changed_slots_reversed_ties": 3957,
+          "churn": 0.907025,
+          "cumulative_detections": [
+            222,
+            582,
+            797
+          ],
+          "detected": 797,
+          "detected_reversed_ties": 789,
+          "median_lag_when_detected": 1,
+          "missed": 163,
+          "new_slots_vs_unchanged": 1317,
+          "occupied_slots": 16530,
+          "recovery": 0.830208,
+          "repeat_share": 0.132426,
+          "repeat_slots": 2189,
+          "unused_slots": 750
+        },
+        "seasonal": {
+          "changed_hit_status_reversed_ties": 32,
+          "changed_share_reversed_ties": 0.337447,
+          "changed_slots_reversed_ties": 5578,
+          "churn": 0.980716,
+          "cumulative_detections": [
+            241,
+            462,
+            653
+          ],
+          "detected": 653,
+          "detected_reversed_ties": 651,
+          "median_lag_when_detected": 1,
+          "missed": 307,
+          "new_slots_vs_unchanged": 909,
+          "occupied_slots": 16530,
+          "recovery": 0.680208,
+          "repeat_share": 0.045917,
+          "repeat_slots": 759,
+          "unused_slots": 750
+        }
+      },
+      "paired": {
+        "both": 742,
+        "count_only": 13,
+        "neither": 150,
+        "recurrence_only": 55
+      },
+      "paired_gap_pp": 4.375,
+      "panel_months": 5760,
+      "recoverable": 907,
+      "retained_reports": 3078,
+      "series": 960,
+      "trials": 480
+    },
+    "8": {
+      "methods": {
+        "count": {
+          "changed_hit_status_reversed_ties": 20,
+          "changed_share_reversed_ties": 0.44211,
+          "changed_slots_reversed_ties": 7324,
+          "churn": 0.821962,
+          "cumulative_detections": [
+            530,
+            855,
+            935
+          ],
+          "detected": 935,
+          "detected_reversed_ties": 935,
+          "median_lag_when_detected": 0,
+          "missed": 25,
+          "new_slots_vs_unchanged": 2145,
+          "occupied_slots": 16566,
+          "recovery": 0.973958,
+          "repeat_share": 0.225341,
+          "repeat_slots": 3733,
+          "unused_slots": 714
+        },
+        "current_count": {
+          "changed_hit_status_reversed_ties": 38,
+          "changed_share_reversed_ties": 0.529458,
+          "changed_slots_reversed_ties": 8771,
+          "churn": 0.919873,
+          "cumulative_detections": [
+            572,
+            834,
+            928
+          ],
+          "detected": 928,
+          "detected_reversed_ties": 924,
+          "median_lag_when_detected": 0.0,
+          "missed": 32,
+          "new_slots_vs_unchanged": 1801,
+          "occupied_slots": 16566,
+          "recovery": 0.966667,
+          "repeat_share": 0.1357,
+          "repeat_slots": 2248,
+          "unused_slots": 714
+        },
+        "recurrence": {
+          "changed_hit_status_reversed_ties": 2,
+          "changed_share_reversed_ties": 0.2251,
+          "changed_slots_reversed_ties": 3729,
+          "churn": 0.861629,
+          "cumulative_detections": [
+            549,
+            873,
+            949
+          ],
+          "detected": 949,
+          "detected_reversed_ties": 949,
+          "median_lag_when_detected": 0,
+          "missed": 11,
+          "new_slots_vs_unchanged": 2188,
+          "occupied_slots": 16566,
+          "recovery": 0.988542,
+          "repeat_share": 0.17053,
+          "repeat_slots": 2825,
+          "unused_slots": 714
+        },
+        "seasonal": {
+          "changed_hit_status_reversed_ties": 9,
+          "changed_share_reversed_ties": 0.323554,
+          "changed_slots_reversed_ties": 5360,
+          "churn": 0.956631,
+          "cumulative_detections": [
+            587,
+            822,
+            911
+          ],
+          "detected": 911,
+          "detected_reversed_ties": 910,
+          "median_lag_when_detected": 0,
+          "missed": 49,
+          "new_slots_vs_unchanged": 1582,
+          "occupied_slots": 16566,
+          "recovery": 0.948958,
+          "repeat_share": 0.071592,
+          "repeat_slots": 1186,
+          "unused_slots": 714
+        }
+      },
+      "paired": {
+        "both": 933,
+        "count_only": 2,
+        "neither": 9,
+        "recurrence_only": 16
+      },
+      "paired_gap_pp": 1.45833,
+      "panel_months": 5760,
+      "recoverable": 959,
+      "retained_reports": 6094,
+      "series": 960,
+      "trials": 480
+    }
+  },
+  "evaluation_reports": 3420,
+  "first_release": "2025-11",
+  "forces": 6,
+  "input_sha256": "a823398fd9bad53f97599a2109e7f09e85360ab180102f8a8fc63bbea9355259",
+  "last_release": "2026-10",
+  "leave_one_area_out_gap_pp": {
+    "great_baddow": 3.5,
+    "guildford": 3.25,
+    "leicester": 1.25,
+    "portsmouth": 2.5,
+    "ross": 3.5,
+    "skipton": 3.5
+  },
+  "panels": 12,
+  "planted": {
+    "methods": {
+      "count": {
+        "changed_hit_status_reversed_ties": 105,
+        "changed_share_reversed_ties": 0.458756,
+        "changed_slots_reversed_ties": 15183,
+        "churn": 0.843129,
+        "cumulative_detections": [
+          735,
+          1395,
+          1690
+        ],
+        "detected": 1690,
+        "detected_reversed_ties": 1693,
+        "median_lag_when_detected": 1.0,
+        "missed": 230,
+        "new_slots_vs_unchanged": 3404,
+        "occupied_slots": 33096,
+        "recovery": 0.880208,
+        "repeat_share": 0.209058,
+        "repeat_slots": 6919,
+        "unused_slots": 1464
+      },
+      "current_count": {
+        "changed_hit_status_reversed_ties": 203,
+        "changed_share_reversed_ties": 0.545383,
+        "changed_slots_reversed_ties": 18050,
+        "churn": 0.937417,
+        "cumulative_detections": [
+          796,
+          1313,
+          1620
+        ],
+        "detected": 1620,
+        "detected_reversed_ties": 1607,
+        "median_lag_when_detected": 1.0,
+        "missed": 300,
+        "new_slots_vs_unchanged": 2778,
+        "occupied_slots": 33096,
+        "recovery": 0.84375,
+        "repeat_share": 0.119017,
+        "repeat_slots": 3939,
+        "unused_slots": 1464
+      },
+      "recurrence": {
+        "changed_hit_status_reversed_ties": 30,
+        "changed_share_reversed_ties": 0.232234,
+        "changed_slots_reversed_ties": 7686,
+        "churn": 0.8843,
+        "cumulative_detections": [
+          771,
+          1455,
+          1746
+        ],
+        "detected": 1746,
+        "detected_reversed_ties": 1738,
+        "median_lag_when_detected": 1.0,
+        "missed": 174,
+        "new_slots_vs_unchanged": 3505,
+        "occupied_slots": 33096,
+        "recovery": 0.909375,
+        "repeat_share": 0.151499,
+        "repeat_slots": 5014,
+        "unused_slots": 1464
+      },
+      "seasonal": {
+        "changed_hit_status_reversed_ties": 41,
+        "changed_share_reversed_ties": 0.330493,
+        "changed_slots_reversed_ties": 10938,
+        "churn": 0.968659,
+        "cumulative_detections": [
+          828,
+          1284,
+          1564
+        ],
+        "detected": 1564,
+        "detected_reversed_ties": 1561,
+        "median_lag_when_detected": 0.0,
+        "missed": 356,
+        "new_slots_vs_unchanged": 2491,
+        "occupied_slots": 33096,
+        "recovery": 0.814583,
+        "repeat_share": 0.058768,
+        "repeat_slots": 1945,
+        "unused_slots": 1464
+      }
+    },
+    "paired": {
+      "both": 1675,
+      "count_only": 15,
+      "neither": 159,
+      "recurrence_only": 71
+    },
+    "paired_gap_pp": 2.91667,
+    "panel_months": 11520,
+    "recoverable": 1866,
+    "retained_reports": 9172,
+    "series": 1920,
+    "trials": 960
+  },
+  "protocol_sha256": "514bebbf639c10af8b34ec7476f001bc9a3a89d71cec53f56dfc674bd9cbe73d",
+  "scorer_sha256": "565c61a8be90ed4dde39c1aa08d0db826593fe01ea22a48e6ca0d0f5e43ba70f",
+  "seed": 20261227,
+  "slots_per_panel_month": 3,
+  "source": "https://data.police.uk/data/archive/2026-10.zip",
+  "unchanged": {
+    "methods": {
+      "count": {
+        "changed_share_reversed_ties": 0.5,
+        "changed_slots_reversed_ties": 205,
+        "churn": 0.890374,
+        "new_slots_vs_unchanged": 0,
+        "occupied_slots": 410,
+        "repeat_share": 0.170732,
+        "repeat_slots": 70,
+        "unused_slots": 22
+      },
+      "current_count": {
+        "changed_share_reversed_ties": 0.570732,
+        "changed_slots_reversed_ties": 234,
+        "churn": 0.965241,
+        "new_slots_vs_unchanged": 0,
+        "occupied_slots": 410,
+        "repeat_share": 0.090244,
+        "repeat_slots": 37,
+        "unused_slots": 22
+      },
+      "recurrence": {
+        "changed_share_reversed_ties": 0.25122,
+        "changed_slots_reversed_ties": 103,
+        "churn": 0.933155,
+        "new_slots_vs_unchanged": 0,
+        "occupied_slots": 410,
+        "repeat_share": 0.109756,
+        "repeat_slots": 45,
+        "unused_slots": 22
+      },
+      "seasonal": {
+        "changed_share_reversed_ties": 0.343902,
+        "changed_slots_reversed_ties": 141,
+        "churn": 0.986631,
+        "new_slots_vs_unchanged": 0,
+        "occupied_slots": 410,
+        "repeat_share": 0.039024,
+        "repeat_slots": 16,
+        "unused_slots": 22
+      }
+    },
+    "paired": null,
+    "paired_gap_pp": null,
+    "panel_months": 144,
+    "recoverable": 0,
+    "retained_reports": 0,
+    "series": 0,
+    "trials": 12
+  }
+}

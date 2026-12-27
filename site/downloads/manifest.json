@@ -1,15 +1,15 @@
 {
   "schema_version": 3,
-  "observatory_version": "0.4.0",
+  "observatory_version": "0.5.0",
   "home_office_release_date": "2026-10-22",
   "source": "https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables",
   "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
   "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "methodology": "https://github.com/postrv/uk-crime-observatory/blob/v0.4.0/docs/STATISTICAL_METHODOLOGY.md",
+  "methodology": "https://github.com/postrv/uk-crime-observatory/blob/v0.5.0/docs/STATISTICAL_METHODOLOGY.md",
   "additional_sources": {
     "police_uk": "https://data.police.uk/data/archive/",
-    "historical_provenance": "https://github.com/postrv/uk-crime-observatory/blob/v0.4.0/data/historical/historical_manifest.json",
-    "interventions": "https://github.com/postrv/uk-crime-observatory/blob/v0.4.0/docs/INTERVENTION_REGISTER.md"
+    "historical_provenance": "https://github.com/postrv/uk-crime-observatory/blob/v0.5.0/data/historical/historical_manifest.json",
+    "interventions": "https://github.com/postrv/uk-crime-observatory/blob/v0.5.0/docs/INTERVENTION_REGISTER.md"
   },
   "files": [
     {
@@ -267,6 +267,20 @@
       "bytes": 9793,
       "source": "data/prospective_events_v4.json",
       "sha256": "f797fe39fbad634b5154f6aaf4b425b9ebcff73c5bb0b4024013a94fd86294d6"
+    },
+    {
+      "url": "/downloads/experiments.json",
+      "rows": 8,
+      "source": "site/data/experiments.json",
+      "bytes": 194623,
+      "sha256": "7266fab76bf6a428205cafeab93592147ed9e665c33cd02842c3a805d895c13f"
+    },
+    {
+      "url": "/downloads/experiment_metrics.csv",
+      "rows": 8108,
+      "source": "site/data/experiments.json",
+      "bytes": 543034,
+      "sha256": "6568d714863f759e077ba90abdbafc550d80b7ad829f74dddb7fd2838d4c2ae1"
     }
   ]
 }

@@ -1,0 +1,8 @@
+# How much of the difference comes from resolving ties?
+
+This exploratory test follows inspection of the monthly and dispersion results. It is a local design note, with no external registration. The same 1,920 single-point injections, 12 panels, three distinct slots per release and hit definition as the monthly replay are fixed. Do not tune scores, weights, places or budgets.
+
+1. Report expected hits under a uniform random permutation within every tied score, independently in each release. Average over all possible tie orders analytically. Keep observations and all simulation draws fixed. No model adapts to earlier queue decisions.
+2. Test four descending orders. The first is the total over the two-month window. The second adds current-month volume as a tie-breaker. The third counts only pairs involving at least one current report. The fourth is the monthly pair-excess score with raw pairs as a tie-breaker. Retain active points only. Raw pairs equal all two-month pairs less those belonging entirely to the older month.
+3. The main contrast is the expected additional recovery of pair excess over total count with the current-month tie-breaker. Show the difference from plain count, relative contribution of each intermediate change, both categories, both placement types, all areas and each leave-one-area-out contrast. Report by when each method recovered series. These are order-dependent comparisons, not causal effects.
+4. Verify the original deterministic count and pair-excess totals and test exact tie probabilities against small enumerations. Aggregate output only. Do not use the simulation to assert the value of a real case referral.

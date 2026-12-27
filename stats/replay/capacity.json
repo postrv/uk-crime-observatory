@@ -1,0 +1,637 @@
+{
+  "assumptions": {
+    "equal": [
+      0.1,
+      0.1,
+      0.8,
+      0.8,
+      30
+    ],
+    "higher_yield": [
+      0.1,
+      0.16,
+      0.8,
+      0.8,
+      30
+    ],
+    "long_reviews": [
+      0.1,
+      0.16,
+      0.8,
+      0.8,
+      60
+    ],
+    "recording_gap": [
+      0.1,
+      0.1,
+      0.6,
+      0.95,
+      30
+    ]
+  },
+  "blocks": 40,
+  "draws": 1000,
+  "engine_sha256": "4a020117d3d70c46fc601948d7ca4d803a0b7e029288ef5afe8ebd09d5a2d886",
+  "pooling": {
+    "1": {
+      "adaptive": {
+        "all": {
+          "eligible_months": 116,
+          "eligible_periods": 91,
+          "months": 144,
+          "periods": 110,
+          "reports": 3420,
+          "reports_in_eligible_periods": 3304,
+          "widths": {
+            "1": 7,
+            "2": 3,
+            "3": 2
+          }
+        },
+        "burglary": {
+          "eligible_months": 53,
+          "eligible_periods": 43,
+          "months": 72,
+          "periods": 58,
+          "reports": 1358,
+          "reports_in_eligible_periods": 1268,
+          "widths": {
+            "1": 4,
+            "2": 1,
+            "3": 1
+          }
+        },
+        "city": {
+          "eligible_months": 48,
+          "eligible_periods": 48,
+          "months": 48,
+          "periods": 48,
+          "reports": 2659,
+          "reports_in_eligible_periods": 2659,
+          "widths": {
+            "1": 4
+          }
+        },
+        "rural": {
+          "eligible_months": 30,
+          "eligible_periods": 15,
+          "months": 48,
+          "periods": 28,
+          "reports": 266,
+          "reports_in_eligible_periods": 188,
+          "widths": {
+            "1": 1,
+            "2": 2,
+            "3": 1
+          }
+        },
+        "suburban": {
+          "eligible_months": 38,
+          "eligible_periods": 28,
+          "months": 48,
+          "periods": 34,
+          "reports": 495,
+          "reports_in_eligible_periods": 457,
+          "widths": {
+            "1": 2,
+            "2": 1,
+            "3": 1
+          }
+        },
+        "vehicle-crime": {
+          "eligible_months": 63,
+          "eligible_periods": 48,
+          "months": 72,
+          "periods": 52,
+          "reports": 2062,
+          "reports_in_eligible_periods": 2036,
+          "widths": {
+            "1": 3,
+            "2": 2,
+            "3": 1
+          }
+        }
+      },
+      "fixed": {
+        "all": {
+          "eligible_months": 86,
+          "eligible_periods": 86,
+          "months": 144,
+          "periods": 144,
+          "reports": 3420,
+          "reports_in_eligible_periods": 3160,
+          "widths": {
+            "1": 12
+          }
+        },
+        "burglary": {
+          "eligible_months": 41,
+          "eligible_periods": 41,
+          "months": 72,
+          "periods": 72,
+          "reports": 1358,
+          "reports_in_eligible_periods": 1209,
+          "widths": {
+            "1": 6
+          }
+        },
+        "city": {
+          "eligible_months": 48,
+          "eligible_periods": 48,
+          "months": 48,
+          "periods": 48,
+          "reports": 2659,
+          "reports_in_eligible_periods": 2659,
+          "widths": {
+            "1": 4
+          }
+        },
+        "rural": {
+          "eligible_months": 11,
+          "eligible_periods": 11,
+          "months": 48,
+          "periods": 48,
+          "reports": 266,
+          "reports_in_eligible_periods": 99,
+          "widths": {
+            "1": 4
+          }
+        },
+        "suburban": {
+          "eligible_months": 27,
+          "eligible_periods": 27,
+          "months": 48,
+          "periods": 48,
+          "reports": 495,
+          "reports_in_eligible_periods": 402,
+          "widths": {
+            "1": 4
+          }
+        },
+        "vehicle-crime": {
+          "eligible_months": 45,
+          "eligible_periods": 45,
+          "months": 72,
+          "periods": 72,
+          "reports": 2062,
+          "reports_in_eligible_periods": 1951,
+          "widths": {
+            "1": 6
+          }
+        }
+      }
+    },
+    "2": {
+      "adaptive": {
+        "all": {
+          "eligible_months": 89,
+          "eligible_periods": 25,
+          "months": 144,
+          "periods": 39,
+          "reports": 3420,
+          "reports_in_eligible_periods": 2552,
+          "widths": {
+            "1": 1,
+            "12": 5,
+            "2": 2,
+            "3": 1,
+            "6": 3
+          }
+        },
+        "burglary": {
+          "eligible_months": 36,
+          "eligible_periods": 10,
+          "months": 72,
+          "periods": 16,
+          "reports": 1358,
+          "reports_in_eligible_periods": 1006,
+          "widths": {
+            "12": 2,
+            "2": 1,
+            "3": 1,
+            "6": 2
+          }
+        },
+        "city": {
+          "eligible_months": 35,
+          "eligible_periods": 19,
+          "months": 48,
+          "periods": 28,
+          "reports": 2659,
+          "reports_in_eligible_periods": 2060,
+          "widths": {
+            "1": 1,
+            "2": 2,
+            "3": 1
+          }
+        },
+        "rural": {
+          "eligible_months": 12,
+          "eligible_periods": 1,
+          "months": 48,
+          "periods": 5,
+          "reports": 266,
+          "reports_in_eligible_periods": 54,
+          "widths": {
+            "12": 3,
+            "6": 1
+          }
+        },
+        "suburban": {
+          "eligible_months": 42,
+          "eligible_periods": 5,
+          "months": 48,
+          "periods": 6,
+          "reports": 495,
+          "reports_in_eligible_periods": 438,
+          "widths": {
+            "12": 2,
+            "6": 2
+          }
+        },
+        "vehicle-crime": {
+          "eligible_months": 53,
+          "eligible_periods": 15,
+          "months": 72,
+          "periods": 23,
+          "reports": 2062,
+          "reports_in_eligible_periods": 1546,
+          "widths": {
+            "1": 1,
+            "12": 3,
+            "2": 1,
+            "6": 1
+          }
+        }
+      },
+      "fixed": {
+        "all": {
+          "eligible_months": 8,
+          "eligible_periods": 8,
+          "months": 144,
+          "periods": 144,
+          "reports": 3420,
+          "reports_in_eligible_periods": 649,
+          "widths": {
+            "1": 12
+          }
+        },
+        "burglary": {
+          "eligible_months": 1,
+          "eligible_periods": 1,
+          "months": 72,
+          "periods": 72,
+          "reports": 1358,
+          "reports_in_eligible_periods": 53,
+          "widths": {
+            "1": 6
+          }
+        },
+        "city": {
+          "eligible_months": 8,
+          "eligible_periods": 8,
+          "months": 48,
+          "periods": 48,
+          "reports": 2659,
+          "reports_in_eligible_periods": 649,
+          "widths": {
+            "1": 4
+          }
+        },
+        "rural": {
+          "eligible_months": 0,
+          "eligible_periods": 0,
+          "months": 48,
+          "periods": 48,
+          "reports": 266,
+          "reports_in_eligible_periods": 0,
+          "widths": {
+            "1": 4
+          }
+        },
+        "suburban": {
+          "eligible_months": 0,
+          "eligible_periods": 0,
+          "months": 48,
+          "periods": 48,
+          "reports": 495,
+          "reports_in_eligible_periods": 0,
+          "widths": {
+            "1": 4
+          }
+        },
+        "vehicle-crime": {
+          "eligible_months": 7,
+          "eligible_periods": 7,
+          "months": 72,
+          "periods": 72,
+          "reports": 2062,
+          "reports_in_eligible_periods": 596,
+          "widths": {
+            "1": 6
+          }
+        }
+      }
+    }
+  },
+  "seed": 93551,
+  "simulations": {
+    "equal": {
+      "clustered": {
+        "2": {
+          "complete": 812,
+          "draws": 1000,
+          "mean_audit_confirmations": 1.878,
+          "median_discordances": 6.0,
+          "median_hours": 103.41,
+          "median_unresolved": 3.0,
+          "negative_flags": 4,
+          "packets": 200,
+          "positive_flags": 4
+        },
+        "3": {
+          "complete": 812,
+          "draws": 1000,
+          "mean_audit_confirmations": 1.268,
+          "median_discordances": 6.0,
+          "median_hours": 124.27,
+          "median_unresolved": 3.0,
+          "negative_flags": 4,
+          "packets": 240,
+          "positive_flags": 4
+        }
+      },
+      "complete": {
+        "2": {
+          "complete": 1000,
+          "draws": 1000,
+          "mean_audit_confirmations": 1.889,
+          "median_discordances": 6.0,
+          "median_hours": 103.38,
+          "median_unresolved": 3.0,
+          "negative_flags": 5,
+          "packets": 200,
+          "positive_flags": 4
+        },
+        "3": {
+          "complete": 1000,
+          "draws": 1000,
+          "mean_audit_confirmations": 1.274,
+          "median_discordances": 6.0,
+          "median_hours": 124.25,
+          "median_unresolved": 3.0,
+          "negative_flags": 5,
+          "packets": 240,
+          "positive_flags": 4
+        }
+      },
+      "independent": {
+        "2": {
+          "complete": 370,
+          "draws": 1000,
+          "mean_audit_confirmations": 1.846,
+          "median_discordances": 5.0,
+          "median_hours": 103.38,
+          "median_unresolved": 3.0,
+          "negative_flags": 1,
+          "packets": 200,
+          "positive_flags": 1
+        },
+        "3": {
+          "complete": 304,
+          "draws": 1000,
+          "mean_audit_confirmations": 1.237,
+          "median_discordances": 5.0,
+          "median_hours": 124.36,
+          "median_unresolved": 3.0,
+          "negative_flags": 1,
+          "packets": 240,
+          "positive_flags": 1
+        }
+      }
+    },
+    "higher_yield": {
+      "clustered": {
+        "2": {
+          "complete": 812,
+          "draws": 1000,
+          "mean_audit_confirmations": 1.878,
+          "median_discordances": 7.0,
+          "median_hours": 104.02,
+          "median_unresolved": 3.0,
+          "negative_flags": 0,
+          "packets": 200,
+          "positive_flags": 36
+        },
+        "3": {
+          "complete": 812,
+          "draws": 1000,
+          "mean_audit_confirmations": 1.268,
+          "median_discordances": 7.0,
+          "median_hours": 124.86,
+          "median_unresolved": 4.0,
+          "negative_flags": 0,
+          "packets": 240,
+          "positive_flags": 36
+        }
+      },
+      "complete": {
+        "2": {
+          "complete": 1000,
+          "draws": 1000,
+          "mean_audit_confirmations": 1.889,
+          "median_discordances": 7.0,
+          "median_hours": 104.02,
+          "median_unresolved": 3.0,
+          "negative_flags": 1,
+          "packets": 200,
+          "positive_flags": 48
+        },
+        "3": {
+          "complete": 1000,
+          "draws": 1000,
+          "mean_audit_confirmations": 1.274,
+          "median_discordances": 7.0,
+          "median_hours": 124.84,
+          "median_unresolved": 4.0,
+          "negative_flags": 1,
+          "packets": 240,
+          "positive_flags": 48
+        }
+      },
+      "independent": {
+        "2": {
+          "complete": 370,
+          "draws": 1000,
+          "mean_audit_confirmations": 1.846,
+          "median_discordances": 7.0,
+          "median_hours": 103.99,
+          "median_unresolved": 3.0,
+          "negative_flags": 1,
+          "packets": 200,
+          "positive_flags": 15
+        },
+        "3": {
+          "complete": 304,
+          "draws": 1000,
+          "mean_audit_confirmations": 1.237,
+          "median_discordances": 7.0,
+          "median_hours": 124.91,
+          "median_unresolved": 4.0,
+          "negative_flags": 1,
+          "packets": 240,
+          "positive_flags": 10
+        }
+      }
+    },
+    "long_reviews": {
+      "clustered": {
+        "2": {
+          "complete": 812,
+          "draws": 1000,
+          "mean_audit_confirmations": 1.878,
+          "median_discordances": 7.0,
+          "median_hours": 203.88,
+          "median_unresolved": 3.0,
+          "negative_flags": 0,
+          "packets": 200,
+          "positive_flags": 36
+        },
+        "3": {
+          "complete": 812,
+          "draws": 1000,
+          "mean_audit_confirmations": 1.268,
+          "median_discordances": 7.0,
+          "median_hours": 244.68,
+          "median_unresolved": 4.0,
+          "negative_flags": 0,
+          "packets": 240,
+          "positive_flags": 36
+        }
+      },
+      "complete": {
+        "2": {
+          "complete": 1000,
+          "draws": 1000,
+          "mean_audit_confirmations": 1.889,
+          "median_discordances": 7.0,
+          "median_hours": 203.86,
+          "median_unresolved": 3.0,
+          "negative_flags": 1,
+          "packets": 200,
+          "positive_flags": 48
+        },
+        "3": {
+          "complete": 1000,
+          "draws": 1000,
+          "mean_audit_confirmations": 1.274,
+          "median_discordances": 7.0,
+          "median_hours": 244.7,
+          "median_unresolved": 4.0,
+          "negative_flags": 1,
+          "packets": 240,
+          "positive_flags": 48
+        }
+      },
+      "independent": {
+        "2": {
+          "complete": 370,
+          "draws": 1000,
+          "mean_audit_confirmations": 1.846,
+          "median_discordances": 7.0,
+          "median_hours": 203.88,
+          "median_unresolved": 3.0,
+          "negative_flags": 1,
+          "packets": 200,
+          "positive_flags": 15
+        },
+        "3": {
+          "complete": 304,
+          "draws": 1000,
+          "mean_audit_confirmations": 1.237,
+          "median_discordances": 7.0,
+          "median_hours": 244.88,
+          "median_unresolved": 4.0,
+          "negative_flags": 1,
+          "packets": 240,
+          "positive_flags": 10
+        }
+      }
+    },
+    "recording_gap": {
+      "clustered": {
+        "2": {
+          "complete": 812,
+          "draws": 1000,
+          "mean_audit_confirmations": 1.878,
+          "median_discordances": 6.0,
+          "median_hours": 103.41,
+          "median_unresolved": 3.0,
+          "negative_flags": 1,
+          "packets": 200,
+          "positive_flags": 29
+        },
+        "3": {
+          "complete": 812,
+          "draws": 1000,
+          "mean_audit_confirmations": 1.268,
+          "median_discordances": 6.0,
+          "median_hours": 124.27,
+          "median_unresolved": 4.0,
+          "negative_flags": 1,
+          "packets": 240,
+          "positive_flags": 29
+        }
+      },
+      "complete": {
+        "2": {
+          "complete": 1000,
+          "draws": 1000,
+          "mean_audit_confirmations": 1.889,
+          "median_discordances": 5.0,
+          "median_hours": 103.38,
+          "median_unresolved": 3.0,
+          "negative_flags": 1,
+          "packets": 200,
+          "positive_flags": 33
+        },
+        "3": {
+          "complete": 1000,
+          "draws": 1000,
+          "mean_audit_confirmations": 1.274,
+          "median_discordances": 5.0,
+          "median_hours": 124.25,
+          "median_unresolved": 4.0,
+          "negative_flags": 1,
+          "packets": 240,
+          "positive_flags": 33
+        }
+      },
+      "independent": {
+        "2": {
+          "complete": 370,
+          "draws": 1000,
+          "mean_audit_confirmations": 1.846,
+          "median_discordances": 5.0,
+          "median_hours": 103.38,
+          "median_unresolved": 3.0,
+          "negative_flags": 0,
+          "packets": 200,
+          "positive_flags": 12
+        },
+        "3": {
+          "complete": 304,
+          "draws": 1000,
+          "mean_audit_confirmations": 1.237,
+          "median_discordances": 5.0,
+          "median_hours": 124.36,
+          "median_unresolved": 4.0,
+          "negative_flags": 0,
+          "packets": 240,
+          "positive_flags": 9
+        }
+      }
+    }
+  },
+  "source_sha256": "a823398fd9bad53f97599a2109e7f09e85360ab180102f8a8fc63bbea9355259"
+}

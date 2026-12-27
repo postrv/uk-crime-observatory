@@ -627,18 +627,20 @@ def export() -> None:
 
     from publish_evaluation import publish
     files.extend(publish())
+    from publish_experiments import publish as experiments
+    files.extend(experiments())
     manifest = {
         "schema_version": 3,
-        "observatory_version": "0.4.0",
+        "observatory_version": "0.5.0",
         "home_office_release_date": PIN,
         "source": "https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables",
         "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
         "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-        "methodology": "https://github.com/postrv/uk-crime-observatory/blob/v0.4.0/docs/STATISTICAL_METHODOLOGY.md",
+        "methodology": "https://github.com/postrv/uk-crime-observatory/blob/v0.5.0/docs/STATISTICAL_METHODOLOGY.md",
         "additional_sources": {
             "police_uk": "https://data.police.uk/data/archive/",
-            "historical_provenance": "https://github.com/postrv/uk-crime-observatory/blob/v0.4.0/data/historical/historical_manifest.json",
-            "interventions": "https://github.com/postrv/uk-crime-observatory/blob/v0.4.0/docs/INTERVENTION_REGISTER.md",
+            "historical_provenance": "https://github.com/postrv/uk-crime-observatory/blob/v0.5.0/data/historical/historical_manifest.json",
+            "interventions": "https://github.com/postrv/uk-crime-observatory/blob/v0.5.0/docs/INTERVENTION_REGISTER.md",
         },
         "files": files,
     }
@@ -660,7 +662,7 @@ def export() -> None:
                 largest_file = f.relative_to(ROOT).as_posix()
 
     print(
-        f"Published {len(pair_tables)} CSV/Parquet pairs + {len(V3_PARQUET_ONLY_TABLES)} ZSTD-Parquet-only district panels and four evaluation downloads, "
+        f"Published {len(pair_tables)} CSV/Parquet pairs + {len(V3_PARQUET_ONLY_TABLES)} ZSTD-Parquet-only district panels and six evaluation downloads, "
         f"historical_summary.json ({hist_bytes/1024:.1f} KB), and manifest (schema v3). "
         f"Largest file in site/: {largest_file} ({largest_size/1024/1024:.2f} MiB < 24 MiB limit)."
     )

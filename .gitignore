@@ -19,3 +19,7 @@ data/cache/
 data/foi_inbox/
 verification_log.json
 build/
+
+# Local correspondence and working proposals
+/docs/*PARTNERSHIP_BRIEF.md
+/private/

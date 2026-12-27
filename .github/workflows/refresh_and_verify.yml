@@ -55,6 +55,7 @@ jobs:
       - name: Validate application, worker, map interrogation, causal & validation engines
         run: |
           node --check site/app.js
+          node --check site/experiments.js
           node --check site/causal_validation_ui.js
           node --check site/interrogate_engine.js
           node --check site/synthetic_control.js
@@ -146,4 +147,6 @@ jobs:
           python stats/seasonal_benchmark.py --check
           python stats/prospective_events.py --check
           python pipeline/publish_evaluation.py
+          python pipeline/check_experiments.py
+          python pipeline/publish_experiments.py
           git diff --exit-code -- site/data site/downloads

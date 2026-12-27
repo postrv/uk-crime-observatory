@@ -1,0 +1,1178 @@
+{
+  "capture_sha256": "2f36266f1bb1f2a359091cd80b4ab15ffff118f5c148cab3e0ec50cada91a445",
+  "history_panels_changed": 8,
+  "licence": "Open Government Licence v3.0",
+  "members_bytes_changed": 1649,
+  "members_compared": 1649,
+  "members_counts_changed": 16,
+  "methods": {
+    "count": {
+      "added": 2,
+      "queues_changed": 2,
+      "queues_changed_reverse_ties": 2,
+      "removed": 2,
+      "slots_original": 371,
+      "slots_revised": 371
+    },
+    "current_count": {
+      "added": 2,
+      "queues_changed": 2,
+      "queues_changed_reverse_ties": 2,
+      "removed": 2,
+      "slots_original": 371,
+      "slots_revised": 371
+    },
+    "recurrence": {
+      "added": 2,
+      "queues_changed": 2,
+      "queues_changed_reverse_ties": 2,
+      "removed": 2,
+      "slots_original": 371,
+      "slots_revised": 371
+    },
+    "seasonal": {
+      "added": 2,
+      "queues_changed": 2,
+      "queues_changed_reverse_ties": 2,
+      "removed": 2,
+      "slots_original": 371,
+      "slots_revised": 371
+    }
+  },
+  "missing_provider_months": 1,
+  "missing_releases": [],
+  "note": "Month-labelled archive snapshots retrieved retrospectively. Object modification times do not establish first publication. Missing histories withhold comparisons.",
+  "original_reports": 3057,
+  "panels_compared": 130,
+  "panels_counts_changed": 2,
+  "panels_distribution_changed": 2,
+  "panels_unavailable_release": 0,
+  "panels_withheld": 2,
+  "provider_count": 6,
+  "provider_months_compared": 65,
+  "provider_months_revised": 2,
+  "provider_rows_original": 629704,
+  "provider_rows_revised": 627701,
+  "reference_month": "2026-10",
+  "reference_snapshot_sha256": "f6a6d90c9e28a6dd9e9183f1037b8663f044568674572acef4f68ab1b7f74a29",
+  "reference_source": {
+    "directory_tail_bytes": 1048576,
+    "directory_tail_sha256": "f14f761a40b25e2a968043069d866a81e499c010de37ac521639f9df765f1c53",
+    "etag": "7920de7bae748097cf4acfd5bca9c630-207",
+    "month": "2026-10",
+    "object_modified_utc": "2026-12-08T15:07:53Z",
+    "resolved_url": "https://policeuk-data.s3.amazonaws.com/archive/2026-10.zip",
+    "size_bytes": 1732978348,
+    "url": "https://data.police.uk/data/archive/2026-10.zip"
+  },
+  "releases": [
+    {
+      "history_panels_changed": 0,
+      "members_bytes_changed": 150,
+      "members_compared": 150,
+      "members_counts_changed": 1,
+      "methods": {
+        "count": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 36,
+          "slots_revised": 36
+        },
+        "current_count": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 36,
+          "slots_revised": 36
+        },
+        "recurrence": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 36,
+          "slots_revised": 36
+        },
+        "seasonal": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 36,
+          "slots_revised": 36
+        }
+      },
+      "missing_provider_months": 0,
+      "month": "2025-11",
+      "object_modified_utc": "2026-01-05T14:47:57Z",
+      "original_reports": 310,
+      "panels_compared": 12,
+      "panels_counts_changed": 0,
+      "panels_distribution_changed": 0,
+      "panels_withheld": 0,
+      "provider_months_compared": 6,
+      "provider_months_revised": 0,
+      "provider_rows_original": 53512,
+      "provider_rows_revised": 53512,
+      "providers": [
+        {
+          "force": "essex",
+          "original_rows": 12920,
+          "revised_rows": 12920,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "hampshire",
+          "original_rows": 12901,
+          "revised_rows": 12901,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "leicestershire",
+          "original_rows": 7947,
+          "revised_rows": 7947,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "north-yorkshire",
+          "original_rows": 4876,
+          "revised_rows": 4876,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "surrey",
+          "original_rows": 6834,
+          "revised_rows": 6834,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "west-mercia",
+          "original_rows": 8034,
+          "revised_rows": 8034,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        }
+      ],
+      "revised_reports": 310,
+      "snapshot_sha256": "ad6bd7798f399c5557e1952cb4236bf1df69258d693086f61b5830ce8af0f9a5",
+      "status": "available",
+      "url": "https://data.police.uk/data/archive/2025-11.zip"
+    },
+    {
+      "history_panels_changed": 0,
+      "members_bytes_changed": 150,
+      "members_compared": 150,
+      "members_counts_changed": 1,
+      "methods": {
+        "count": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 33,
+          "slots_revised": 33
+        },
+        "current_count": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 33,
+          "slots_revised": 33
+        },
+        "recurrence": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 33,
+          "slots_revised": 33
+        },
+        "seasonal": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 33,
+          "slots_revised": 33
+        }
+      },
+      "missing_provider_months": 0,
+      "month": "2025-12",
+      "object_modified_utc": "2026-02-02T16:53:21Z",
+      "original_reports": 255,
+      "panels_compared": 12,
+      "panels_counts_changed": 0,
+      "panels_distribution_changed": 0,
+      "panels_withheld": 0,
+      "provider_months_compared": 6,
+      "provider_months_revised": 0,
+      "provider_rows_original": 51749,
+      "provider_rows_revised": 51749,
+      "providers": [
+        {
+          "force": "essex",
+          "original_rows": 12606,
+          "revised_rows": 12606,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "hampshire",
+          "original_rows": 12302,
+          "revised_rows": 12302,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "leicestershire",
+          "original_rows": 7717,
+          "revised_rows": 7717,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "north-yorkshire",
+          "original_rows": 4504,
+          "revised_rows": 4504,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "surrey",
+          "original_rows": 6741,
+          "revised_rows": 6741,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "west-mercia",
+          "original_rows": 7879,
+          "revised_rows": 7879,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        }
+      ],
+      "revised_reports": 255,
+      "snapshot_sha256": "69dc6ca422ee69c50787e3df6ad3b91f1c50ecd9e328ff39c93d678d09ee7430",
+      "status": "available",
+      "url": "https://data.police.uk/data/archive/2025-12.zip"
+    },
+    {
+      "history_panels_changed": 0,
+      "members_bytes_changed": 150,
+      "members_compared": 150,
+      "members_counts_changed": 1,
+      "methods": {
+        "count": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 36,
+          "slots_revised": 36
+        },
+        "current_count": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 36,
+          "slots_revised": 36
+        },
+        "recurrence": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 36,
+          "slots_revised": 36
+        },
+        "seasonal": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 36,
+          "slots_revised": 36
+        }
+      },
+      "missing_provider_months": 0,
+      "month": "2026-01",
+      "object_modified_utc": "2026-02-26T15:19:03Z",
+      "original_reports": 282,
+      "panels_compared": 12,
+      "panels_counts_changed": 0,
+      "panels_distribution_changed": 0,
+      "panels_withheld": 0,
+      "provider_months_compared": 6,
+      "provider_months_revised": 0,
+      "provider_rows_original": 51375,
+      "provider_rows_revised": 51375,
+      "providers": [
+        {
+          "force": "essex",
+          "original_rows": 12297,
+          "revised_rows": 12297,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "hampshire",
+          "original_rows": 12582,
+          "revised_rows": 12582,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "leicestershire",
+          "original_rows": 8011,
+          "revised_rows": 8011,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "north-yorkshire",
+          "original_rows": 4255,
+          "revised_rows": 4255,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "surrey",
+          "original_rows": 6555,
+          "revised_rows": 6555,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "west-mercia",
+          "original_rows": 7675,
+          "revised_rows": 7675,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        }
+      ],
+      "revised_reports": 282,
+      "snapshot_sha256": "ad9be8d58d40fda3d7756e5a3695d7ca23bf2b7ff12d0f3874f5b6170fdcde34",
+      "status": "available",
+      "url": "https://data.police.uk/data/archive/2026-01.zip"
+    },
+    {
+      "history_panels_changed": 0,
+      "members_bytes_changed": 150,
+      "members_compared": 150,
+      "members_counts_changed": 1,
+      "methods": {
+        "count": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 32,
+          "slots_revised": 32
+        },
+        "current_count": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 32,
+          "slots_revised": 32
+        },
+        "recurrence": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 32,
+          "slots_revised": 32
+        },
+        "seasonal": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 32,
+          "slots_revised": 32
+        }
+      },
+      "missing_provider_months": 0,
+      "month": "2026-02",
+      "object_modified_utc": "2026-04-08T16:22:16Z",
+      "original_reports": 232,
+      "panels_compared": 12,
+      "panels_counts_changed": 0,
+      "panels_distribution_changed": 0,
+      "panels_withheld": 0,
+      "provider_months_compared": 6,
+      "provider_months_revised": 0,
+      "provider_rows_original": 49329,
+      "provider_rows_revised": 49329,
+      "providers": [
+        {
+          "force": "essex",
+          "original_rows": 11784,
+          "revised_rows": 11784,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "hampshire",
+          "original_rows": 12077,
+          "revised_rows": 12077,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "leicestershire",
+          "original_rows": 7595,
+          "revised_rows": 7595,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "north-yorkshire",
+          "original_rows": 4216,
+          "revised_rows": 4216,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "surrey",
+          "original_rows": 6336,
+          "revised_rows": 6336,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "west-mercia",
+          "original_rows": 7321,
+          "revised_rows": 7321,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        }
+      ],
+      "revised_reports": 232,
+      "snapshot_sha256": "82754b3aa4390b9f9f0213ed5f9d80450fc5d92c9a449baf0cbc85f595d65618",
+      "status": "available",
+      "url": "https://data.police.uk/data/archive/2026-02.zip"
+    },
+    {
+      "history_panels_changed": 0,
+      "members_bytes_changed": 150,
+      "members_compared": 150,
+      "members_counts_changed": 1,
+      "methods": {
+        "count": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 35,
+          "slots_revised": 35
+        },
+        "current_count": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 35,
+          "slots_revised": 35
+        },
+        "recurrence": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 35,
+          "slots_revised": 35
+        },
+        "seasonal": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 35,
+          "slots_revised": 35
+        }
+      },
+      "missing_provider_months": 0,
+      "month": "2026-03",
+      "object_modified_utc": "2026-04-29T16:21:48Z",
+      "original_reports": 267,
+      "panels_compared": 12,
+      "panels_counts_changed": 0,
+      "panels_distribution_changed": 0,
+      "panels_withheld": 0,
+      "provider_months_compared": 6,
+      "provider_months_revised": 0,
+      "provider_rows_original": 57738,
+      "provider_rows_revised": 57738,
+      "providers": [
+        {
+          "force": "essex",
+          "original_rows": 13982,
+          "revised_rows": 13982,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "hampshire",
+          "original_rows": 14017,
+          "revised_rows": 14017,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "leicestershire",
+          "original_rows": 8892,
+          "revised_rows": 8892,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "north-yorkshire",
+          "original_rows": 5074,
+          "revised_rows": 5074,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "surrey",
+          "original_rows": 7197,
+          "revised_rows": 7197,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "west-mercia",
+          "original_rows": 8576,
+          "revised_rows": 8576,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        }
+      ],
+      "revised_reports": 267,
+      "snapshot_sha256": "3b4cd26e6d80221e0e0ec75aba17c493029001a0a427170617b0e0ae439d38c1",
+      "status": "available",
+      "url": "https://data.police.uk/data/archive/2026-03.zip"
+    },
+    {
+      "history_panels_changed": 0,
+      "members_bytes_changed": 150,
+      "members_compared": 150,
+      "members_counts_changed": 2,
+      "methods": {
+        "count": {
+          "added": 2,
+          "queues_changed": 2,
+          "queues_changed_reverse_ties": 2,
+          "removed": 2,
+          "slots_original": 31,
+          "slots_revised": 31
+        },
+        "current_count": {
+          "added": 2,
+          "queues_changed": 2,
+          "queues_changed_reverse_ties": 2,
+          "removed": 2,
+          "slots_original": 31,
+          "slots_revised": 31
+        },
+        "recurrence": {
+          "added": 2,
+          "queues_changed": 2,
+          "queues_changed_reverse_ties": 2,
+          "removed": 2,
+          "slots_original": 31,
+          "slots_revised": 31
+        },
+        "seasonal": {
+          "added": 2,
+          "queues_changed": 2,
+          "queues_changed_reverse_ties": 2,
+          "removed": 2,
+          "slots_original": 31,
+          "slots_revised": 31
+        }
+      },
+      "missing_provider_months": 0,
+      "month": "2026-04",
+      "object_modified_utc": "2026-06-03T12:58:54Z",
+      "original_reports": 250,
+      "panels_compared": 12,
+      "panels_counts_changed": 2,
+      "panels_distribution_changed": 2,
+      "panels_withheld": 0,
+      "provider_months_compared": 6,
+      "provider_months_revised": 1,
+      "provider_rows_original": 57135,
+      "provider_rows_revised": 55117,
+      "providers": [
+        {
+          "force": "essex",
+          "original_rows": 14073,
+          "revised_rows": 14073,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "hampshire",
+          "original_rows": 13653,
+          "revised_rows": 13653,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "leicestershire",
+          "original_rows": 8332,
+          "revised_rows": 8332,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "north-yorkshire",
+          "original_rows": 5140,
+          "revised_rows": 5140,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "surrey",
+          "original_rows": 7481,
+          "revised_rows": 7481,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "west-mercia",
+          "original_rows": 8456,
+          "revised_rows": 6438,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        }
+      ],
+      "revised_reports": 246,
+      "snapshot_sha256": "462e850122b6f6dcdd717a6a945a54e281f1a431f8d56c33a78aac9e10016d8c",
+      "status": "available",
+      "url": "https://data.police.uk/data/archive/2026-04.zip"
+    },
+    {
+      "history_panels_changed": 2,
+      "members_bytes_changed": 150,
+      "members_compared": 150,
+      "members_counts_changed": 3,
+      "methods": {
+        "count": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 33,
+          "slots_revised": 33
+        },
+        "current_count": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 33,
+          "slots_revised": 33
+        },
+        "recurrence": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 33,
+          "slots_revised": 33
+        },
+        "seasonal": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 33,
+          "slots_revised": 33
+        }
+      },
+      "missing_provider_months": 0,
+      "month": "2026-05",
+      "object_modified_utc": "2026-07-07T09:21:31Z",
+      "original_reports": 280,
+      "panels_compared": 12,
+      "panels_counts_changed": 0,
+      "panels_distribution_changed": 0,
+      "panels_withheld": 0,
+      "provider_months_compared": 6,
+      "provider_months_revised": 1,
+      "provider_rows_original": 61702,
+      "provider_rows_revised": 61717,
+      "providers": [
+        {
+          "force": "essex",
+          "original_rows": 14803,
+          "revised_rows": 14803,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "hampshire",
+          "original_rows": 15093,
+          "revised_rows": 15093,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "leicestershire",
+          "original_rows": 9169,
+          "revised_rows": 9169,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "north-yorkshire",
+          "original_rows": 5420,
+          "revised_rows": 5420,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "surrey",
+          "original_rows": 8128,
+          "revised_rows": 8128,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "west-mercia",
+          "original_rows": 9089,
+          "revised_rows": 9104,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        }
+      ],
+      "revised_reports": 280,
+      "snapshot_sha256": "84303536289ff28e625d3123f37fb643ad37da372263a46ce414166c0e30b7b7",
+      "status": "available",
+      "url": "https://data.police.uk/data/archive/2026-05.zip"
+    },
+    {
+      "history_panels_changed": 2,
+      "members_bytes_changed": 150,
+      "members_compared": 150,
+      "members_counts_changed": 2,
+      "methods": {
+        "count": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 36,
+          "slots_revised": 36
+        },
+        "current_count": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 36,
+          "slots_revised": 36
+        },
+        "recurrence": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 36,
+          "slots_revised": 36
+        },
+        "seasonal": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 36,
+          "slots_revised": 36
+        }
+      },
+      "missing_provider_months": 0,
+      "month": "2026-06",
+      "object_modified_utc": "2026-07-29T14:43:38Z",
+      "original_reports": 251,
+      "panels_compared": 12,
+      "panels_counts_changed": 0,
+      "panels_distribution_changed": 0,
+      "panels_withheld": 0,
+      "provider_months_compared": 6,
+      "provider_months_revised": 0,
+      "provider_rows_original": 61922,
+      "provider_rows_revised": 61922,
+      "providers": [
+        {
+          "force": "essex",
+          "original_rows": 15417,
+          "revised_rows": 15417,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "hampshire",
+          "original_rows": 14606,
+          "revised_rows": 14606,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "leicestershire",
+          "original_rows": 9441,
+          "revised_rows": 9441,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "north-yorkshire",
+          "original_rows": 5693,
+          "revised_rows": 5693,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "surrey",
+          "original_rows": 7987,
+          "revised_rows": 7987,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "west-mercia",
+          "original_rows": 8778,
+          "revised_rows": 8778,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        }
+      ],
+      "revised_reports": 251,
+      "snapshot_sha256": "5c7b90b0f8807b7fa6f11ed64204b900fae0e502cfba8dd8bd9310e4f248a080",
+      "status": "available",
+      "url": "https://data.police.uk/data/archive/2026-06.zip"
+    },
+    {
+      "history_panels_changed": 2,
+      "members_bytes_changed": 149,
+      "members_compared": 149,
+      "members_counts_changed": 2,
+      "methods": {
+        "count": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 28,
+          "slots_revised": 28
+        },
+        "current_count": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 28,
+          "slots_revised": 28
+        },
+        "recurrence": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 28,
+          "slots_revised": 28
+        },
+        "seasonal": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 28,
+          "slots_revised": 28
+        }
+      },
+      "missing_provider_months": 1,
+      "month": "2026-07",
+      "object_modified_utc": "2026-09-03T15:53:27Z",
+      "original_reports": 275,
+      "panels_compared": 10,
+      "panels_counts_changed": 0,
+      "panels_distribution_changed": 0,
+      "panels_withheld": 2,
+      "provider_months_compared": 5,
+      "provider_months_revised": 0,
+      "provider_rows_original": 61093,
+      "provider_rows_revised": 61093,
+      "providers": [
+        {
+          "force": "essex",
+          "original_rows": 16730,
+          "revised_rows": 16730,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "hampshire",
+          "original_rows": 16530,
+          "revised_rows": 16530,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "leicestershire",
+          "original_rows": 9613,
+          "revised_rows": 9613,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "north-yorkshire",
+          "original_rows": null,
+          "revised_rows": 6077,
+          "unavailable_original": [
+            "2026-07"
+          ],
+          "unavailable_revised": []
+        },
+        {
+          "force": "surrey",
+          "original_rows": 8386,
+          "revised_rows": 8386,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "west-mercia",
+          "original_rows": 9834,
+          "revised_rows": 9834,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        }
+      ],
+      "revised_reports": 275,
+      "snapshot_sha256": "b288f49b26b469e39bf0d25925e23cf9ae20de25f5852b95b460ae17c1c6a1e9",
+      "status": "partial",
+      "url": "https://data.police.uk/data/archive/2026-07.zip"
+    },
+    {
+      "history_panels_changed": 2,
+      "members_bytes_changed": 150,
+      "members_compared": 150,
+      "members_counts_changed": 2,
+      "methods": {
+        "count": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 35,
+          "slots_revised": 35
+        },
+        "current_count": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 35,
+          "slots_revised": 35
+        },
+        "recurrence": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 35,
+          "slots_revised": 35
+        },
+        "seasonal": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 35,
+          "slots_revised": 35
+        }
+      },
+      "missing_provider_months": 0,
+      "month": "2026-08",
+      "object_modified_utc": "2026-09-30T14:06:14Z",
+      "original_reports": 316,
+      "panels_compared": 12,
+      "panels_counts_changed": 0,
+      "panels_distribution_changed": 0,
+      "panels_withheld": 0,
+      "provider_months_compared": 6,
+      "provider_months_revised": 0,
+      "provider_rows_original": 64485,
+      "provider_rows_revised": 64485,
+      "providers": [
+        {
+          "force": "essex",
+          "original_rows": 16067,
+          "revised_rows": 16067,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "hampshire",
+          "original_rows": 15686,
+          "revised_rows": 15686,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "leicestershire",
+          "original_rows": 9500,
+          "revised_rows": 9500,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "north-yorkshire",
+          "original_rows": 5857,
+          "revised_rows": 5857,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "surrey",
+          "original_rows": 7901,
+          "revised_rows": 7901,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "west-mercia",
+          "original_rows": 9474,
+          "revised_rows": 9474,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        }
+      ],
+      "revised_reports": 316,
+      "snapshot_sha256": "5f136dfb2ae9605cc5f9dc46583d1e3158989702ecb800d343147c4130ef4dd9",
+      "status": "available",
+      "url": "https://data.police.uk/data/archive/2026-08.zip"
+    },
+    {
+      "history_panels_changed": 0,
+      "members_bytes_changed": 150,
+      "members_compared": 150,
+      "members_counts_changed": 0,
+      "methods": {
+        "count": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 36,
+          "slots_revised": 36
+        },
+        "current_count": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 36,
+          "slots_revised": 36
+        },
+        "recurrence": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 36,
+          "slots_revised": 36
+        },
+        "seasonal": {
+          "added": 0,
+          "queues_changed": 0,
+          "queues_changed_reverse_ties": 0,
+          "removed": 0,
+          "slots_original": 36,
+          "slots_revised": 36
+        }
+      },
+      "missing_provider_months": 0,
+      "month": "2026-09",
+      "object_modified_utc": "2026-11-05T15:00:20Z",
+      "original_reports": 339,
+      "panels_compared": 12,
+      "panels_counts_changed": 0,
+      "panels_distribution_changed": 0,
+      "panels_withheld": 0,
+      "provider_months_compared": 6,
+      "provider_months_revised": 0,
+      "provider_rows_original": 59664,
+      "provider_rows_revised": 59664,
+      "providers": [
+        {
+          "force": "essex",
+          "original_rows": 14749,
+          "revised_rows": 14749,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "hampshire",
+          "original_rows": 14951,
+          "revised_rows": 14951,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "leicestershire",
+          "original_rows": 8623,
+          "revised_rows": 8623,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "north-yorkshire",
+          "original_rows": 5363,
+          "revised_rows": 5363,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "surrey",
+          "original_rows": 7369,
+          "revised_rows": 7369,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        },
+        {
+          "force": "west-mercia",
+          "original_rows": 8609,
+          "revised_rows": 8609,
+          "unavailable_original": [],
+          "unavailable_revised": []
+        }
+      ],
+      "revised_reports": 339,
+      "snapshot_sha256": "0c68de59dfbfc710e6a2f99d7be7e69d9e1222a41a852e0ba6e4c10b1de7861f",
+      "status": "available",
+      "url": "https://data.police.uk/data/archive/2026-09.zip"
+    }
+  ],
+  "releases_available": 11,
+  "releases_expected": 11,
+  "replay_sha256": "a82143da53f77cdcbca73ed58f6c70c2c793db8e02e300de5269e1e67a85f2e6",
+  "revised_reports": 3053,
+  "schema_version": "1.0.0",
+  "scorer_sha256": "565c61a8be90ed4dde39c1aa08d0db826593fe01ea22a48e6ca0d0f5e43ba70f"
+}

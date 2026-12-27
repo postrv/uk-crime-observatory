@@ -1,0 +1,3830 @@
+{
+  "blocks": [
+    {
+      "audit": {
+        "bicycle-theft": {
+          "calibration_complete": 100,
+          "calibration_training": 108,
+          "candidate": 132,
+          "eligible": 100,
+          "evaluated": 97,
+          "strata": {
+            "regular": {
+              "in_stratum": 47,
+              "pooled": {
+                "monthly": 4.188072,
+                "year": 8.372856
+              },
+              "seasonal": {
+                "monthly": 4.207762,
+                "year": 8.350771
+              },
+              "used": 47
+            },
+            "sparse": {
+              "in_stratum": 53,
+              "pooled": {
+                "monthly": 2.61032,
+                "year": 5.070304
+              },
+              "seasonal": {
+                "monthly": 2.742414,
+                "year": 5.188483
+              },
+              "used": 53
+            }
+          }
+        },
+        "burglary": {
+          "calibration_complete": 130,
+          "calibration_training": 130,
+          "candidate": 132,
+          "eligible": 130,
+          "evaluated": 130,
+          "strata": {
+            "regular": {
+              "in_stratum": 127,
+              "pooled": {
+                "monthly": 5.859524,
+                "year": 12.46356
+              },
+              "seasonal": {
+                "monthly": 5.862356,
+                "year": 12.473423
+              },
+              "used": 127
+            },
+            "sparse": {
+              "in_stratum": 3,
+              "pooled": {
+                "monthly": 5.834914,
+                "year": 12.241124
+              },
+              "seasonal": {
+                "monthly": 5.842374,
+                "year": 12.220416
+              },
+              "used": 130
+            }
+          }
+        },
+        "criminal-damage-arson": {
+          "calibration_complete": 131,
+          "calibration_training": 131,
+          "candidate": 132,
+          "eligible": 131,
+          "evaluated": 131,
+          "strata": {
+            "regular": {
+              "in_stratum": 129,
+              "pooled": {
+                "monthly": 3.999228,
+                "year": 8.394341
+              },
+              "seasonal": {
+                "monthly": 4.015477,
+                "year": 8.435647
+              },
+              "used": 129
+            },
+            "sparse": {
+              "in_stratum": 2,
+              "pooled": {
+                "monthly": 3.983851,
+                "year": 8.394341
+              },
+              "seasonal": {
+                "monthly": 4.003104,
+                "year": 8.435647
+              },
+              "used": 131
+            }
+          }
+        },
+        "drugs": {
+          "calibration_complete": 127,
+          "calibration_training": 127,
+          "candidate": 132,
+          "eligible": 128,
+          "evaluated": 126,
+          "strata": {
+            "regular": {
+              "in_stratum": 78,
+              "pooled": {
+                "monthly": 5.12935,
+                "year": 11.242422
+              },
+              "seasonal": {
+                "monthly": 5.244498,
+                "year": 11.202768
+              },
+              "used": 78
+            },
+            "sparse": {
+              "in_stratum": 49,
+              "pooled": {
+                "monthly": 4.277034,
+                "year": 8.299034
+              },
+              "seasonal": {
+                "monthly": 4.474465,
+                "year": 8.233676
+              },
+              "used": 49
+            }
+          }
+        },
+        "other-crime": {
+          "calibration_complete": 123,
+          "calibration_training": 123,
+          "candidate": 132,
+          "eligible": 124,
+          "evaluated": 123,
+          "strata": {
+            "regular": {
+              "in_stratum": 68,
+              "pooled": {
+                "monthly": 3.514706,
+                "year": 8.822288
+              },
+              "seasonal": {
+                "monthly": 3.592585,
+                "year": 8.977282
+              },
+              "used": 68
+            },
+            "sparse": {
+              "in_stratum": 55,
+              "pooled": {
+                "monthly": 2.593952,
+                "year": 5.81944
+              },
+              "seasonal": {
+                "monthly": 2.75,
+                "year": 6.232445
+              },
+              "used": 55
+            }
+          }
+        },
+        "other-theft": {
+          "calibration_complete": 130,
+          "calibration_training": 130,
+          "candidate": 132,
+          "eligible": 130,
+          "evaluated": 130,
+          "strata": {
+            "regular": {
+              "in_stratum": 129,
+              "pooled": {
+                "monthly": 5.538339,
+                "year": 11.297221
+              },
+              "seasonal": {
+                "monthly": 5.558125,
+                "year": 11.311223
+              },
+              "used": 129
+            },
+            "sparse": {
+              "in_stratum": 1,
+              "pooled": {
+                "monthly": 5.522196,
+                "year": 11.297221
+              },
+              "seasonal": {
+                "monthly": 5.546026,
+                "year": 11.311223
+              },
+              "used": 130
+            }
+          }
+        },
+        "possession-of-weapons": {
+          "calibration_complete": 91,
+          "calibration_training": 100,
+          "candidate": 132,
+          "eligible": 94,
+          "evaluated": 92,
+          "strata": {
+            "regular": {
+              "in_stratum": 15,
+              "pooled": {
+                "monthly": 2.59284,
+                "year": 5.615051
+              },
+              "seasonal": {
+                "monthly": 2.713069,
+                "year": 5.725494
+              },
+              "used": 91
+            },
+            "sparse": {
+              "in_stratum": 76,
+              "pooled": {
+                "monthly": 2.401207,
+                "year": 5.097864
+              },
+              "seasonal": {
+                "monthly": 2.577609,
+                "year": 5.278942
+              },
+              "used": 76
+            }
+          }
+        },
+        "public-order": {
+          "calibration_complete": 130,
+          "calibration_training": 130,
+          "candidate": 132,
+          "eligible": 130,
+          "evaluated": 130,
+          "strata": {
+            "regular": {
+              "in_stratum": 122,
+              "pooled": {
+                "monthly": 7.744291,
+                "year": 20.492347
+              },
+              "seasonal": {
+                "monthly": 7.819769,
+                "year": 20.469711
+              },
+              "used": 122
+            },
+            "sparse": {
+              "in_stratum": 8,
+              "pooled": {
+                "monthly": 7.744291,
+                "year": 19.227361
+              },
+              "seasonal": {
+                "monthly": 7.819769,
+                "year": 19.347256
+              },
+              "used": 130
+            }
+          }
+        },
+        "robbery": {
+          "calibration_complete": 72,
+          "calibration_training": 81,
+          "candidate": 132,
+          "eligible": 75,
+          "evaluated": 68,
+          "strata": {
+            "regular": {
+              "in_stratum": 23,
+              "pooled": {
+                "monthly": 2.625934,
+                "year": 4.82001
+              },
+              "seasonal": {
+                "monthly": 2.740242,
+                "year": 4.777207
+              },
+              "used": 72
+            },
+            "sparse": {
+              "in_stratum": 49,
+              "pooled": {
+                "monthly": 2.211988,
+                "year": 4.058443
+              },
+              "seasonal": {
+                "monthly": 2.3,
+                "year": 4.289235
+              },
+              "used": 49
+            }
+          }
+        },
+        "shoplifting": {
+          "calibration_complete": 128,
+          "calibration_training": 128,
+          "candidate": 132,
+          "eligible": 128,
+          "evaluated": 128,
+          "strata": {
+            "regular": {
+              "in_stratum": 116,
+              "pooled": {
+                "monthly": 6.82261,
+                "year": 14.363638
+              },
+              "seasonal": {
+                "monthly": 6.825558,
+                "year": 14.380151
+              },
+              "used": 116
+            },
+            "sparse": {
+              "in_stratum": 12,
+              "pooled": {
+                "monthly": 6.717904,
+                "year": 14.193151
+              },
+              "seasonal": {
+                "monthly": 6.731319,
+                "year": 14.228514
+              },
+              "used": 128
+            }
+          }
+        },
+        "theft-from-the-person": {
+          "calibration_complete": 74,
+          "calibration_training": 95,
+          "candidate": 132,
+          "eligible": 74,
+          "evaluated": 72,
+          "strata": {
+            "regular": {
+              "in_stratum": 19,
+              "pooled": {
+                "monthly": 3.814813,
+                "year": 7.620377
+              },
+              "seasonal": {
+                "monthly": 3.87962,
+                "year": 7.61057
+              },
+              "used": 74
+            },
+            "sparse": {
+              "in_stratum": 55,
+              "pooled": {
+                "monthly": 2.710628,
+                "year": 5.059247
+              },
+              "seasonal": {
+                "monthly": 2.789943,
+                "year": 5.103104
+              },
+              "used": 55
+            }
+          }
+        },
+        "vehicle-crime": {
+          "calibration_complete": 130,
+          "calibration_training": 130,
+          "candidate": 132,
+          "eligible": 130,
+          "evaluated": 130,
+          "strata": {
+            "regular": {
+              "in_stratum": 126,
+              "pooled": {
+                "monthly": 5.97234,
+                "year": 12.767571
+              },
+              "seasonal": {
+                "monthly": 6.020395,
+                "year": 12.761418
+              },
+              "used": 126
+            },
+            "sparse": {
+              "in_stratum": 4,
+              "pooled": {
+                "monthly": 5.904402,
+                "year": 12.578566
+              },
+              "seasonal": {
+                "monthly": 5.926578,
+                "year": 12.58034
+              },
+              "used": 130
+            }
+          }
+        },
+        "violent-crime": {
+          "calibration_complete": 131,
+          "calibration_training": 131,
+          "candidate": 132,
+          "eligible": 131,
+          "evaluated": 131,
+          "strata": {
+            "regular": {
+              "in_stratum": 131,
+              "pooled": {
+                "monthly": 8.270286,
+                "year": 15.870738
+              },
+              "seasonal": {
+                "monthly": 8.288625,
+                "year": 15.878588
+              },
+              "used": 131
+            },
+            "sparse": {
+              "in_stratum": 0,
+              "pooled": {
+                "monthly": 8.270286,
+                "year": 15.870738
+              },
+              "seasonal": {
+                "monthly": 8.288625,
+                "year": 15.878588
+              },
+              "used": 131
+            }
+          }
+        }
+      },
+      "calibration_start": "2020-05",
+      "districts": 132,
+      "end": "2022-04",
+      "forces": [
+        "bedfordshire",
+        "cambridgeshire",
+        "city-of-london",
+        "cleveland",
+        "cumbria",
+        "gloucestershire",
+        "gwent",
+        "hertfordshire",
+        "kent",
+        "leicestershire",
+        "merseyside",
+        "norfolk",
+        "north-yorkshire",
+        "northamptonshire",
+        "northumbria",
+        "south-yorkshire",
+        "suffolk",
+        "surrey",
+        "thames-valley",
+        "west-mercia",
+        "west-midlands",
+        "wiltshire"
+      ],
+      "holdout_start": "2021-05",
+      "id": "early",
+      "sham_date": "2021-08",
+      "start": "2017-11"
+    },
+    {
+      "audit": {
+        "bicycle-theft": {
+          "calibration_complete": 96,
+          "calibration_training": 111,
+          "candidate": 186,
+          "eligible": 100,
+          "evaluated": 86,
+          "strata": {
+            "regular": {
+              "in_stratum": 45,
+              "pooled": {
+                "monthly": 3.656274,
+                "year": 7.808872
+              },
+              "seasonal": {
+                "monthly": 3.725299,
+                "year": 7.912247
+              },
+              "used": 45
+            },
+            "sparse": {
+              "in_stratum": 51,
+              "pooled": {
+                "monthly": 2.401734,
+                "year": 5.222629
+              },
+              "seasonal": {
+                "monthly": 2.593524,
+                "year": 5.57259
+              },
+              "used": 51
+            }
+          }
+        },
+        "burglary": {
+          "calibration_complete": 149,
+          "calibration_training": 157,
+          "candidate": 186,
+          "eligible": 150,
+          "evaluated": 135,
+          "strata": {
+            "regular": {
+              "in_stratum": 137,
+              "pooled": {
+                "monthly": 3.425569,
+                "year": 7.041959
+              },
+              "seasonal": {
+                "monthly": 3.465132,
+                "year": 7.025736
+              },
+              "used": 137
+            },
+            "sparse": {
+              "in_stratum": 12,
+              "pooled": {
+                "monthly": 3.349112,
+                "year": 6.645195
+              },
+              "seasonal": {
+                "monthly": 3.417683,
+                "year": 6.70091
+              },
+              "used": 149
+            }
+          }
+        },
+        "criminal-damage-arson": {
+          "calibration_complete": 153,
+          "calibration_training": 158,
+          "candidate": 186,
+          "eligible": 153,
+          "evaluated": 138,
+          "strata": {
+            "regular": {
+              "in_stratum": 153,
+              "pooled": {
+                "monthly": 3.353649,
+                "year": 7.390568
+              },
+              "seasonal": {
+                "monthly": 3.389964,
+                "year": 7.390087
+              },
+              "used": 153
+            },
+            "sparse": {
+              "in_stratum": 0,
+              "pooled": {
+                "monthly": 3.353649,
+                "year": 7.390568
+              },
+              "seasonal": {
+                "monthly": 3.389964,
+                "year": 7.390087
+              },
+              "used": 153
+            }
+          }
+        },
+        "drugs": {
+          "calibration_complete": 146,
+          "calibration_training": 156,
+          "candidate": 186,
+          "eligible": 147,
+          "evaluated": 132,
+          "strata": {
+            "regular": {
+              "in_stratum": 91,
+              "pooled": {
+                "monthly": 7.147458,
+                "year": 18.641101
+              },
+              "seasonal": {
+                "monthly": 7.178279,
+                "year": 18.651363
+              },
+              "used": 91
+            },
+            "sparse": {
+              "in_stratum": 55,
+              "pooled": {
+                "monthly": 3.436992,
+                "year": 7.983652
+              },
+              "seasonal": {
+                "monthly": 3.538152,
+                "year": 9.489075
+              },
+              "used": 55
+            }
+          }
+        },
+        "other-crime": {
+          "calibration_complete": 147,
+          "calibration_training": 155,
+          "candidate": 186,
+          "eligible": 150,
+          "evaluated": 135,
+          "strata": {
+            "regular": {
+              "in_stratum": 80,
+              "pooled": {
+                "monthly": 3.568921,
+                "year": 6.30254
+              },
+              "seasonal": {
+                "monthly": 3.661814,
+                "year": 6.409563
+              },
+              "used": 80
+            },
+            "sparse": {
+              "in_stratum": 67,
+              "pooled": {
+                "monthly": 2.997115,
+                "year": 5.872284
+              },
+              "seasonal": {
+                "monthly": 3.243723,
+                "year": 6.1
+              },
+              "used": 67
+            }
+          }
+        },
+        "other-theft": {
+          "calibration_complete": 153,
+          "calibration_training": 157,
+          "candidate": 186,
+          "eligible": 154,
+          "evaluated": 139,
+          "strata": {
+            "regular": {
+              "in_stratum": 153,
+              "pooled": {
+                "monthly": 3.916742,
+                "year": 8.069622
+              },
+              "seasonal": {
+                "monthly": 3.920155,
+                "year": 8.060045
+              },
+              "used": 153
+            },
+            "sparse": {
+              "in_stratum": 0,
+              "pooled": {
+                "monthly": 3.916742,
+                "year": 8.069622
+              },
+              "seasonal": {
+                "monthly": 3.920155,
+                "year": 8.060045
+              },
+              "used": 153
+            }
+          }
+        },
+        "possession-of-weapons": {
+          "calibration_complete": 138,
+          "calibration_training": 140,
+          "candidate": 186,
+          "eligible": 146,
+          "evaluated": 128,
+          "strata": {
+            "regular": {
+              "in_stratum": 21,
+              "pooled": {
+                "monthly": 2.42946,
+                "year": 5.769186
+              },
+              "seasonal": {
+                "monthly": 2.639648,
+                "year": 5.97827
+              },
+              "used": 138
+            },
+            "sparse": {
+              "in_stratum": 117,
+              "pooled": {
+                "monthly": 2.399437,
+                "year": 5.880333
+              },
+              "seasonal": {
+                "monthly": 2.613542,
+                "year": 6.11315
+              },
+              "used": 117
+            }
+          }
+        },
+        "public-order": {
+          "calibration_complete": 157,
+          "calibration_training": 157,
+          "candidate": 186,
+          "eligible": 158,
+          "evaluated": 143,
+          "strata": {
+            "regular": {
+              "in_stratum": 156,
+              "pooled": {
+                "monthly": 3.556508,
+                "year": 7.063211
+              },
+              "seasonal": {
+                "monthly": 3.583333,
+                "year": 7.075625
+              },
+              "used": 156
+            },
+            "sparse": {
+              "in_stratum": 1,
+              "pooled": {
+                "monthly": 3.555138,
+                "year": 7.063211
+              },
+              "seasonal": {
+                "monthly": 3.56793,
+                "year": 7.075625
+              },
+              "used": 157
+            }
+          }
+        },
+        "robbery": {
+          "calibration_complete": 101,
+          "calibration_training": 108,
+          "candidate": 186,
+          "eligible": 104,
+          "evaluated": 93,
+          "strata": {
+            "regular": {
+              "in_stratum": 47,
+              "pooled": {
+                "monthly": 3.378603,
+                "year": 7.619628
+              },
+              "seasonal": {
+                "monthly": 3.42474,
+                "year": 7.966597
+              },
+              "used": 47
+            },
+            "sparse": {
+              "in_stratum": 54,
+              "pooled": {
+                "monthly": 2.45017,
+                "year": 5.289455
+              },
+              "seasonal": {
+                "monthly": 2.75,
+                "year": 5.872981
+              },
+              "used": 54
+            }
+          }
+        },
+        "shoplifting": {
+          "calibration_complete": 147,
+          "calibration_training": 156,
+          "candidate": 186,
+          "eligible": 149,
+          "evaluated": 134,
+          "strata": {
+            "regular": {
+              "in_stratum": 142,
+              "pooled": {
+                "monthly": 8.113985,
+                "year": 19.560243
+              },
+              "seasonal": {
+                "monthly": 8.110574,
+                "year": 19.568086
+              },
+              "used": 142
+            },
+            "sparse": {
+              "in_stratum": 5,
+              "pooled": {
+                "monthly": 7.970333,
+                "year": 19.560243
+              },
+              "seasonal": {
+                "monthly": 7.964953,
+                "year": 19.568086
+              },
+              "used": 147
+            }
+          }
+        },
+        "theft-from-the-person": {
+          "calibration_complete": 86,
+          "calibration_training": 94,
+          "candidate": 186,
+          "eligible": 91,
+          "evaluated": 78,
+          "strata": {
+            "regular": {
+              "in_stratum": 43,
+              "pooled": {
+                "monthly": 6.799513,
+                "year": 14.8069
+              },
+              "seasonal": {
+                "monthly": 6.72459,
+                "year": 14.745652
+              },
+              "used": 43
+            },
+            "sparse": {
+              "in_stratum": 43,
+              "pooled": {
+                "monthly": 2.104347,
+                "year": 3.861061
+              },
+              "seasonal": {
+                "monthly": 2.269127,
+                "year": 3.984697
+              },
+              "used": 43
+            }
+          }
+        },
+        "vehicle-crime": {
+          "calibration_complete": 148,
+          "calibration_training": 157,
+          "candidate": 186,
+          "eligible": 149,
+          "evaluated": 134,
+          "strata": {
+            "regular": {
+              "in_stratum": 137,
+              "pooled": {
+                "monthly": 4.728592,
+                "year": 9.709049
+              },
+              "seasonal": {
+                "monthly": 4.751895,
+                "year": 9.766121
+              },
+              "used": 137
+            },
+            "sparse": {
+              "in_stratum": 11,
+              "pooled": {
+                "monthly": 4.585794,
+                "year": 9.68959
+              },
+              "seasonal": {
+                "monthly": 4.609679,
+                "year": 9.674864
+              },
+              "used": 148
+            }
+          }
+        },
+        "violent-crime": {
+          "calibration_complete": 158,
+          "calibration_training": 158,
+          "candidate": 186,
+          "eligible": 158,
+          "evaluated": 143,
+          "strata": {
+            "regular": {
+              "in_stratum": 158,
+              "pooled": {
+                "monthly": 3.894215,
+                "year": 8.443802
+              },
+              "seasonal": {
+                "monthly": 3.90244,
+                "year": 8.455976
+              },
+              "used": 158
+            },
+            "sparse": {
+              "in_stratum": 0,
+              "pooled": {
+                "monthly": 3.894215,
+                "year": 8.443802
+              },
+              "seasonal": {
+                "monthly": 3.90244,
+                "year": 8.455976
+              },
+              "used": 158
+            }
+          }
+        }
+      },
+      "calibration_start": "2024-11",
+      "districts": 186,
+      "end": "2026-10",
+      "forces": [
+        "avon-and-somerset",
+        "cheshire",
+        "derbyshire",
+        "devon-and-cornwall",
+        "dorset",
+        "durham",
+        "dyfed-powys",
+        "essex",
+        "greater-manchester",
+        "hampshire",
+        "humberside",
+        "lancashire",
+        "lincolnshire",
+        "metropolitan",
+        "north-wales",
+        "nottinghamshire",
+        "south-wales",
+        "staffordshire",
+        "sussex",
+        "warwickshire",
+        "west-yorkshire"
+      ],
+      "holdout_start": "2025-11",
+      "id": "late",
+      "sham_date": "2026-02",
+      "start": "2022-05"
+    }
+  ],
+  "by_block": {
+    "early": {
+      "districts": 131,
+      "eligible": 1505,
+      "evaluated": 1488,
+      "methods": {
+        "pooled": {
+          "alerts": 95,
+          "any_offence_per_100_districts": 35.1145,
+          "comparator_flip_pct": 0.1344,
+          "comparator_flips": 2,
+          "coverage_pct": 93.022,
+          "districts_flagged_any": 46,
+          "false_alerts_per_100": 6.3844,
+          "largest_monthly_shift_reports": 1.3005,
+          "mae": 26.0822,
+          "mean_interval_width": 98.1354,
+          "null_alerts_per_100": 1.1929,
+          "null_any_offence_per_100_districts": 10.4962,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 4.9731,
+              "alert_pct": 6.8548,
+              "baseline_pct": 6.1828,
+              "correct": 82,
+              "correct_pct": 5.5108,
+              "median_delay_months": 2.0,
+              "missed": 1386,
+              "new_alert_pct": 4.9059,
+              "wrong": 20,
+              "wrong_pct": 1.3441
+            },
+            "persistent_up": {
+              "additional_correct_pct": 19.4892,
+              "alert_pct": 25.2016,
+              "baseline_pct": 6.1828,
+              "correct": 374,
+              "correct_pct": 25.1344,
+              "median_delay_months": 3.0,
+              "missed": 1113,
+              "new_alert_pct": 19.422,
+              "wrong": 1,
+              "wrong_pct": 0.0672
+            },
+            "reporting_delay": {
+              "alert_pct": 8.1989,
+              "baseline_pct": 3.8978,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 4.3683,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 3.3602,
+              "alert_pct": 4.9059,
+              "baseline_pct": 3.4946,
+              "correct": 53,
+              "correct_pct": 3.5618,
+              "median_delay_months": 2.0,
+              "missed": 1415,
+              "new_alert_pct": 3.293,
+              "wrong": 20,
+              "wrong_pct": 1.3441
+            },
+            "short_up": {
+              "additional_correct_pct": 8.4005,
+              "alert_pct": 11.7608,
+              "baseline_pct": 3.4946,
+              "correct": 174,
+              "correct_pct": 11.6935,
+              "median_delay_months": 1.0,
+              "missed": 1313,
+              "new_alert_pct": 8.4005,
+              "wrong": 1,
+              "wrong_pct": 0.0672
+            }
+          }
+        },
+        "seasonal": {
+          "alerts": 97,
+          "any_offence_per_100_districts": 36.6412,
+          "coverage_pct": 92.9491,
+          "districts_flagged_any": 48,
+          "false_alerts_per_100": 6.5188,
+          "mae": 26.2294,
+          "mean_interval_width": 98.7827,
+          "null_alerts_per_100": 1.3609,
+          "null_any_offence_per_100_districts": 12.1183,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 4.9731,
+              "alert_pct": 6.8548,
+              "baseline_pct": 6.25,
+              "correct": 82,
+              "correct_pct": 5.5108,
+              "median_delay_months": 2.0,
+              "missed": 1386,
+              "new_alert_pct": 4.9059,
+              "wrong": 20,
+              "wrong_pct": 1.3441
+            },
+            "persistent_up": {
+              "additional_correct_pct": 19.6909,
+              "alert_pct": 25.4704,
+              "baseline_pct": 6.25,
+              "correct": 378,
+              "correct_pct": 25.4032,
+              "median_delay_months": 3.0,
+              "missed": 1109,
+              "new_alert_pct": 19.6237,
+              "wrong": 1,
+              "wrong_pct": 0.0672
+            },
+            "reporting_delay": {
+              "alert_pct": 7.9301,
+              "baseline_pct": 3.9651,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 4.1667,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 3.2258,
+              "alert_pct": 4.7715,
+              "baseline_pct": 3.629,
+              "correct": 51,
+              "correct_pct": 3.4274,
+              "median_delay_months": 2.0,
+              "missed": 1417,
+              "new_alert_pct": 3.1586,
+              "wrong": 20,
+              "wrong_pct": 1.3441
+            },
+            "short_up": {
+              "additional_correct_pct": 8.6022,
+              "alert_pct": 12.0968,
+              "baseline_pct": 3.629,
+              "correct": 179,
+              "correct_pct": 12.0296,
+              "median_delay_months": 1.0,
+              "missed": 1308,
+              "new_alert_pct": 8.6022,
+              "wrong": 1,
+              "wrong_pct": 0.0672
+            }
+          }
+        }
+      },
+      "paired_mae": {
+        "force_omission_range": [
+          -0.15112,
+          -0.14174
+        ],
+        "forces": 21,
+        "forces_favouring_pooling": 21,
+        "pooled_minus_seasonal": -0.14719
+      },
+      "withheld": 17
+    },
+    "late": {
+      "districts": 143,
+      "eligible": 1809,
+      "evaluated": 1618,
+      "methods": {
+        "pooled": {
+          "alerts": 131,
+          "any_offence_per_100_districts": 48.2517,
+          "comparator_flip_pct": 0.1854,
+          "comparator_flips": 3,
+          "coverage_pct": 91.4813,
+          "districts_flagged_any": 69,
+          "false_alerts_per_100": 8.0964,
+          "largest_monthly_shift_reports": 1.2572,
+          "mae": 20.7382,
+          "mean_interval_width": 77.7989,
+          "null_alerts_per_100": 1.1666,
+          "null_any_offence_per_100_districts": 11.5385,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 20.2101,
+              "alert_pct": 24.042,
+              "baseline_pct": 7.6638,
+              "correct": 386,
+              "correct_pct": 23.8566,
+              "median_delay_months": 2.0,
+              "missed": 1229,
+              "new_alert_pct": 18.974,
+              "wrong": 3,
+              "wrong_pct": 0.1854
+            },
+            "persistent_up": {
+              "additional_correct_pct": 30.9642,
+              "alert_pct": 36.8356,
+              "baseline_pct": 7.6638,
+              "correct": 566,
+              "correct_pct": 34.9815,
+              "median_delay_months": 2.0,
+              "missed": 1022,
+              "new_alert_pct": 30.0371,
+              "wrong": 30,
+              "wrong_pct": 1.8541
+            },
+            "reporting_delay": {
+              "alert_pct": 10.0742,
+              "baseline_pct": 3.4611,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 7.9728,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 13.9061,
+              "alert_pct": 14.6477,
+              "baseline_pct": 1.6687,
+              "correct": 234,
+              "correct_pct": 14.4623,
+              "median_delay_months": 2.0,
+              "missed": 1381,
+              "new_alert_pct": 13.7206,
+              "wrong": 3,
+              "wrong_pct": 0.1854
+            },
+            "short_up": {
+              "additional_correct_pct": 17.7379,
+              "alert_pct": 19.0977,
+              "baseline_pct": 1.6687,
+              "correct": 305,
+              "correct_pct": 18.8504,
+              "median_delay_months": 2.0,
+              "missed": 1309,
+              "new_alert_pct": 17.7379,
+              "wrong": 4,
+              "wrong_pct": 0.2472
+            }
+          }
+        },
+        "seasonal": {
+          "alerts": 128,
+          "any_offence_per_100_districts": 46.1538,
+          "coverage_pct": 91.5894,
+          "districts_flagged_any": 66,
+          "false_alerts_per_100": 7.911,
+          "mae": 20.892,
+          "mean_interval_width": 78.3833,
+          "null_alerts_per_100": 1.182,
+          "null_any_offence_per_100_districts": 11.5385,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 20.0247,
+              "alert_pct": 23.9184,
+              "baseline_pct": 7.5402,
+              "correct": 384,
+              "correct_pct": 23.733,
+              "median_delay_months": 2.0,
+              "missed": 1231,
+              "new_alert_pct": 18.7886,
+              "wrong": 3,
+              "wrong_pct": 0.1854
+            },
+            "persistent_up": {
+              "additional_correct_pct": 30.7787,
+              "alert_pct": 36.4648,
+              "baseline_pct": 7.5402,
+              "correct": 560,
+              "correct_pct": 34.6106,
+              "median_delay_months": 2.0,
+              "missed": 1028,
+              "new_alert_pct": 29.8517,
+              "wrong": 30,
+              "wrong_pct": 1.8541
+            },
+            "reporting_delay": {
+              "alert_pct": 10.0124,
+              "baseline_pct": 3.4611,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 7.7874,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 13.7824,
+              "alert_pct": 14.5241,
+              "baseline_pct": 1.6687,
+              "correct": 232,
+              "correct_pct": 14.3387,
+              "median_delay_months": 2.0,
+              "missed": 1383,
+              "new_alert_pct": 13.597,
+              "wrong": 3,
+              "wrong_pct": 0.1854
+            },
+            "short_up": {
+              "additional_correct_pct": 17.6761,
+              "alert_pct": 18.974,
+              "baseline_pct": 1.6687,
+              "correct": 304,
+              "correct_pct": 18.7886,
+              "median_delay_months": 2.0,
+              "missed": 1311,
+              "new_alert_pct": 17.6761,
+              "wrong": 3,
+              "wrong_pct": 0.1854
+            }
+          }
+        }
+      },
+      "paired_mae": {
+        "force_omission_range": [
+          -0.16163,
+          -0.15016
+        ],
+        "forces": 15,
+        "forces_favouring_pooling": 15,
+        "pooled_minus_seasonal": -0.1538
+      },
+      "withheld": 191
+    }
+  },
+  "by_category": {
+    "bicycle-theft": {
+      "districts": 183,
+      "eligible": 200,
+      "evaluated": 183,
+      "methods": {
+        "pooled": {
+          "alerts": 17,
+          "any_offence_per_100_districts": 9.2896,
+          "comparator_flip_pct": 0.5464,
+          "comparator_flips": 1,
+          "coverage_pct": 91.6667,
+          "districts_flagged_any": 17,
+          "false_alerts_per_100": 9.2896,
+          "largest_monthly_shift_reports": 0.7833,
+          "mae": 7.4893,
+          "mean_interval_width": 29.9281,
+          "null_alerts_per_100": 1.7077,
+          "null_any_offence_per_100_districts": 1.7077,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 6.0109,
+              "alert_pct": 8.1967,
+              "baseline_pct": 8.7432,
+              "correct": 14,
+              "correct_pct": 7.6503,
+              "median_delay_months": 3.5,
+              "missed": 168,
+              "new_alert_pct": 6.0109,
+              "wrong": 1,
+              "wrong_pct": 0.5464
+            },
+            "persistent_up": {
+              "additional_correct_pct": 14.7541,
+              "alert_pct": 22.4044,
+              "baseline_pct": 8.7432,
+              "correct": 40,
+              "correct_pct": 21.8579,
+              "median_delay_months": 3.0,
+              "missed": 142,
+              "new_alert_pct": 14.7541,
+              "wrong": 1,
+              "wrong_pct": 0.5464
+            },
+            "reporting_delay": {
+              "alert_pct": 6.0109,
+              "baseline_pct": 4.3716,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 2.1858,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 1.6393,
+              "alert_pct": 3.2787,
+              "baseline_pct": 3.2787,
+              "correct": 5,
+              "correct_pct": 2.7322,
+              "median_delay_months": 0.0,
+              "missed": 177,
+              "new_alert_pct": 1.6393,
+              "wrong": 1,
+              "wrong_pct": 0.5464
+            },
+            "short_up": {
+              "additional_correct_pct": 7.6503,
+              "alert_pct": 10.3825,
+              "baseline_pct": 3.2787,
+              "correct": 18,
+              "correct_pct": 9.8361,
+              "median_delay_months": 1.0,
+              "missed": 164,
+              "new_alert_pct": 7.6503,
+              "wrong": 1,
+              "wrong_pct": 0.5464
+            }
+          }
+        },
+        "seasonal": {
+          "alerts": 20,
+          "any_offence_per_100_districts": 10.929,
+          "coverage_pct": 91.5301,
+          "districts_flagged_any": 20,
+          "false_alerts_per_100": 10.929,
+          "mae": 7.7076,
+          "mean_interval_width": 30.6872,
+          "null_alerts_per_100": 1.8443,
+          "null_any_offence_per_100_districts": 1.8443,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 4.918,
+              "alert_pct": 7.1038,
+              "baseline_pct": 10.3825,
+              "correct": 12,
+              "correct_pct": 6.5574,
+              "median_delay_months": 3.5,
+              "missed": 170,
+              "new_alert_pct": 4.918,
+              "wrong": 1,
+              "wrong_pct": 0.5464
+            },
+            "persistent_up": {
+              "additional_correct_pct": 13.6612,
+              "alert_pct": 22.9508,
+              "baseline_pct": 10.3825,
+              "correct": 41,
+              "correct_pct": 22.4044,
+              "median_delay_months": 4.0,
+              "missed": 141,
+              "new_alert_pct": 13.6612,
+              "wrong": 1,
+              "wrong_pct": 0.5464
+            },
+            "reporting_delay": {
+              "alert_pct": 6.0109,
+              "baseline_pct": 6.0109,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 1.6393,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 1.0929,
+              "alert_pct": 2.7322,
+              "baseline_pct": 4.918,
+              "correct": 4,
+              "correct_pct": 2.1858,
+              "median_delay_months": 0.0,
+              "missed": 178,
+              "new_alert_pct": 1.0929,
+              "wrong": 1,
+              "wrong_pct": 0.5464
+            },
+            "short_up": {
+              "additional_correct_pct": 5.4645,
+              "alert_pct": 9.8361,
+              "baseline_pct": 4.918,
+              "correct": 17,
+              "correct_pct": 9.2896,
+              "median_delay_months": 1.0,
+              "missed": 165,
+              "new_alert_pct": 5.4645,
+              "wrong": 1,
+              "wrong_pct": 0.5464
+            }
+          }
+        }
+      },
+      "paired_mae": {
+        "force_omission_range": [
+          -0.23333,
+          -0.20948
+        ],
+        "forces": 36,
+        "forces_favouring_pooling": 36,
+        "pooled_minus_seasonal": -0.21828
+      },
+      "withheld": 17
+    },
+    "burglary": {
+      "districts": 265,
+      "eligible": 280,
+      "evaluated": 265,
+      "methods": {
+        "pooled": {
+          "alerts": 6,
+          "any_offence_per_100_districts": 2.2642,
+          "comparator_flip_pct": 0.0,
+          "comparator_flips": 0,
+          "coverage_pct": 94.9057,
+          "districts_flagged_any": 6,
+          "false_alerts_per_100": 2.2642,
+          "largest_monthly_shift_reports": 0.5288,
+          "mae": 16.007,
+          "mean_interval_width": 73.0808,
+          "null_alerts_per_100": 0.8962,
+          "null_any_offence_per_100_districts": 0.8962,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 21.5094,
+              "alert_pct": 23.0189,
+              "baseline_pct": 2.2642,
+              "correct": 59,
+              "correct_pct": 22.2642,
+              "median_delay_months": 2.0,
+              "missed": 204,
+              "new_alert_pct": 21.1321,
+              "wrong": 2,
+              "wrong_pct": 0.7547
+            },
+            "persistent_up": {
+              "additional_correct_pct": 12.0755,
+              "alert_pct": 13.5849,
+              "baseline_pct": 2.2642,
+              "correct": 36,
+              "correct_pct": 13.5849,
+              "median_delay_months": 2.0,
+              "missed": 229,
+              "new_alert_pct": 12.0755,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "reporting_delay": {
+              "alert_pct": 5.283,
+              "baseline_pct": 1.5094,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 4.1509,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 11.3208,
+              "alert_pct": 12.0755,
+              "baseline_pct": 1.1321,
+              "correct": 30,
+              "correct_pct": 11.3208,
+              "median_delay_months": 2.0,
+              "missed": 233,
+              "new_alert_pct": 11.3208,
+              "wrong": 2,
+              "wrong_pct": 0.7547
+            },
+            "short_up": {
+              "additional_correct_pct": 6.7925,
+              "alert_pct": 7.9245,
+              "baseline_pct": 1.1321,
+              "correct": 21,
+              "correct_pct": 7.9245,
+              "median_delay_months": 1.0,
+              "missed": 244,
+              "new_alert_pct": 6.7925,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            }
+          }
+        },
+        "seasonal": {
+          "alerts": 6,
+          "any_offence_per_100_districts": 2.2642,
+          "coverage_pct": 94.8113,
+          "districts_flagged_any": 6,
+          "false_alerts_per_100": 2.2642,
+          "mae": 16.1437,
+          "mean_interval_width": 73.3959,
+          "null_alerts_per_100": 0.9906,
+          "null_any_offence_per_100_districts": 0.9906,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 21.8868,
+              "alert_pct": 23.3962,
+              "baseline_pct": 2.2642,
+              "correct": 60,
+              "correct_pct": 22.6415,
+              "median_delay_months": 2.0,
+              "missed": 203,
+              "new_alert_pct": 21.5094,
+              "wrong": 2,
+              "wrong_pct": 0.7547
+            },
+            "persistent_up": {
+              "additional_correct_pct": 12.4528,
+              "alert_pct": 13.9623,
+              "baseline_pct": 2.2642,
+              "correct": 37,
+              "correct_pct": 13.9623,
+              "median_delay_months": 2.0,
+              "missed": 228,
+              "new_alert_pct": 12.4528,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "reporting_delay": {
+              "alert_pct": 5.6604,
+              "baseline_pct": 1.5094,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 4.1509,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 11.6981,
+              "alert_pct": 12.4528,
+              "baseline_pct": 1.1321,
+              "correct": 31,
+              "correct_pct": 11.6981,
+              "median_delay_months": 2.0,
+              "missed": 232,
+              "new_alert_pct": 11.6981,
+              "wrong": 2,
+              "wrong_pct": 0.7547
+            },
+            "short_up": {
+              "additional_correct_pct": 7.1698,
+              "alert_pct": 8.3019,
+              "baseline_pct": 1.1321,
+              "correct": 22,
+              "correct_pct": 8.3019,
+              "median_delay_months": 1.0,
+              "missed": 243,
+              "new_alert_pct": 7.1698,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            }
+          }
+        }
+      },
+      "paired_mae": {
+        "force_omission_range": [
+          -0.14097,
+          -0.13209
+        ],
+        "forces": 36,
+        "forces_favouring_pooling": 32,
+        "pooled_minus_seasonal": -0.13675
+      },
+      "withheld": 15
+    },
+    "criminal-damage-arson": {
+      "districts": 269,
+      "eligible": 284,
+      "evaluated": 269,
+      "methods": {
+        "pooled": {
+          "alerts": 39,
+          "any_offence_per_100_districts": 14.4981,
+          "comparator_flip_pct": 0.0,
+          "comparator_flips": 0,
+          "coverage_pct": 89.5911,
+          "districts_flagged_any": 39,
+          "false_alerts_per_100": 14.4981,
+          "largest_monthly_shift_reports": 0.4624,
+          "mae": 24.2721,
+          "mean_interval_width": 75.9572,
+          "null_alerts_per_100": 0.79,
+          "null_any_offence_per_100_districts": 0.79,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 21.5613,
+              "alert_pct": 33.4572,
+              "baseline_pct": 14.4981,
+              "correct": 90,
+              "correct_pct": 33.4572,
+              "median_delay_months": 2.0,
+              "missed": 179,
+              "new_alert_pct": 21.1896,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "persistent_up": {
+              "additional_correct_pct": 33.4572,
+              "alert_pct": 45.7249,
+              "baseline_pct": 14.4981,
+              "correct": 97,
+              "correct_pct": 36.0595,
+              "median_delay_months": 3.0,
+              "missed": 146,
+              "new_alert_pct": 31.2268,
+              "wrong": 26,
+              "wrong_pct": 9.6654
+            },
+            "reporting_delay": {
+              "alert_pct": 5.5762,
+              "baseline_pct": 8.1784,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 4.461,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 19.3309,
+              "alert_pct": 19.3309,
+              "baseline_pct": 0.7435,
+              "correct": 52,
+              "correct_pct": 19.3309,
+              "median_delay_months": 2.0,
+              "missed": 217,
+              "new_alert_pct": 18.9591,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "short_up": {
+              "additional_correct_pct": 15.9851,
+              "alert_pct": 16.7286,
+              "baseline_pct": 0.7435,
+              "correct": 45,
+              "correct_pct": 16.7286,
+              "median_delay_months": 2.0,
+              "missed": 224,
+              "new_alert_pct": 15.9851,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            }
+          }
+        },
+        "seasonal": {
+          "alerts": 39,
+          "any_offence_per_100_districts": 14.4981,
+          "coverage_pct": 89.5601,
+          "districts_flagged_any": 39,
+          "false_alerts_per_100": 14.4981,
+          "mae": 24.4033,
+          "mean_interval_width": 76.4898,
+          "null_alerts_per_100": 0.79,
+          "null_any_offence_per_100_districts": 0.79,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 21.9331,
+              "alert_pct": 33.829,
+              "baseline_pct": 14.4981,
+              "correct": 91,
+              "correct_pct": 33.829,
+              "median_delay_months": 2.0,
+              "missed": 178,
+              "new_alert_pct": 21.5613,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "persistent_up": {
+              "additional_correct_pct": 33.0855,
+              "alert_pct": 45.3532,
+              "baseline_pct": 14.4981,
+              "correct": 96,
+              "correct_pct": 35.6877,
+              "median_delay_months": 3.0,
+              "missed": 147,
+              "new_alert_pct": 30.855,
+              "wrong": 26,
+              "wrong_pct": 9.6654
+            },
+            "reporting_delay": {
+              "alert_pct": 5.5762,
+              "baseline_pct": 7.8067,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 4.461,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 18.9591,
+              "alert_pct": 18.9591,
+              "baseline_pct": 1.1152,
+              "correct": 51,
+              "correct_pct": 18.9591,
+              "median_delay_months": 2.0,
+              "missed": 218,
+              "new_alert_pct": 18.5874,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "short_up": {
+              "additional_correct_pct": 15.6134,
+              "alert_pct": 16.7286,
+              "baseline_pct": 1.1152,
+              "correct": 45,
+              "correct_pct": 16.7286,
+              "median_delay_months": 2.0,
+              "missed": 224,
+              "new_alert_pct": 15.6134,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            }
+          }
+        }
+      },
+      "paired_mae": {
+        "force_omission_range": [
+          -0.14277,
+          -0.1255
+        ],
+        "forces": 36,
+        "forces_favouring_pooling": 36,
+        "pooled_minus_seasonal": -0.13114
+      },
+      "withheld": 15
+    },
+    "drugs": {
+      "districts": 258,
+      "eligible": 275,
+      "evaluated": 258,
+      "methods": {
+        "pooled": {
+          "alerts": 3,
+          "any_offence_per_100_districts": 1.1628,
+          "comparator_flip_pct": 0.0,
+          "comparator_flips": 0,
+          "coverage_pct": 97.093,
+          "districts_flagged_any": 3,
+          "false_alerts_per_100": 1.1628,
+          "largest_monthly_shift_reports": 1.3005,
+          "mae": 12.0295,
+          "mean_interval_width": 70.3078,
+          "null_alerts_per_100": 0.1938,
+          "null_any_offence_per_100_districts": 0.1938,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 0.3876,
+              "alert_pct": 0.3876,
+              "baseline_pct": 1.1628,
+              "correct": 1,
+              "correct_pct": 0.3876,
+              "median_delay_months": 1.0,
+              "missed": 257,
+              "new_alert_pct": 0.3876,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "persistent_up": {
+              "additional_correct_pct": 6.9767,
+              "alert_pct": 8.1395,
+              "baseline_pct": 1.1628,
+              "correct": 21,
+              "correct_pct": 8.1395,
+              "median_delay_months": 5.0,
+              "missed": 237,
+              "new_alert_pct": 6.9767,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "reporting_delay": {
+              "alert_pct": 1.5504,
+              "baseline_pct": 0.3876,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 1.1628,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 0.3876,
+              "alert_pct": 0.3876,
+              "baseline_pct": 0.3876,
+              "correct": 1,
+              "correct_pct": 0.3876,
+              "median_delay_months": 1.0,
+              "missed": 257,
+              "new_alert_pct": 0.3876,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "short_up": {
+              "additional_correct_pct": 1.938,
+              "alert_pct": 2.3256,
+              "baseline_pct": 0.3876,
+              "correct": 6,
+              "correct_pct": 2.3256,
+              "median_delay_months": 1.5,
+              "missed": 252,
+              "new_alert_pct": 1.938,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            }
+          }
+        },
+        "seasonal": {
+          "alerts": 2,
+          "any_offence_per_100_districts": 0.7752,
+          "coverage_pct": 97.1899,
+          "districts_flagged_any": 2,
+          "false_alerts_per_100": 0.7752,
+          "mae": 12.1999,
+          "mean_interval_width": 71.1056,
+          "null_alerts_per_100": 0.2422,
+          "null_any_offence_per_100_districts": 0.2422,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 0.3876,
+              "alert_pct": 0.3876,
+              "baseline_pct": 0.7752,
+              "correct": 1,
+              "correct_pct": 0.3876,
+              "median_delay_months": 1.0,
+              "missed": 257,
+              "new_alert_pct": 0.3876,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "persistent_up": {
+              "additional_correct_pct": 6.2016,
+              "alert_pct": 6.9767,
+              "baseline_pct": 0.7752,
+              "correct": 18,
+              "correct_pct": 6.9767,
+              "median_delay_months": 4.0,
+              "missed": 240,
+              "new_alert_pct": 6.2016,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "reporting_delay": {
+              "alert_pct": 1.5504,
+              "baseline_pct": 0.3876,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 1.1628,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 0.3876,
+              "alert_pct": 0.3876,
+              "baseline_pct": 0.3876,
+              "correct": 1,
+              "correct_pct": 0.3876,
+              "median_delay_months": 1.0,
+              "missed": 257,
+              "new_alert_pct": 0.3876,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "short_up": {
+              "additional_correct_pct": 1.938,
+              "alert_pct": 2.3256,
+              "baseline_pct": 0.3876,
+              "correct": 6,
+              "correct_pct": 2.3256,
+              "median_delay_months": 2.0,
+              "missed": 252,
+              "new_alert_pct": 1.938,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            }
+          }
+        }
+      },
+      "paired_mae": {
+        "force_omission_range": [
+          -0.17798,
+          -0.16357
+        ],
+        "forces": 36,
+        "forces_favouring_pooling": 35,
+        "pooled_minus_seasonal": -0.17037
+      },
+      "withheld": 17
+    },
+    "other-crime": {
+      "districts": 258,
+      "eligible": 274,
+      "evaluated": 258,
+      "methods": {
+        "pooled": {
+          "alerts": 5,
+          "any_offence_per_100_districts": 1.938,
+          "comparator_flip_pct": 0.3876,
+          "comparator_flips": 1,
+          "coverage_pct": 95.0258,
+          "districts_flagged_any": 5,
+          "false_alerts_per_100": 1.938,
+          "largest_monthly_shift_reports": 0.6399,
+          "mae": 6.7884,
+          "mean_interval_width": 33.2471,
+          "null_alerts_per_100": 0.2907,
+          "null_any_offence_per_100_districts": 0.2907,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 1.938,
+              "alert_pct": 1.938,
+              "baseline_pct": 1.938,
+              "correct": 5,
+              "correct_pct": 1.938,
+              "median_delay_months": 2.0,
+              "missed": 253,
+              "new_alert_pct": 1.938,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "persistent_up": {
+              "additional_correct_pct": 29.0698,
+              "alert_pct": 31.0078,
+              "baseline_pct": 1.938,
+              "correct": 80,
+              "correct_pct": 31.0078,
+              "median_delay_months": 4.0,
+              "missed": 178,
+              "new_alert_pct": 29.0698,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "reporting_delay": {
+              "alert_pct": 1.938,
+              "baseline_pct": 1.1628,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 1.1628,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 1.1628,
+              "alert_pct": 1.1628,
+              "baseline_pct": 1.1628,
+              "correct": 3,
+              "correct_pct": 1.1628,
+              "median_delay_months": 2.0,
+              "missed": 255,
+              "new_alert_pct": 1.1628,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "short_up": {
+              "additional_correct_pct": 7.7519,
+              "alert_pct": 8.9147,
+              "baseline_pct": 1.1628,
+              "correct": 23,
+              "correct_pct": 8.9147,
+              "median_delay_months": 2.0,
+              "missed": 235,
+              "new_alert_pct": 7.7519,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            }
+          }
+        },
+        "seasonal": {
+          "alerts": 4,
+          "any_offence_per_100_districts": 1.5504,
+          "coverage_pct": 95.1227,
+          "districts_flagged_any": 4,
+          "false_alerts_per_100": 1.5504,
+          "mae": 6.9745,
+          "mean_interval_width": 34.4696,
+          "null_alerts_per_100": 0.436,
+          "null_any_offence_per_100_districts": 0.436,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 1.938,
+              "alert_pct": 1.938,
+              "baseline_pct": 1.1628,
+              "correct": 5,
+              "correct_pct": 1.938,
+              "median_delay_months": 3.0,
+              "missed": 253,
+              "new_alert_pct": 1.938,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "persistent_up": {
+              "additional_correct_pct": 29.0698,
+              "alert_pct": 30.2326,
+              "baseline_pct": 1.1628,
+              "correct": 78,
+              "correct_pct": 30.2326,
+              "median_delay_months": 4.0,
+              "missed": 180,
+              "new_alert_pct": 29.0698,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "reporting_delay": {
+              "alert_pct": 1.5504,
+              "baseline_pct": 0.7752,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 0.7752,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 0.7752,
+              "alert_pct": 0.7752,
+              "baseline_pct": 0.7752,
+              "correct": 2,
+              "correct_pct": 0.7752,
+              "median_delay_months": 1.0,
+              "missed": 256,
+              "new_alert_pct": 0.7752,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "short_up": {
+              "additional_correct_pct": 8.9147,
+              "alert_pct": 9.6899,
+              "baseline_pct": 0.7752,
+              "correct": 25,
+              "correct_pct": 9.6899,
+              "median_delay_months": 2.0,
+              "missed": 233,
+              "new_alert_pct": 8.9147,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            }
+          }
+        }
+      },
+      "paired_mae": {
+        "force_omission_range": [
+          -0.19361,
+          -0.18153
+        ],
+        "forces": 36,
+        "forces_favouring_pooling": 35,
+        "pooled_minus_seasonal": -0.18611
+      },
+      "withheld": 16
+    },
+    "other-theft": {
+      "districts": 269,
+      "eligible": 284,
+      "evaluated": 269,
+      "methods": {
+        "pooled": {
+          "alerts": 5,
+          "any_offence_per_100_districts": 1.8587,
+          "comparator_flip_pct": 0.0,
+          "comparator_flips": 0,
+          "coverage_pct": 97.088,
+          "districts_flagged_any": 5,
+          "false_alerts_per_100": 1.8587,
+          "largest_monthly_shift_reports": 0.2631,
+          "mae": 17.9902,
+          "mean_interval_width": 91.3414,
+          "null_alerts_per_100": 1.6729,
+          "null_any_offence_per_100_districts": 1.6729,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 16.3569,
+              "alert_pct": 17.4721,
+              "baseline_pct": 1.8587,
+              "correct": 47,
+              "correct_pct": 17.4721,
+              "median_delay_months": 2.0,
+              "missed": 222,
+              "new_alert_pct": 16.3569,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "persistent_up": {
+              "additional_correct_pct": 14.4981,
+              "alert_pct": 15.6134,
+              "baseline_pct": 1.8587,
+              "correct": 41,
+              "correct_pct": 15.2416,
+              "median_delay_months": 4.0,
+              "missed": 227,
+              "new_alert_pct": 14.4981,
+              "wrong": 1,
+              "wrong_pct": 0.3717
+            },
+            "reporting_delay": {
+              "alert_pct": 5.2045,
+              "baseline_pct": 0.7435,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 4.461,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 10.7807,
+              "alert_pct": 11.5242,
+              "baseline_pct": 0.7435,
+              "correct": 31,
+              "correct_pct": 11.5242,
+              "median_delay_months": 1.0,
+              "missed": 238,
+              "new_alert_pct": 10.7807,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "short_up": {
+              "additional_correct_pct": 5.2045,
+              "alert_pct": 5.5762,
+              "baseline_pct": 0.7435,
+              "correct": 14,
+              "correct_pct": 5.2045,
+              "median_delay_months": 2.0,
+              "missed": 254,
+              "new_alert_pct": 5.2045,
+              "wrong": 1,
+              "wrong_pct": 0.3717
+            }
+          }
+        },
+        "seasonal": {
+          "alerts": 4,
+          "any_offence_per_100_districts": 1.487,
+          "coverage_pct": 96.995,
+          "districts_flagged_any": 4,
+          "false_alerts_per_100": 1.487,
+          "mae": 18.1135,
+          "mean_interval_width": 91.5421,
+          "null_alerts_per_100": 1.6729,
+          "null_any_offence_per_100_districts": 1.6729,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 16.3569,
+              "alert_pct": 17.4721,
+              "baseline_pct": 1.487,
+              "correct": 47,
+              "correct_pct": 17.4721,
+              "median_delay_months": 2.0,
+              "missed": 222,
+              "new_alert_pct": 16.3569,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "persistent_up": {
+              "additional_correct_pct": 14.8699,
+              "alert_pct": 15.6134,
+              "baseline_pct": 1.487,
+              "correct": 41,
+              "correct_pct": 15.2416,
+              "median_delay_months": 4.0,
+              "missed": 227,
+              "new_alert_pct": 14.8699,
+              "wrong": 1,
+              "wrong_pct": 0.3717
+            },
+            "reporting_delay": {
+              "alert_pct": 5.2045,
+              "baseline_pct": 0.7435,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 4.461,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 11.1524,
+              "alert_pct": 11.8959,
+              "baseline_pct": 0.7435,
+              "correct": 32,
+              "correct_pct": 11.8959,
+              "median_delay_months": 1.0,
+              "missed": 237,
+              "new_alert_pct": 11.1524,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "short_up": {
+              "additional_correct_pct": 5.5762,
+              "alert_pct": 5.948,
+              "baseline_pct": 0.7435,
+              "correct": 15,
+              "correct_pct": 5.5762,
+              "median_delay_months": 2.0,
+              "missed": 253,
+              "new_alert_pct": 5.5762,
+              "wrong": 1,
+              "wrong_pct": 0.3717
+            }
+          }
+        }
+      },
+      "paired_mae": {
+        "force_omission_range": [
+          -0.1301,
+          -0.11879
+        ],
+        "forces": 36,
+        "forces_favouring_pooling": 36,
+        "pooled_minus_seasonal": -0.12327
+      },
+      "withheld": 15
+    },
+    "possession-of-weapons": {
+      "districts": 220,
+      "eligible": 240,
+      "evaluated": 220,
+      "methods": {
+        "pooled": {
+          "alerts": 16,
+          "any_offence_per_100_districts": 7.2727,
+          "comparator_flip_pct": 0.4545,
+          "comparator_flips": 1,
+          "coverage_pct": 87.3106,
+          "districts_flagged_any": 16,
+          "false_alerts_per_100": 7.2727,
+          "largest_monthly_shift_reports": 0.7294,
+          "mae": 5.2791,
+          "mean_interval_width": 16.614,
+          "null_alerts_per_100": 1.0227,
+          "null_any_offence_per_100_districts": 1.0227,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 1.8182,
+              "alert_pct": 3.6364,
+              "baseline_pct": 7.2727,
+              "correct": 4,
+              "correct_pct": 1.8182,
+              "median_delay_months": 5.5,
+              "missed": 212,
+              "new_alert_pct": 1.8182,
+              "wrong": 4,
+              "wrong_pct": 1.8182
+            },
+            "persistent_up": {
+              "additional_correct_pct": 25.9091,
+              "alert_pct": 33.1818,
+              "baseline_pct": 7.2727,
+              "correct": 73,
+              "correct_pct": 33.1818,
+              "median_delay_months": 3.0,
+              "missed": 147,
+              "new_alert_pct": 25.9091,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "reporting_delay": {
+              "alert_pct": 8.6364,
+              "baseline_pct": 4.5455,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 4.0909,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 0.4545,
+              "alert_pct": 2.2727,
+              "baseline_pct": 3.1818,
+              "correct": 1,
+              "correct_pct": 0.4545,
+              "median_delay_months": 2.0,
+              "missed": 215,
+              "new_alert_pct": 0.4545,
+              "wrong": 4,
+              "wrong_pct": 1.8182
+            },
+            "short_up": {
+              "additional_correct_pct": 13.1818,
+              "alert_pct": 16.3636,
+              "baseline_pct": 3.1818,
+              "correct": 36,
+              "correct_pct": 16.3636,
+              "median_delay_months": 1.0,
+              "missed": 184,
+              "new_alert_pct": 13.1818,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            }
+          }
+        },
+        "seasonal": {
+          "alerts": 18,
+          "any_offence_per_100_districts": 8.1818,
+          "coverage_pct": 87.8788,
+          "districts_flagged_any": 18,
+          "false_alerts_per_100": 8.1818,
+          "mae": 5.4765,
+          "mean_interval_width": 17.8818,
+          "null_alerts_per_100": 1.0227,
+          "null_any_offence_per_100_districts": 1.0227,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 1.3636,
+              "alert_pct": 3.1818,
+              "baseline_pct": 7.7273,
+              "correct": 3,
+              "correct_pct": 1.3636,
+              "median_delay_months": 5.0,
+              "missed": 213,
+              "new_alert_pct": 1.3636,
+              "wrong": 4,
+              "wrong_pct": 1.8182
+            },
+            "persistent_up": {
+              "additional_correct_pct": 27.2727,
+              "alert_pct": 35.0,
+              "baseline_pct": 7.7273,
+              "correct": 77,
+              "correct_pct": 35.0,
+              "median_delay_months": 3.0,
+              "missed": 143,
+              "new_alert_pct": 27.2727,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "reporting_delay": {
+              "alert_pct": 6.8182,
+              "baseline_pct": 4.5455,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 2.7273,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 0.4545,
+              "alert_pct": 2.2727,
+              "baseline_pct": 3.1818,
+              "correct": 1,
+              "correct_pct": 0.4545,
+              "median_delay_months": 2.0,
+              "missed": 215,
+              "new_alert_pct": 0.4545,
+              "wrong": 4,
+              "wrong_pct": 1.8182
+            },
+            "short_up": {
+              "additional_correct_pct": 13.1818,
+              "alert_pct": 16.3636,
+              "baseline_pct": 3.1818,
+              "correct": 36,
+              "correct_pct": 16.3636,
+              "median_delay_months": 1.0,
+              "missed": 184,
+              "new_alert_pct": 13.1818,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            }
+          }
+        }
+      },
+      "paired_mae": {
+        "force_omission_range": [
+          -0.20436,
+          -0.18161
+        ],
+        "forces": 36,
+        "forces_favouring_pooling": 35,
+        "pooled_minus_seasonal": -0.19737
+      },
+      "withheld": 20
+    },
+    "public-order": {
+      "districts": 273,
+      "eligible": 288,
+      "evaluated": 273,
+      "methods": {
+        "pooled": {
+          "alerts": 34,
+          "any_offence_per_100_districts": 12.4542,
+          "comparator_flip_pct": 0.0,
+          "comparator_flips": 0,
+          "coverage_pct": 87.6984,
+          "districts_flagged_any": 34,
+          "false_alerts_per_100": 12.4542,
+          "largest_monthly_shift_reports": 0.2367,
+          "mae": 32.0059,
+          "mean_interval_width": 107.5748,
+          "null_alerts_per_100": 0.8242,
+          "null_any_offence_per_100_districts": 0.8242,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 14.2857,
+              "alert_pct": 20.5128,
+              "baseline_pct": 12.0879,
+              "correct": 48,
+              "correct_pct": 17.5824,
+              "median_delay_months": 3.0,
+              "missed": 217,
+              "new_alert_pct": 13.9194,
+              "wrong": 8,
+              "wrong_pct": 2.9304
+            },
+            "persistent_up": {
+              "additional_correct_pct": 37.3626,
+              "alert_pct": 46.1538,
+              "baseline_pct": 12.0879,
+              "correct": 126,
+              "correct_pct": 46.1538,
+              "median_delay_months": 2.0,
+              "missed": 147,
+              "new_alert_pct": 35.8974,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "reporting_delay": {
+              "alert_pct": 13.5531,
+              "baseline_pct": 7.6923,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 5.8608,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 6.5934,
+              "alert_pct": 10.2564,
+              "baseline_pct": 6.5934,
+              "correct": 20,
+              "correct_pct": 7.326,
+              "median_delay_months": 2.0,
+              "missed": 245,
+              "new_alert_pct": 6.5934,
+              "wrong": 8,
+              "wrong_pct": 2.9304
+            },
+            "short_up": {
+              "additional_correct_pct": 19.7802,
+              "alert_pct": 25.641,
+              "baseline_pct": 6.5934,
+              "correct": 70,
+              "correct_pct": 25.641,
+              "median_delay_months": 1.0,
+              "missed": 203,
+              "new_alert_pct": 19.7802,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            }
+          }
+        },
+        "seasonal": {
+          "alerts": 33,
+          "any_offence_per_100_districts": 12.0879,
+          "coverage_pct": 87.7595,
+          "districts_flagged_any": 33,
+          "false_alerts_per_100": 12.0879,
+          "mae": 32.1029,
+          "mean_interval_width": 108.4786,
+          "null_alerts_per_100": 0.8242,
+          "null_any_offence_per_100_districts": 0.8242,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 14.652,
+              "alert_pct": 20.8791,
+              "baseline_pct": 11.7216,
+              "correct": 49,
+              "correct_pct": 17.9487,
+              "median_delay_months": 3.0,
+              "missed": 216,
+              "new_alert_pct": 14.2857,
+              "wrong": 8,
+              "wrong_pct": 2.9304
+            },
+            "persistent_up": {
+              "additional_correct_pct": 37.7289,
+              "alert_pct": 46.1538,
+              "baseline_pct": 11.7216,
+              "correct": 126,
+              "correct_pct": 46.1538,
+              "median_delay_months": 2.0,
+              "missed": 147,
+              "new_alert_pct": 36.2637,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "reporting_delay": {
+              "alert_pct": 13.5531,
+              "baseline_pct": 7.6923,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 5.8608,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 6.5934,
+              "alert_pct": 10.2564,
+              "baseline_pct": 6.5934,
+              "correct": 20,
+              "correct_pct": 7.326,
+              "median_delay_months": 2.0,
+              "missed": 245,
+              "new_alert_pct": 6.5934,
+              "wrong": 8,
+              "wrong_pct": 2.9304
+            },
+            "short_up": {
+              "additional_correct_pct": 20.5128,
+              "alert_pct": 26.3736,
+              "baseline_pct": 6.5934,
+              "correct": 72,
+              "correct_pct": 26.3736,
+              "median_delay_months": 1.0,
+              "missed": 201,
+              "new_alert_pct": 20.5128,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            }
+          }
+        }
+      },
+      "paired_mae": {
+        "force_omission_range": [
+          -0.10021,
+          -0.08766
+        ],
+        "forces": 36,
+        "forces_favouring_pooling": 31,
+        "pooled_minus_seasonal": -0.09692
+      },
+      "withheld": 15
+    },
+    "robbery": {
+      "districts": 161,
+      "eligible": 179,
+      "evaluated": 161,
+      "methods": {
+        "pooled": {
+          "alerts": 22,
+          "any_offence_per_100_districts": 13.6646,
+          "comparator_flip_pct": 1.2422,
+          "comparator_flips": 2,
+          "coverage_pct": 87.06,
+          "districts_flagged_any": 22,
+          "false_alerts_per_100": 13.6646,
+          "largest_monthly_shift_reports": 0.4739,
+          "mae": 8.0641,
+          "mean_interval_width": 27.4658,
+          "null_alerts_per_100": 1.8634,
+          "null_any_offence_per_100_districts": 1.8634,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 13.6646,
+              "alert_pct": 17.3913,
+              "baseline_pct": 11.1801,
+              "correct": 27,
+              "correct_pct": 16.7702,
+              "median_delay_months": 2.0,
+              "missed": 133,
+              "new_alert_pct": 13.6646,
+              "wrong": 1,
+              "wrong_pct": 0.6211
+            },
+            "persistent_up": {
+              "additional_correct_pct": 37.8882,
+              "alert_pct": 46.5839,
+              "baseline_pct": 11.1801,
+              "correct": 74,
+              "correct_pct": 45.9627,
+              "median_delay_months": 4.0,
+              "missed": 86,
+              "new_alert_pct": 37.2671,
+              "wrong": 1,
+              "wrong_pct": 0.6211
+            },
+            "reporting_delay": {
+              "alert_pct": 11.1801,
+              "baseline_pct": 4.9689,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 6.8323,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 8.6957,
+              "alert_pct": 9.9379,
+              "baseline_pct": 4.9689,
+              "correct": 15,
+              "correct_pct": 9.3168,
+              "median_delay_months": 2.0,
+              "missed": 145,
+              "new_alert_pct": 8.6957,
+              "wrong": 1,
+              "wrong_pct": 0.6211
+            },
+            "short_up": {
+              "additional_correct_pct": 13.6646,
+              "alert_pct": 18.6335,
+              "baseline_pct": 4.9689,
+              "correct": 29,
+              "correct_pct": 18.0124,
+              "median_delay_months": 1.0,
+              "missed": 131,
+              "new_alert_pct": 13.6646,
+              "wrong": 1,
+              "wrong_pct": 0.6211
+            }
+          }
+        },
+        "seasonal": {
+          "alerts": 18,
+          "any_offence_per_100_districts": 11.1801,
+          "coverage_pct": 87.2671,
+          "districts_flagged_any": 18,
+          "false_alerts_per_100": 11.1801,
+          "mae": 8.2609,
+          "mean_interval_width": 28.516,
+          "null_alerts_per_100": 2.0963,
+          "null_any_offence_per_100_districts": 2.0963,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 13.0435,
+              "alert_pct": 16.7702,
+              "baseline_pct": 9.9379,
+              "correct": 26,
+              "correct_pct": 16.1491,
+              "median_delay_months": 3.0,
+              "missed": 134,
+              "new_alert_pct": 13.0435,
+              "wrong": 1,
+              "wrong_pct": 0.6211
+            },
+            "persistent_up": {
+              "additional_correct_pct": 37.8882,
+              "alert_pct": 45.3416,
+              "baseline_pct": 9.9379,
+              "correct": 72,
+              "correct_pct": 44.7205,
+              "median_delay_months": 3.0,
+              "missed": 88,
+              "new_alert_pct": 37.2671,
+              "wrong": 1,
+              "wrong_pct": 0.6211
+            },
+            "reporting_delay": {
+              "alert_pct": 9.9379,
+              "baseline_pct": 4.9689,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 5.5901,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 6.8323,
+              "alert_pct": 8.0745,
+              "baseline_pct": 4.3478,
+              "correct": 12,
+              "correct_pct": 7.4534,
+              "median_delay_months": 2.0,
+              "missed": 148,
+              "new_alert_pct": 6.8323,
+              "wrong": 1,
+              "wrong_pct": 0.6211
+            },
+            "short_up": {
+              "additional_correct_pct": 13.6646,
+              "alert_pct": 17.3913,
+              "baseline_pct": 4.3478,
+              "correct": 28,
+              "correct_pct": 17.3913,
+              "median_delay_months": 1.0,
+              "missed": 133,
+              "new_alert_pct": 13.6646,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            }
+          }
+        }
+      },
+      "paired_mae": {
+        "force_omission_range": [
+          -0.20431,
+          -0.18665
+        ],
+        "forces": 35,
+        "forces_favouring_pooling": 33,
+        "pooled_minus_seasonal": -0.19677
+      },
+      "withheld": 18
+    },
+    "shoplifting": {
+      "districts": 262,
+      "eligible": 277,
+      "evaluated": 262,
+      "methods": {
+        "pooled": {
+          "alerts": 7,
+          "any_offence_per_100_districts": 2.6718,
+          "comparator_flip_pct": 0.0,
+          "comparator_flips": 0,
+          "coverage_pct": 96.5331,
+          "districts_flagged_any": 7,
+          "false_alerts_per_100": 2.6718,
+          "largest_monthly_shift_reports": 0.5348,
+          "mae": 26.1497,
+          "mean_interval_width": 137.7716,
+          "null_alerts_per_100": 0.4294,
+          "null_any_offence_per_100_districts": 0.4294,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 0.3817,
+              "alert_pct": 0.3817,
+              "baseline_pct": 2.6718,
+              "correct": 1,
+              "correct_pct": 0.3817,
+              "median_delay_months": 2.0,
+              "missed": 261,
+              "new_alert_pct": 0.3817,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "persistent_up": {
+              "additional_correct_pct": 11.8321,
+              "alert_pct": 14.5038,
+              "baseline_pct": 2.6718,
+              "correct": 38,
+              "correct_pct": 14.5038,
+              "median_delay_months": 5.0,
+              "missed": 224,
+              "new_alert_pct": 11.8321,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "reporting_delay": {
+              "alert_pct": 2.2901,
+              "baseline_pct": 0.3817,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 1.9084,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 0.3817,
+              "alert_pct": 0.3817,
+              "baseline_pct": 0.0,
+              "correct": 1,
+              "correct_pct": 0.3817,
+              "median_delay_months": 2.0,
+              "missed": 261,
+              "new_alert_pct": 0.3817,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "short_up": {
+              "additional_correct_pct": 3.0534,
+              "alert_pct": 3.0534,
+              "baseline_pct": 0.0,
+              "correct": 8,
+              "correct_pct": 3.0534,
+              "median_delay_months": 2.0,
+              "missed": 254,
+              "new_alert_pct": 3.0534,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            }
+          }
+        },
+        "seasonal": {
+          "alerts": 7,
+          "any_offence_per_100_districts": 2.6718,
+          "coverage_pct": 96.4695,
+          "districts_flagged_any": 7,
+          "false_alerts_per_100": 2.6718,
+          "mae": 26.3203,
+          "mean_interval_width": 137.715,
+          "null_alerts_per_100": 0.4294,
+          "null_any_offence_per_100_districts": 0.4294,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 0.3817,
+              "alert_pct": 0.3817,
+              "baseline_pct": 2.6718,
+              "correct": 1,
+              "correct_pct": 0.3817,
+              "median_delay_months": 2.0,
+              "missed": 261,
+              "new_alert_pct": 0.3817,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "persistent_up": {
+              "additional_correct_pct": 11.8321,
+              "alert_pct": 14.5038,
+              "baseline_pct": 2.6718,
+              "correct": 38,
+              "correct_pct": 14.5038,
+              "median_delay_months": 5.0,
+              "missed": 224,
+              "new_alert_pct": 11.8321,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "reporting_delay": {
+              "alert_pct": 2.2901,
+              "baseline_pct": 0.3817,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 1.9084,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 0.3817,
+              "alert_pct": 0.3817,
+              "baseline_pct": 0.0,
+              "correct": 1,
+              "correct_pct": 0.3817,
+              "median_delay_months": 2.0,
+              "missed": 261,
+              "new_alert_pct": 0.3817,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "short_up": {
+              "additional_correct_pct": 3.0534,
+              "alert_pct": 3.0534,
+              "baseline_pct": 0.0,
+              "correct": 8,
+              "correct_pct": 3.0534,
+              "median_delay_months": 2.0,
+              "missed": 254,
+              "new_alert_pct": 3.0534,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            }
+          }
+        }
+      },
+      "paired_mae": {
+        "force_omission_range": [
+          -0.17525,
+          -0.16232
+        ],
+        "forces": 36,
+        "forces_favouring_pooling": 35,
+        "pooled_minus_seasonal": -0.17057
+      },
+      "withheld": 15
+    },
+    "theft-from-the-person": {
+      "districts": 150,
+      "eligible": 165,
+      "evaluated": 150,
+      "methods": {
+        "pooled": {
+          "alerts": 8,
+          "any_offence_per_100_districts": 5.3333,
+          "comparator_flip_pct": 0.0,
+          "comparator_flips": 0,
+          "coverage_pct": 93.5556,
+          "districts_flagged_any": 8,
+          "false_alerts_per_100": 5.3333,
+          "largest_monthly_shift_reports": 1.2572,
+          "mae": 18.6678,
+          "mean_interval_width": 54.52,
+          "null_alerts_per_100": 3.8333,
+          "null_any_offence_per_100_districts": 3.8333,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 7.3333,
+              "alert_pct": 9.3333,
+              "baseline_pct": 5.3333,
+              "correct": 14,
+              "correct_pct": 9.3333,
+              "median_delay_months": 3.0,
+              "missed": 136,
+              "new_alert_pct": 7.3333,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "persistent_up": {
+              "additional_correct_pct": 16.0,
+              "alert_pct": 20.0,
+              "baseline_pct": 5.3333,
+              "correct": 29,
+              "correct_pct": 19.3333,
+              "median_delay_months": 5.0,
+              "missed": 120,
+              "new_alert_pct": 16.0,
+              "wrong": 1,
+              "wrong_pct": 0.6667
+            },
+            "reporting_delay": {
+              "alert_pct": 6.0,
+              "baseline_pct": 4.6667,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 1.3333,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 2.6667,
+              "alert_pct": 4.0,
+              "baseline_pct": 4.6667,
+              "correct": 6,
+              "correct_pct": 4.0,
+              "median_delay_months": 1.5,
+              "missed": 144,
+              "new_alert_pct": 2.6667,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "short_up": {
+              "additional_correct_pct": 4.6667,
+              "alert_pct": 8.6667,
+              "baseline_pct": 4.6667,
+              "correct": 12,
+              "correct_pct": 8.0,
+              "median_delay_months": 1.5,
+              "missed": 137,
+              "new_alert_pct": 4.6667,
+              "wrong": 1,
+              "wrong_pct": 0.6667
+            }
+          }
+        },
+        "seasonal": {
+          "alerts": 10,
+          "any_offence_per_100_districts": 6.6667,
+          "coverage_pct": 93.3333,
+          "districts_flagged_any": 10,
+          "false_alerts_per_100": 6.6667,
+          "mae": 18.8427,
+          "mean_interval_width": 54.4917,
+          "null_alerts_per_100": 4.6667,
+          "null_any_offence_per_100_districts": 4.6667,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 6.0,
+              "alert_pct": 8.6667,
+              "baseline_pct": 6.6667,
+              "correct": 13,
+              "correct_pct": 8.6667,
+              "median_delay_months": 3.0,
+              "missed": 137,
+              "new_alert_pct": 6.0,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "persistent_up": {
+              "additional_correct_pct": 16.0,
+              "alert_pct": 20.6667,
+              "baseline_pct": 6.6667,
+              "correct": 30,
+              "correct_pct": 20.0,
+              "median_delay_months": 5.0,
+              "missed": 119,
+              "new_alert_pct": 16.0,
+              "wrong": 1,
+              "wrong_pct": 0.6667
+            },
+            "reporting_delay": {
+              "alert_pct": 6.6667,
+              "baseline_pct": 4.6667,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 2.0,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 2.6667,
+              "alert_pct": 4.0,
+              "baseline_pct": 4.6667,
+              "correct": 6,
+              "correct_pct": 4.0,
+              "median_delay_months": 1.5,
+              "missed": 144,
+              "new_alert_pct": 2.6667,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "short_up": {
+              "additional_correct_pct": 4.6667,
+              "alert_pct": 8.6667,
+              "baseline_pct": 4.6667,
+              "correct": 12,
+              "correct_pct": 8.0,
+              "median_delay_months": 1.0,
+              "missed": 137,
+              "new_alert_pct": 4.6667,
+              "wrong": 1,
+              "wrong_pct": 0.6667
+            }
+          }
+        }
+      },
+      "paired_mae": {
+        "force_omission_range": [
+          -0.18195,
+          -0.1699
+        ],
+        "forces": 34,
+        "forces_favouring_pooling": 32,
+        "pooled_minus_seasonal": -0.17493
+      },
+      "withheld": 15
+    },
+    "vehicle-crime": {
+      "districts": 264,
+      "eligible": 279,
+      "evaluated": 264,
+      "methods": {
+        "pooled": {
+          "alerts": 16,
+          "any_offence_per_100_districts": 6.0606,
+          "comparator_flip_pct": 0.0,
+          "comparator_flips": 0,
+          "coverage_pct": 94.4129,
+          "districts_flagged_any": 16,
+          "false_alerts_per_100": 6.0606,
+          "largest_monthly_shift_reports": 0.4499,
+          "mae": 22.4228,
+          "mean_interval_width": 94.6821,
+          "null_alerts_per_100": 0.9943,
+          "null_any_offence_per_100_districts": 0.9943,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 15.1515,
+              "alert_pct": 17.0455,
+              "baseline_pct": 4.9242,
+              "correct": 45,
+              "correct_pct": 17.0455,
+              "median_delay_months": 2.0,
+              "missed": 219,
+              "new_alert_pct": 15.1515,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "persistent_up": {
+              "additional_correct_pct": 13.6364,
+              "alert_pct": 17.0455,
+              "baseline_pct": 4.9242,
+              "correct": 44,
+              "correct_pct": 16.6667,
+              "median_delay_months": 3.5,
+              "missed": 219,
+              "new_alert_pct": 13.6364,
+              "wrong": 1,
+              "wrong_pct": 0.3788
+            },
+            "reporting_delay": {
+              "alert_pct": 7.9545,
+              "baseline_pct": 2.6515,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 5.303,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 10.9848,
+              "alert_pct": 12.1212,
+              "baseline_pct": 2.6515,
+              "correct": 32,
+              "correct_pct": 12.1212,
+              "median_delay_months": 1.0,
+              "missed": 232,
+              "new_alert_pct": 10.9848,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "short_up": {
+              "additional_correct_pct": 5.6818,
+              "alert_pct": 7.5758,
+              "baseline_pct": 2.6515,
+              "correct": 19,
+              "correct_pct": 7.197,
+              "median_delay_months": 1.0,
+              "missed": 244,
+              "new_alert_pct": 5.6818,
+              "wrong": 1,
+              "wrong_pct": 0.3788
+            }
+          }
+        },
+        "seasonal": {
+          "alerts": 16,
+          "any_offence_per_100_districts": 6.0606,
+          "coverage_pct": 94.3497,
+          "districts_flagged_any": 16,
+          "false_alerts_per_100": 6.0606,
+          "mae": 22.5937,
+          "mean_interval_width": 95.2279,
+          "null_alerts_per_100": 1.0417,
+          "null_any_offence_per_100_districts": 1.0417,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 15.1515,
+              "alert_pct": 17.0455,
+              "baseline_pct": 4.9242,
+              "correct": 45,
+              "correct_pct": 17.0455,
+              "median_delay_months": 2.0,
+              "missed": 219,
+              "new_alert_pct": 15.1515,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "persistent_up": {
+              "additional_correct_pct": 13.2576,
+              "alert_pct": 16.6667,
+              "baseline_pct": 4.9242,
+              "correct": 43,
+              "correct_pct": 16.2879,
+              "median_delay_months": 3.0,
+              "missed": 220,
+              "new_alert_pct": 13.2576,
+              "wrong": 1,
+              "wrong_pct": 0.3788
+            },
+            "reporting_delay": {
+              "alert_pct": 7.9545,
+              "baseline_pct": 2.6515,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 5.303,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 10.9848,
+              "alert_pct": 12.1212,
+              "baseline_pct": 2.6515,
+              "correct": 32,
+              "correct_pct": 12.1212,
+              "median_delay_months": 1.0,
+              "missed": 232,
+              "new_alert_pct": 10.9848,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "short_up": {
+              "additional_correct_pct": 5.6818,
+              "alert_pct": 7.5758,
+              "baseline_pct": 2.6515,
+              "correct": 19,
+              "correct_pct": 7.197,
+              "median_delay_months": 1.0,
+              "missed": 244,
+              "new_alert_pct": 5.6818,
+              "wrong": 1,
+              "wrong_pct": 0.3788
+            }
+          }
+        }
+      },
+      "paired_mae": {
+        "force_omission_range": [
+          -0.18369,
+          -0.16322
+        ],
+        "forces": 36,
+        "forces_favouring_pooling": 35,
+        "pooled_minus_seasonal": -0.17086
+      },
+      "withheld": 15
+    },
+    "violent-crime": {
+      "districts": 274,
+      "eligible": 289,
+      "evaluated": 274,
+      "methods": {
+        "pooled": {
+          "alerts": 48,
+          "any_offence_per_100_districts": 17.5182,
+          "comparator_flip_pct": 0.0,
+          "comparator_flips": 0,
+          "coverage_pct": 85.0669,
+          "districts_flagged_any": 48,
+          "false_alerts_per_100": 17.5182,
+          "largest_monthly_shift_reports": 0.1901,
+          "mae": 86.7166,
+          "mean_interval_width": 250.4565,
+          "null_alerts_per_100": 2.281,
+          "null_any_offence_per_100_districts": 2.281,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 39.4161,
+              "alert_pct": 43.7956,
+              "baseline_pct": 17.1533,
+              "correct": 113,
+              "correct_pct": 41.2409,
+              "median_delay_months": 2.0,
+              "missed": 154,
+              "new_alert_pct": 32.8467,
+              "wrong": 7,
+              "wrong_pct": 2.5547
+            },
+            "persistent_up": {
+              "additional_correct_pct": 72.6277,
+              "alert_pct": 87.9562,
+              "baseline_pct": 17.1533,
+              "correct": 241,
+              "correct_pct": 87.9562,
+              "median_delay_months": 2.0,
+              "missed": 33,
+              "new_alert_pct": 70.8029,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "reporting_delay": {
+              "alert_pct": 40.8759,
+              "baseline_pct": 7.2993,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 33.5766,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 32.8467,
+              "alert_pct": 35.4015,
+              "baseline_pct": 5.4745,
+              "correct": 90,
+              "correct_pct": 32.8467,
+              "median_delay_months": 2.0,
+              "missed": 177,
+              "new_alert_pct": 31.7518,
+              "wrong": 7,
+              "wrong_pct": 2.5547
+            },
+            "short_up": {
+              "additional_correct_pct": 59.4891,
+              "alert_pct": 64.9635,
+              "baseline_pct": 5.4745,
+              "correct": 178,
+              "correct_pct": 64.9635,
+              "median_delay_months": 1.0,
+              "missed": 96,
+              "new_alert_pct": 59.4891,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            }
+          }
+        },
+        "seasonal": {
+          "alerts": 48,
+          "any_offence_per_100_districts": 17.5182,
+          "coverage_pct": 85.0365,
+          "districts_flagged_any": 48,
+          "false_alerts_per_100": 17.5182,
+          "mae": 86.7665,
+          "mean_interval_width": 250.9973,
+          "null_alerts_per_100": 2.281,
+          "null_any_offence_per_100_districts": 2.281,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 39.4161,
+              "alert_pct": 43.7956,
+              "baseline_pct": 17.1533,
+              "correct": 113,
+              "correct_pct": 41.2409,
+              "median_delay_months": 2.0,
+              "missed": 154,
+              "new_alert_pct": 32.8467,
+              "wrong": 7,
+              "wrong_pct": 2.5547
+            },
+            "persistent_up": {
+              "additional_correct_pct": 72.6277,
+              "alert_pct": 87.9562,
+              "baseline_pct": 17.1533,
+              "correct": 241,
+              "correct_pct": 87.9562,
+              "median_delay_months": 2.0,
+              "missed": 33,
+              "new_alert_pct": 70.8029,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            },
+            "reporting_delay": {
+              "alert_pct": 40.8759,
+              "baseline_pct": 7.2993,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 33.5766,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 32.8467,
+              "alert_pct": 35.4015,
+              "baseline_pct": 5.4745,
+              "correct": 90,
+              "correct_pct": 32.8467,
+              "median_delay_months": 2.0,
+              "missed": 177,
+              "new_alert_pct": 31.7518,
+              "wrong": 7,
+              "wrong_pct": 2.5547
+            },
+            "short_up": {
+              "additional_correct_pct": 59.4891,
+              "alert_pct": 64.9635,
+              "baseline_pct": 5.4745,
+              "correct": 178,
+              "correct_pct": 64.9635,
+              "median_delay_months": 1.0,
+              "missed": 96,
+              "new_alert_pct": 59.4891,
+              "wrong": 0,
+              "wrong_pct": 0.0
+            }
+          }
+        }
+      },
+      "paired_mae": {
+        "force_omission_range": [
+          -0.05234,
+          -0.0453
+        ],
+        "forces": 36,
+        "forces_favouring_pooling": 29,
+        "pooled_minus_seasonal": -0.04997
+      },
+      "withheld": 15
+    }
+  },
+  "by_volume": {
+    "regular": {
+      "districts": 274,
+      "eligible": 2497,
+      "evaluated": 2366,
+      "methods": {
+        "pooled": {
+          "alerts": 186,
+          "any_offence_per_100_districts": 36.1314,
+          "comparator_flip_pct": 0.0423,
+          "comparator_flips": 1,
+          "coverage_pct": 92.0999,
+          "districts_flagged_any": 99,
+          "false_alerts_per_100": 7.8614,
+          "largest_monthly_shift_reports": 1.3005,
+          "mae": 29.2681,
+          "mean_interval_width": 109.1022,
+          "null_alerts_per_100": 1.2257,
+          "null_any_offence_per_100_districts": 8.531,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 16.2722,
+              "alert_pct": 19.8225,
+              "baseline_pct": 7.6078,
+              "correct": 447,
+              "correct_pct": 18.8926,
+              "median_delay_months": 2.0,
+              "missed": 1897,
+              "new_alert_pct": 15.3846,
+              "wrong": 22,
+              "wrong_pct": 0.9298
+            },
+            "persistent_up": {
+              "additional_correct_pct": 27.3457,
+              "alert_pct": 33.601,
+              "baseline_pct": 7.6078,
+              "correct": 765,
+              "correct_pct": 32.3331,
+              "median_delay_months": 2.0,
+              "missed": 1571,
+              "new_alert_pct": 26.7117,
+              "wrong": 30,
+              "wrong_pct": 1.268
+            },
+            "reporting_delay": {
+              "alert_pct": 10.6509,
+              "baseline_pct": 4.0152,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 7.481,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 11.3271,
+              "alert_pct": 12.7219,
+              "baseline_pct": 2.705,
+              "correct": 279,
+              "correct_pct": 11.7921,
+              "median_delay_months": 2.0,
+              "missed": 2065,
+              "new_alert_pct": 11.1581,
+              "wrong": 22,
+              "wrong_pct": 0.9298
+            },
+            "short_up": {
+              "additional_correct_pct": 15.1733,
+              "alert_pct": 17.5824,
+              "baseline_pct": 2.705,
+              "correct": 412,
+              "correct_pct": 17.4134,
+              "median_delay_months": 1.0,
+              "missed": 1950,
+              "new_alert_pct": 15.1733,
+              "wrong": 4,
+              "wrong_pct": 0.1691
+            }
+          }
+        },
+        "seasonal": {
+          "alerts": 186,
+          "any_offence_per_100_districts": 36.4964,
+          "coverage_pct": 92.1245,
+          "districts_flagged_any": 100,
+          "false_alerts_per_100": 7.8614,
+          "mae": 29.3985,
+          "mean_interval_width": 109.6204,
+          "null_alerts_per_100": 1.2891,
+          "null_any_offence_per_100_districts": 8.9416,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 16.2722,
+              "alert_pct": 19.8225,
+              "baseline_pct": 7.6078,
+              "correct": 447,
+              "correct_pct": 18.8926,
+              "median_delay_months": 2.0,
+              "missed": 1897,
+              "new_alert_pct": 15.3846,
+              "wrong": 22,
+              "wrong_pct": 0.9298
+            },
+            "persistent_up": {
+              "additional_correct_pct": 27.1767,
+              "alert_pct": 33.432,
+              "baseline_pct": 7.6078,
+              "correct": 761,
+              "correct_pct": 32.164,
+              "median_delay_months": 2.0,
+              "missed": 1575,
+              "new_alert_pct": 26.5427,
+              "wrong": 30,
+              "wrong_pct": 1.268
+            },
+            "reporting_delay": {
+              "alert_pct": 10.5664,
+              "baseline_pct": 4.0152,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 7.3542,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 11.2003,
+              "alert_pct": 12.5951,
+              "baseline_pct": 2.7895,
+              "correct": 276,
+              "correct_pct": 11.6653,
+              "median_delay_months": 2.0,
+              "missed": 2068,
+              "new_alert_pct": 11.0313,
+              "wrong": 22,
+              "wrong_pct": 0.9298
+            },
+            "short_up": {
+              "additional_correct_pct": 15.2578,
+              "alert_pct": 17.7092,
+              "baseline_pct": 2.7895,
+              "correct": 416,
+              "correct_pct": 17.5824,
+              "median_delay_months": 1.0,
+              "missed": 1947,
+              "new_alert_pct": 15.2578,
+              "wrong": 3,
+              "wrong_pct": 0.1268
+            }
+          }
+        }
+      },
+      "paired_mae": {
+        "force_omission_range": [
+          -0.13237,
+          -0.12859
+        ],
+        "forces": 36,
+        "forces_favouring_pooling": 36,
+        "pooled_minus_seasonal": -0.13041
+      },
+      "withheld": 131
+    },
+    "sparse": {
+      "districts": 253,
+      "eligible": 817,
+      "evaluated": 740,
+      "methods": {
+        "pooled": {
+          "alerts": 40,
+          "any_offence_per_100_districts": 14.6245,
+          "comparator_flip_pct": 0.5405,
+          "comparator_flips": 4,
+          "coverage_pct": 92.6014,
+          "districts_flagged_any": 37,
+          "false_alerts_per_100": 5.4054,
+          "largest_monthly_shift_reports": 1.2572,
+          "mae": 4.2112,
+          "mean_interval_width": 18.6056,
+          "null_alerts_per_100": 1.0304,
+          "null_any_offence_per_100_districts": 3.0138,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 2.1622,
+              "alert_pct": 2.973,
+              "baseline_pct": 4.8649,
+              "correct": 21,
+              "correct_pct": 2.8378,
+              "median_delay_months": 3.0,
+              "missed": 718,
+              "new_alert_pct": 2.1622,
+              "wrong": 1,
+              "wrong_pct": 0.1351
+            },
+            "persistent_up": {
+              "additional_correct_pct": 19.4595,
+              "alert_pct": 23.7838,
+              "baseline_pct": 4.8649,
+              "correct": 175,
+              "correct_pct": 23.6486,
+              "median_delay_months": 4.0,
+              "missed": 564,
+              "new_alert_pct": 19.3243,
+              "wrong": 1,
+              "wrong_pct": 0.1351
+            },
+            "reporting_delay": {
+              "alert_pct": 4.4595,
+              "baseline_pct": 2.5676,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 2.2973,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 0.9459,
+              "alert_pct": 1.2162,
+              "baseline_pct": 2.027,
+              "correct": 8,
+              "correct_pct": 1.0811,
+              "median_delay_months": 1.0,
+              "missed": 731,
+              "new_alert_pct": 0.9459,
+              "wrong": 1,
+              "wrong_pct": 0.1351
+            },
+            "short_up": {
+              "additional_correct_pct": 7.1622,
+              "alert_pct": 9.1892,
+              "baseline_pct": 2.027,
+              "correct": 67,
+              "correct_pct": 9.0541,
+              "median_delay_months": 1.0,
+              "missed": 672,
+              "new_alert_pct": 7.1622,
+              "wrong": 1,
+              "wrong_pct": 0.1351
+            }
+          }
+        },
+        "seasonal": {
+          "alerts": 39,
+          "any_offence_per_100_districts": 13.834,
+          "coverage_pct": 92.6126,
+          "districts_flagged_any": 35,
+          "false_alerts_per_100": 5.2703,
+          "mae": 4.4265,
+          "mean_interval_width": 19.5285,
+          "null_alerts_per_100": 1.1993,
+          "null_any_offence_per_100_districts": 3.5079,
+          "scenarios": {
+            "persistent_down": {
+              "additional_correct_pct": 1.7568,
+              "alert_pct": 2.7027,
+              "baseline_pct": 4.7297,
+              "correct": 19,
+              "correct_pct": 2.5676,
+              "median_delay_months": 3.0,
+              "missed": 720,
+              "new_alert_pct": 1.7568,
+              "wrong": 1,
+              "wrong_pct": 0.1351
+            },
+            "persistent_up": {
+              "additional_correct_pct": 20.0,
+              "alert_pct": 24.0541,
+              "baseline_pct": 4.7297,
+              "correct": 177,
+              "correct_pct": 23.9189,
+              "median_delay_months": 4.0,
+              "missed": 562,
+              "new_alert_pct": 19.8649,
+              "wrong": 1,
+              "wrong_pct": 0.1351
+            },
+            "reporting_delay": {
+              "alert_pct": 4.0541,
+              "baseline_pct": 2.7027,
+              "correct_pct": null,
+              "median_delay_months": null,
+              "new_alert_pct": 1.8919,
+              "wrong_pct": null
+            },
+            "short_down": {
+              "additional_correct_pct": 0.8108,
+              "alert_pct": 1.0811,
+              "baseline_pct": 2.027,
+              "correct": 7,
+              "correct_pct": 0.9459,
+              "median_delay_months": 1.0,
+              "missed": 732,
+              "new_alert_pct": 0.8108,
+              "wrong": 1,
+              "wrong_pct": 0.1351
+            },
+            "short_up": {
+              "additional_correct_pct": 7.1622,
+              "alert_pct": 9.1892,
+              "baseline_pct": 2.027,
+              "correct": 67,
+              "correct_pct": 9.0541,
+              "median_delay_months": 1.0,
+              "missed": 672,
+              "new_alert_pct": 7.1622,
+              "wrong": 1,
+              "wrong_pct": 0.1351
+            }
+          }
+        }
+      },
+      "paired_mae": {
+        "force_omission_range": [
+          -0.22052,
+          -0.21175
+        ],
+        "forces": 36,
+        "forces_favouring_pooling": 36,
+        "pooled_minus_seasonal": -0.21531
+      },
+      "withheld": 77
+    }
+  },
+  "candidate_district_offence_years": 4134,
+  "categories": [
+    "bicycle-theft",
+    "burglary",
+    "criminal-damage-arson",
+    "drugs",
+    "other-crime",
+    "other-theft",
+    "possession-of-weapons",
+    "public-order",
+    "robbery",
+    "shoplifting",
+    "theft-from-the-person",
+    "vehicle-crime",
+    "violent-crime"
+  ],
+  "description": "Historical sham dates and controlled shifts in recorded monthly counts.",
+  "design": {
+    "calibration_months": 12,
+    "change_pct": 30,
+    "comparators": 8,
+    "evaluation_months": 12,
+    "history_months": 30,
+    "minimum_calibration_rows": 30,
+    "nominal_coverage_pct": 90,
+    "null_repetitions": 8,
+    "onset_month": 4,
+    "prior_reports": 120,
+    "sparse_below_reports_per_month": 20
+  },
+  "districts": 318,
+  "inputs": {
+    "data/historical/police_uk_district_monthly_2017_2026.csv": "c3e9379ad2a3c838abc028d7c16e945780c2cbd4757726d02ee49a1571b7272d",
+    "data/historical/police_uk_monthly_2017_2026.csv": "372d139c9c6f373d2ada6c2c71a8870f1c26fd695891eb0f569caec8912413c7",
+    "stats/prospective_events.py": "ad1804514c64ceaf4d70dda6851361d579dc89a887dcc3876d5be547630e7daf"
+  },
+  "licence": "Open Government Licence v3.0",
+  "notes": [
+    "One row per district and offence year. All metrics use complete held-out rows only.",
+    "Historical false_alerts_per_100 is a sham-date proxy. Actual causes are unknown.",
+    "null_alerts_per_100 uses independent calendar-month resampling without a step change.",
+    "A partial primary-force upload or absent district cell can exclude a year. Missing counts are never set to zero.",
+    "A missing follow-up month withholds the whole annual comparison.",
+    "Simulated changes cannot identify an intervention effect, person, group or location.",
+    "Historical panels are revised snapshots. The original publication dates are not replayed."
+  ],
+  "overall": {
+    "districts": 274,
+    "eligible": 3314,
+    "evaluated": 3106,
+    "methods": {
+      "pooled": {
+        "alerts": 226,
+        "any_offence_per_100_districts": 41.9708,
+        "comparator_flip_pct": 0.161,
+        "comparator_flips": 5,
+        "coverage_pct": 92.2194,
+        "districts_flagged_any": 115,
+        "false_alerts_per_100": 7.2762,
+        "largest_monthly_shift_reports": 1.3005,
+        "mae": 23.2984,
+        "mean_interval_width": 87.5416,
+        "null_alerts_per_100": 1.1792,
+        "null_any_offence_per_100_districts": 11.0401,
+        "scenarios": {
+          "persistent_down": {
+            "additional_correct_pct": 12.9105,
+            "alert_pct": 15.8081,
+            "baseline_pct": 6.9543,
+            "correct": 468,
+            "correct_pct": 15.0676,
+            "median_delay_months": 2.0,
+            "missed": 2615,
+            "new_alert_pct": 12.2344,
+            "wrong": 23,
+            "wrong_pct": 0.7405
+          },
+          "persistent_up": {
+            "additional_correct_pct": 25.4668,
+            "alert_pct": 31.2621,
+            "baseline_pct": 6.9543,
+            "correct": 940,
+            "correct_pct": 30.264,
+            "median_delay_months": 2.0,
+            "missed": 2135,
+            "new_alert_pct": 24.9517,
+            "wrong": 31,
+            "wrong_pct": 0.9981
+          },
+          "reporting_delay": {
+            "alert_pct": 9.1758,
+            "baseline_pct": 3.6703,
+            "correct_pct": null,
+            "median_delay_months": null,
+            "new_alert_pct": 6.246,
+            "wrong_pct": null
+          },
+          "short_down": {
+            "additional_correct_pct": 8.8538,
+            "alert_pct": 9.9807,
+            "baseline_pct": 2.5435,
+            "correct": 287,
+            "correct_pct": 9.2402,
+            "median_delay_months": 2.0,
+            "missed": 2796,
+            "new_alert_pct": 8.725,
+            "wrong": 23,
+            "wrong_pct": 0.7405
+          },
+          "short_up": {
+            "additional_correct_pct": 13.2646,
+            "alert_pct": 15.5827,
+            "baseline_pct": 2.5435,
+            "correct": 479,
+            "correct_pct": 15.4218,
+            "median_delay_months": 1.0,
+            "missed": 2622,
+            "new_alert_pct": 13.2646,
+            "wrong": 5,
+            "wrong_pct": 0.161
+          }
+        }
+      },
+      "seasonal": {
+        "alerts": 225,
+        "any_offence_per_100_districts": 41.6058,
+        "coverage_pct": 92.2408,
+        "districts_flagged_any": 114,
+        "false_alerts_per_100": 7.244,
+        "mae": 23.449,
+        "mean_interval_width": 88.1561,
+        "null_alerts_per_100": 1.2677,
+        "null_any_offence_per_100_districts": 11.8157,
+        "scenarios": {
+          "persistent_down": {
+            "additional_correct_pct": 12.8139,
+            "alert_pct": 15.7437,
+            "baseline_pct": 6.9221,
+            "correct": 466,
+            "correct_pct": 15.0032,
+            "median_delay_months": 2.0,
+            "missed": 2617,
+            "new_alert_pct": 12.1378,
+            "wrong": 23,
+            "wrong_pct": 0.7405
+          },
+          "persistent_up": {
+            "additional_correct_pct": 25.4668,
+            "alert_pct": 31.1977,
+            "baseline_pct": 6.9221,
+            "correct": 938,
+            "correct_pct": 30.1996,
+            "median_delay_months": 2.0,
+            "missed": 2137,
+            "new_alert_pct": 24.9517,
+            "wrong": 31,
+            "wrong_pct": 0.9981
+          },
+          "reporting_delay": {
+            "alert_pct": 9.0148,
+            "baseline_pct": 3.7025,
+            "correct_pct": null,
+            "median_delay_months": null,
+            "new_alert_pct": 6.0528,
+            "wrong_pct": null
+          },
+          "short_down": {
+            "additional_correct_pct": 8.725,
+            "alert_pct": 9.8519,
+            "baseline_pct": 2.6079,
+            "correct": 283,
+            "correct_pct": 9.1114,
+            "median_delay_months": 2.0,
+            "missed": 2800,
+            "new_alert_pct": 8.5963,
+            "wrong": 23,
+            "wrong_pct": 0.7405
+          },
+          "short_up": {
+            "additional_correct_pct": 13.329,
+            "alert_pct": 15.6793,
+            "baseline_pct": 2.6079,
+            "correct": 483,
+            "correct_pct": 15.5505,
+            "median_delay_months": 1.0,
+            "missed": 2619,
+            "new_alert_pct": 13.329,
+            "wrong": 4,
+            "wrong_pct": 0.1288
+          }
+        }
+      }
+    },
+    "paired_mae": {
+      "force_omission_range": [
+        -0.15365,
+        -0.14837
+      ],
+      "forces": 36,
+      "forces_favouring_pooling": 36,
+      "pooled_minus_seasonal": -0.15064
+    },
+    "withheld": 208
+  },
+  "schema_version": "1.0.0",
+  "scorer_sha256": "b55d64f73a06322ad3608ffc48bcbbff5ec8437067e29bad6a0d41fa3a9ce8c4",
+  "source": "https://data.police.uk/data/"
+}

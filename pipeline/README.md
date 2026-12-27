@@ -50,3 +50,7 @@ This read-only check writes two files to `build/public-data`. The workflow advan
 The [Home Office index](https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables) is compared with the reviewed quarter and workbook links. A new quarter or changed URL sets `home_office.review_required` and emits a workflow warning. This is an index check, so a file replaced at an identical URL can escape detection. Verify file digests when preparing each release.
 
 Before updating the published data, archive the current inputs, predictions and release manifest under an immutable release tag. Review the new offence codes, reporting periods, force notes and quality flags. Reproduce the official totals first. Score open predictions independently, preserve their original chain and append judgements with the source and date. Update period-specific definitions, expected counts and digest checks together in a reviewed change. Never regenerate the original register with later information. Treat the supplementary macro ingestion script as a dated research utility. Its output goes to `build/` for review.
+
+## Monthly, spatial and temporal experiments
+
+Run `python3 -B pipeline/check_experiments.py` to replay all eight frozen experiments offline. The regular release build includes `pipeline/publish_experiments.py`. See [methods](../docs/EXPERIMENTS.md) and [snapshot collection](../docs/VINTAGES.md).

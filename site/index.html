@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="./atlas.css">
   <link rel="stylesheet" href="./pattern_review.css">
   <link rel="stylesheet" href="./evaluation.css">
+  <link rel="stylesheet" href="./experiments.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -34,6 +35,7 @@
           Outcomes
         </button>
         <button class="nav-tab" role="tab" aria-selected="false" data-tab="evaluation" id="tab-btn-evaluation">Evaluation</button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="experiments" id="tab-btn-experiments">Experiments</button>
         <button class="nav-tab" role="tab" aria-selected="false" data-tab="health" id="tab-btn-health">
           Data quality
         </button>
@@ -706,6 +708,9 @@
     <!-- ================================================================ -->
     <!-- TAB 7: CAUSAL INTERVENTIONS & RETROSPECTIVE VALIDATION LAB       -->
     <!-- ================================================================ -->
+    <section class="tab-panel" id="panel-experiments" role="tabpanel" aria-labelledby="tab-btn-experiments">
+      <p role="status">Loading experiments…</p>
+    </section>
     <section class="tab-panel" id="panel-evaluation" role="tabpanel" aria-labelledby="tab-btn-evaluation">
       <p role="status">Loading evaluation results…</p>
     </section>
@@ -866,7 +871,7 @@
           <div>
             <p class="section-kicker">Offline tools for authorised analysts</p>
             <h3>Review cases in an approved environment</h3>
-            <p class="card-sub"><a href="https://github.com/postrv/uk-crime-observatory/releases/download/v0.4.0/observatory-analyst-kit.zip">Download the offline analyst kit</a> to try these commands on synthetic examples. Keep case material inside authorised systems.</p>
+            <p class="card-sub"><a href="https://github.com/postrv/uk-crime-observatory/releases/download/v0.5.0/observatory-analyst-kit.zip">Download the offline analyst kit</a> to try these commands on synthetic examples. Keep case material inside authorised systems.</p>
           </div>
         </div>
 
@@ -913,7 +918,7 @@
         </details>
 
         <p class="card-sub" style="margin-top:12px">
-          <a href="https://github.com/postrv/uk-crime-observatory/releases/download/v0.4.0/observatory-analyst-kit.zip">Offline analyst kit</a> · Documentation:
+          <a href="https://github.com/postrv/uk-crime-observatory/releases/download/v0.5.0/observatory-analyst-kit.zip">Offline analyst kit</a> · Documentation:
           <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/INTERVENTION_REGISTER.md" target="_blank" rel="noopener">Intervention Register ↗</a> ·
           <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/RETROSPECTIVE_VALIDATION.md" target="_blank" rel="noopener">Retrospective Validation ↗</a> ·
           <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/INVESTIGATIVE_VALUE.md" target="_blank" rel="noopener">Investigative Value ↗</a> ·
@@ -1027,6 +1032,7 @@
   <script src="./investigative_value.js" defer></script>
   <script src="./causal_validation_ui.js" defer></script>
   <script src="./evaluation.js" defer></script>
+  <script src="./experiments.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>

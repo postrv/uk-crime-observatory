@@ -546,9 +546,10 @@ test("v0.3.0 /v1/validation serves published retrospective validation summary, s
   assert.equal((await api("validation?bad=1")).status, 400);
 });
 
-test("v0.4 evaluation routes expose aggregate results, exact source digests and conditional GET", async t => {
+test("v0.5 evaluation routes expose aggregate results, exact source digests and conditional GET", async t => {
   const {api}=setup(t);
   const entries = [
+    ["experiments","experiments",body=>assert.equal(body.experiments.monthly.planted.series,1920)],
     ["evaluation", "seasonal_benchmark", body=>assert.equal(body.by_split.held_out.n_trials,1440)],
     ["prospective","prospective_events_v4", body=>{
       assert.equal(body.status,"pending");
@@ -562,7 +563,7 @@ test("v0.4 evaluation routes expose aggregate results, exact source digests and 
     const {lineage,...values}=await reply.json();
     const raw=readFileSync(new URL("../../../site/data/"+name+".json",import.meta.url));
     assert.deepEqual(values,JSON.parse(raw));
-    assert.equal(lineage.release,"v0.4.0");
+    assert.equal(lineage.release,"v0.5.0");
     assert.equal(lineage.sha256_digest,Buffer.from(await crypto.subtle.digest("SHA-256",raw)).toString("hex"));
     verify(values);
     const etag=reply.headers.get("etag");

@@ -2,9 +2,13 @@
 
 [Public site](https://uk-crime-observatory.laurence-avent.workers.dev/) · [Coverage](docs/COVERAGE.md) · [Statistical methods](docs/STATISTICAL_METHODOLOGY.md) · [Source checks](https://github.com/postrv/uk-crime-observatory/tree/public-data)
 
+[Version 0.5.0](https://github.com/postrv/uk-crime-observatory/releases/tag/v0.5.0) adds [interactive experiments](https://uk-crime-observatory.laurence-avent.workers.dev/#experiments) on monthly review, search radius, trend detection, source revisions and analyst workload. [Study designs and limitations](docs/EXPERIMENTS.md) · [Results JSON](site/downloads/experiments.json) · [Metrics CSV](site/downloads/experiment_metrics.csv)
+
+At the same monthly limit on report openings, a multiscale search found more simulated series in the first month but fewer by month three. Across 3,106 complete district–offence years, delaying some reporting alone triggered new trend alerts in 6.25% of comparisons. These results describe simulations on public backgrounds. They cannot establish real links or causes.
+
 [Version 0.4.0](https://github.com/postrv/uk-crime-observatory/releases/tag/v0.4.0) adds a [case-review evaluation workspace](https://uk-crime-observatory.laurence-avent.workers.dev/#evaluation), three forward-looking district studies, a blinded offline pilot and source reconciliation downloads.
 
-## What the new evaluation found
+## Earlier benchmark and registered follow-up
 
 The [seasonal benchmark](docs/SEASONAL_BENCHMARK.md) uses 51,875 reports, ten areas, nine categories and 2,080 simulated trials. It compares the same review budget across five ranking rules. In the six new areas, recurrence recovered 1,100 of 1,440 injected series with three distinct reviews. Counting reports found 1,096. The paired difference of +0.28 percentage points has a 95% area resampling interval from −1.11 to +2.22. Seasonal ranking recovered 1,053. There is no clear improvement over counting. The predominantly sparse rural series and high-volume city series behave differently. Public reports have no verified linkage labels.
 
@@ -26,13 +30,13 @@ Open **Interventions** for 48 exploratory comparisons across nine public [regist
 
 The earlier [four-city simulation](docs/RETROSPECTIVE_VALIDATION.md) added synthetic series to backgrounds drawn from 37,311 Police.uk reports across four cities. It excluded the busiest 15% of locations when choosing anchors. That choice can favour recurrence ranking over the busy-location baseline. The [workload model](docs/INVESTIGATIVE_VALUE.md) uses assumed review times. The [benchmark](figures/fig8_validation_and_investigative_value.png) does not measure confirmed links or actual police time saved.
 
-For authorised analysts, the [standalone offline kit](https://github.com/postrv/uk-crime-observatory/releases/download/v0.4.0/observatory-analyst-kit.zip) bundles [aggregate feature review](docs/REVIEW_FEATURES.md), [synthetic-control area comparisons](docs/COMPARE_AREAS.md), partner-series validation (`stats/validate_partner_series.py`) and prospective review-ledger accounting (`stats/review_ledger.py`). Preserve identifiers and operational material within approved systems.
+For authorised analysts, the [standalone offline kit](https://github.com/postrv/uk-crime-observatory/releases/download/v0.5.0/observatory-analyst-kit.zip) bundles [aggregate feature review](docs/REVIEW_FEATURES.md), [synthetic-control area comparisons](docs/COMPARE_AREAS.md), partner-series validation (`stats/validate_partner_series.py`) and prospective review-ledger accounting (`stats/review_ledger.py`). Preserve identifiers and operational material within approved systems.
 
 ## Scope
 
 The reviewed [Home Office release](https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables) of 22 October 2026 covers recorded offences through June 2026. Across 43 territorial forces in England and Wales the total excluding fraud is 5,152,584. British Transport Police contributes a separate 94,066. Scotland and Northern Ireland are separate series. The 28 groups overlap. The serious-offence basket is a custom selection. The workbooks do not establish trial venue or a total of all indictable offences.
 
-The [downloads](site/downloads/manifest.json) (`schema_version: 3`, 36 files, every static asset strictly `< 24 MiB`) include the evaluation CSV, coverage and reconciliation CSVs, the prospective register, 15 CSV/ZSTD-Parquet table pairs plus two Parquet-only district panels covering 14-year PFA quarterly series (`2012–2026`), 11-year CSP quarterly series (`2015–2026`), 18-year knife crime (`2008–2026`), 9-year Police.uk monthly feeds (`2017–2026`) and 48 exploratory intervention scorecards alongside all v0.1.0 and v0.2.0 tables. The March and June 2026 years overlap by nine months. The two years ending in June are disjoint. See the [outcome composition](figures/fig5_all_crime_outcome_anatomy.png), [force comparisons](figures/fig6_national_indictable_scorecard_heatmap.png), [causal interventions](figures/fig7_synthetic_control_interventions.png), [retrospective validation](figures/fig8_validation_and_investigative_value.png) and [source catalogue](data/sources_catalog.json).
+The [downloads](site/downloads/manifest.json) (`schema_version: 3`, 38 files, every static asset strictly `< 24 MiB`) include the experiments JSON and CSV, evaluation CSV, coverage and reconciliation CSVs, the prospective register, 15 CSV/ZSTD-Parquet table pairs plus two Parquet-only district panels covering 14-year PFA quarterly series (`2012–2026`), 11-year CSP quarterly series (`2015–2026`), 18-year knife crime (`2008–2026`), 9-year Police.uk monthly feeds (`2017–2026`) and 48 exploratory intervention scorecards alongside all v0.1.0 and v0.2.0 tables. The March and June 2026 years overlap by nine months. The two years ending in June are disjoint. See the [outcome composition](figures/fig5_all_crime_outcome_anatomy.png), [force comparisons](figures/fig6_national_indictable_scorecard_heatmap.png), [causal interventions](figures/fig7_synthetic_control_interventions.png), [retrospective validation](figures/fig8_validation_and_investigative_value.png) and [source catalogue](data/sources_catalog.json).
 
 ## Running the site
 
@@ -73,6 +77,7 @@ wrangler dev --local --config infra/wrangler.toml --test-scheduled
 | /v1/outcomes?scope=all_crime&offence=shoplifting&area=cheshire | Recorded cohort, three denominators and source lineage |
 | /v1/codes?q=stalking | Workbook descriptions and force counts. Use ?code=46 for an exact match |
 | /v1/taxonomy · /v1/boundaries · /v1/forces | Group definitions, map and geography |
+| /v1/experiments | Eight aggregate studies with a release identifier and content digest |
 | /v1/evaluation | Five-method benchmark, results by setting, offence, series and area, paired uncertainty |
 | /v1/prospective | Registered studies, historical replays, decision rules and sensitivity checks |
 | /v1/coverage-audit | Missing and partially reported months, feed disagreements and district discrepancies |
@@ -89,6 +94,6 @@ Preserve the [original register](data/prospective_predictions.json) and [nationa
 
 ## Corrections and licence
 
-Report reproducible errors via [GitHub](https://github.com/postrv/uk-crime-observatory/issues) with period, metric, source and expected result. Do not upload case files or correspondence. This project grew from the [Carns research project](https://github.com/postrv/carns-burglary-osint-analysis). The [partnership brief](docs/CRUSH_CRIME_PARTNERSHIP_BRIEF.md) is an independent proposal.
+Report reproducible errors via [GitHub](https://github.com/postrv/uk-crime-observatory/issues) with period, metric, source and expected result. Do not upload case files or correspondence. This project grew from the [Carns research project](https://github.com/postrv/carns-burglary-osint-analysis).
 
 Original code uses the [MIT licence](LICENSE). Original text, letters and figures use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Other sources retain their respective terms.

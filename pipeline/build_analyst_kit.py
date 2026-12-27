@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproducibly package and offline-verify build/review/observatory-analyst-kit.zip (v0.4.0).
+"""Reproducibly package and offline-verify build/review/observatory-analyst-kit.zip (v0.5.0).
 
 Packages all zero-dependency offline police analyst CLIs, statistical engines, protocols,
 synthetic examples and unit tests into a deterministic ZIP archive, then extracts the ZIP
@@ -26,6 +26,11 @@ FIXED_ZIP_TIME = (2026, 12, 27, 14, 0, 0)
 # Exact source -> archive-path manifest (no operational data, no PII, zero external deps)
 STATIC_FILES: list[tuple[str, str]] = [
     ("LICENSE", "LICENSE"),
+    ("docs/EXPERIMENTS.md", "docs/EXPERIMENTS.md"),
+    ("site/downloads/experiments.json", "data/experiments.json"),
+    ("site/downloads/experiment_metrics.csv", "data/experiment_metrics.csv"),
+    ("site/experiments.js", "experiments.js"),
+    ("site/experiments.css", "experiments.css"),
     ("stats/blind_pilot.py", "stats/blind_pilot.py"),
     ("pipeline/test_blind_pilot.py", "pipeline/test_blind_pilot.py"),
     ("docs/BLIND_PILOT.md", "docs/BLIND_PILOT.md"),
@@ -140,6 +145,14 @@ def build_zip(out_path: Path) -> dict[str, object]:
     for arcname, text in sorted(synthetic_csvs.items()):
         entries.append((arcname, text.encode("utf-8")))
 
+    aggregates = (ROOT/'site/data/experiments.json').read_text().replace('<', r'\u003c')
+    shell = ('<!doctype html><html lang="en"><meta charset="utf-8">'
+             '<meta name="viewport" content="width=device-width, initial-scale=1">'
+             '<title>Observatory experiments</title><link rel="stylesheet" href="experiments.css">'
+             '<main style="max-width:1250px;margin:24px auto;padding:0 10px" id="panel-experiments"></main>'
+             '<script type="application/json" id="experiment-offline">'+aggregates+'</script>'
+             '<script src="experiments.js"></script><script>ObservatoryExperiments.render()</script></html>')
+    entries.append(('experiments.html', shell.encode()))
     with zipfile.ZipFile(out_path, "w") as zf:
         for arcname, payload in entries:
             _write_deterministic_zip_entry(zf, arcname, payload)
