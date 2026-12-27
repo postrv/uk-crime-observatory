@@ -9,6 +9,7 @@ from __future__ import annotations
 import argparse
 import calendar
 import csv
+from decimal import Decimal
 import hashlib
 import json
 import math
@@ -257,7 +258,11 @@ def evaluate(reg, plan, future):
     if any(c["flag"] for c in plan.summary["placebos"]):
         fails.append("earlier_placebo")
     gap = primary["gap_pct"]
-    if gap * control["gap_pct"] > 0 and abs(control["gap_pct"]) >= rules["negative_fraction"] * abs(gap) and control["p_raw"] <= rules["negative_alpha"]:
+    # Apply the inclusive threshold to the declared decimal gaps. Multiplication
+    # in binary floating point can put an exact 60% match just below the veto.
+    threshold = Decimal(str(rules["negative_fraction"])) * Decimal(str(abs(gap)))
+    if (gap * control["gap_pct"] > 0 and Decimal(str(abs(control["gap_pct"]))) >= threshold
+            and control["p_raw"] <= rules["negative_alpha"]):
         fails.append("negative_control")
     minimum = rules["min_gap_pct"]
     if abs(gap) < minimum:

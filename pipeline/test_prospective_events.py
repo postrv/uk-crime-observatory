@@ -100,6 +100,17 @@ class ProspectiveEvents(unittest.TestCase):
         self.assertIn("pretrend", rows[1]["checks_failed"])
         self.assertFalse(any(r["flagged"] for r in rows))
 
+    def test_inclusive_control_threshold(self):
+        sample = self.example()
+        for cat, target, comparator in (("burglary", 111, 41), ("public-order", 104, 31)):
+            values = sample.by_category[cat]
+            values.loc["Dorset", "2027-01"] += target
+            values.loc["Central Bedfordshire", "2027-01"] += comparator
+        row = pe.score_family(self.reg, self.plans, sample)[0]
+        self.assertEqual((row["gap_pct"], row["control_gap_pct"]), (16.042, 9.6252))
+        self.assertIn("negative_control", row["checks_failed"])
+        self.assertFalse(row["flagged"])
+
     def test_missing_data_withheld_no_substitution(self):
         sample = self.example()
         p = self.plans[0]
