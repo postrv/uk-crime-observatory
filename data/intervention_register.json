@@ -1,0 +1,738 @@
+{
+  "schema_version": "0.3.0",
+  "generated_at_utc": "2026-12-27T14:00:00Z",
+  "methodology_principles": {
+    "scientific_neutrality": "The register lists plausible increases, decreases and reporting changes. The register and retrospective analyses were first published together, so these hypotheses are exploratory.",
+    "data_scope": "Public evaluations use strictly aggregate official area-level police-recorded crime and outcomes series (Home Office PFA/CSP quarterly panels and Police.uk monthly panels). Individual-level custody or offender records are NEVER ingested into the public observatory.",
+    "gdpr_compliance": "The public evaluation does not use individual custody records. The separate offline protocol requires an authorised environment and an independent data-protection assessment.",
+    "anti_attribution_rule": "Area-level changes in police-recorded crime cannot establish individual causation or attribute offending to residents, nationalities, or protected demographic groups. Reporting propensity, proactive policing, displacement, and concurrent policy shifts must be evaluated alongside negative-control offences and placebos."
+  },
+  "interventions_count": 10,
+  "interventions": [
+    {
+      "id": "INT-2024-SDS40",
+      "title": "SDS40 Standard Determinate Sentences 40% Early Release Scheme",
+      "domain": "national_sentencing_legislative",
+      "status": "verified_active",
+      "public_data_eligible": true,
+      "announcement_date": "2024-07-12",
+      "effective_date": "2024-09-10",
+      "effective_month": "2024-09",
+      "effective_quarter": "2024-09",
+      "secondary_milestones": [
+        {
+          "label": "Statutory Instrument SI 2024/844 made & laid",
+          "date": "2024-07-17",
+          "month": "2024-07"
+        },
+        {
+          "label": "Tranche 1 releases (eligible standard determinate sentences under 5 years)",
+          "date": "2024-09-10",
+          "month": "2024-09"
+        },
+        {
+          "label": "Tranche 2 releases (eligible standard determinate sentences of 5 years or more)",
+          "date": "2024-10-22",
+          "month": "2024-10"
+        }
+      ],
+      "geography_level": "national_and_pfa",
+      "treated_units": [
+        "England & Wales (43 territorial forces)"
+      ],
+      "excluded_spillover_units": [],
+      "target_offences": [
+        "Shoplifting",
+        "All burglary",
+        "Vehicle offences",
+        "All robbery",
+        "Violence with injury",
+        "Theft from the person"
+      ],
+      "negative_control_offences": [
+        "Homicide",
+        "Rape",
+        "Death or serious injury - unlawful driving"
+      ],
+      "primary_sources": [
+        {
+          "label": "Ministry of Justice Official Statistics — Standard Determinate Sentence 40 (SDS40): September 2024 to June 2025",
+          "url": "https://www.gov.uk/government/publications/standard-determinate-sentence-40-sds40-september-2024-to-june-2025",
+          "verified_http": 200
+        },
+        {
+          "label": "The Criminal Justice Act 2003 (Requisite and Minimum Custodial Periods) Order 2024 (SI 2024/844)",
+          "url": "https://www.legislation.gov.uk/uksi/2024/844/made",
+          "verified_http": 200
+        },
+        {
+          "label": "UK Parliament Written Statement HLWS154 — SDS40 Tranche 2 Implementation (22 October 2024)",
+          "url": "https://questions-statements.parliament.uk/written-statements/detail/2024-10-22/hlws154",
+          "verified_http": 200
+        }
+      ],
+      "pre_specified_hypotheses": {
+        "increase_explanation": "Bringing forward conditional release from 50% to 40% temporarily expands the active community cohort of recently released prolific acquisitive offenders on licence, potentially raising short-term burglary, vehicle theft, or shoplifting counts above seasonal trend before recall/re-incarceration.",
+        "decrease_explanation": "Earlier licence supervision paired with temporary probation prioritisation or concurrent retail/policing operations could coincide with flat or declining recorded rates in specific categories.",
+        "null_explanation": "Because SDS40 releases represent a small fraction of the total active offending population and serious violent/sexual/domestic-abuse offences were statutorily excluded, aggregate monthly force-level crime counts may show no statistically detectable step change above pre-existing seasonal and multi-year trends."
+      },
+      "confounders_and_caveats": [
+        "National simultaneous treatment across all 43 England & Wales forces means no unexposed E&W territorial control group exists; identification relies on interrupted time series against multi-year seasonal trends and excluded-offence negative controls.",
+        "Coincides in September 2024 with the Zombie-Style Knives ban (2024-09-24) and ongoing Operation Pegasus retail crime reporting shifts.",
+        "MoJ administrative recall and reoffending cohorts cannot be observed directly in aggregate Police.uk or Home Office recorded-crime counts; statutory exclusions omitted serious violent (>=4y), sexual, and domestic abuse offences."
+      ],
+      "anti_attribution_notice": "Aggregate England & Wales crime counts cannot isolate individual reoffending by SDS40 releasees from broader economic, reporting, or policing shifts; official MoJ proven-reoffending cohorts are required for individual-level evaluation."
+    },
+    {
+      "id": "INT-2024-ZOMBIE-KNIFE",
+      "title": "Zombie-Style Knives and Machetes Prohibition Commencement",
+      "domain": "national_sentencing_legislative",
+      "status": "verified_active",
+      "public_data_eligible": true,
+      "announcement_date": "2024-04-30",
+      "effective_date": "2024-09-24",
+      "effective_month": "2024-09",
+      "effective_quarter": "2024-09",
+      "secondary_milestones": [
+        {
+          "label": "Statutory Instrument SI 2024/583 made (Criminal Justice Act 1988 Offensive Weapons Amendment)",
+          "date": "2024-04-30",
+          "month": "2024-04"
+        },
+        {
+          "label": "Pre-commencement surrender and compensation scheme window",
+          "date": "2024-08-26",
+          "month": "2024-08"
+        },
+        {
+          "label": "Full statutory prohibition enters into force in England & Wales",
+          "date": "2024-09-24",
+          "month": "2024-09"
+        }
+      ],
+      "geography_level": "national_and_pfa",
+      "treated_units": [
+        "England & Wales (43 territorial forces)"
+      ],
+      "excluded_spillover_units": [],
+      "target_offences": [
+        "Possession of weapons offences",
+        "Knife or sharp instrument offences (Home Office 17-year series)",
+        "Violence with injury",
+        "All robbery"
+      ],
+      "negative_control_offences": [
+        "Bicycle theft",
+        "Vehicle offences",
+        "Burglary of an unconnected building"
+      ],
+      "primary_sources": [
+        {
+          "label": "Home Office — Zombie-style knives banned (GOV.UK News, 24 September 2024)",
+          "url": "https://www.gov.uk/government/news/zombie-style-knives-banned",
+          "verified_http": 200
+        },
+        {
+          "label": "The Criminal Justice Act 1988 (Offensive Weapons) (Amendment, Surrender and Compensation) Order 2024 (SI 2024/583)",
+          "url": "https://www.legislation.gov.uk/uksi/2024/583/made",
+          "verified_http": 200
+        }
+      ],
+      "pre_specified_hypotheses": {
+        "increase_explanation": "Expanding the statutory scope of prohibited bladed articles combined with targeted police enforcement sweeps can increase recorded 'Possession of weapons offences' even if underlying weapon carriage is unchanged.",
+        "decrease_explanation": "Pre-ban surrender uptake, retail supply removal, and heightened deterrence (up to 2 years custody) may reduce serious knife-enabled assaults and robberies over subsequent quarters.",
+        "null_explanation": "Because standard domestic/kitchen knives and non-zombie bladed articles account for the majority of knife-enabled offences, headline quarterly knife-crime totals may exhibit no measurable break after 2024-09-24."
+      },
+      "confounders_and_caveats": [
+        "Proactive police stop-and-search intensity strongly drives recorded weapons-possession counts (enforcement-sensitive series) in opposite direction to harm reduction.",
+        "National simultaneous commencement overlaps in September 2024 with SDS40 Tranche 1 (2024-09-10).",
+        "Home Office knife-crime series tracks selected offences involving any sharp instrument rather than exclusively zombie-style blades."
+      ],
+      "anti_attribution_notice": "Changes in recorded weapons possession reflect both offender behaviour and police search/enforcement intensity and must not be attributed to any demographic group."
+    },
+    {
+      "id": "INT-2023-RETAIL-PEGASUS",
+      "title": "Retail Crime Action Plan and Project/Operation Pegasus Launch",
+      "domain": "national_sentencing_legislative",
+      "status": "verified_active",
+      "public_data_eligible": true,
+      "announcement_date": "2023-10-23",
+      "effective_date": "2023-10-23",
+      "effective_month": "2023-10",
+      "effective_quarter": "2023-12",
+      "secondary_milestones": [
+        {
+          "label": "Home Office & NPCC publish Retail Crime Action Plan and launch OPAL Pegasus intelligence hub",
+          "date": "2023-10-23",
+          "month": "2023-10"
+        }
+      ],
+      "geography_level": "national_pfa_and_csp",
+      "treated_units": [
+        "England & Wales (43 territorial forces & ~300 CSPs)"
+      ],
+      "excluded_spillover_units": [],
+      "target_offences": [
+        "Shoplifting",
+        "Robbery of business property"
+      ],
+      "negative_control_offences": [
+        "Home burglary",
+        "Vehicle offences",
+        "Bicycle theft"
+      ],
+      "primary_sources": [
+        {
+          "label": "Home Office — Action plan to tackle shoplifting launched (GOV.UK, 23 October 2023)",
+          "url": "https://www.gov.uk/government/news/action-plan-to-tackle-shoplifting-launched",
+          "verified_http": 200
+        },
+        {
+          "label": "NPCC — Policing Retail Crime Action Plan shows early impact",
+          "url": "https://news.npcc.police.uk/releases/policing-retail-crime-action-plan-shows-early-impact",
+          "verified_http": 200
+        }
+      ],
+      "pre_specified_hypotheses": {
+        "increase_explanation": "Stronger police attendance commitments, streamlined digital CCTV submission portals, and retailer reporting campaigns can sharply raise the fraction of retail thefts reported to police, causing recorded shoplifting to surge even without an equal rise in true theft incidence.",
+        "decrease_explanation": "Targeting prolific and organised retail crime networks via OPAL/Pegasus intelligence and hotspot patrols could eventually suppress true store theft volumes and raise charge rates.",
+        "null_explanation": "Uneven force-level implementation across 43 forces and persistent retail dark figures may produce mixed or flat trends once pre-existing post-2021 inflation-era shoplifting growth is controlled."
+      },
+      "confounders_and_caveats": [
+        "Classic reporting-propensity confounder: police-recorded shoplifting mixes true retail theft incidence with retailer willingness to report; compare against CSEW/BRC victimization surveys and non-retail burglary negative controls.",
+        "Home Office Counting Rules changed business-robbery recording in April 2025, creating a known series break for business robbery after 2025-04.",
+        "Pending-outcome backlogs (e.g. Avon & Somerset 37.2% pending) distort short-horizon charge comparisons."
+      ],
+      "anti_attribution_notice": "Recorded shoplifting rises after October 2023 cannot be distinguished from increased retailer reporting using police counts alone and must not be attributed to particular communities."
+    },
+    {
+      "id": "INT-2022-PCSC-ACT",
+      "title": "Police, Crime, Sentencing and Courts Act 2022 Core Commencement",
+      "domain": "national_sentencing_legislative",
+      "status": "verified_active",
+      "public_data_eligible": true,
+      "announcement_date": "2022-04-28",
+      "effective_date": "2022-06-28",
+      "effective_month": "2022-06",
+      "effective_quarter": "2022-06",
+      "secondary_milestones": [
+        {
+          "label": "Royal Assent received",
+          "date": "2022-04-28",
+          "month": "2022-04"
+        },
+        {
+          "label": "Commencement No. 1 Regulations (SI 2022/520) bring core public order, emergency-worker assault, memorial damage & encampment provisions into force",
+          "date": "2022-06-28",
+          "month": "2022-06"
+        }
+      ],
+      "geography_level": "national_and_pfa",
+      "treated_units": [
+        "England & Wales (43 territorial forces)"
+      ],
+      "excluded_spillover_units": [],
+      "target_offences": [
+        "Public order offences",
+        "Violence without injury",
+        "Criminal damage and arson",
+        "All recorded crime (excl. fraud)"
+      ],
+      "negative_control_offences": [
+        "Bicycle theft",
+        "Burglary of an unconnected building"
+      ],
+      "primary_sources": [
+        {
+          "label": "The Police, Crime, Sentencing and Courts Act 2022 (Commencement No. 1 and Transitional Provision) Regulations 2022 (SI 2022/520)",
+          "url": "https://www.legislation.gov.uk/uksi/2022/520/body",
+          "verified_http": 200
+        },
+        {
+          "label": "Home Office / MoJ — Police, Crime, Sentencing and Courts Act 2022 commencement schedule (GOV.UK)",
+          "url": "https://www.gov.uk/government/publications/police-crime-sentencing-and-courts-bill-2021-overarching-documents/police-crime-sentencing-and-courts-act-2022-commencement-schedule",
+          "verified_http": 200
+        }
+      ],
+      "pre_specified_hypotheses": {
+        "increase_explanation": "New statutory public-nuisance and public-order enforcement powers could increase recorded public-order offences during protest or summer policing periods.",
+        "decrease_explanation": "Higher maximum sentences for assaults on emergency workers and tightened custodial release thresholds for serious violent/sexual offenders could deter offending or reduce volumes marginally over time.",
+        "null_explanation": "Phased multi-year commencements across dozens of disparate provisions (and post-COVID 2021–2022 mobility normalisation) make an abrupt June 2022 national step change unlikely across aggregate offence groups."
+      },
+      "confounders_and_caveats": [
+        "Post-COVID mobility recovery through 2021–2022 and cost-of-living inflation in mid-2022 strongly confound national pre/post comparisons around June 2022.",
+        "Act provisions commenced in multiple tranches across 2022–2024 rather than a single shock.",
+        "Home Office Counting Rules changes (e.g., May 2023 principal-crime/harassment counting updates) affect later post-period quarters."
+      ],
+      "anti_attribution_notice": "National post-commencement trends reflect overlapping statutory, macroeconomic, and recording shifts and carry no causal attribution to any individual or demographic group."
+    },
+    {
+      "id": "INT-2025-MACHINIZE",
+      "title": "NCA and NPCC Operation Machinize Cash-Business Enforcement Waves",
+      "domain": "local_regional_enforcement",
+      "status": "verified_active",
+      "public_data_eligible": true,
+      "announcement_date": "2025-04-10",
+      "effective_date": "2025-03-01",
+      "effective_month": "2025-03",
+      "effective_quarter": "2025-03",
+      "secondary_milestones": [
+        {
+          "label": "Wave 1 (March 2025): 3-week initial multi-agency high-street crackdown (380 premises visited; >£1m frozen; published 10 April 2025)",
+          "date": "2025-03-01",
+          "month": "2025-03"
+        },
+        {
+          "label": "Wave 2 (October 2025): Expanded national month of action across cash-intensive high-street fronts",
+          "date": "2025-10-01",
+          "month": "2025-10"
+        },
+        {
+          "label": "Wave 3 (October 2026): 3,029 premises visited/raided, 349 arrests, £2.2m cash & £6.8m commodities seized (published 11 November 2026)",
+          "date": "2026-10-01",
+          "month": "2026-10"
+        }
+      ],
+      "geography_level": "national_and_pfa",
+      "treated_units": [
+        "UK-wide participating police forces & ROCUs (E&W 43-force aggregate series)"
+      ],
+      "excluded_spillover_units": [],
+      "target_offences": [
+        "Trafficking of drugs",
+        "Possession of drugs",
+        "Miscellaneous crimes against society"
+      ],
+      "negative_control_offences": [
+        "Home burglary",
+        "Bicycle theft",
+        "Vehicle offences"
+      ],
+      "primary_sources": [
+        {
+          "label": "National Crime Agency — Operation Machinize: Hundreds of barbershops targeted in NCA-coordinated crackdown (10 April 2025)",
+          "url": "https://www.nationalcrimeagency.gov.uk/news/operation-machinize-hundreds-of-barbershops-targeted-in-nca-coordinated-crackdown",
+          "verified_http": 200
+        },
+        {
+          "label": "National Crime Agency — Operation Machinize: NCA-coordinated crackdown across the UK as work to reclaim the high street gathers pace (11 November 2026)",
+          "url": "https://www.nationalcrimeagency.gov.uk/news/operation-machinize-nca-coordinated-crackdown-across-the-uk-as-work-to-reclaim-the-high-street-gathers-pace",
+          "verified_http": 200
+        }
+      ],
+      "pre_specified_hypotheses": {
+        "increase_explanation": "Coordinated proactive premises raids during March 2025, October 2025, and October 2026 can create brief upward spikes in recorded drug-trafficking, possession, and society offences because proactive discovery drives police-recorded totals.",
+        "decrease_explanation": "Sustained disruption of cash-laundering nodes and commodity supply chains could modestly depress local drug-supply or illicit-trade activity in subsequent quarters.",
+        "null_explanation": "Because intelligence-led premises visits represent a tiny fraction of national recorded crime and many enforcement outcomes occur under HMRC/Trading Standards/POCA civil powers outside Home Office PRC, aggregate police-recorded totals may show no detectable break."
+      },
+      "confounders_and_caveats": [
+        "CRITICAL SELECTION BIAS: Operation Machinize raids intelligence-selected premises; enforcement hit rates NEVER equal underlying prevalence across legitimate high-street barbershops, vape shops, mini-marts, or car washes.",
+        "Many Operation Machinize disposals are civil Account Freezing Orders (AFOs), HMRC duty assessments, or Trading Standards seizures that do not enter Home Office Police Recorded Crime counts.",
+        "Wave 3 occurred in October 2026 (at the trailing edge of the 2026-10 Police.uk series and after the 2026-06 Home Office quarterly series)."
+      ],
+      "anti_attribution_notice": "Intelligence-targeted enforcement yield is NOT sector-wide prevalence and must never be used to stereotype or attribute illegality to legitimate high-street businesses, owners, or communities."
+    },
+    {
+      "id": "INT-2023-WETHERSFIELD",
+      "title": "Wethersfield Airfield Large-Scale Accommodation Site (Braintree CSP / Essex)",
+      "domain": "verified_local_site_opening_closure",
+      "status": "verified_active",
+      "public_data_eligible": true,
+      "announcement_date": "2023-03-29",
+      "effective_date": "2023-07-12",
+      "effective_month": "2023-07",
+      "effective_quarter": "2023-09",
+      "secondary_milestones": [
+        {
+          "label": "Ministerial parliamentary announcement of RAF Wethersfield site",
+          "date": "2023-03-29",
+          "month": "2023-03"
+        },
+        {
+          "label": "First occupancy: initial cohort of 46 single adult male asylum seekers arrive at Wethersfield",
+          "date": "2023-07-12",
+          "month": "2023-07"
+        }
+      ],
+      "geography_level": "csp_and_district",
+      "treated_units": [
+        "Braintree"
+      ],
+      "excluded_spillover_units": [
+        "Uttlesford",
+        "Chelmsford",
+        "Maldon",
+        "Colchester",
+        "Babergh",
+        "West Suffolk",
+        "South Cambridgeshire"
+      ],
+      "target_offences": [
+        "All recorded crime (excl. fraud)",
+        "Violence against the person",
+        "Public order offences",
+        "Criminal damage and arson",
+        "Theft offences"
+      ],
+      "negative_control_offences": [
+        "Vehicle offences",
+        "Business and community burglary",
+        "Homicide"
+      ],
+      "primary_sources": [
+        {
+          "label": "Home Office — Asylum seekers arrive at Wethersfield accommodation site (GOV.UK News, 13 July 2023)",
+          "url": "https://www.gov.uk/government/news/asylum-seekers-arrive-at-wethersfield-accommodation-site",
+          "verified_http": 200
+        },
+        {
+          "label": "Home Office — Wethersfield, Essex: factsheet (GOV.UK)",
+          "url": "https://www.gov.uk/government/publications/asylum-accommodation-at-military-sites-factsheets/wethersfield-essex-factsheet",
+          "verified_http": 200
+        },
+        {
+          "label": "Home Office in the Media — Accommodation sites factsheet (April 2023)",
+          "url": "https://homeofficemedia.blog.gov.uk/2023/04/03/accommodation-sites-factsheet-april-2023/",
+          "verified_http": 200
+        },
+        {
+          "label": "National Audit Office — Investigation into asylum accommodation (March 2024)",
+          "url": "https://www.nao.org.uk/reports/investigation-into-asylum-accommodation/",
+          "verified_http": 200
+        }
+      ],
+      "pre_specified_hypotheses": {
+        "increase_explanation": "A sudden institutional population concentration, on-site safeguarding/protest incidents, heightened policing presence, or anti-site public-order events could increase recorded local public-order, assault, or minor-incident calls in Braintree relative to synthetic non-contiguous donor districts.",
+        "decrease_explanation": "Dedicated Home Office local policing funding, on-site 24/7 security, and targeted Essex Police reassurance patrols around Wethersfield and Braintree could coincide with flat or lower recorded volumes in specific categories.",
+        "null_explanation": "Because Wethersfield is an isolated rural former airfield ~12 km from Braintree town centre housing ~500–800 residents within a district of ~155,000 people (~0.3%–0.5% of population), district-wide quarterly and monthly recorded crime series may show no statistically distinguishable departure from matched synthetic control donors."
+      },
+      "confounders_and_caveats": [
+        "Explicitly separates the 2023-03-29 ministerial announcement (anticipation/protest phase) from 2023-07-12 first occupancy (effective_month = 2023-07; effective_quarter = 2023-09).",
+        "Contiguous districts bordering Braintree (Uttlesford, Chelmsford, Maldon, Colchester, Babergh, West Suffolk, South Cambridgeshire) are excluded from the synthetic control donor pool to prevent spillover bias and tested separately.",
+        "District-level crime counts aggregate offences committed by any person (including protests, counter-protests, hate crimes against residents, staff/on-site incidents, and unrelated town-centre trends); aggregate counts NEVER identify whether victims or suspects were site residents.",
+        "Home Office Counting Rules revisions in May 2023 (immediately prior to July 2023) shifted violence/harassment totals nationwide — making matched synthetic control / DiD against unexposed English CSPs essential."
+      ],
+      "anti_attribution_notice": "Strictly aggregate Braintree district-level evaluation only. Recorded district crime counts cannot attribute any offence or trend to site residents, nationalities, or demographic groups; recorded incidents also include offences committed against residents and external protest activity."
+    },
+    {
+      "id": "INT-2023-BIBBY-STOCKHOLM",
+      "title": "Bibby Stockholm Accommodation Barge Opening and Closure (Portland / Dorset CSP)",
+      "domain": "verified_local_site_opening_closure",
+      "status": "verified_closed",
+      "public_data_eligible": true,
+      "announcement_date": "2023-04-05",
+      "effective_date": "2023-10-19",
+      "effective_month": "2023-10",
+      "effective_quarter": "2023-12",
+      "secondary_milestones": [
+        {
+          "label": "Initial brief boarding of 39 asylum seekers at Portland Port (evacuated 2023-08-11 after Legionella detection)",
+          "date": "2023-08-07",
+          "month": "2023-08"
+        },
+        {
+          "label": "Sustained re-occupation begins following Legionella remediation",
+          "date": "2023-10-19",
+          "month": "2023-10"
+        },
+        {
+          "label": "UK Government announces Bibby Stockholm contract will not be renewed",
+          "date": "2024-07-23",
+          "month": "2024-07"
+        },
+        {
+          "label": "Final residents depart barge ahead of January 2025 contract expiry",
+          "date": "2024-11-28",
+          "month": "2024-11"
+        },
+        {
+          "label": "Formal lease expiry and decommissioning completion",
+          "date": "2025-01-31",
+          "month": "2025-01"
+        }
+      ],
+      "geography_level": "csp_and_district",
+      "treated_units": [
+        "Dorset",
+        "Weymouth and Portland"
+      ],
+      "excluded_spillover_units": [
+        "Bournemouth, Christchurch and Poole",
+        "New Forest",
+        "Wiltshire",
+        "Somerset",
+        "East Devon"
+      ],
+      "target_offences": [
+        "All recorded crime (excl. fraud)",
+        "Violence against the person",
+        "Public order offences",
+        "Shoplifting",
+        "Criminal damage and arson"
+      ],
+      "negative_control_offences": [
+        "Burglary of an unconnected building",
+        "Vehicle offences",
+        "Bicycle theft"
+      ],
+      "primary_sources": [
+        {
+          "label": "Home Office — Portland Port: factsheet (GOV.UK, updated 28 November 2024)",
+          "url": "https://www.gov.uk/government/publications/asylum-accommodation-portland-port/portland-port-factsheet",
+          "verified_http": 200
+        },
+        {
+          "label": "Dorset Council — Final Bibby Stockholm update (December 2024)",
+          "url": "https://www.dorsetcouncil.gov.uk/news/final-bibby-stockholm-update-december-2024",
+          "verified_http": 200
+        },
+        {
+          "label": "National Audit Office — Investigation into asylum accommodation (March 2024)",
+          "url": "https://www.nao.org.uk/reports/investigation-into-asylum-accommodation/",
+          "verified_http": 200
+        }
+      ],
+      "pre_specified_hypotheses": {
+        "increase_explanation": "Temporary local concentration of ~300–400 residents plus protest/counter-protest policing around Portland Port and Weymouth during Oct 2023–Nov 2024 could raise local public-order or violence reports during operation, reversing after the Nov 2024 closure.",
+        "decrease_explanation": "Additional Dorset Police funding, visible port/Weymouth reassurance patrols, and off-season coastal tourism shifts could coincide with lower recorded crime during operation.",
+        "null_explanation": "Because peak occupancy (~400 residents) represents ~0.1% of Dorset unitary authority (~384,000) and ~0.6% of former Weymouth & Portland (~65,000), both the October 2023 re-occupation and November 2024 closure may register zero statistically significant departure from matched coastal donor districts."
+      },
+      "confounders_and_caveats": [
+        "Two-phase natural experiment: evaluates BOTH opening (2023-10 re-occupation, with 2023-08 brief 4-day boarding sensitivity check) AND closure (2024-11 decanting / 2025-01 contract end) to test reversibility.",
+        "UNITARY MERGER NOTE: Weymouth and Portland merged into Dorset unitary CSP on 1 April 2019; Home Office CSP series tracks harmonised Dorset unitary while Police.uk LSOA-prefix series allows sub-unitary inspection where LSOA names preserve legacy boundaries.",
+        "Strong coastal summer tourism seasonality in Weymouth/Portland requires multi-year seasonal matching against comparable coastal non-contiguous donors.",
+        "Contiguous authorities (BCP, New Forest, Wiltshire, Somerset, East Devon) excluded from donor pool."
+      ],
+      "anti_attribution_notice": "Strictly aggregate area-level analysis of Dorset / Weymouth & Portland only. Area totals do not distinguish offender or victim identity and cannot attribute local crime patterns to barge residents or any nationality."
+    },
+    {
+      "id": "INT-2020-NAPIER-BARRACKS",
+      "title": "Napier Barracks Contingency Accommodation Opening and Closure (Folkestone & Hythe CSP / Kent)",
+      "domain": "verified_local_site_opening_closure",
+      "status": "verified_closed",
+      "public_data_eligible": true,
+      "announcement_date": "2020-09-14",
+      "effective_date": "2020-09-21",
+      "effective_month": "2020-09",
+      "effective_quarter": "2020-09",
+      "secondary_milestones": [
+        {
+          "label": "First arrivals at Napier Barracks contingency accommodation in Folkestone",
+          "date": "2020-09-21",
+          "month": "2020-09"
+        },
+        {
+          "label": "Town and Country Planning (Napier Barracks) Special Development Order 2021 (SI 2021/962) extends use",
+          "date": "2021-09-20",
+          "month": "2021-09"
+        },
+        {
+          "label": "Home Office use of Napier Barracks ends and site returns to Ministry of Defence",
+          "date": "2025-12-01",
+          "month": "2025-12"
+        }
+      ],
+      "geography_level": "csp_and_district",
+      "treated_units": [
+        "Folkestone and Hythe"
+      ],
+      "excluded_spillover_units": [
+        "Dover",
+        "Canterbury",
+        "Ashford",
+        "Rother"
+      ],
+      "target_offences": [
+        "All recorded crime (excl. fraud)",
+        "Violence against the person",
+        "Public order offences",
+        "Criminal damage and arson",
+        "Theft offences"
+      ],
+      "negative_control_offences": [
+        "Vehicle offences",
+        "Burglary of an unconnected building",
+        "Bicycle theft"
+      ],
+      "primary_sources": [
+        {
+          "label": "Home Office — Napier Barracks, Folkestone: factsheet (GOV.UK)",
+          "url": "https://www.gov.uk/government/publications/asylum-accommodation-napier-barracks-folkestone/napier-barracks-folkestone-factsheet",
+          "verified_http": 200
+        },
+        {
+          "label": "The Town and Country Planning (Napier Barracks) Special Development Order 2021 (SI 2021/962)",
+          "url": "https://www.legislation.gov.uk/uksi/2021/962/note/made",
+          "verified_http": 200
+        },
+        {
+          "label": "Folkestone & Hythe District Council — Napier Barracks site timeline and December 2025 closure confirmation",
+          "url": "https://www.folkestone-hythe.gov.uk/community/napier-barracks",
+          "verified_http": 200
+        },
+        {
+          "label": "Home Office — Napier Barracks planning statement (accessible version, GOV.UK)",
+          "url": "https://www.gov.uk/government/consultations/napier-barracks-planning-application/napier-planning-statement-accessible-version",
+          "verified_http": 200
+        }
+      ],
+      "pre_specified_hypotheses": {
+        "increase_explanation": "Opening a 300–400-bed barracks site inside urban Folkestone alongside site unrest (Jan 2021 fire/damage), protests, and elevated police attendance could elevate recorded criminal-damage, public-order, or violence reports relative to matched synthetic control districts.",
+        "decrease_explanation": "Dedicated Kent Police liaison policing, site security, and COVID-19 lockdown restrictions in late 2020–early 2021 could suppress recorded local crime relative to control areas.",
+        "null_explanation": "Once 2020–2021 COVID-19 lockdown shocks and coastal Kent trends are matched via non-contiguous synthetic control donors, Folkestone & Hythe's multi-year crime trajectory (and post-December 2025 closure trajectory) may track synthetic control donors without sustained divergence."
+      },
+      "confounders_and_caveats": [
+        "SEVERE COVID-19 CONFOUNDER: September 2020 opening sits directly between UK national COVID lockdowns (Spring 2020, Nov 2020, Jan–Mar 2021); pre-fit and post-fit windows cross pandemic mobility shocks, requiring matched contemporaneous English donor CSPs.",
+        "District renamed from Shepway to Folkestone and Hythe in April 2018; ensure historical pre-2018 rows are harmonised cleanly under 'Folkestone and Hythe'.",
+        "Contiguous districts (Dover, Canterbury, Ashford, Rother) are excluded from the synthetic control donor pool to prevent spillover bias.",
+        "December 2025 closure enables an emerging post-closure check across 2026-01..2026-10 Police.uk monthly and 2026-03..2026-06 Home Office quarterly snapshots."
+      ],
+      "anti_attribution_notice": "Strictly aggregate Folkestone & Hythe district-level evaluation only. Recorded counts mix on-site, protest, victimisation, and wider town offences and cannot attribute crime to site residents or protected groups."
+    },
+    {
+      "id": "INT-COHORT-LARGE-SITES",
+      "title": "Staggered Multi-Site Large Contingency Accommodation Cohort Study (2020 and 2023)",
+      "domain": "verified_local_site_opening_closure",
+      "status": "verified_cohort_composite",
+      "public_data_eligible": true,
+      "announcement_date": "2020-09-14",
+      "effective_date": "2020-09-21",
+      "effective_month": "2020-09",
+      "effective_quarter": "2020-09",
+      "cohort_schedule": [
+        {
+          "unit": "Folkestone and Hythe",
+          "intervention_id": "INT-2020-NAPIER-BARRACKS",
+          "cohort_month": "2020-09",
+          "cohort_quarter": "2020-09"
+        },
+        {
+          "unit": "Braintree",
+          "intervention_id": "INT-2023-WETHERSFIELD",
+          "cohort_month": "2023-07",
+          "cohort_quarter": "2023-09"
+        },
+        {
+          "unit": "Dorset",
+          "intervention_id": "INT-2023-BIBBY-STOCKHOLM",
+          "cohort_month": "2023-10",
+          "cohort_quarter": "2023-12"
+        }
+      ],
+      "geography_level": "csp_and_district",
+      "treated_units": [
+        "Folkestone and Hythe",
+        "Braintree",
+        "Dorset"
+      ],
+      "excluded_spillover_units": [
+        "Dover",
+        "Canterbury",
+        "Ashford",
+        "Rother",
+        "Uttlesford",
+        "Chelmsford",
+        "Maldon",
+        "Colchester",
+        "Babergh",
+        "West Suffolk",
+        "South Cambridgeshire",
+        "Bournemouth, Christchurch and Poole",
+        "New Forest",
+        "Wiltshire",
+        "Somerset",
+        "East Devon"
+      ],
+      "target_offences": [
+        "All recorded crime (excl. fraud)",
+        "Violence against the person",
+        "Public order offences",
+        "Criminal damage and arson",
+        "Theft offences"
+      ],
+      "negative_control_offences": [
+        "Vehicle offences",
+        "Burglary of an unconnected building",
+        "Bicycle theft"
+      ],
+      "primary_sources": [
+        {
+          "label": "National Audit Office — Investigation into asylum accommodation (March 2024)",
+          "url": "https://www.nao.org.uk/reports/investigation-into-asylum-accommodation/",
+          "verified_http": 200
+        },
+        {
+          "label": "Home Office — Asylum seekers arrive at Wethersfield accommodation site (GOV.UK)",
+          "url": "https://www.gov.uk/government/news/asylum-seekers-arrive-at-wethersfield-accommodation-site",
+          "verified_http": 200
+        },
+        {
+          "label": "Home Office — Portland Port: factsheet (GOV.UK)",
+          "url": "https://www.gov.uk/government/publications/asylum-accommodation-portland-port/portland-port-factsheet",
+          "verified_http": 200
+        },
+        {
+          "label": "Home Office — Napier Barracks, Folkestone: factsheet (GOV.UK)",
+          "url": "https://www.gov.uk/government/publications/asylum-accommodation-napier-barracks-folkestone/napier-barracks-folkestone-factsheet",
+          "verified_http": 200
+        }
+      ],
+      "pre_specified_hypotheses": {
+        "increase_explanation": "Pooling three staggered openings across 2020 and 2023 improves statistical power to detect any consistent common post-opening increase in district recorded crime across event-time quarters/months e >= 0.",
+        "decrease_explanation": "If dedicated site policing grants and security interventions consistently outweigh site-related calls, pooled dynamic ATT(e) could turn negative relative to never-treated non-contiguous English districts.",
+        "null_explanation": "With small site populations relative to host districts and heterogeneous local contexts (urban barracks, rural airfield, port barge), pooled dynamic ATT(e) may remain indistinguishable from zero across all post-opening horizons while confirming clean pre-trends (e < -1)."
+      },
+      "confounders_and_caveats": [
+        "Uses Callaway & Sant'Anna (2021) group-time ATT(g, t) with never-treated and not-yet-treated non-contiguous donor pools to avoid naive two-way fixed effects (TWFE) negative-weight bias under staggered 2020 vs 2023 adoption.",
+        "Only 3 treated districts (1 per adoption cohort): standard asymptotic cluster SEs are supplemented by randomization inference across never-treated English districts and leave-one-site-out sensitivity.",
+        "All 16 contiguous neighbouring districts across the 3 sites are excluded from the donor pool."
+      ],
+      "anti_attribution_notice": "Strictly neutral multi-site aggregate area study. Tests increases, decreases, and null effects identically under pre-specified Callaway–Sant'Anna inference without attributing offending to any resident or demographic group."
+    },
+    {
+      "id": "INT-OFFLINE-CUSTODY",
+      "title": "Offline Authorised-Partner Prolific-Offender Custody-Interval Protocol",
+      "domain": "offline_authorised_partner_protocol",
+      "status": "offline_protocol_only",
+      "public_data_eligible": false,
+      "announcement_date": null,
+      "effective_date": null,
+      "effective_month": null,
+      "effective_quarter": null,
+      "geography_level": "partner_internal_rms_only",
+      "treated_units": [
+        "Authorised force-internal footprint (supplied offline only)"
+      ],
+      "excluded_spillover_units": [],
+      "target_offences": [
+        "Force-selected local acquisitive or volume crime categories"
+      ],
+      "negative_control_offences": [
+        "Unrelated crime categories in the same footprint and matched external donor footprints"
+      ],
+      "primary_sources": [
+        {
+          "label": "UK GDPR Article 10 & Data Protection Act 2018 (Part 3 — Law Enforcement Processing)",
+          "url": "https://www.legislation.gov.uk/ukpga/2018/12/part/3/enacted",
+          "verified_http": 200
+        },
+        {
+          "label": "Observatory Offline Custody Protocol & Analyst Toolkit Specification (local doc)",
+          "url": "docs/CUSTODY_PROTOCOL_OFFLINE.md",
+          "verified_http": null
+        }
+      ],
+      "pre_specified_hypotheses": {
+        "increase_explanation": "In a genuinely prolific offender's active local catchment, release from custody may coincide with a statistically detectable rise in matched category incidents relative to external synthetic control donors.",
+        "decrease_explanation": "Remand or custodial detention of an active prolific offender may coincide with a temporary reduction in local incidents compared to matched synthetic control donors.",
+        "null_explanation": "Local crime counts frequently show no measurable shift around a single individual's custody interval due to co-offenders, replacement, reporting noise, or small baseline counts."
+      },
+      "confounders_and_caveats": [
+        "NOT ELIGIBLE FOR PUBLIC OBSERVATORY DATA: Continuous individual arrest, remand, custody, and release dates constitute personal criminal-offence data under UK GDPR Art. 10 and DPA 2018 Part 3.",
+        "Authorised police analysts evaluate custody intervals strictly offline using `stats/compare_areas.cjs --synthetic-control` and the air-gapped `observatory-analyst-kit.zip` with zero network transmission.",
+        "Even offline, matched area drops around custody dates are correlational triage signals — never standalone evidential proof of offending."
+      ],
+      "anti_attribution_notice": "Strictly prohibited on public observatory infrastructure. Authorised law-enforcement evaluation must run offline under DPA 2018 Part 3 governance with no personal data uploaded to any web service."
+    }
+  ]
+}

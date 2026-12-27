@@ -28,13 +28,19 @@ from stats.prospective_register import canonical_json_bytes, verify_hash_chain
 DATA = ROOT / "data"
 HO = DATA / "home_office_outcomes"
 ALL_CRIME = DATA / "all_crime_outcomes"
+HISTORICAL = DATA / "historical"
 SITE = ROOT / "site"
 OUT = SITE / "downloads"
 RESULTS = ROOT / "results" / "national_observatory_results.json"
 SC = ROOT / "results" / "force_scorecards_ye_jun2026.csv"
 ALL_CRIME_SC = ROOT / "results" / "all_crime_scorecards_ye_jun2026.csv"
+INTERVENTION_REG = DATA / "intervention_register.json"
+INTERVENTION_SC = ROOT / "results" / "intervention_scorecards.csv"
+CAUSAL_RES = ROOT / "results" / "causal_intervention_results.json"
+RETRO_VAL = ROOT / "results" / "retrospective_validation_results.json"
 PRED_V2 = DATA / "prospective_predictions_v2.json"
 PIN = "2026-10-22"
+MAX_SITE_ASSET_BYTES = 24 * 1024 * 1024  # Strictly under Cloudflare's 25 MiB per-file static limit
 
 # Frozen v0.1.0 pilot release tables (always preserved unchanged)
 TABLES = {
@@ -53,6 +59,19 @@ V2_TABLES = {
     "all_crime_quarterly": (ALL_CRIME / "all_crime_quarterly.csv", 10836),
     "btp_outcomes": (ALL_CRIME / "btp_outcomes.csv", 112),
     "all_crime_scorecards": (ALL_CRIME_SC, 1204),
+}
+
+# Additive v0.3.0 historical panels (<6 MB CSV -> export BOTH CSV + ZSTD Parquet)
+V3_PAIR_TABLES = {
+    "pfa_quarterly_2012_2026": (HISTORICAL / "pfa_quarterly_2012_2026.csv", 72380),
+    "knife_quarterly_2009_2026": (HISTORICAL / "knife_quarterly_2009_2026.csv", 25696),
+    "police_uk_monthly_2017_2026": (HISTORICAL / "police_uk_monthly_2017_2026.csv", 66037),
+}
+
+# Massive v0.3.0 district panels (>24 MB CSV -> ZSTD Parquet ONLY in site/downloads/ to stay <25 MiB)
+V3_PARQUET_ONLY_TABLES = {
+    "csp_quarterly_2015_2026": (HISTORICAL / "csp_quarterly_2015_2026.csv", 289314),
+    "police_uk_district_monthly_2017_2026": (HISTORICAL / "police_uk_district_monthly_2017_2026.csv", 457999),
 }
 
 
@@ -124,13 +143,20 @@ def verify() -> None:
             "https://www.whatdotheyknow.com/new/" + link["wdtk_slug"] + "?"
         )
 
-    # 4. D1 schema integrity & release pin
+    # 4. v0.3.0 Historical panels & verified UK intervention register
+    run(HISTORICAL / "verify_historical.py")
+    reg_int = load(INTERVENTION_REG)
+    assert reg_int["interventions_count"] == len(reg_int["interventions"]) == 10
+    custody = next((x for x in reg_int["interventions"] if x["id"] == "INT-OFFLINE-CUSTODY"), None)
+    assert custody is not None and custody["public_data_eligible"] is False
+
+    # 5. D1 schema integrity & release pin
     with sqlite3.connect(":memory:") as db:
         db.executescript((ROOT / "infra" / "d1_schema.sql").read_text(encoding="utf-8"))
         assert db.execute("pragma integrity_check").fetchone() == ("ok",)
     assert load(RESULTS)["metadata"]["source_release"]["release_date"] == PIN
     print(
-        "Register chains, source digests, all-crime parity, 375 FOI targets and local schema verified."
+        "Register chains, source digests, all-crime parity, 9-18yr historical panels, 10 interventions, 375 FOI targets and local schema verified."
     )
 
 
@@ -304,6 +330,154 @@ def build_forces_directory() -> dict:
     }
 
 
+def build_historical_summary() -> dict:
+    """Build compact (<900 KB) 9-to-18 year historical summary for /v1/historical and browser charts."""
+    manifest = load(HISTORICAL / "historical_manifest.json")
+    cov = load(HISTORICAL / "police_uk_monthly_coverage_2017_2026.json")
+
+    # 1. 14-year Home Office PFA quarterly panel (57 quarters 2012-06..2026-06)
+    pfa_quarters_set: set[str] = set()
+    pfa_raw: dict[tuple[str, str], dict[str, int]] = {}
+    pfa_nat: dict[str, dict[str, int]] = {}
+    with (HISTORICAL / "pfa_quarterly_2012_2026.csv").open(encoding="utf-8", newline="") as fh:
+        for row in csv.DictReader(fh):
+            q = row["quarter_end"]
+            pfa_quarters_set.add(q)
+            f = row["force"]
+            cat = row["offence_category"]
+            rec = int(row["recorded"])
+            pfa_raw.setdefault((f, cat), {})[q] = rec
+            if row["territorial_scope"] == "territorial_ew":
+                pfa_nat.setdefault(cat, {})[q] = pfa_nat.get(cat, {}).get(q, 0) + rec
+
+    pfa_quarters = sorted(pfa_quarters_set)
+    pfa_national_ew43 = {
+        cat: [qmap.get(q) for q in pfa_quarters]
+        for cat, qmap in sorted(pfa_nat.items())
+    }
+    pfa_forces: dict[str, dict[str, list[int | None]]] = {}
+    for (f, cat), qmap in sorted(pfa_raw.items()):
+        pfa_forces.setdefault(f, {})[cat] = [qmap.get(q) for q in pfa_quarters]
+
+    # 2. 18.25-year Home Office Knife crime quarterly panel (73 quarters 2008-06..2026-06)
+    knife_quarters_set: set[str] = set()
+    knife_nat: dict[str, dict[str, int]] = {}
+    knife_forces_raw: dict[str, dict[str, int]] = {}
+    with (HISTORICAL / "knife_quarterly_2009_2026.csv").open(encoding="utf-8", newline="") as fh:
+        for row in csv.DictReader(fh):
+            q = row["quarter_end"]
+            knife_quarters_set.add(q)
+            desc = row["offence_description"]
+            rec = int(row["recorded"])
+            if row["territorial_scope"] == "territorial_ew":
+                knife_nat.setdefault(desc, {})[q] = knife_nat.get(desc, {}).get(q, 0) + rec
+            if desc == "All selected knife or sharp instrument offences":
+                knife_forces_raw.setdefault(row["force"], {})[q] = rec
+
+    knife_quarters = sorted(knife_quarters_set)
+    knife_national_ew43 = {
+        desc: [qmap.get(q) for q in knife_quarters]
+        for desc, qmap in sorted(knife_nat.items())
+    }
+    knife_forces = {
+        f: [qmap.get(q) for q in knife_quarters]
+        for f, qmap in sorted(knife_forces_raw.items())
+    }
+
+    # 3. 9-year Police.uk monthly panel (108 months 2017-11..2026-10; strictly null when missing!)
+    puk_months: list[str] = cov["months"]
+    puk_nat_cat: dict[str, dict[str, int]] = {}
+    puk_force_tot: dict[str, dict[str, int]] = {}
+    with (HISTORICAL / "police_uk_monthly_2017_2026.csv").open(encoding="utf-8", newline="") as fh:
+        for row in csv.DictReader(fh):
+            m = row["month"]
+            cat = row["category"]
+            f = row["force_name"]
+            c = int(row["count"])
+            puk_nat_cat.setdefault(cat, {})[m] = puk_nat_cat.get(cat, {}).get(m, 0) + c
+            puk_force_tot.setdefault(f, {})[m] = puk_force_tot.get(f, {}).get(m, 0) + c
+
+    puk_national_sum = {
+        cat: [mmap.get(m, 0) for m in puk_months]
+        for cat, mmap in sorted(puk_nat_cat.items())
+    }
+    puk_forces_all_crime = {
+        f: [mmap.get(m) for m in puk_months]
+        for f, mmap in sorted(puk_force_tot.items())
+    }
+
+    cov_forces_compact = [
+        {
+            "id": f.get("force_id") or f.get("id"),
+            "name": f.get("force_name") or f.get("name"),
+            "present_months": f["present_months_count"],
+            "missing_months_count": f.get("missing_months_count"),
+        }
+        for f in (cov.get("forces") if isinstance(cov.get("forces"), list) else cov.get("forces", {}).values())
+    ]
+
+    assert len(cov_forces_compact) == cov["providers_count"] == 45
+    for f in cov_forces_compact:
+        assert f["present_months"] + f["missing_months_count"] == len(puk_months) == 108, f["id"]
+        values = puk_forces_all_crime[f["name"]]
+        assert sum(v is not None for v in values) == f["present_months"], f["id"]
+        assert sum(v for v in values if v is not None) == cov["forces"][f["id"]]["total_incidents_108m"]
+    assert sum(f["missing_months_count"] for f in cov_forces_compact) == cov["total_missing_provider_months"]
+
+    csp_info = manifest.get("home_office_panels", {}).get("csp_quarterly_2015_2026", {})
+    return {
+        "schema_version": "1.0.0",
+        "generated_at_utc": manifest.get("generated_at_utc"),
+        "release_date": PIN,
+        "licence": "OGL-v3.0",
+        "pfa_quarterly": {
+            "quarters": pfa_quarters,
+            "national_ew43": pfa_national_ew43,
+            "forces": pfa_forces,
+        },
+        "knife_quarterly": {
+            "quarters": knife_quarters,
+            "ndqis_methodology_note": "Home Office NDQIS methodology break from 2019/20 onwards; Gloucestershire and BTP remain non-NDQIS aggregate returns.",
+            "national_ew43": knife_national_ew43,
+            "forces": knife_forces,
+        },
+        "police_uk_monthly": {
+            "months": puk_months,
+            "national_reported_sum": puk_national_sum,
+            "forces_all_crime": puk_forces_all_crime,
+            "coverage": {
+                "providers_count": cov.get("providers_count"),
+                "total_provider_months": cov.get("total_provider_months"),
+                "total_missing_provider_months": cov.get("total_missing_provider_months"),
+                "monthly_providers_present": cov.get("monthly_providers_present"),
+                "key_structural_blackouts": cov.get("key_structural_blackouts"),
+                "quarantined_corrupt_stubs": cov.get("quarantined_corrupt_stubs"),
+                "partial_upload_warnings": cov.get("partial_upload_warnings"),
+                "forces": cov_forces_compact,
+            },
+        },
+        "csp_panel_meta": {
+            "quarters_count": csp_info.get("quarters_count", 45),
+            "first_quarter": csp_info.get("first_quarter", "2015-06"),
+            "last_quarter": csp_info.get("last_quarter", "2026-06"),
+            "territorial_csps_count": csp_info.get("territorial_csps_count", 315),
+            "high_unassigned_csp_warnings_fy2025_26": csp_info.get(
+                "high_unassigned_csp_warnings_fy2025_26", []
+            ),
+        },
+        "downloads": {
+            "pfa_quarterly_parquet": "/downloads/pfa_quarterly_2012_2026.parquet",
+            "pfa_quarterly_csv": "/downloads/pfa_quarterly_2012_2026.csv",
+            "knife_quarterly_parquet": "/downloads/knife_quarterly_2009_2026.parquet",
+            "knife_quarterly_csv": "/downloads/knife_quarterly_2009_2026.csv",
+            "police_uk_monthly_parquet": "/downloads/police_uk_monthly_2017_2026.parquet",
+            "police_uk_monthly_csv": "/downloads/police_uk_monthly_2017_2026.csv",
+            "csp_quarterly_parquet": "/downloads/csp_quarterly_2015_2026.parquet",
+            "police_uk_district_monthly_parquet": "/downloads/police_uk_district_monthly_2017_2026.parquet",
+        },
+    }
+
+
 def export() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     (SITE / "data").mkdir(parents=True, exist_ok=True)
@@ -316,6 +490,8 @@ def export() -> None:
         (ALL_CRIME / "offence_taxonomy.json", SITE / "data" / "offence_taxonomy.json"),
         (DATA / "uk_pfa_boundaries.geojson", SITE / "data" / "uk_pfa_boundaries.geojson"),
         (PRED_V2, SITE / "data" / "prospective_predictions_v2.json"),
+        (INTERVENTION_REG, SITE / "data" / "intervention_register.json"),
+        (CAUSAL_RES, SITE / "data" / "causal_intervention_results.json"),
     ]
     for src, dst in static_copies:
         shutil.copyfile(src, dst)
@@ -326,14 +502,51 @@ def export() -> None:
         encoding="utf-8",
     )
 
-    # Combine frozen v0.1.0 tables (7) + additive v0.2.0 tables (4) = 11 verified pairs
-    active_tables = {**TABLES, **V2_TABLES}
+    hist_summary = build_historical_summary()
+    hist_text = json.dumps(hist_summary, ensure_ascii=False, separators=(",", ":"))
+    hist_bytes = len(hist_text.encode("utf-8"))
+    assert hist_bytes < 900 * 1024, f"historical_summary.json too large: {hist_bytes} bytes"
+    (SITE / "data" / "historical_summary.json").write_text(hist_text, encoding="utf-8")
+
+    # Publish compact validation summary from finalized retrospective_validation_results.json
+    val_raw = load(RETRO_VAL)
+    val_text = json.dumps(val_raw, ensure_ascii=False, separators=(",", ":"))
+    if len(val_text.encode("utf-8")) > 1800 * 1024 and isinstance(val_raw, dict):
+        val_compact = {
+            k: v for k, v in val_raw.items() if k not in ("raw_trials", "per_trial_details", "trials")
+        }
+        val_text = json.dumps(val_compact, ensure_ascii=False, separators=(",", ":"))
+    assert len(val_text.encode("utf-8")) < 2 * 1024 * 1024, "validation_summary.json exceeds 2 MiB cap"
+    (SITE / "data" / "validation_summary.json").write_text(val_text, encoding="utf-8")
+
+    # Combine frozen v0.1.0 (7) + v0.2.0 (4) + v0.3.0 CSV+Parquet pairs (4, incl. intervention_scorecards)
+    with INTERVENTION_SC.open(encoding="utf-8", newline="") as fh:
+        n_int_rows = sum(1 for _ in csv.DictReader(fh))
+    assert n_int_rows == 48, f"Expected 48 intervention_scorecards rows, got {n_int_rows}"
+    pair_tables: dict[str, tuple[Path, int]] = {
+        **TABLES,
+        **V2_TABLES,
+        **V3_PAIR_TABLES,
+        "intervention_scorecards": (INTERVENTION_SC, n_int_rows),
+    }
+
+    # Remove any accidental oversized district CSVs from site/downloads/ so Cloudflare 25 MiB limit holds
+    for name in V3_PARQUET_ONLY_TABLES:
+        oversized_csv = OUT / (name + ".csv")
+        if oversized_csv.exists():
+            oversized_csv.unlink()
+
+    all_exports: list[tuple[str, Path, int, bool]] = [
+        (name, src, expected, True) for name, (src, expected) in pair_tables.items()
+    ] + [
+        (name, src, expected, False) for name, (src, expected) in V3_PARQUET_ONLY_TABLES.items()
+    ]
 
     files = []
     if duckdb is not None:
         with duckdb.connect(":memory:") as conn:
             conn.execute("SET threads=1")
-            for name, (src, expected) in active_tables.items():
+            for name, src, expected, emit_csv in all_exports:
                 dst = OUT / (name + ".parquet")
                 # Preserve identifiers (including mixed historic offence codes) as text.
                 source = conn.read_csv(
@@ -344,32 +557,44 @@ def export() -> None:
                 parquet = conn.read_parquet(str(dst))
                 assert parquet.columns == source.columns and parquet.types == source.types
                 assert parquet.fetchall() == source.fetchall(), name
-                public_csv = OUT / (name + ".csv")
-                shutil.copyfile(src, public_csv)
-                for file in (public_csv, dst):
-                    files.append(
-                        dict(
-                            url="/downloads/" + file.name,
-                            rows=expected,
-                            bytes=file.stat().st_size,
-                            source=src.relative_to(ROOT).as_posix(),
-                            sha256=sha(file),
-                        )
+                emitted = []
+                if emit_csv:
+                    public_csv = OUT / (name + ".csv")
+                    shutil.copyfile(src, public_csv)
+                    emitted.append(public_csv)
+                emitted.append(dst)
+                for file in emitted:
+                    entry = dict(
+                        url="/downloads/" + file.name,
+                        rows=expected,
+                        bytes=file.stat().st_size,
+                        source=src.relative_to(ROOT).as_posix(),
+                        sha256=sha(file),
                     )
+                    if not emit_csv:
+                        entry["parquet_only"] = True
+                        entry["parquet_only_reason"] = (
+                            "Large district CSV distributed as ZSTD Parquet. The source CSV is available in the repository."
+                        )
+                    files.append(entry)
     else:
         text_id_cols = {
             "offence_code": pa.string(),
             "quarter_end": pa.string(),
+            "financial_year": pa.string(),
+            "month": pa.string(),
+            "force_id": pa.string(),
+            "primary_force_id": pa.string(),
             "offence_id": pa.string(),
         }
-        for name, (src, expected) in active_tables.items():
+        for name, src, expected, emit_csv in all_exports:
             dst = OUT / (name + ".parquet")
             with src.open(encoding="utf-8", newline="") as fh:
                 header = next(csv.reader(fh))
             col_types = {k: v for k, v in text_id_cols.items() if k in header}
             table = pacsv.read_csv(
                 str(src),
-                read_options=pacsv.ReadOptions(block_size=16 * 1024 * 1024),
+                read_options=pacsv.ReadOptions(block_size=32 * 1024 * 1024),
                 convert_options=pacsv.ConvertOptions(
                     strings_can_be_null=True, column_types=col_types
                 ),
@@ -379,32 +604,62 @@ def export() -> None:
             reloaded = papq.read_table(str(dst))
             assert reloaded.schema.equals(table.schema), name
             assert reloaded.equals(table), name
-            public_csv = OUT / (name + ".csv")
-            shutil.copyfile(src, public_csv)
-            for file in (public_csv, dst):
-                files.append(
-                    dict(
-                        url="/downloads/" + file.name,
-                        rows=expected,
-                        bytes=file.stat().st_size,
-                        source=src.relative_to(ROOT).as_posix(),
-                        sha256=sha(file),
-                    )
+            emitted = []
+            if emit_csv:
+                public_csv = OUT / (name + ".csv")
+                shutil.copyfile(src, public_csv)
+                emitted.append(public_csv)
+            emitted.append(dst)
+            for file in emitted:
+                entry = dict(
+                    url="/downloads/" + file.name,
+                    rows=expected,
+                    bytes=file.stat().st_size,
+                    source=src.relative_to(ROOT).as_posix(),
+                    sha256=sha(file),
                 )
+                if not emit_csv:
+                    entry["parquet_only"] = True
+                    entry["parquet_only_reason"] = (
+                        "Large district CSV distributed as ZSTD Parquet. The source CSV is available in the repository."
+                    )
+                files.append(entry)
+
     manifest = {
-        "schema_version": 2,
+        "schema_version": 3,
         "home_office_release_date": PIN,
         "source": "https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables",
         "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
         "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-        "methodology": "https://github.com/postrv/uk-crime-observatory/blob/main/docs/STATISTICAL_METHODOLOGY.md",
+        "methodology": "https://github.com/postrv/uk-crime-observatory/blob/v0.3.0/docs/STATISTICAL_METHODOLOGY.md",
+        "additional_sources": {
+            "police_uk": "https://data.police.uk/data/archive/",
+            "historical_provenance": "https://github.com/postrv/uk-crime-observatory/blob/v0.3.0/data/historical/historical_manifest.json",
+            "interventions": "https://github.com/postrv/uk-crime-observatory/blob/v0.3.0/docs/INTERVENTION_REGISTER.md",
+        },
         "files": files,
     }
     (OUT / "manifest.json").write_text(
         json.dumps(manifest, indent=2) + "\n", encoding="utf-8"
     )
+
+    # Hard Cloudflare Workers Static Assets per-file ceiling check (< 24 MiB vs 25 MiB limit)
+    largest_file = None
+    largest_size = 0
+    for f in SITE.rglob("*"):
+        if f.is_file():
+            sz = f.stat().st_size
+            assert sz < MAX_SITE_ASSET_BYTES, (
+                f"Static asset {f.relative_to(ROOT)} ({sz:,} B) exceeds 24 MiB safety limit (CF max 25 MiB)"
+            )
+            if sz > largest_size:
+                largest_size = sz
+                largest_file = f.relative_to(ROOT).as_posix()
+
     print(
-        f"Published {len(active_tables)} verified CSV / Parquet pairs, forces_directory.json, and manifest under site/downloads."
+        f"Published {len(pair_tables)} CSV/Parquet pairs + {len(V3_PARQUET_ONLY_TABLES)} ZSTD-Parquet-only district panels, "
+        f"historical_summary.json ({hist_bytes/1024:.1f} KB), and manifest (schema v3). "
+        f"Largest file in site/: {largest_file} ({largest_size/1024/1024:.2f} MiB < 24 MiB limit)."
     )
 
 

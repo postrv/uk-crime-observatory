@@ -29,6 +29,14 @@ The national map uses bundled ONS boundaries, local JavaScript and static data. 
 
 Local search contacts Police.uk, Postcodes.io and OpenStreetMap directly. These providers have their own limits. Keep OpenStreetMap attribution and origin referral, respect caching and avoid preloading or mass tile retrieval. Review the [tile policy](https://operations.osmfoundation.org/policies/tiles/) when traffic grows. A local service outage should leave the national explorer usable. The reviewed example data remain available when the live crime feed fails.
 
+## Historical panels, causal evaluation and validation
+
+The v0.3.0 additions add **£0 per month** in incremental running cost and require zero D1 writes or additional Worker subrequests:
+
+- **Static-asset endpoints:** `GET /v1/interventions`, `GET /v1/historical` and `GET /v1/validation` read precomputed JSON summaries from Cloudflare Workers Static Assets with ETag caching. Synthetic controls, staggered event studies (`site/synthetic_control.js`) and operational investigative-value curves (`site/investigative_value.js`) execute directly in the browser.
+- **Per-file 25 MiB static limit:** National historical panels (`pfa_quarterly_2012_2026`, `knife_quarterly_2009_2026`, `police_uk_monthly_2017_2026`, `intervention_scorecards`) publish as both CSV and ZSTD Parquet in `site/downloads/`. The two district panels whose raw CSVs exceed Cloudflare's 25 MiB per-file limit (`csp_quarterly_2015_2026` at 25.1 MB and `police_uk_district_monthly_2017_2026` at 29.6 MB) publish strictly as lossless ZSTD Parquet (~1–3 MB each). `pipeline/release.py` verifies every file under `site/` stays strictly below 24 MiB.
+- **Offline Art. 10 custody boundary:** Individual offender custody-interval analysis (`INT-OFFLINE-CUSTODY`) remains strictly excluded from public storage and runs only inside the offline Police Analyst Toolkit at £0 public cloud cost.
+
 ## Publication boundary
 
 Aggregate data, source links, code and public definitions may be published. The live application accepts reservation actions rather than personal evidence. Keep any returned files in a separate review environment and publish only checked, disclosure-controlled aggregates. Revalidate each source's terms before reuse. Never publish raw correspondence, local operator settings or billing identifiers.

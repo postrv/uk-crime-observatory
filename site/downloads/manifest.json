@@ -1,10 +1,15 @@
 {
-  "schema_version": 2,
+  "schema_version": 3,
   "home_office_release_date": "2026-10-22",
   "source": "https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables",
   "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
   "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "methodology": "https://github.com/postrv/uk-crime-observatory/blob/main/docs/STATISTICAL_METHODOLOGY.md",
+  "methodology": "https://github.com/postrv/uk-crime-observatory/blob/v0.3.0/docs/STATISTICAL_METHODOLOGY.md",
+  "additional_sources": {
+    "police_uk": "https://data.police.uk/data/archive/",
+    "historical_provenance": "https://github.com/postrv/uk-crime-observatory/blob/v0.3.0/data/historical/historical_manifest.json",
+    "interventions": "https://github.com/postrv/uk-crime-observatory/blob/v0.3.0/docs/INTERVENTION_REGISTER.md"
+  },
   "files": [
     {
       "url": "/downloads/outcomes.csv",
@@ -159,6 +164,80 @@
       "bytes": 374891,
       "source": "results/all_crime_scorecards_ye_jun2026.csv",
       "sha256": "ca2d4960db8132e1358f3177fca298fb8da620efc61a069c4eb45fd3d4567f1f"
+    },
+    {
+      "url": "/downloads/pfa_quarterly_2012_2026.csv",
+      "rows": 72380,
+      "bytes": 5354607,
+      "source": "data/historical/pfa_quarterly_2012_2026.csv",
+      "sha256": "6dc7ae205835d0d104d3c024217e09546132e346717d19f9d2e6396125d7e5b9"
+    },
+    {
+      "url": "/downloads/pfa_quarterly_2012_2026.parquet",
+      "rows": 72380,
+      "bytes": 165004,
+      "source": "data/historical/pfa_quarterly_2012_2026.csv",
+      "sha256": "ff58f914678cb6a10a30d94dbae5cf21029459649868cea0efe1f9f623e917b7"
+    },
+    {
+      "url": "/downloads/knife_quarterly_2009_2026.csv",
+      "rows": 25696,
+      "bytes": 2339808,
+      "source": "data/historical/knife_quarterly_2009_2026.csv",
+      "sha256": "9b3102bd367281a23213fbed769708c99a2d751b1f6d36f47e71f1fc83c92a44"
+    },
+    {
+      "url": "/downloads/knife_quarterly_2009_2026.parquet",
+      "rows": 25696,
+      "bytes": 29690,
+      "source": "data/historical/knife_quarterly_2009_2026.csv",
+      "sha256": "8b95925fabb1c79c282fb3a4a56c1ab5a283562910fa192e5c1e147a79955390"
+    },
+    {
+      "url": "/downloads/police_uk_monthly_2017_2026.csv",
+      "rows": 66037,
+      "bytes": 3438584,
+      "source": "data/historical/police_uk_monthly_2017_2026.csv",
+      "sha256": "372d139c9c6f373d2ada6c2c71a8870f1c26fd695891eb0f569caec8912413c7"
+    },
+    {
+      "url": "/downloads/police_uk_monthly_2017_2026.parquet",
+      "rows": 66037,
+      "bytes": 127848,
+      "source": "data/historical/police_uk_monthly_2017_2026.csv",
+      "sha256": "bb881bf61d01c5e0314dbb96a77498fdc6a4bb2da828da485e95ac4c354cd0e5"
+    },
+    {
+      "url": "/downloads/intervention_scorecards.csv",
+      "rows": 48,
+      "bytes": 21774,
+      "source": "results/intervention_scorecards.csv",
+      "sha256": "c54f4c72144cd85f6d8077da896eb02e4be8cb31ebec9d49768a66bad3e70a1e"
+    },
+    {
+      "url": "/downloads/intervention_scorecards.parquet",
+      "rows": 48,
+      "bytes": 10136,
+      "source": "results/intervention_scorecards.csv",
+      "sha256": "248547202265ff5ee44a273e8cfb12244c40a0cd778228a254cab354f4879b78"
+    },
+    {
+      "url": "/downloads/csp_quarterly_2015_2026.parquet",
+      "rows": 289314,
+      "bytes": 507454,
+      "source": "data/historical/csp_quarterly_2015_2026.csv",
+      "sha256": "19675a5c3a745a6a2807aeb0ed487cb5637787fd6265985beef9b15799de5852",
+      "parquet_only": true,
+      "parquet_only_reason": "Large district CSV distributed as ZSTD Parquet. The source CSV is available in the repository."
+    },
+    {
+      "url": "/downloads/police_uk_district_monthly_2017_2026.parquet",
+      "rows": 457999,
+      "bytes": 672805,
+      "source": "data/historical/police_uk_district_monthly_2017_2026.csv",
+      "sha256": "fd4904772c90adf259e66261417aeabd578fc9527187ec3883b5fd5eccaaa84e",
+      "parquet_only": true,
+      "parquet_only_reason": "Large district CSV distributed as ZSTD Parquet. The source CSV is available in the repository."
     }
   ]
 }

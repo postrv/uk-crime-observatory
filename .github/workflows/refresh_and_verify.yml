@@ -48,16 +48,25 @@ jobs:
         run: |
           python -m unittest discover -s pipeline -p 'test_*.py'
           python data/all_crime_outcomes/verify_all_crime.py
+          python data/historical/verify_historical.py
           python foi/wdtk_engine.py self-test
       - name: Verify pinned release and reproduce all scorecards in isolation
         run: python pipeline/release.py --model
-      - name: Validate application, worker, map interrogation engine and complete standalone release
+      - name: Validate application, worker, map interrogation, causal & validation engines
         run: |
           node --check site/app.js
+          node --check site/causal_validation_ui.js
           node --check site/interrogate_engine.js
-          node --test site/test/interrogate_engine.test.mjs
+          node --check site/synthetic_control.js
+          node --check site/investigative_value.js
+          node --check site/pattern_review.js
+          node --check site/event_study.js
+          node --check site/recurrence.js
+          node --check site/area_coverage.js
+          node --test site/test/*.test.mjs
           node --check infra/worker/src/index.js
           node --test infra/worker/test/*.mjs
+          python pipeline/build_analyst_kit.py
           python audit_observatory.py
 
   publish:

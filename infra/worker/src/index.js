@@ -1276,6 +1276,296 @@ async function offenceCodes(request, env, query) {
   }, { cacheControl: "public, max-age=3600, stale-while-revalidate=86400" });
 }
 
+async function interventions(request, env, query) {
+  for (const key of query.keys()) {
+    if (!["domain", "id", "public_only"].includes(key) || query.getAll(key).length > 1) {
+      return errorResponse(
+        request,
+        env,
+        400,
+        "invalid_parameter",
+        "Use domain, id or public_only=true|false.",
+      );
+    }
+  }
+  const idFilter = (query.get("id") || "").trim().toUpperCase();
+  const domainFilter = signature(query.get("domain"));
+  const publicOnlyRaw = (query.get("public_only") || "").trim().toLowerCase();
+  if (publicOnlyRaw && !["true", "false"].includes(publicOnlyRaw)) {
+    return errorResponse(request, env, 400, "invalid_parameter", "public_only must be true or false.");
+  }
+  const { data, raw } = await dataset(env, "intervention_register");
+  const items = (data.interventions || []).filter((item) => {
+    if (idFilter && String(item.id || "").toUpperCase() !== idFilter) return false;
+    if (domainFilter && signature(item.domain) !== domainFilter) return false;
+    if (publicOnlyRaw === "true" && item.public_data_eligible !== true) return false;
+    if (publicOnlyRaw === "false" && item.public_data_eligible !== false) return false;
+    return true;
+  });
+  if ((idFilter || domainFilter || publicOnlyRaw) && !items.length) {
+    return errorResponse(
+      request,
+      env,
+      404,
+      "no_matching_intervention",
+      "No registered intervention matched the requested filter.",
+    );
+  }
+  return jsonResponse(
+    request,
+    env,
+    {
+      ...data,
+      count: items.length,
+      interventions: items,
+      lineage: {
+        object_key: "/data/intervention_register.json",
+        sha256_digest: await sha256Hex(raw),
+        served_from: "static_assets",
+      },
+    },
+    { cacheControl: "public, max-age=3600, stale-while-revalidate=86400" },
+  );
+}
+
+async function historical(request, env, query) {
+  for (const key of query.keys()) {
+    if (!["series", "force", "offence"].includes(key) || query.getAll(key).length > 1) {
+      return errorResponse(
+        request,
+        env,
+        400,
+        "invalid_parameter",
+        "Use series (pfa, knife, police_uk_monthly, all), force or offence.",
+      );
+    }
+  }
+  const series = (query.get("series") || "all").trim().toLowerCase();
+  if (!["all", "pfa", "knife", "police_uk_monthly"].includes(series)) {
+    return errorResponse(
+      request,
+      env,
+      400,
+      "invalid_series",
+      "Choose series pfa, knife, police_uk_monthly or all.",
+    );
+  }
+  const forceParam = (query.get("force") || "").trim();
+  const forceSig = signature(forceParam);
+  const offenceParam = (query.get("offence") || "").trim();
+  const resolvedOffence = offenceParam ? resolveAllCrimeOffence(offenceParam) : "";
+  const offenceSig = signature(resolvedOffence || offenceParam);
+  if ((query.has("force") && !forceSig) || (query.has("offence") && !offenceSig)) {
+    return errorResponse(request, env, 400, "invalid_parameter", "Provide a non-empty force or offence.");
+  }
+  if (forceSig && offenceSig && (series === "knife" || series === "police_uk_monthly")) {
+    return errorResponse(request, env, 400, "unsupported_cross_tabulation",
+      "This summary supports a force total or a category total separately. Use the downloadable table for both filters.");
+  }
+  const { data, raw } = await dataset(env, "historical_summary");
+  const lineage = {
+    object_key: "/data/historical_summary.json",
+    licence: "OGL-v3.0",
+    sha256_digest: await sha256Hex(raw),
+    served_from: "static_assets",
+  };
+  if (series === "all" && !forceSig && !offenceSig) {
+    return jsonResponse(
+      request,
+      env,
+      {
+        schema_version: data.schema_version,
+        generated_at_utc: data.generated_at_utc,
+        release_date: data.release_date,
+        series: "all",
+        pfa_quarterly: {
+          quarters: data.pfa_quarterly.quarters,
+          offences: Object.keys(data.pfa_quarterly.national_ew43 || {}),
+          national_ew43: data.pfa_quarterly.national_ew43,
+          forces_count: Object.keys(data.pfa_quarterly.forces || {}).length,
+        },
+        knife_quarterly: {
+          quarters: data.knife_quarterly.quarters,
+          offences: Object.keys(data.knife_quarterly.national_ew43 || {}),
+          national_ew43: data.knife_quarterly.national_ew43,
+          ndqis_methodology_note: data.knife_quarterly.ndqis_methodology_note,
+          forces_count: Object.keys(data.knife_quarterly.forces || {}).length,
+        },
+        police_uk_monthly: {
+          months: data.police_uk_monthly.months,
+          categories: Object.keys(data.police_uk_monthly.national_reported_sum || {}),
+          national_reported_sum: data.police_uk_monthly.national_reported_sum,
+          coverage: data.police_uk_monthly.coverage,
+        },
+        csp_panel_meta: data.csp_panel_meta,
+        downloads: data.downloads,
+        lineage,
+      },
+      { cacheControl: "public, max-age=3600, stale-while-revalidate=86400" },
+    );
+  }
+  const matchKey = (obj, sig) =>
+    Object.keys(obj || {}).find((k) => signature(k) === sig) || null;
+  if (series === "pfa" || (series === "all" && (forceSig || offenceSig))) {
+    const pfa = data.pfa_quarterly;
+    const out = { quarters: pfa.quarters, series: "pfa", downloads: data.downloads };
+    if (forceSig) {
+      const fKey = matchKey(pfa.forces, forceSig);
+      if (!fKey) {
+        return errorResponse(request, env, 404, "no_matching_series", "No matching force in PFA historical panel.");
+      }
+      const fMap = pfa.forces[fKey];
+      if (offenceSig) {
+        const oKey = matchKey(fMap, offenceSig) || matchKey(fMap, signature(offenceParam));
+        if (!oKey) {
+          return errorResponse(request, env, 404, "no_matching_series", "No matching offence in PFA historical panel.");
+        }
+        out.force = fKey;
+        out.offence = oKey;
+        out.counts = fMap[oKey];
+      } else {
+        out.force = fKey;
+        out.offences = fMap;
+      }
+    } else if (offenceSig) {
+      const oKey = matchKey(pfa.national_ew43, offenceSig) || matchKey(pfa.national_ew43, signature(offenceParam));
+      if (!oKey) {
+        return errorResponse(request, env, 404, "no_matching_series", "No matching offence in PFA historical panel.");
+      }
+      out.offence = oKey;
+      out.national_ew43 = pfa.national_ew43[oKey];
+      out.forces = Object.fromEntries(
+        Object.entries(pfa.forces)
+          .filter(([, m]) => Object.hasOwn(m, oKey))
+          .map(([f, m]) => [f, m[oKey]]),
+      );
+    } else {
+      out.national_ew43 = pfa.national_ew43;
+      out.forces = pfa.forces;
+    }
+    return jsonResponse(request, env, { ...out, lineage }, { cacheControl: "public, max-age=3600, stale-while-revalidate=86400" });
+  }
+  if (series === "knife") {
+    const knife = data.knife_quarterly;
+    const out = {
+      quarters: knife.quarters,
+      series: "knife",
+      ndqis_methodology_note: knife.ndqis_methodology_note,
+      downloads: data.downloads,
+    };
+    if (forceSig) {
+      const fKey = matchKey(knife.forces, forceSig);
+      if (!fKey) {
+        return errorResponse(request, env, 404, "no_matching_series", "No matching force in knife historical panel.");
+      }
+      out.force = fKey;
+      out.all_selected_knife = knife.forces[fKey];
+    } else if (offenceSig) {
+      const oKey = matchKey(knife.national_ew43, signature(offenceParam));
+      if (!oKey) {
+        return errorResponse(request, env, 404, "no_matching_series", "No matching knife offence breakdown.");
+      }
+      out.offence = oKey;
+      out.national_ew43 = knife.national_ew43[oKey];
+    } else {
+      out.national_ew43 = knife.national_ew43;
+      out.forces = knife.forces;
+    }
+    return jsonResponse(request, env, { ...out, lineage }, { cacheControl: "public, max-age=3600, stale-while-revalidate=86400" });
+  }
+  // series === "police_uk_monthly"
+  const puk = data.police_uk_monthly;
+  const out = {
+    months: puk.months,
+    series: "police_uk_monthly",
+    missing_value_policy: "Missing provider-month uploads are represented strictly as null, never zero.",
+    coverage: puk.coverage,
+    downloads: data.downloads,
+  };
+  if (forceSig) {
+    const fKey =
+      matchKey(puk.forces_all_crime, forceSig) ||
+      (puk.coverage?.forces || []).find((f) => signature(f.id) === forceSig)?.name ||
+      null;
+    if (!fKey || !Object.hasOwn(puk.forces_all_crime, fKey)) {
+      return errorResponse(request, env, 404, "no_matching_series", "No matching force in Police.uk 9-year panel.");
+    }
+    out.force = fKey;
+    out.all_crime_monthly = puk.forces_all_crime[fKey];
+  } else if (offenceSig) {
+    const oKey = matchKey(puk.national_reported_sum, signature(offenceParam));
+    if (!oKey) {
+      return errorResponse(request, env, 404, "no_matching_series", "No matching Police.uk crime category.");
+    }
+    out.category = oKey;
+    out.national_reported_sum = puk.national_reported_sum[oKey];
+  } else {
+    out.national_reported_sum = puk.national_reported_sum;
+    out.forces_all_crime = puk.forces_all_crime;
+  }
+  return jsonResponse(request, env, { ...out, lineage }, { cacheControl: "public, max-age=3600, stale-while-revalidate=86400" });
+}
+
+async function validation(request, env, query) {
+  for (const key of query.keys()) {
+    if (key !== "section" || query.getAll(key).length > 1) {
+      return errorResponse(
+        request,
+        env,
+        400,
+        "invalid_parameter",
+        "Use optional section parameter.",
+      );
+    }
+  }
+  const raw = await rawAsset(env, "/data/validation_summary.json");
+  if (raw == null) {
+    return errorResponse(
+      request,
+      env,
+      404,
+      "validation_unavailable",
+      "Retrospective validation summary has not yet been published.",
+    );
+  }
+  const data = JSON.parse(raw);
+  const section = (query.get("section") || "").trim();
+  if (section && section !== "all") {
+    if (!Object.hasOwn(data, section)) {
+      return errorResponse(request, env, 404, "unknown_section", `Validation section '${section}' not found.`);
+    }
+    return jsonResponse(
+      request,
+      env,
+      {
+        schema_version: data.schema_version,
+        generated_at_utc: data.generated_at_utc || data.generated_utc || null,
+        section,
+        data: data[section],
+        lineage: {
+          object_key: "/data/validation_summary.json",
+          sha256_digest: await sha256Hex(raw),
+          served_from: "static_assets",
+        },
+      },
+      { cacheControl: "public, max-age=3600, stale-while-revalidate=86400" },
+    );
+  }
+  return jsonResponse(
+    request,
+    env,
+    {
+      ...data,
+      lineage: {
+        object_key: "/data/validation_summary.json",
+        sha256_digest: await sha256Hex(raw),
+        served_from: "static_assets",
+      },
+    },
+    { cacheControl: "public, max-age=3600, stale-while-revalidate=86400" },
+  );
+}
+
 async function api(request, env, url, path) {
   if (path === "/v1/foi/claims") return claims(request, env, url);
   if (request.method !== "GET")
@@ -1302,6 +1592,9 @@ async function api(request, env, url, path) {
     });
   }
   if (path === "/v1/codes") return offenceCodes(request, env, url.searchParams);
+  if (path === "/v1/interventions") return interventions(request, env, url.searchParams);
+  if (path === "/v1/historical") return historical(request, env, url.searchParams);
+  if (path === "/v1/validation") return validation(request, env, url.searchParams);
   if (path === "/v1/taxonomy") {
     const { data, raw } = await dataset(env, "offence_taxonomy");
     return jsonResponse(

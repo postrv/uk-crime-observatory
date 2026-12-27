@@ -38,13 +38,39 @@ async function verify(browser,width){
   assert.match(await text(),/221,467/);
   assert.equal(await p.locator("#quarters .in-year").count(),4);
   assert.match(await p.innerText("#map-key"),/14.3%/);
-  const tabs=["map","outcomes","health","foi","accountability","architecture"];
+  const tabs=["map","outcomes","health","foi","accountability","interventions","architecture"];
   for(const t of tabs){
     await p.click("#tab-btn-"+t);
     assert(await p.isVisible("#panel-"+t));
+    if(t==="interventions"){
+      await p.waitForSelector("#causal-svg-wrap svg");
+      await p.waitForSelector("#val-dca-svg-wrap svg");
+      assert.match(await p.innerText("#causal-verdict-badge"),/Null/i);
+      if(width>1000){
+        await select("int-causal-select","INT-COHORT-LARGE-SITES");
+        await p.waitForSelector("#causal-svg-wrap svg");
+        assert.match(await p.innerText("#causal-scorecard-wrap"),/Joint Pre-Trend Sup-t/i);
+        await select("int-causal-select","INT-2024-SDS40");
+        await p.waitForSelector("#causal-svg-wrap svg");
+        assert.match(await p.innerText("#causal-scorecard-wrap"),/Level Shift/i);
+        await select("int-causal-select","INT-OFFLINE-CUSTODY");
+        await p.waitForSelector("#offline-custody-card");
+        assert(await p.isDisabled("#int-causal-panel"));
+        assert.match(await p.innerText("#offline-custody-card"),/Article 10/i);
+        await select("int-causal-select","INT-2023-WETHERSFIELD");
+        await p.waitForSelector("#causal-svg-wrap svg");
+        const nbBefore=await p.innerText("#val-sim-nb-rec");
+        const minsBefore=await p.innerText("#val-sim-mins-rec");
+        await p.$eval("#val-sim-threshold", el => { el.value = "0.2"; el.dispatchEvent(new Event("input", { bubbles: true })); });
+        await p.$eval("#val-sim-minutes", el => { el.value = "60"; el.dispatchEvent(new Event("input", { bubbles: true })); });
+        assert.notEqual(await p.innerText("#val-sim-nb-rec"),nbBefore);
+        assert.notEqual(await p.innerText("#val-sim-mins-rec"),minsBefore);
+      }
+    }
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),width+"px | "+t);
   }
   await p.click("#tab-btn-map");
+  await p.waitForSelector("#force-hist-details");
   await select("map-force-jump","Cheshire");
   await select("map-offence","shoplifting");
   assert.match(await text(),/36.7%/);
@@ -100,6 +126,12 @@ async function verify(browser,width){
     }else{
       assert.match(await text(),/Saved example/i);
       assert(await p.isVisible("#interrogate-dossier"));
+      assert(await p.isVisible("#review-date"));
+      if (fx.includes("birmingham")) {
+        assert.match(await p.innerText("#pattern-review"),/262\.23/);
+        await select("review-date","2026-07");
+        assert.match(await p.innerText("#pattern-review"),/too little information/);
+      }
       assert(!/undefined|NaN|Infinity/.test(await p.innerText("#interrogate-dossier")),fx);
     }
     assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1),width+" "+fx);
@@ -115,8 +147,48 @@ async function verify(browser,width){
     assert.match(await text(),missing?/5 of 6 months/:/6 of 6 months/);
     assert.match(await p.innerText("#interrogate-dossier"),/unknown status/i);
   }
+  // Only the chosen feed enters the extended history. Keep the failed last
+  // month as a gap in both zones and in the machine-readable brief.
+  await p.click("#review-extend");
+  await p.waitForFunction(()=>document.querySelector("#review-extend").textContent==="Back to original period",
+    null,{timeout:14000});
+  await select("review-date","2026-04");
+  assert.match(await p.innerText("#pattern-review"),/23 of 24 available/);
+  assert.match(await p.innerText("#pattern-review"),/too little information/);
+  const download=async id=>{
+    const waiting=p.waitForEvent("download");
+    await p.click("#"+id);
+    const dl=await waiting;
+    const data=require("node:fs").readFileSync(await dl.path(),"utf8");
+    await dl.delete();
+    return data;
+  };
+  const brief=await download("review-brief");
+  assert.match(brief,/2026-04 excluded/);
+  assert.doesNotMatch(brief,/LS1|53\.795|sample street|1\.545/i);
+  const csv=await download("review-csv");
+  assert.match(csv,/2026-04,1,0,1/);
+  assert.match(csv,/2026-10,,,0/);
+  const payload=JSON.parse(await download("btn-dos-json"));
+  assert.equal(payload.query.months.length,6);
+  assert.equal(payload.pattern_review.series.length,24);
+  assert.equal(payload.pattern_review.study.seasonal.n,5);
+  assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+  await p.click("#review-extend");
+  assert.match(await p.innerText("#pattern-review"),/5 of 6 available/);
+  assert.equal(await p.inputValue("#review-date"),"");
+  assert(await p.isVisible("#review-extend-36"));
+  if(width>1000){
+    await p.click("#review-extend-36");
+    await p.waitForFunction(()=>document.querySelector("#review-extend-36").textContent==="Back to original period",
+      null,{timeout:18000});
+    assert.match(await p.innerText("#pattern-review"),/35 of 36 available/);
+    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth+1));
+    await p.click("#review-extend-36");
+    assert.match(await p.innerText("#pattern-review"),/5 of 6 available/);
+  }
   assert.deepEqual(errors,[]);
-  console.log(width+"px passed map, code, navigation, six snapshots, complete and missing local feed");
+  console.log(width+"px passed map, code, navigation, causal & validation lab, 14yr sparkline, six snapshots, 24m/36m local feed, event study and exports");
   await p.close();
 }
 (async()=>{

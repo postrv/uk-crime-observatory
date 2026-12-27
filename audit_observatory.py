@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Independent End-to-End Verification Auditor for the UK Crime & Justice Open Observatory (v0.2.0).
+"""Independent End-to-End Verification Auditor for the UK Crime & Justice Open Observatory (v0.3.0).
 
-Runs 20 independent checks covering v0.1.0 frozen invariants + v0.2.0 All-Crime & Interactive Map:
+Runs 24 independent checks covering v0.1.0 frozen invariants + v0.2.0 All-Crime & Interactive Map + v0.3.0 Historical, Causal & Validation:
   1. Parent Carns SHA256SUMS integrity (79/79 OK — zero Carns drift)
   2. 100% parity with astra_pilot_ref/verify.py & home_office_outcomes/verify.py
   3. All Observatory JSON & GeoJSON files valid & non-empty
   4. All v0.1.0 & v0.2.0 CSV files valid with exact expected row counts
   5. infra/d1_schema.sql loads cleanly in sqlite3 + enforces Section 14 unique index
-  6. Zero JS syntax errors in site/app.js, site/interrogate_engine.js & infra/worker/src/index.js
+  6. JavaScript syntax checks for the application, causal/validation modules, statistics and Worker
   7. GitHub Actions workflow YAML valid (`.github/workflows/refresh_and_verify.yml`)
-  8. All 6 publication PNG figures (`fig1`–`fig6`) valid non-corrupt high-res images
+  8. All 8 publication PNG figures (`fig1`–`fig8`) valid non-corrupt high-res images
   9. infra/cost_model.json item sums accurate & every tier strictly < £100/mo
  10. data/foi_campaign_links.json (375 links / 10 campaigns), 57 authorities HTTP-200, NCA exempt (CAMP-06 & CAMP-10)
  11. Frozen v0.1.0 results/national_observatory_results.json mathematical identities & Dorset parity
@@ -20,8 +20,12 @@ Runs 20 independent checks covering v0.1.0 frozen invariants + v0.2.0 All-Crime 
  16. v0.2.0 All-Crime verify_all_crime.py 602/602 parity & 28×43 dataset completeness
  17. v0.2.0 Official ONS uk_pfa_boundaries.geojson (45 features, <200 KB) & force_populations.json (City of London [u1])
  18. v0.2.0 Archived and revised fits (330 of 336 panels, 8 MCMC spot checks) & prospective_predictions_v2.json SHA-256 chain
- 19. v0.2.0 Node test suites PASS: site/test/interrogate_engine.test.mjs & infra/worker/test/*.mjs
+ 19. Local analysis and Worker tests across the site and API suites
  20. v0.2.0 static site bundles (all_crime_bundle <350 KiB gzipped, showcase_fixtures_bundle) & self-hosted Leaflet 1.9.4 SHA-256 manifest
+ 21. v0.3.0 Historical 9–18 year panels (`data/historical/verify_historical.py` PASS & manifest verified)
+ 22. v0.3.0 Verified UK Intervention Register (10 entries, Art. 10 offline custody flag) & Causal Engine (48 specs, 0.000000 Python↔Node parity)
+ 23. v0.3.0 Retrospective Validation (37,311 events, 192 held-out trials), Python `pipeline/test_*.py` suite & JS validation modules
+ 24. v0.3.0 Cloudflare `<24 MiB` per-asset cap across all `site/`, `site/downloads/manifest.json` (`schema_version: 3`, 32 artifacts) & `observatory-analyst-kit.zip` integrity
 
 Writes structured audit ledger to `uk_crime_observatory/verification_log.json`.
 """
@@ -36,6 +40,7 @@ import re
 import sqlite3
 import subprocess
 import sys
+import zipfile
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -77,8 +82,9 @@ def check_01_parent_sha256() -> None:
     pilot_ok = len(pilot_paths) == 7 and not pilot_diffs
 
     manifest = PARENT_ROOT / "SHA256SUMS"
-    if not manifest.exists():
-        # Standalone repository checkout (e.g. GitHub Actions CI)
+    # A neighbouring SHA256SUMS can describe release downloads. Only inspect
+    # the parent manifest when the original pilot workspace is present.
+    if not ((PARENT_ROOT / "stalbridge").is_dir() or (PARENT_ROOT / "historical_dor.json").is_file()):
         record(
             "CHK-01",
             "Frozen pilot input parity (7/7 OK · standalone checkout)",
@@ -87,6 +93,9 @@ def check_01_parent_sha256() -> None:
         )
         return
 
+    if not manifest.is_file():
+        record("CHK-01", "Parent pilot manifest missing", False, {"pilot_compared": len(pilot_paths)})
+        return
     ok_count = 0
     bad_files = []
     total_lines = 0
@@ -255,7 +264,19 @@ def check_05_d1_schema() -> None:
 
 
 def check_06_js_syntax() -> None:
-    targets = ["site/app.js", "site/interrogate_engine.js", "infra/worker/src/index.js"]
+    targets = [
+        "site/app.js",
+        "site/interrogate_engine.js",
+        "site/area_coverage.js",
+        "site/event_study.js",
+        "site/pattern_review.js",
+        "site/recurrence.js",
+        "site/synthetic_control.js",
+        "site/investigative_value.js",
+        "site/causal_validation_ui.js",
+        "stats/compare_areas.cjs",
+        "infra/worker/src/index.js",
+    ]
     res = {}
     all_ok = True
     for rel in targets:
@@ -264,7 +285,7 @@ def check_06_js_syntax() -> None:
         ok = proc.returncode == 0
         all_ok = all_ok and ok
         res[rel] = {"returncode": proc.returncode, "stderr": proc.stderr.strip()}
-    record("CHK-06", "Zero JS syntax errors (app.js, interrogate_engine.js, Worker)", all_ok, res)
+    record("CHK-06", f"JavaScript syntax checks ({len(targets)} modules across site, stats & Worker)", all_ok, res)
 
 
 def check_07_workflow_yaml() -> None:
@@ -288,6 +309,8 @@ def check_08_png_figures() -> None:
         "figures/fig4_police_uk_data_quality_matrix.png",
         "figures/fig5_all_crime_outcome_anatomy.png",
         "figures/fig6_national_indictable_scorecard_heatmap.png",
+        "figures/fig7_synthetic_control_interventions.png",
+        "figures/fig8_validation_and_investigative_value.png",
     ]
     info = {}
     errors = []
@@ -308,7 +331,7 @@ def check_08_png_figures() -> None:
                     errors.append(f"{rel} low resolution {im.size}")
         except Exception as exc:
             errors.append(f"{rel}: {exc}")
-    record("CHK-08", "All 6 publication figures (fig1–fig6) valid non-corrupt 300-DPI PNGs", not errors, {"figures": info, "errors": errors})
+    record("CHK-08", "All 8 publication figures (fig1–fig8) valid non-corrupt 300-DPI PNGs", not errors, {"figures": info, "errors": errors})
 
 
 def check_09_cost_model() -> None:
@@ -688,7 +711,7 @@ def check_18_all_crime_model_and_v2_predictions() -> None:
 
 def check_19_node_test_suites() -> None:
     suites = {
-        "interrogate_engine": ["node", "--test", str(OBS_ROOT / "site/test/interrogate_engine.test.mjs")],
+        "local_analysis": ["node", "--test", *map(str, sorted((OBS_ROOT / "site/test").glob("*.test.mjs")))],
         "worker_api": ["node", "--test", str(OBS_ROOT / "infra/worker/test/api.mjs")],
     }
     res = {}
@@ -699,13 +722,15 @@ def check_19_node_test_suites() -> None:
         all_ok = all_ok and ok
         tail = [ln for ln in (proc.stdout + "\n" + proc.stderr).splitlines() if "pass" in ln.lower() or "fail" in ln.lower() or "tests" in ln.lower()][-4:]
         res[name] = {"returncode": proc.returncode, "summary": tail}
-    record("CHK-19", "v0.2.0 Node test suites PASS (interrogate_engine + Worker API)", all_ok, res)
+    record("CHK-19", "Node test suites (local analysis and Worker API)", all_ok, res)
 
 
 def check_20_v2_site_bundles_and_leaflet() -> None:
     errors = []
     required_assets = [
         "site/atlas.css",
+        "site/recurrence.js", "site/event_study.js", "site/area_coverage.js",
+        "site/pattern_review.js", "site/pattern_review.css",
         "site/data/code_index.json",
         "site/data/all_crime_bundle.json",
         "site/data/showcase_fixtures_bundle.json",
@@ -801,8 +826,193 @@ def check_20_v2_site_bundles_and_leaflet() -> None:
     )
 
 
+def check_21_historical_panels() -> None:
+    script = OBS_ROOT / "data/historical/verify_historical.py"
+    errors = []
+    required = [
+        "data/historical/pfa_quarterly_2012_2026.csv",
+        "data/historical/csp_quarterly_2015_2026.csv",
+        "data/historical/knife_quarterly_2009_2026.csv",
+        "data/historical/police_uk_monthly_2017_2026.csv",
+        "data/historical/police_uk_district_monthly_2017_2026.csv",
+        "data/historical/police_uk_monthly_coverage_2017_2026.json",
+        "data/historical/validation_street_backgrounds.json",
+        "data/historical/historical_manifest.json",
+    ]
+    for rel in required:
+        if not (OBS_ROOT / rel).exists():
+            errors.append(f"missing {rel}")
+    proc = subprocess.run([sys.executable, str(script)], cwd=OBS_ROOT, capture_output=True, text=True)
+    if proc.returncode != 0:
+        errors.append(f"verify_historical.py failed (rc={proc.returncode}): {proc.stderr.strip()}")
+    record(
+        "CHK-21",
+        "v0.3.0 Historical 9–18 year official panels (verify_historical.py PASS & 8 panel artifacts)",
+        not errors,
+        {"returncode": proc.returncode, "stdout_tail": proc.stdout.strip().splitlines()[-5:], "errors": errors},
+    )
+
+
+def check_22_interventions_and_causal_engine() -> None:
+    errors = []
+    reg_path = OBS_ROOT / "data/intervention_register.json"
+    res_path = OBS_ROOT / "results/causal_intervention_results.json"
+    csv_path = OBS_ROOT / "results/intervention_scorecards.csv"
+
+    reg = json.loads(reg_path.read_text(encoding="utf-8"))
+    entries = reg.get("interventions", [])
+    if len(entries) != 10 or reg.get("interventions_count") != 10:
+        errors.append(f"expected 10 interventions in register, got {len(entries)}")
+    custody = next((x for x in entries if x.get("id") == "INT-OFFLINE-CUSTODY"), None)
+    if not custody or custody.get("public_data_eligible") is not False:
+        errors.append("INT-OFFLINE-CUSTODY must exist with public_data_eligible=false")
+    for item in entries:
+        hyps = item.get("pre_specified_hypotheses") or {}
+        for k in ("increase_explanation", "decrease_explanation", "null_explanation"):
+            if not hyps.get(k):
+                errors.append(f"{item.get('id')} missing symmetric hypothesis {k}")
+
+    res = json.loads(res_path.read_text(encoding="utf-8"))
+    meta = res.get("metadata", {})
+    parity = res.get("python_js_parity_audit", {})
+    if meta.get("n_scorecard_specifications") != 48:
+        errors.append(f"expected 48 causal specifications, got {meta.get('n_scorecard_specifications')}")
+    if not parity.get("all_pass") or float(parity.get("overall_max_abs_diff", 999)) > 1e-6:
+        errors.append(f"Python-Node parity check failed: {parity}")
+
+    with csv_path.open(encoding="utf-8") as fh:
+        sc_rows = list(csv.DictReader(fh))
+    if len(sc_rows) != 48:
+        errors.append(f"expected 48 rows in intervention_scorecards.csv, got {len(sc_rows)}")
+
+    record(
+        "CHK-22",
+        "v0.3.0 Verified UK Intervention Register (10 entries, Art. 10 custody offline) & Causal Engine (48 specs, 0.000000 parity)",
+        not errors,
+        {
+            "interventions_count": len(entries),
+            "scorecards_rows": len(sc_rows),
+            "verdict_summary": meta.get("verdict_summary"),
+            "python_js_max_abs_diff": parity.get("overall_max_abs_diff"),
+            "errors": errors,
+        },
+    )
+
+
+def check_23_retrospective_validation_and_python_tests() -> None:
+    errors = []
+    rv_path = OBS_ROOT / "results/retrospective_validation_results.json"
+    rv = json.loads(rv_path.read_text(encoding="utf-8"))
+    panels = rv.get("panels_summary", [])
+    total_events = sum(int(p.get("n_incidents", 0)) for p in panels)
+    bc = rv.get("section_bc_injection_and_baselines", {})
+    n_trials = bc.get("overall", {}).get("n_trials")
+    if total_events < 30000 or n_trials != 192:
+        errors.append(f"unexpected retrospective validation scale: events={total_events}, trials={n_trials}")
+    h6 = rv.get("section_a_null_calibration", {}).get("horizons", {}).get("6m", {})
+    if not h6.get("exchangeable_month_null", {}).get("well_calibrated_le_0_075"):
+        errors.append("6m exchangeable null failed calibration bound <=0.075")
+
+    py_proc = subprocess.run(
+        [sys.executable, "-m", "unittest", "discover", "-s", "pipeline", "-p", "test_*.py"],
+        cwd=OBS_ROOT,
+        capture_output=True,
+        text=True,
+    )
+    if py_proc.returncode != 0:
+        errors.append(f"Python unittest suite failed (rc={py_proc.returncode}): {py_proc.stderr.strip()[-400:]}")
+    ran_m = re.search(r"Ran (\d+) tests?", py_proc.stderr + py_proc.stdout)
+    n_py_tests = int(ran_m.group(1)) if ran_m else 0
+    if n_py_tests < 21:
+        errors.append(f"expected >=21 Python unit tests, ran {n_py_tests}")
+
+    record(
+        "CHK-23",
+        f"v0.3.0 Retrospective Validation ({total_events:,} incidents, {n_trials} trials) & Python test suite ({n_py_tests} tests PASS)",
+        not errors,
+        {
+            "total_incidents": total_events,
+            "held_out_trials": n_trials,
+            "python_tests_ran": n_py_tests,
+            "errors": errors,
+        },
+    )
+
+
+def check_24_cloudflare_assets_manifest_v3_and_analyst_kit() -> None:
+    errors = []
+    max_allowed = 24 * 1024 * 1024  # Strictly under Cloudflare's 25 MiB limit
+    largest_file = ("", 0)
+    site_dir = OBS_ROOT / "site"
+    for p in sorted(site_dir.rglob("*")):
+        if p.is_file():
+            sz = p.stat().st_size
+            rel = str(p.relative_to(OBS_ROOT))
+            if sz > largest_file[1]:
+                largest_file = (rel, sz)
+            if sz >= max_allowed:
+                errors.append(f"site asset >=24 MiB: {rel} ({sz} B)")
+
+    v3_site_json = [
+        "site/data/intervention_register.json",
+        "site/data/causal_intervention_results.json",
+        "site/data/historical_summary.json",
+        "site/data/validation_summary.json",
+    ]
+    for rel in v3_site_json:
+        p = OBS_ROOT / rel
+        if not p.exists() or p.stat().st_size == 0:
+            errors.append(f"missing or empty v0.3.0 site data: {rel}")
+
+    man_path = OBS_ROOT / "site/downloads/manifest.json"
+    man = json.loads(man_path.read_text(encoding="utf-8"))
+    if man.get("schema_version") != 3:
+        errors.append(f"expected manifest schema_version=3, got {man.get('schema_version')}")
+    files = man.get("files", [])
+    if len(files) != 32:
+        errors.append(f"expected 32 download entries in manifest.json, got {len(files)}")
+    for entry in files:
+        rel_url = str(entry.get("url") or "").lstrip("/")
+        fp = OBS_ROOT / "site" / rel_url
+        if not fp.exists():
+            errors.append(f"missing manifest download file: {rel_url}")
+            continue
+        if hashlib.sha256(fp.read_bytes()).hexdigest() != entry["sha256"]:
+            errors.append(f"SHA-256 mismatch on download file: {rel_url}")
+
+    kit_path = OBS_ROOT / "build/review/observatory-analyst-kit.zip"
+    kit_count = 0
+    if not kit_path.exists():
+        errors.append("missing build/review/observatory-analyst-kit.zip")
+    else:
+        try:
+            with zipfile.ZipFile(kit_path, "r") as zf:
+                bad_zip = zf.testzip()
+                if bad_zip is not None:
+                    errors.append(f"corrupt member in analyst kit ZIP: {bad_zip}")
+                kit_names = zf.namelist()
+                kit_count = len(kit_names)
+                if kit_count < 30:
+                    errors.append(f"analyst kit ZIP unexpectedly small ({kit_count} entries)")
+        except Exception as exc:
+            errors.append(f"invalid analyst kit ZIP: {exc}")
+
+    record(
+        "CHK-24",
+        f"v0.3.0 Cloudflare <24 MiB cap (max {largest_file[1]/1048576:.2f} MiB), manifest v3 ({len(files)} files) & Analyst Kit ZIP ({kit_count} files)",
+        not errors,
+        {
+            "largest_site_asset": {"path": largest_file[0], "mib": round(largest_file[1] / 1048576, 2)},
+            "manifest_schema_version": man.get("schema_version"),
+            "manifest_files_count": len(files),
+            "analyst_kit_entries": kit_count,
+            "errors": errors[:15],
+        },
+    )
+
+
 def main() -> int:
-    print("Running Independent End-to-End Observatory Audit (v0.2.0 · 20 Checks)...\n")
+    print("Running Independent End-to-End Observatory Audit (v0.3.0 · 24 Checks)...\n")
     check_01_parent_sha256()
     check_02_astra_parity()
     check_03_json_files()
@@ -823,13 +1033,17 @@ def main() -> int:
     check_18_all_crime_model_and_v2_predictions()
     check_19_node_test_suites()
     check_20_v2_site_bundles_and_leaflet()
+    check_21_historical_panels()
+    check_22_interventions_and_causal_engine()
+    check_23_retrospective_validation_and_python_tests()
+    check_24_cloudflare_assets_manifest_v3_and_analyst_kit()
 
     passed_n = sum(1 for c in CHECKS if c["status"] == "PASS")
     total_n = len(CHECKS)
     failed_n = total_n - passed_n
 
     report = {
-        "audit_title": "UK Crime & Justice Open Observatory (v0.2.0) — Independent Verification Ledger",
+        "audit_title": "UK Crime & Justice Open Observatory (v0.3.0) — Independent Verification Ledger",
         "audited_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "scorecard": f"{passed_n}/{total_n} PASS",
         "passed": passed_n,

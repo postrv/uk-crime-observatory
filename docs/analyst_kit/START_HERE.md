@@ -1,0 +1,59 @@
+# Observatory Offline Police Analyst Kit (v0.3.0)
+
+This self-contained offline toolkit runs strictly on local aggregate files using **Python 3.10+/3.12 standard library and Node 20+/24+ standard library only**, with **zero external dependencies and zero network calls**. Extract the ZIP before running commands.
+
+> **Legal & Data-Protection Notice (DPA 2018 / UK GDPR Art. 10):**
+> Keep operational data, offender custody timelines, linked case tables and analytical outputs strictly inside approved police environments — never inside this folder, public websites, GitHub, or synced cloud drives.
+
+## 1. Protocols & aggregate examples
+
+1. Read the [local pattern-review protocol](docs/PATTERN_REVIEW.md), the [Birmingham recurrence example](examples/birmingham-patterns.md), and the [Leeds timing example](examples/leeds-timing.md) ([monthly CSV](examples/leeds-timing.csv) — **April 2026 is a demonstration cut-off only; no intervention is asserted**).
+2. Read the offline analytical guides:
+   - [Offline case-feature comparison](docs/REVIEW_FEATURES.md)
+   - [Independent reference-area & synthetic-control comparison](docs/COMPARE_AREAS.md)
+   - [Verified UK Intervention Register](docs/INTERVENTION_REGISTER.md)
+   - [Retrospective validation protocol](docs/RETROSPECTIVE_VALIDATION.md)
+   - [Operational investigative value & decision-curve net benefit](docs/INVESTIGATIVE_VALUE.md)
+   - [Offline continuous-custody evaluation protocol (Art. 10 boundary)](docs/CUSTODY_PROTOCOL_OFFLINE.md)
+
+All CSV inputs bundled under `docs/example_*.csv` and `examples/*.csv` (except the public Leeds Police.uk extract) are **fictional synthetic datasets** for verifying installation and workflow behaviour.
+
+## 2. Try all five offline CLI tools
+
+Run from the extracted kit root (zero network access required):
+
+```sh
+# 1. Offline aggregate feature comparison (simultaneous Bonferroni Clopper-Pearson bounds)
+python3 stats/review_features.py docs/example_features.csv --held-out LOCK_DAMAGE WINDOW_ENTRY NIGHT_00_06
+
+# 2. Offline matched-area Mantel-Haenszel contrast (deliberately discordant synthetic references)
+node stats/compare_areas.cjs --month 2026-04 --checked-areas examples/study.csv examples/reference-a.csv examples/reference-b.csv
+
+# 3. Offline Convex-Hull Synthetic Control + In-Space/In-Time Placebos + LODO envelope (>=3 donors)
+node stats/compare_areas.cjs --month 2026-04 --checked-areas --synthetic-control \
+  examples/scm-study.csv examples/scm-donor-a.csv examples/scm-donor-b.csv examples/scm-donor-c.csv
+
+# 4. Authorised partner retrospective validation (whole-series holdout vs busy-location & random baselines)
+python3 stats/validate_partner_series.py docs/example_partner_series.csv
+python3 stats/validate_partner_series.py docs/example_partner_series.csv --holdout-split cross-force --holdout-forces beta_force
+
+# 5. Operational review ledger (Horvitz-Thompson missed-series bounds & Vickers-Elkin decision-curve net benefit)
+python3 stats/review_ledger.py docs/example_review_ledger.csv
+```
+
+Append `--json` to any of the five commands above for machine-readable output.
+
+## 3. Run the bundled self-test suite offline
+
+Verify every JavaScript and Python statistical calculation locally from the extracted folder:
+
+```sh
+node --test site/test/*.test.mjs
+python3 -m unittest discover -s pipeline -p 'test_*.py'
+```
+
+## 4. Scope and attribution
+
+This package contains offline analysis tools, statistical engine source code, verification tests, methodological protocols and aggregate examples. The interactive national map is part of the main UK Crime & Justice Open Observatory application. Do not infer individual case links, causal attribution or demographic differences from aggregate public summaries.
+
+Original code is licensed under the [MIT licence](LICENSE). Original documentation is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Contains public sector information from [Police.uk](https://data.police.uk/) and the Home Office licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).

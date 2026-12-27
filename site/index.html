@@ -9,6 +9,7 @@
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./atlas.css">
+  <link rel="stylesheet" href="./pattern_review.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -39,6 +40,9 @@
         </button>
         <button class="nav-tab" role="tab" aria-selected="false" data-tab="accountability" id="tab-btn-accountability">
           Research register
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="interventions" id="tab-btn-interventions">
+          Causal &amp; validation
         </button>
         <button class="nav-tab" role="tab" aria-selected="false" data-tab="architecture" id="tab-btn-architecture">
           Running costs
@@ -698,6 +702,222 @@
     </section>
 
     <!-- ================================================================ -->
+    <!-- TAB 7: CAUSAL INTERVENTIONS & RETROSPECTIVE VALIDATION LAB       -->
+    <!-- ================================================================ -->
+    <section class="tab-panel" id="panel-interventions" role="tabpanel" aria-labelledby="tab-btn-interventions">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">Historical comparisons · v0.3.0</p>
+          <h2>Policy changes and case review</h2>
+          <p class="section-desc">Compare recorded crime around a policy change or local event. Explore how well different review methods recover simulated crime series.</p>
+        </div>
+        <div class="caveat-box">
+          <strong>How to read these findings</strong> · The register and results were published together. Placebo checks can reveal misleading changes, but other events and reporting practices can still explain the differences.
+        </div>
+      </div>
+
+      <div id="causal-load-status" class="status-banner" role="alert" hidden></div>
+
+      <div class="causal-summary-strip">
+        <div class="summary-tile">
+          <span class="lbl">Register entries</span>
+          <strong>10</strong>
+          <small>9 public analyses · 1 offline protocol</small>
+        </div>
+        <div class="summary-tile">
+          <span class="lbl">Comparisons</span>
+          <strong>48</strong>
+          <small>38 inconclusive · 7 withheld · 3 pass placebo checks</small>
+        </div>
+        <div class="summary-tile">
+          <span class="lbl">Simulation trials</span>
+          <strong>192</strong>
+          <small>37,311 background reports · 4 cities</small>
+        </div>
+        <div class="summary-tile">
+          <span class="lbl">Series recovered</span>
+          <strong>55 of 192</strong>
+          <small>Three windows reviewed per simulation</small>
+        </div>
+      </div>
+
+      <!-- SECTION A: VERIFIED UK INTERVENTION REGISTER & INTERACTIVE SCM / EVENT STUDY / ITS -->
+      <div class="causal-section-head">
+        <h3>What changed around each event?</h3>
+        <p class="card-sub">Select an event, comparison method and offence. Check whether the comparison tracked the area before the event.</p>
+      </div>
+
+      <div class="control-bar causal-controls" role="region" aria-label="Causal intervention selector">
+        <div class="control-group">
+          <label for="int-causal-select">Register entry</label>
+          <select id="int-causal-select"></select>
+        </div>
+        <div class="control-group">
+          <label for="int-causal-panel">Series and design</label>
+          <select id="int-causal-panel"></select>
+        </div>
+        <div class="control-group">
+          <label for="int-causal-offence">Offence or control</label>
+          <select id="int-causal-offence"></select>
+        </div>
+      </div>
+
+      <div id="causal-lab-stage">
+        <p class="muted-note">Loading causal intervention datasets…</p>
+      </div>
+
+      <details class="accordion notes" style="margin-bottom:22px">
+        <summary>All register entries and historical downloads</summary>
+        <div class="accordion-body">
+          <div class="table-scroll" tabindex="0" style="margin-top:10px">
+            <table class="data-table">
+              <thead>
+                <tr>
+                  <th>ID</th>
+                  <th>Registered Intervention</th>
+                  <th>Effective Date</th>
+                  <th>Primary Verdict</th>
+                  <th>Headline Result</th>
+                </tr>
+              </thead>
+              <tbody id="causal-register-tbody"></tbody>
+            </table>
+          </div>
+          <div class="causal-downloads-bar">
+            <strong>9–18 Year Historical Panels (OGL v3.0):</strong>
+            <a href="/downloads/pfa_quarterly_2012_2026.parquet">PFA Quarterly 2012–26 (Parquet)</a> ·
+            <a href="/downloads/pfa_quarterly_2012_2026.csv">CSV</a> ·
+            <a href="/downloads/csp_quarterly_2015_2026.parquet">CSP Quarterly 2015–26 (Parquet)</a> ·
+            <a href="/downloads/knife_quarterly_2009_2026.parquet">18-yr Knife Crime 2008–26 (Parquet)</a> ·
+            <a href="/downloads/police_uk_monthly_2017_2026.parquet">Police.uk Force Monthly 2017–26 (Parquet)</a> ·
+            <a href="/downloads/police_uk_district_monthly_2017_2026.parquet">Police.uk District Monthly 2017–26 (Parquet)</a> ·
+            <a href="/downloads/intervention_scorecards.csv">48 Intervention Scorecards (CSV)</a>
+          </div>
+        </div>
+      </details>
+
+      <!-- SECTION B: RETROSPECTIVE VALIDATION & INTERACTIVE INVESTIGATIVE-VALUE SIMULATOR -->
+      <div class="causal-section-head">
+        <h3>Which patterns should analysts review first?</h3>
+        <p class="card-sub">We added simulated series to public reports from four cities. The busiest 15% of points were excluded when choosing anchors, which can favour recurrence ranking. The results describe these simulations only.</p>
+      </div>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <p class="section-kicker">Flag rates in unlabelled and shuffled reports</p>
+            <h3>How often does the screen flag a period?</h3>
+          </div>
+        </div>
+        <div id="val-null-calibration"></div>
+        <div class="viz-grid-2" style="margin-top:14px">
+          <div>
+            <h4 class="causal-subhead">Recovery of simulated series and ranking scores</h4>
+            <div class="svg-wrap" id="val-lift-svg-wrap"></div>
+            <p class="card-sub" style="margin-top:6px">Eight combinations of city and offence across four cities. Recovery varies with background volume and how widely reports are spread.</p>
+          </div>
+          <div>
+            <h4 class="causal-subhead">Dose-Response by Linked-Series Size (Top-3 Budget)</h4>
+            <div class="svg-wrap" id="val-dose-svg-wrap"></div>
+            <p class="card-sub" style="margin-top:6px">With three reviews per trial, recovery was 18.8% for simulated series of four reports and 41.7% for series of fifteen.</p>
+          </div>
+        </div>
+      </article>
+
+      <article class="card" id="val-simulator-card">
+        <div class="card-head">
+          <div>
+            <p class="section-kicker">Workload assumptions</p>
+            <h3>Review time and decision thresholds</h3>
+            <p class="card-sub">Vary review capacity, the decision threshold and assumed minutes per window. The simulator scores windows containing injected reports. Several windows can refer to the same simulated series. Actual police time savings are unknown.</p>
+          </div>
+        </div>
+
+        <div class="sim-controls-grid" role="region" aria-label="Investigative value simulator controls">
+          <div class="control-group">
+            <label for="val-sim-budget">Fixed Review Capacity Budget</label>
+            <select id="val-sim-budget">
+              <option value="top_1">Top-1 window / trial (192 reviews)</option>
+              <option value="top_3" selected>Top-3 windows / trial (576 reviews)</option>
+              <option value="top_5">Top-5 windows / trial (960 reviews)</option>
+            </select>
+          </div>
+          <div class="control-group">
+            <label for="val-sim-threshold">Decision Threshold p<sub>t</sub>: <span id="val-sim-threshold-val">p_t = 0.10</span></label>
+            <input type="range" id="val-sim-threshold" min="0.02" max="0.30" step="0.01" value="0.10">
+          </div>
+          <div class="control-group">
+            <label for="val-sim-minutes">Analyst Minutes / Review: <span id="val-sim-minutes-val">45 min / review</span></label>
+            <input type="range" id="val-sim-minutes" min="15" max="120" step="5" value="45">
+          </div>
+        </div>
+
+        <div class="causal-kpi-grid sim-kpi-row" id="val-sim-kpis"></div>
+        <div class="svg-wrap" id="val-dca-svg-wrap" style="margin-top:12px"></div>
+      </article>
+
+      <article class="card">
+        <div class="card-head">
+          <div>
+            <p class="section-kicker">Offline tools for authorised analysts</p>
+            <h3>Review cases in an approved environment</h3>
+            <p class="card-sub"><a href="https://github.com/postrv/uk-crime-observatory/releases/download/v0.3.0/observatory-analyst-kit.zip">Download the offline analyst kit</a> to try these commands on synthetic examples. Keep case material inside authorised systems.</p>
+          </div>
+        </div>
+
+        <div class="cli-cards-grid">
+          <div class="cli-card">
+            <h4>1. Feature Over-Representation</h4>
+            <pre class="cli-box"><code>python3 stats/review_features.py docs/example_features.csv --held-out LOCK_DAMAGE WINDOW_ENTRY NIGHT_00_06</code></pre>
+            <p class="card-sub">Compare held-out features using simultaneous Clopper–Pearson bounds with a Bonferroni correction.</p>
+          </div>
+          <div class="cli-card">
+            <h4>2. Offline Synthetic Control</h4>
+            <pre class="cli-box"><code>node stats/compare_areas.cjs --month 2026-04 --checked-areas --synthetic-control examples/scm-study.csv examples/scm-donor-a.csv examples/scm-donor-b.csv examples/scm-donor-c.csv</code></pre>
+            <p class="card-sub">Exact convex-hull SCM, in-space placebos &amp; LODO diagnostics on local or custody intervals.</p>
+          </div>
+          <div class="cli-card">
+            <h4>3. Partner Series Validation</h4>
+            <pre class="cli-box"><code>python3 stats/validate_partner_series.py docs/example_partner_series.csv --holdout-split cross-force --holdout-forces beta_force</code></pre>
+            <p class="card-sub">Retrospective leave-one-force-out validation against confirmed internal police series.</p>
+          </div>
+          <div class="cli-card">
+            <h4>4. Prospective Review Ledger</h4>
+            <pre class="cli-box"><code>python3 stats/review_ledger.py docs/example_review_ledger.csv</code></pre>
+            <p class="card-sub">Tracks corroborated, false-lead &amp; unresolved counts plus Horvitz–Thompson unflagged audit.</p>
+          </div>
+        </div>
+
+        <details class="accordion notes" style="margin-top:14px">
+          <summary>Public Police.uk Coarsening vs Police-Held RMS Information-Loss Matrix (5 dimensions)</summary>
+          <div class="accordion-body">
+            <div class="table-scroll" tabindex="0" style="margin-top:10px">
+              <table class="data-table">
+                <thead>
+                  <tr>
+                    <th>Dimension</th>
+                    <th>Police-Held RMS (Offline)</th>
+                    <th>Public Police.uk Feed</th>
+                    <th>Operational Impact</th>
+                  </tr>
+                </thead>
+                <tbody id="val-loss-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </details>
+
+        <p class="card-sub" style="margin-top:12px">
+          Offline Analyst Kit bundle: <code>build/review/observatory-analyst-kit.zip</code> · Documentation:
+          <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/INTERVENTION_REGISTER.md" target="_blank" rel="noopener">Intervention Register ↗</a> ·
+          <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/RETROSPECTIVE_VALIDATION.md" target="_blank" rel="noopener">Retrospective Validation ↗</a> ·
+          <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/INVESTIGATIVE_VALUE.md" target="_blank" rel="noopener">Investigative Value ↗</a> ·
+          <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/CUSTODY_PROTOCOL_OFFLINE.md" target="_blank" rel="noopener">Offline Custody Protocol ↗</a>
+        </p>
+      </article>
+    </section>
+
+    <!-- ================================================================ -->
     <!-- TAB 6: TRANSPARENT <£100/MO ARCHITECTURE & COST CALCULATOR       -->
     <!-- ================================================================ -->
     <section class="tab-panel" id="panel-architecture" role="tabpanel" aria-labelledby="tab-btn-architecture">
@@ -794,6 +1014,13 @@
 
   <script src="./vendor/leaflet/leaflet.js" defer></script>
   <script src="./interrogate_engine.js" defer></script>
+  <script src="./area_coverage.js" defer></script>
+  <script src="./recurrence.js" defer></script>
+  <script src="./event_study.js" defer></script>
+  <script src="./pattern_review.js" defer></script>
+  <script src="./synthetic_control.js" defer></script>
+  <script src="./investigative_value.js" defer></script>
+  <script src="./causal_validation_ui.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>

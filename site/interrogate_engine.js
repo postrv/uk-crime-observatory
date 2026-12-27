@@ -2896,8 +2896,7 @@
           if (!inc.month) continue;
           const diff = monthsBetween(inc.month, referenceMonth);
           if (diff === null || diff < 0) continue;
-          const ageM = diff + 1; // 1 = snapshot month, 2 = 1 month older, ..., 12 = 11 months older
-          if (ageM < 1 || ageM > 12) continue;
+          const ageM = diff + 1; // One-based recording cohort age across the full query.
           let slot = byAge.get(ageM);
           if (!slot) {
             slot = {
@@ -3793,6 +3792,7 @@
       neighbourhood = null,
       fetchMeta = null,
       forceBenchmark = null,
+      areaCheck = null,
       resolvedForce = null,
       generatedAtISO = null,
     } = {}) {
@@ -3845,6 +3845,11 @@
       const forceIdForGate = forceRes?.police_uk_id || forceRes?.force_name || neighbourhood?.force || null;
       const dataHealthGate = checkDataHealthGate(forceIdForGate, targetMonth, healthBundle, { months });
 
+      const area = areaCheck?.({
+        query: {lat, lng, radius_km: radiusKm, months, target_month: targetMonth, category},
+        boundaries: boundariesGeoJson, health: healthBundle, neighbourhood, forceId: forceIdForGate,
+      });
+
       // Prefer the complete Police.uk grouping to hand-picked showcase
       // proxies and withhold any benchmark with source quality warnings.
       const context = forceBenchmark ||
@@ -3861,6 +3866,7 @@
         ...(dataHealthGate.missing_months_in_window || []),
         ...(dataHealthGate.unpublished_months_in_window || []),
         ...(dataHealthGate.unaudited_months_in_window || []),
+        ...(area?.excluded || []),
         ...(fetchMeta?.failed_months || []),
       ]);
       if (Array.isArray(fetchMeta?.succeeded_months)) {
@@ -3872,6 +3878,7 @@
         (!Array.isArray(fetchMeta?.all_crime_succeeded_months) || fetchMeta.all_crime_succeeded_months.includes(m))
       );
       const coverage = {
+        area: area || null,
         included_months: [...available],
         excluded_months: months.filter(m => excluded.has(m)),
         comparison_months: shared,
@@ -3879,8 +3886,10 @@
         target_available: available.has(targetMonth),
         audited_at: healthBundle?.police_uk?.checked_at || healthBundle?.metadata?.checked_at || null,
       };
-      if (fetchMeta?.failed_months?.length || (available.size < months.length && dataHealthGate.severity === "ok")) {
-        dataHealthGate.status = !available.size ? "FETCH_UNAVAILABLE" : "FETCH_PARTIAL";
+      if (area?.excluded.length || fetchMeta?.failed_months?.length || (available.size < months.length && dataHealthGate.severity === "ok")) {
+        dataHealthGate.status = area?.excluded.length
+          ? (available.size ? "AREA_PARTIAL" : "AREA_UNAVAILABLE")
+          : (!available.size ? "FETCH_UNAVAILABLE" : "FETCH_PARTIAL");
         dataHealthGate.severity = coverage.target_available ? "warning" : "critical";
         dataHealthGate.allow_zero_crime_interpretation = false;
         dataHealthGate.is_target_month_available = coverage.target_available;
@@ -3891,6 +3900,11 @@
         dataHealthGate.status = "COMPARISON_PARTIAL";
         dataHealthGate.summary_message += " Other local categories are available for " + shared.length +
           " of " + available.size + " months. The comparison uses only the overlap.";
+      }
+
+      if (area?.warnings.length) {
+        if (dataHealthGate.severity === "ok") dataHealthGate.severity = "warning";
+        dataHealthGate.summary_message += " " + area.warnings.join(" ");
       }
 
       const normalise = rows => rows
@@ -4106,7 +4120,7 @@
         `- **Clark–Evans ratio** ${fmt(sp.clark_evans?.R)} · Unique locations ${fmt(sp.clark_evans?.unique_snapped_streets_R)} · Zero-distance ties ${fmt(sp.clark_evans?.zero_distance_ties_pct, "%")}`
       );
       lines.push(
-        `- **Repeat-Location Concentration:** \`${fmt(sp.concentration?.unique_streets)}\` unique snapped streets · **Gini:** \`${fmt(sp.concentration?.gini)}\` · **Top-10% Streets Share:** \`${fmt(sp.concentration?.top_10pct_streets_share_pct, "%")}\` (\`${fmt(sp.concentration?.top_10pct_incidents)}/${fmt(sp.n_geolocated)}\` incidents)`
+        `- **Repeat-Location Concentration:** \`${fmt(sp.concentration?.unique_streets)}\` unique snapped streets · **Gini:** \`${fmt(sp.concentration?.gini)}\` · **Top 10% of streets (interpolated):** \`${fmt(sp.concentration?.lorenz_top_10pct_share_pct, "%")}\``
       );
       lines.push("");
       lines.push(`*Discretization caveat:* ${sp.clark_evans?.discretization_caveat || DISCRETIZATION_CAVEAT}`);
@@ -4311,6 +4325,7 @@
           topN: options.topN || 10,
           benchmarkPeriod: options.benchmarkPeriod || "June 2026",
         },
+        areaCheck: bundles.areaCheck,
         boundariesGeoJson: bundles.boundariesGeoJson || null,
         healthBundle: bundles.healthBundle || null,
         allCrimeOutcomesBundle: bundles.allCrimeOutcomesBundle || null,

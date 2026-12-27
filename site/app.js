@@ -1,4 +1,4 @@
-/* UK Crime & Justice Open Observatory (v0.2.0) — Zero-Build Static Civic Web App
+/* UK Crime & Justice Open Observatory (v0.3.0) — Zero-Build Static Civic Web App
  * Self-hosted Leaflet 1.9.4 + Universal Arbitrary-Crime Interrogation Engine
  * Runs offline via local HTTP server or on Cloudflare Workers Static Assets (<£100/mo).
  * The national map is local. Street searches use third-party services.
@@ -26,7 +26,9 @@
     gapsOnly: false,
     sourceModule: "all",
     daily: null,
-    dailyLoading: false,
+    dailyLoading: null,
+    review: null,
+    localHealth: null,
     // Tab 4 (FOI)
     selectedCampaignId: "CAMP-01",
     selectedAuthSlug: "",
@@ -60,6 +62,7 @@
       foi: null,
       accountability: null,
       cost: null,
+      historical: null,
     },
     initialized: false,
   };
@@ -156,14 +159,14 @@
     }
   }
 
-  async function fetchJson(path) {
-    const res = await fetch(path, { cache: "no-store" });
+  async function fetchJson(path, signal) {
+    const res = await fetch(path, { cache: "no-store", signal });
     if (!res.ok) throw new Error(`HTTP ${res.status} loading ${path}`);
     return res.json();
   }
 
   function setActiveTab(tabId, updateHash = true) {
-    const valid = ["map", "outcomes", "health", "foi", "accountability", "architecture"];
+    const valid = ["map", "outcomes", "health", "foi", "accountability", "interventions", "architecture"];
     const target = valid.includes(tabId) ? tabId : "map";
     STATE.activeTab = target;
     $$(".nav-tab").forEach((btn) => {
@@ -189,6 +192,7 @@
     }
     if (target === "health" && STATE.data.health) refreshHealth();
     if (target === "foi" && STATE.data.foi) refreshClaims();
+    if (target === "interventions") window.CausalValidationUI?.render(STATE.data.historical);
   }
 
   /* ===================================================================== */
@@ -544,6 +548,7 @@
           <span><i style="background:${color}"></i>${esc(label)}</span><span>${fmtInt(value)}</span><b>${fmtPct(pct(i))}</b></div>`).join("")}
         <p class="overview-caption">${esc(caption)}</p>
       </div>
+      ${!code && STATE.data.historical && window.CausalValidationUI ? window.CausalValidationUI.buildForceHistoricalDetailsHtml(fname, tax?.name || "", STATE.data.historical) : ""}
       <div class="drawer-actions"><button type="button" class="btn btn-primary" id="btn-drawer-open-outcomes">${code?"Compare parent group":"Compare forces"} <span>→</span></button>
         <button type="button" class="btn btn-outline" id="btn-drawer-interrogate">Local search</button>
       </div>`;
@@ -657,7 +662,7 @@
     $("#map-controls-choropleth").hidden = isInt;
     $("#map-controls-interrogate").hidden = !isInt;
     $("#map-overlay-toggles").hidden = !isInt;
-    $("#interrogate-dossier").hidden = !isInt || !STATE.intDossier;
+    $("#interrogate-dossier").hidden = !isInt || !STATE.intDossier || STATE.intDossier.coverage.unavailable;
 
     $("#map-hint-bar").hidden=!isInt;
     $("#map-link").hidden=isInt;
@@ -668,7 +673,7 @@
     $("#map-kicker").textContent=isInt?"Police.uk · Approximate locations · Coverage varies by area and month":"England and Wales · 43 police forces · Home Office release of 22 October 2026";
     $("#map-hint-text").textContent="Select a point on the map or enter a postcode.";
     if(isInt){if(!STATE.daily&&!STATE.dailyLoading)loadDaily();CITY_LAYER.remove();TILE_LAYER.addTo(LEAFLET_MAP);}
-    else {TILE_LAYER.remove();CITY_LAYER.addTo(LEAFLET_MAP);STATE.intAbort?.abort();$("#map-progress").hidden=true;}
+    else {TILE_LAYER.remove();CITY_LAYER.addTo(LEAFLET_MAP);STATE.review?.cancel();STATE.intAbort?.abort();$("#map-progress").hidden=true;}
     syncLink();
     renderChoroplethLayer();
     if (!isInt) {
@@ -688,7 +693,15 @@
     if (LEAFLET_MAP) setTimeout(() => LEAFLET_MAP.invalidateSize(), 60);
   }
 
+  function checkLocalArea(inputs) {
+    return window.AreaCoverage.check({...inputs,engine:window.UKCrimeInterrogator});
+  }
+
   function clearLocal(){
+    STATE.review?.cancel();
+    STATE.review=null;
+    STATE.localHealth=null;
+    $("#interrogate-dossier").replaceChildren();
     STATE.intAbort?.abort(); STATE.activeFixtureId=null; STATE.intAnchor=null;
     STATE.intDossier=null;STATE.intQueryMeta=null;STATE.intRawIncidents=[];STATE.intAllIncidents=null;
     $("#interrogate-dossier").hidden=true;
@@ -702,7 +715,7 @@
         <h3>Choose a location</h3></div>
       <p>Search a postcode or click the map to examine nearby reports. Start with a saved example to see the analysis without querying a location.</p>
       <p><strong>What you can learn</strong></p>
-      <p>See which months have data, compare counts over time and explore where reports are concentrated. Locations are anonymised and may combine many incidents at one point.</p>
+      <p>Check for repeated reports and compare changes around a known event. Choose one category for up to 24 months of history. Locations are anonymised and may combine many incidents at one point.</p>
       <p><strong>Limits of the data</strong></p><p>Street categories are broader than Home Office codes. Coverage varies in Northern Ireland. Only British Transport Police supplies Scottish street data. Missing uploads can hide activity.</p>
       <a href="/about/">Read the methods and privacy notes ↗</a>`;
   }
@@ -791,15 +804,17 @@
       const startIso = $("#int-start").value ? $("#int-start").value : null;
       const endIso = $("#int-end").value ? $("#int-end").value : null;
 
+      STATE.localHealth = STATE.data.health;
       const dossier = eng.runShowcaseFixture(
         fx,
         {
+          areaCheck: checkLocalArea,
           boundariesGeoJson: STATE.data.boundaries,
-          healthBundle: STATE.data.health,
+          healthBundle: STATE.localHealth,
           allCrimeOutcomesBundle: STATE.data.allCrimeRaw,
           foiCampaignsBundle: STATE.data.foi,
         },
-        {startISO:startIso,endISO:endIso}
+        {startISO:startIso,endISO:endIso,generatedAtISO:fx.fetched_at_utc || sc.generated_at_utc}
       );
 
       STATE.intAnchor = { lat: fx.lat, lng: fx.lng, label: $(".showcase-pill.is-active")?.textContent||fx.postcode, incidentId: null };
@@ -837,6 +852,11 @@
     }
     clearLocal(); renderInterrogateWelcomeDrawer(); syncLink();
     const controller=STATE.intAbort=new AbortController();
+    $("#map-progress").hidden=false;
+    $("#map-progress").textContent="Checking coverage…";
+    if(!STATE.daily) await loadDaily();
+    if(controller.signal.aborted)return;
+    STATE.localHealth = STATE.daily ? {police_uk:STATE.daily} : STATE.data.health;
     const category = $("#int-category").value || "all-crime";
     const targetMonth = $("#int-month").value || STATE.data.health?.police_uk?.latest_month || "2026-10";
     const winN = Number($("#int-window").value || 6);
@@ -850,14 +870,13 @@
     prog.textContent = `Querying live data.police.uk (${months.length}m × ${category}) at ${lat.toFixed(4)}, ${lng.toFixed(4)}…`;
 
     try {
-      if(!STATE.daily&&!STATE.dailyLoading)await loadDaily();
-      if(controller.signal.aborted)return;
       const fetched = await eng.fetchLocalCrimeWindow({
         lat,
         lng,
         category,
         months,
         radiusKm: Math.abs(radiusKm - 1.609) < 0.02 ? null : radiusKm,
+        maxConcurrent: 2, spacingMs: 275,
         signal: controller.signal,
         onProgress: (ev) => {
           if (!controller.signal.aborted && ev && ev.completed != null && ev.total != null) {
@@ -881,7 +900,8 @@
       const dossier = eng.buildStatisticalDossier({
         query,
         boundariesGeoJson: STATE.data.boundaries,
-        healthBundle: STATE.daily?{police_uk:STATE.daily}:STATE.data.health,
+        areaCheck: checkLocalArea,
+        healthBundle: STATE.localHealth,
         allCrimeOutcomesBundle: STATE.data.allCrimeRaw,
         foiCampaignsBundle: STATE.data.foi,
         targetIncidents: fetched.target_incidents || [],
@@ -1082,17 +1102,17 @@
         <div class="mini-kpi">
           <span class="lbl">Street Concentration</span>
           <span class="val">Gini ${sp.concentration?.gini != null ? sp.concentration.gini.toFixed(2) : "—"}</span>
-          <span class="det">Top 10% streets = ${fmtPct(sp.concentration?.top_10pct_streets_share_pct)}</span>
+          <span class="det">Busiest 10% (interpolated) · ${fmtPct(sp.concentration?.lorenz_top_10pct_share_pct)}</span>
         </div>
         <div class="mini-kpi">
-          <span class="lbl">Illustrative scenario</span>
-          <span class="val" style="font-size:13.5px">${esc(d.evidential_voi?.rankings?.[0]?.name?.split(",")[0] || "—")}</span>
-          <span class="det">${d.evidential_voi?.rankings?.[0]?.scenario_score != null ? `${d.evidential_voi.rankings[0].scenario_score.toFixed(2)} score` : ""}</span>
+          <span class="lbl">Area coverage</span>
+          <span class="val">${d.coverage.included_months.length} / ${d.query.months.length}</span>
+          <span class="det">Months with verified uploads</span>
         </div>
       </div>
       <p class="card-sub">The map shows up to 350 nearby records with approximate locations. Select a marker to explore proximity. All eligible records enter the analysis.</p>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button type="button" class="btn btn-primary" id="btn-drawer-scroll-dossier">View analysis ↓</button>
+        <button type="button" class="btn btn-primary" id="btn-drawer-scroll-dossier">Review patterns ↓</button>
         <button type="button" class="btn btn-outline" id="btn-drawer-foi-quick">Draft Local FOI →</button>
       </div>
     `;
@@ -1296,6 +1316,8 @@
         </div>
       </div>
 
+      <section class="card pattern-review" id="pattern-review" aria-label="Local pattern review"></section>
+
       <div class="dossier-grid-2">
         <!-- CARD 2: FORCE & NATIONAL HOME OFFICE BASELINE -->
         <article class="card dossier-card">
@@ -1353,7 +1375,7 @@
             <div class="mini-kpi">
               <span class="lbl">Repeat-Street Pareto / Gini</span>
               <span class="val">Gini ${conc.gini != null ? conc.gini.toFixed(2) : "—"}</span>
-              <span class="det">${fmtInt(conc.unique_streets)} snapped streets · Top 10% = ${fmtPct(conc.top_10pct_streets_share_pct)}</span>
+              <span class="det">${fmtInt(conc.unique_streets)} street points · Busiest 10% (interpolated) · ${fmtPct(conc.lorenz_top_10pct_share_pct)}</span>
             </div>
           </div>
           ${renderDistanceBandsSvg(sp.distance_bands?.filter(b=>b.min_km<d.query.radius_km||b.count))}
@@ -1431,11 +1453,29 @@
       </div>
     `;
 
+    const panel = $("#pattern-review");
+    try {
+      STATE.review ??= window.PatternReview.create({
+        dossier:d, incidents:STATE.intRawIncidents, snapshot:!!STATE.activeFixtureId,
+        health:STATE.localHealth, historical:STATE.data.historical,
+        getHistorical: async () => {
+          if (!STATE.data.historical) STATE.data.historical = await fetchJson("./data/historical_summary.json");
+          return STATE.data.historical;
+        },
+        boundaries:STATE.data.boundaries, download:downloadBlob,
+        onUpdate: review => { STATE.intDossier.pattern_review=review; },
+      });
+      STATE.review.mount(panel);
+    } catch (error) {
+      panel.textContent="Pattern review unavailable. "+error.message;
+      console.error(error);
+    }
     $("#btn-dos-foi")?.addEventListener("click", () => {
       jumpToFoi(foiRec.wdtk_slug || jf.wdtk_slug, foiRec.campaign_id || "CAMP-01");
     });
     $("#btn-dos-md")?.addEventListener("click", () => {
-      const md = window.UKCrimeInterrogator.dossierToMarkdown(STATE.intDossier);
+      const md = window.UKCrimeInterrogator.dossierToMarkdown(STATE.intDossier) +
+        (d.pattern_review ? "\n\n"+window.PatternReview.brief(d.pattern_review) : "");
       downloadBlob(md, `uk-crime-dossier-${d.query.category}-${d.query.target_month}.md`, "text/markdown");
     });
     $("#btn-dos-json")?.addEventListener("click", () => {
@@ -1965,18 +2005,22 @@
     }
   }
 
-  async function loadDaily() {
+  function loadDaily() {
+    return STATE.dailyLoading ??= fetchDaily().finally(() => { STATE.dailyLoading=null; });
+  }
+  async function fetchDaily() {
     const note = $("#daily-note"), toggle = $("#use-daily");
-    STATE.dailyLoading = true;
     try {
+      const timeout = AbortSignal.timeout(6500);
       const base = "https://raw.githubusercontent.com/postrv/uk-crime-observatory/public-data/";
-      const [summary, matrix] = await Promise.all(["latest.json", "police_uk_matrix.json"].map((n) => fetchJson(base + n)));
+      const [summary, matrix] = await Promise.all(["latest.json", "police_uk_matrix.json"].map((n) => fetchJson(base + n, timeout)));
       const x = summary.police_uk, orig = STATE.data.health.police_uk;
       const date = Date.parse(matrix.checked_at);
       if (summary.checked_at !== matrix.checked_at || !Number.isFinite(date) ||
           Date.now() - date > 48 * 3600000 || date < Date.parse(orig.checked_at) ||
           date > Date.now() + 600000 || x?.status !== "ok" || matrix.months?.length !== 24 ||
-          matrix.months[23] !== x.latest_month || x.providers !== orig.force_rows.length) throw Error("stale");
+          matrix.months[23] !== x.latest_month || x.providers !== orig.force_rows.length ||
+          matrix.months.join() !== window.UKCrimeInterrogator.generateMonthRange(x.latest_month,24).join()) throw Error("stale");
       const labels = { A: "available", B: "backfilled_late", C: "available_with_caveat", M: "missing" };
       let missing = 0, late = 0;
       const rows = orig.force_rows.map((row) => {
@@ -2000,7 +2044,7 @@
       renderHealthTab();
     } catch {
       note.textContent = "Showing the reviewed release snapshot.";
-    } finally { STATE.dailyLoading = false; }
+    }
   }
 
   function renderHealthTab() {
@@ -2496,7 +2540,7 @@
     $("#int-month").value = months[0];
 
     $("#badge-vintage").textContent = ac?.meta?.release_label || "Home Office 22 Oct 2026";
-    $("#footer-build-meta").textContent = `v0.2.0 · Compiled ${ac?.meta?.built_at || "2026-12-27"} · ${ac.meta.n_models} models`;
+    $("#footer-build-meta").textContent = `v0.3.0 · Compiled ${ac?.meta?.built_at || "2026-12-27"} · ${ac.meta.n_models} models`;
   }
 
   function bindEvents() {
@@ -2663,6 +2707,10 @@
       bindCodeLookup(q.get("code"));
       fetchJson("./data/quarterly_counts.json").then(data=>{STATE.quarters=data; renderQuarters();})
         .catch(()=>{$("#quarters").hidden=false;$("#quarters").textContent="Quarterly chart unavailable. Download the data from Methods.";});
+      fetchJson("./data/historical_summary.json").then(data=>{
+        STATE.data.historical = data;
+        if (STATE.mapMode === "choropleth" && STATE.activeTab === "map") renderForceScorecardDrawer(STATE.mapSelectedForce);
+      }).catch(()=>{});
       renderShowcasePills();
       initLeafletMap();
       $$(".mode-btn").forEach(b=>b.disabled=false);

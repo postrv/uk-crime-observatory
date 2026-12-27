@@ -10,8 +10,8 @@ Invite one force, an independent researcher and a victim representative to check
 
 ## A small, measurable project
 
-1. Have an independent analyst reproduce the published counts, exclusions and sensitivity analysis.
-2. Ask participating forces to report aggregate evidence availability within 48 hours, with a denominator and missingness measure. Publish disagreement about definitions.
+1. Have an independent analyst reproduce the published counts, exclusions, 9–18 year causal intervention specifications ([intervention register](INTERVENTION_REGISTER.md)) and retrospective validation trials ([retrospective validation](RETROSPECTIVE_VALIDATION.md)).
+2. Ask participating forces to run the zero-network offline analyst kit (`stats/validate_partner_series.py`, `stats/review_ledger.py`, `stats/review_features.py`, and `stats/compare_areas.cjs --synthetic-control`) on internal ground truth, reporting aggregate precision, false-lead tolerance, net benefit ([investigative value](INVESTIGATIVE_VALUE.md)) and 48-hour evidence availability without transferring personal records ([offline custody protocol](CUSTODY_PROTOCOL_OFFLINE.md)).
 3. Compare changes in reporting, charge decisions, repeat harm and owner returns. Pre-specify the time window and confirm how victims can challenge the interpretation.
 4. Publish a reproducible report including null results, practical constraints and estimated costs.
 

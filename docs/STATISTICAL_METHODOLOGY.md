@@ -116,9 +116,13 @@ The [Police.uk street API](https://data.police.uk/docs/method/crime-street/) sup
 
 ### Coverage before counts
 
-The anchor point selects a force using simplified boundary polygons, with a neighbourhood lookup as a fallback. A search area may cross a boundary or include transport police reports. The upload matrix checks the anchor force, so it cannot guarantee complete reporting throughout the area. Police Scotland has no territorial street series here. Northern Ireland has a separate outcome framework.
+The browser checks uploads for all territorial forces intersecting the search footprint on simplified boundary polygons. If the neighbourhood lookup disagrees it checks that authority too. Reports with missing geography and changes in transport police coverage can still distort local counts. Police Scotland has no territorial street series here. Northern Ireland has a separate outcome framework.
 
 Failed or malformed requests, missing uploads, unaudited dates and unpublished months are excluded from the local panels. A successful empty response for an audited month means no reports returned by the query. Other-category comparisons use only months available in both feeds. Stored six-month comparison totals cannot be split to repair partial coverage.
+
+### Pattern and event review
+
+The [analyst guide](PATTERN_REVIEW.md) specifies the conditional randomisation screen, the separate 24-month query, the matched comparison around an event, the independent-area sensitivity analysis and offline case-feature comparisons. These local screens are outside the national model’s multiple-testing family.
 
 ### Monthly comparisons
 
@@ -140,7 +144,7 @@ The other-category comparison excludes the selected category and anti-social beh
 
 ### Locations and scenarios
 
-The spatial report gives great-circle distances from the anchor and a Gini coefficient across occupied street locations. The Clark–Evans ratio compares mean nearest-neighbour distance to a uniform spatial reference. It is shown for all reports and once per street location. Anonymisation, road layout and boundaries distort that reference, so no significance test is reported.
+The spatial report gives great-circle distances from the anchor and a Gini coefficient across occupied street locations. The displayed top decile uses linear interpolation when a tenth of the occupied points is fractional. The JSON also retains the share based on rounding the number of points up. The Clark–Evans ratio compares mean nearest-neighbour distance to a uniform spatial reference. It is shown for all reports and once per street location. Anonymisation, road layout and boundaries distort that reference, so no significance test is reported.
 
 The proximity display compares 18 settings for the decay of distance and time and the weight for a shared street. Tied records receive the same midrank and share available top-five places. The scores describe proximity only. They cannot establish a shared offender.
 
@@ -161,3 +165,52 @@ The [original pilot](../data/astra_pilot_ref/README.md) covered seven groups, wi
 Use [revised results](../results/all_crime_revised.json) for current comparisons. The [earlier national snapshot](../results/all_crime_observatory_results.json) remains only to reproduce the input digest of the [second forecast register](../data/prospective_predictions_v2.json). The [first register](../data/prospective_predictions.json) is also preserved.
 
 Each register links ten specifications in order using SHA-256. Verification checks the contents against the published commitment. Independent publication history is needed to establish when a forecast was public. Score only against the stated release and denominator. Leave ambiguous thresholds inconclusive, document revisions separately and keep pilot prediction 05 on hold pending clarification of its conflicting date labels.
+
+## 10. Quasi-experimental policy evaluation and retrospective validation
+
+The [intervention register](../data/intervention_register.json) and [notes](INTERVENTION_REGISTER.md) describe five national comparisons, three district studies and a pooled analysis of the same districts. The [engine](../stats/causal_intervention_engine.py) uses aggregate recorded offences. These retrospective comparisons explore several outcomes, dates and windows without an adjustment across the study. A flag calls for review. A failed screen leaves the question open. Neither can identify who committed an offence. Individual custody analysis stays [offline](CUSTODY_PROTOCOL_OFFLINE.md).
+
+The [48 scorecards](../results/intervention_scorecards.csv) select results from the [full model output](../results/causal_intervention_results.json). Read `estimate` alongside `estimate_metric` and `estimate_unit`. The `diagnostic_test` field identifies the test behind `diagnostic_p`. For synthetic controls and pooled comparisons, `comparison_estimate` is the comparison offence's own change. For national models, it is the target's change relative to the comparison offence. Blank fields indicate unavailable or inapplicable checks. See [Figure 7](../figures/fig7_synthetic_control_interventions.png).
+
+### Data coverage
+
+- Police.uk spans November 2017 to October 2026. The monthly national comparison uses 33 England and Wales forces with complete records. There are 249 eligible districts before study-specific exclusions. District all-crime counts exclude antisocial behaviour. Folkestone and Hythe's missing October 2023 upload stays missing.
+- Home Office Community Safety Partnership (CSP) series cover 45 quarters ending June 2015 to June 2026. Excluding five forces with high unassigned shares leaves 252 eligible comparison areas. In Kent, 44.47% of 2025/26 records lacked a CSP assignment. The Folkestone and Hythe quarterly study stops in December 2023.
+
+### Synthetic controls
+
+The engine fits a weighted average of up to 60 comparison areas of similar pre-event volume. Weights are nonnegative, sum to one and use a ridge penalty of 0.000001. Local series divide counts by calendar days in each period. They have no population denominator. Excluding listed neighbours reduces the risk of spillovers without ruling them out.
+
+For each comparison area the engine repeats the fit as if that area experienced the event. It retains placebos whose pre-event root mean squared prediction error (RMSPE) is at most five times the study area's. Each rank divides one plus the number of equally or more extreme placebos by one plus the number retained. The CSV reports the post/pre RMSPE ratio rank. The chart also reports the two-sided gap rank.
+
+The screen requires adequate fit, both ranks at most 0.10, an RMSPE ratio of at least 1.5 and no sign reversal when removing each donor with at least 0.5% weight. It checks for a similar break 12 months or four quarters earlier and for a comparable movement in vehicle offences. None of the three opening studies passed. Post-closure comparisons reuse the pre-opening fit and cannot isolate a closure effect.
+
+### Staggered openings
+
+Group-time differences compare each district with never-treated districts relative to the period before opening. The scale is 100 times the natural log of daily counts plus 0.05 inside the logarithm. The monthly study pools three districts over months −12 through +12. The mean all-crime gap in months 0 through 12 was −6.33 log points (399 permutations, p = 0.1825). The quarterly check covers Braintree and Dorset only.
+
+Each cohort contains a single treated district. The analytic intervals and pre-trend diagnostics rely on variance approximations that omit shared-baseline dependence. Treat the plotted bands as exploratory. The permutation ranks assume exchangeable districts despite observational assignment. A failure to detect a pre-trend cannot establish parallel trends. Python and JavaScript agreement on three examples checks implementation consistency.
+
+### National interrupted time series
+
+The model fits log quarterly counts or log daily counts by month with trend, seasonality, a pandemic indicator, a level shift and a slope change where supported. It uses Newey–West standard errors. A flag requires a level shift and a same-direction shift relative to a comparison series, both with p below 0.05, and no detected earlier placebo break. Other policies, enforcement and recording changes can move both series.
+
+| Example | Modelled level shift | Why the result depends on the specification |
+|---|---:|---|
+| Knife offences, 73 quarters from 2008 | −11.39% (p = 0.0248) | No paired comparison across the full series |
+| Knife offences, 57 quarters from 2012 | −22.04% (p = 0.0011) | The scorecard uses this window. Relative to bicycle theft the shift was −4.21% (p = 0.331) |
+| Knife offences, 29 quarters from 2019 | −3.64% (p = 0.1909) | The earlier placebo showed a break (p = 0.0249) |
+| Retail plan, shoplifting, 57 quarters | +29.72% (p = 0.0148) | The shorter 29-quarter model also detects an earlier placebo break (p = 0.0023). Reporting can change |
+| Machinize, trafficking, 57 quarters | +67.42% (p = 0.0001) | An earlier placebo break (p = 0.0209) clouds interpretation. A 29-quarter model estimates +39.24%. Targeted enforcement can raise recorded offences |
+
+### Retrospective validation and decision-curve net benefit
+
+To test whether the open-data local recurrence screen ([recurrence.js](../site/recurrence.js)) adds genuine investigative value over simple hotspot triage, the [validation benchmark](../stats/retrospective_validation.py) runs deterministically (`seed = 20261227`, $B = 999$ permutations) across **37,311 real Police.uk records** from 4 held-out forces with 36 complete months (`2023-11` to `2026-10`, 8 force $\times$ category panels) and **192 whole-series injection trials** keeping each linked series intact inside disjoint 12-month holdout blocks (zero train/test leakage):
+
+- **Null calibration vs real urban overdispersion.** Under exact exchangeable month-label shuffles, the Holm-adjusted $\alpha = 0.05$ permutation screen flags 3.8% of 6-month windows ($n = 240$) and 2.5% of 12-month windows ($n = 120$), verifying mathematical calibration. On real un-injected urban Police.uk windows, however, 89.6% (6m) and 100.0% (12m) flag (and 93.8%–100.0% under 2-month block permutations), showing genuine real-world departure from month exchangeability (repeat venues, seasonal surges, recording batches).
+- **Whole-series recall, AUPRC and analyst workload.** Across 192 trials, the recurrence screen achieves 17.7% / 28.6% / 36.5% confirmed-series recall at Top-1 / Top-3 / Top-5 budgets ($1.89\times$–$3.89\times$ the busy-location baseline's 9.4%; $18\times$–$43\times$ workload-matched random sampling at 0.4%–2.0%) and mean AUPRC $0.134$ vs $0.064$ ($2.08\times$). At 45 minutes per reviewed window, analyst time per corroborated discovery drops 47%–67% (Top-1: 254 vs 480 min; Top-3: 471 vs 1,440 min; random: 10,899 min). However, snap-point dilution lowers Top-5 recall from 54.2% (single snapped site) to 18.8% (2–3 snapped streets), precision remains 11.4%–17.7%, and dense high-volume centres (Leeds 0%) resist coarse open-data triage.
+- **Vickers–Elkin operational decision-curve net benefit.** Treating false-lead review harm relative to corroborated-series benefit via threshold probability $p_t$ ([investigative value framework](INVESTIGATIVE_VALUE.md)), net benefit per 100 analyst-hours is:
+
+$$\mathrm{NB}(p_t) = \frac{\mathrm{TP}}{H_{100}} - \frac{\mathrm{FP}}{H_{100}} \cdot \frac{p_t}{1 - p_t}.$$
+
+The recurrence screen delivers positive net benefit across $p_t \in [0.02, 0.16]$ (at $p_t = 0.10$, 9:1 false-lead tolerance: $+0.0073$ Top-1, $+0.0130$ Top-3, $+0.0064$ Top-5 per 100h), beating both busy-location triage ($-0.0006$ to $-0.0064$) and Review-All ($-14.37$). Even so, open Police.uk feeds cannot replace police-held records: in the parent Phase 4 audit of 19 convicted residential burglary series, only 2 (10.5%) had a pre-subsequent public appeal, confirming that authoritative operational linkage requires exact timestamps, MO, property and forensic fields inside an authorised offline environment.

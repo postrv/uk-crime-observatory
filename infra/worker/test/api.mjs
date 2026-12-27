@@ -449,3 +449,99 @@ test("every published category ID returns its own series", async (t) => {
     assert.equal(result.count, 1);
   }
 });
+
+test("v0.3.0 /v1/interventions serves verified register, filters cleanly and keeps Art. 10 custody offline", async (t) => {
+  const { api } = setup(t);
+  const allRes = await api("interventions");
+  assert.equal(allRes.status, 200);
+  const all = await allRes.json();
+  assert.equal(all.count, 10);
+  assert.equal(all.lineage.object_key, "/data/intervention_register.json");
+  assert.equal(all.lineage.sha256_digest.length, 64);
+  assert.equal(
+    (await api("interventions", "GET", null, null, { "If-None-Match": allRes.headers.get("etag") })).status,
+    304,
+  );
+
+  const sds = await (await api("interventions?id=INT-2024-SDS40")).json();
+  assert.equal(sds.count, 1);
+  assert.equal(sds.interventions[0].effective_date, "2024-09-10");
+
+  const pubOnly = await (await api("interventions?public_only=true")).json();
+  assert.equal(pubOnly.count, 9);
+  assert.ok(pubOnly.interventions.every((x) => x.public_data_eligible === true));
+
+  const offline = await (await api("interventions?public_only=false")).json();
+  assert.equal(offline.count, 1);
+  assert.equal(offline.interventions[0].id, "INT-OFFLINE-CUSTODY");
+
+  assert.equal((await api("interventions?id=INT-MISSING")).status, 404);
+  assert.equal((await api("interventions?unknown=1")).status, 400);
+  assert.equal((await api("interventions?public_only=maybe")).status, 400);
+});
+
+test("v0.3.0 /v1/historical serves 14-yr PFA, 18-yr knife and 9-yr Police.uk series with null missingness", async (t) => {
+  const { api } = setup(t);
+  const overviewRes = await api("historical");
+  assert.equal(overviewRes.status, 200);
+  const overview = await overviewRes.json();
+  assert.equal(overview.pfa_quarterly.quarters.length, 57);
+  assert.equal(overview.knife_quarterly.quarters.length, 73);
+  assert.equal(overview.police_uk_monthly.months.length, 108);
+  assert.equal(overview.csp_panel_meta.territorial_csps_count, 315);
+  const coverage = overview.police_uk_monthly.coverage;
+  assert.equal(coverage.forces.length, 45);
+  assert.equal(coverage.forces.reduce((n,f)=>n+f.missing_months_count,0),135);
+  assert.ok(coverage.forces.every(f=>f.present_months+f.missing_months_count === 108));
+  for(const series of ["knife","police_uk_monthly"]) {
+    assert.equal((await api("historical?series="+series+"&force=dorset&offence=robbery")).status,400);
+  }
+  assert.equal((await api("historical?force=")).status,400);
+  assert.equal(overview.lineage.object_key, "/data/historical_summary.json");
+  assert.equal(
+    (await api("historical", "GET", null, null, { "If-None-Match": overviewRes.headers.get("etag") })).status,
+    304,
+  );
+
+  const pfaForce = await (await api("historical?series=pfa&force=dorset&offence=shoplifting")).json();
+  assert.equal(pfaForce.force, "Dorset");
+  assert.equal(pfaForce.offence, "Shoplifting");
+  assert.equal(pfaForce.counts.length, 57);
+
+  const knifeForce = await (await api("historical?series=knife&force=metropolitan_police")).json();
+  assert.equal(knifeForce.force, "Metropolitan Police");
+  assert.equal(knifeForce.all_selected_knife.length, 73);
+
+  // Greater Manchester has missing months in Police.uk from 2019-07 onwards — must be null, never 0!
+  const gmp = await (await api("historical?series=police_uk_monthly&force=greater-manchester")).json();
+  assert.equal(gmp.force, "Greater Manchester");
+  assert.equal(gmp.all_crime_monthly.length, 108);
+  assert.ok(gmp.all_crime_monthly.some((v) => v === null));
+  assert.equal(gmp.all_crime_monthly.at(-1), null);
+
+  assert.equal((await api("historical?series=bogus")).status, 400);
+  assert.equal((await api("historical?series=pfa&force=nonexistent")).status, 404);
+});
+
+test("v0.3.0 /v1/validation serves published retrospective validation summary, sections & ETag", async (t) => {
+  const { api } = setup(t);
+  const res = await api("validation");
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.lineage.object_key, "/data/validation_summary.json");
+  assert.equal(body.lineage.sha256_digest.length, 64);
+  assert.ok(body.section_a_null_calibration);
+  assert.ok(body.section_bc_injection_and_baselines);
+  assert.equal(
+    (await api("validation", "GET", null, null, { "If-None-Match": res.headers.get("etag") })).status,
+    304,
+  );
+  const secRes = await api("validation?section=section_a_null_calibration");
+  assert.equal(secRes.status, 200);
+  const secJson = await secRes.json();
+  assert.equal(secJson.section, "section_a_null_calibration");
+  assert.ok(secJson.generated_at_utc);
+  assert.ok(secJson.data);
+  assert.equal((await api("validation?section=nonexistent")).status, 404);
+  assert.equal((await api("validation?bad=1")).status, 400);
+});

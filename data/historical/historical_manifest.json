@@ -1,0 +1,358 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-27T14:00:09Z",
+  "licence": "Open Government Licence v3.0 (OGL v3.0)",
+  "home_office_sources": {
+    "pfa_2013_2026": {
+      "filename": "prc-pfa-mar2013-onwards-tables-221026.ods",
+      "url": "https://assets.publishing.service.gov.uk/media/6ad234c767af5c09d047971d/prc-pfa-mar2013-onwards-tables-221026.ods",
+      "sha256": "1c8f5b8718f2841c43d208c66726c69260f2f0248122d3cc741a9c678a525cd6",
+      "description": "Home Office Police Recorded Crime Police Force Area Open Data Tables (YE March 2013 to YE June 2026, released 22 Oct 2026)",
+      "size_bytes": 14830302
+    },
+    "csp_2016_2020": {
+      "filename": "prc-csp-mar16-mar20-tables-221026.ods",
+      "url": "https://assets.publishing.service.gov.uk/media/6ad230c2dfa45fcb6753cb28/prc-csp-mar16-mar20-tables-221026.ods",
+      "sha256": "fccf9ffc7f8f5b79aa5515c6ea1062753cc27c9370a409c0e74530cac14e0426",
+      "description": "Home Office Police Recorded Crime Community Safety Partnership Open Data Tables (YE March 2016 to YE March 2020, released 22 Oct 2026)",
+      "size_bytes": 37935791
+    },
+    "csp_2021_2026": {
+      "filename": "prc-csp-mar21-jun26-tables-221026.ods",
+      "url": "https://assets.publishing.service.gov.uk/media/6ad230f3a89985bb970267f2/prc-csp-mar21-jun26-tables-221026.ods",
+      "sha256": "0f4393751d8e058a0dca0819a86fb2f36fdc58eee8fd0213e93610d59605b72d",
+      "description": "Home Office Police Recorded Crime Community Safety Partnership Open Data Tables (YE March 2021 to YE June 2026, released 22 Oct 2026)",
+      "size_bytes": 52720274
+    },
+    "knife_2009_2026": {
+      "filename": "prc-knife-open-data-march2009-onwards-tables-221026.ods",
+      "url": "https://assets.publishing.service.gov.uk/media/6ad2314a67af5c09d047971a/prc-knife-open-data-march2009-onwards-tables-221026.ods",
+      "sha256": "94808ecfd37313c8da29e0cd37a280eb915943d687118a201cf04092afcac450",
+      "description": "Home Office Offences Involving Knives or Sharp Instruments Open Data Tables (YE March 2009 to YE June 2026, released 22 Oct 2026)",
+      "size_bytes": 479881
+    }
+  },
+  "home_office_panels": {
+    "pfa_quarterly_2012_2026": {
+      "output_csv": "data/historical/pfa_quarterly_2012_2026.csv",
+      "source_rows_parsed": 334571,
+      "output_rows": 72380,
+      "quarters_count": 57,
+      "first_quarter": "2012-06",
+      "last_quarter": "2026-06",
+      "forces_count": 44,
+      "territorial_forces_count": 43
+    },
+    "csp_quarterly_2015_2026": {
+      "output_csv": "data/historical/csp_quarterly_2015_2026.csv",
+      "source_rows_parsed": 2155924,
+      "output_rows": 289314,
+      "quarters_count": 45,
+      "first_quarter": "2015-06",
+      "last_quarter": "2026-06",
+      "territorial_csps_count": 315,
+      "total_csps_incl_unassigned": 358,
+      "unitary_and_merger_continuity": {
+        "home_office_backcasted_english_unitaries": [
+          "Dorset (back-casted 2015/16-2026/27; Bournemouth and Poole remain distinct continuous CSPs)",
+          "Somerset (back-casted 2015/16-2026/27)",
+          "North Yorkshire (back-casted 2015/16-2026/27; City of York distinct)",
+          "Braintree (continuous 2015/16-2026/27 in Essex)",
+          "Folkestone and Hythe (back-casted 2015/16-2026/27 in Kent)",
+          "Cumbria districts (Allerdale, Barrow-in-Furness, Carlisle, Copeland, Eden, South Lakeland kept continuous 2015/16-2026/27)"
+        ],
+        "pipeline_harmonised_mid_series_changes": [
+          {
+            "force": "South Wales",
+            "pre_2018_csps": [
+              "Merthyr Tydfil",
+              "Rhondda Cynon Taf"
+            ],
+            "harmonised_csp": "Cwm Taf",
+            "effective_financial_year": "2018/19",
+            "flag": "merger_harmonised=1"
+          },
+          {
+            "force": "London, City of",
+            "pre_2018_csps": [
+              "City of London"
+            ],
+            "harmonised_csp": "London, City of",
+            "effective_financial_year": "2018/19",
+            "flag": "merger_harmonised=1"
+          }
+        ]
+      },
+      "high_unassigned_csp_warnings_fy2025_26": [
+        {
+          "force": "Kent",
+          "financial_year": "2025/26",
+          "unassigned_offences": 68505,
+          "force_total_offences": 154042,
+          "unassigned_share_pct": 44.47,
+          "impact": "Elevated unassigned CSP residual depresses named CSP counts in this force; cross-check against Police.uk district panel or force-level PFA totals."
+        },
+        {
+          "force": "Humberside",
+          "financial_year": "2025/26",
+          "unassigned_offences": 11431,
+          "force_total_offences": 92455,
+          "unassigned_share_pct": 12.36,
+          "impact": "Elevated unassigned CSP residual depresses named CSP counts in this force; cross-check against Police.uk district panel or force-level PFA totals."
+        },
+        {
+          "force": "Dyfed-Powys",
+          "financial_year": "2025/26",
+          "unassigned_offences": 2713,
+          "force_total_offences": 35870,
+          "unassigned_share_pct": 7.56,
+          "impact": "Elevated unassigned CSP residual depresses named CSP counts in this force; cross-check against Police.uk district panel or force-level PFA totals."
+        },
+        {
+          "force": "Greater Manchester",
+          "financial_year": "2025/26",
+          "unassigned_offences": 18499,
+          "force_total_offences": 311748,
+          "unassigned_share_pct": 5.93,
+          "impact": "Elevated unassigned CSP residual depresses named CSP counts in this force; cross-check against Police.uk district panel or force-level PFA totals."
+        },
+        {
+          "force": "Metropolitan Police",
+          "financial_year": "2025/26",
+          "unassigned_offences": 49747,
+          "force_total_offences": 916875,
+          "unassigned_share_pct": 5.43,
+          "impact": "Elevated unassigned CSP residual depresses named CSP counts in this force; cross-check against Police.uk district panel or force-level PFA totals."
+        }
+      ],
+      "csp_pfa_reconciliation_audit": {
+        "exact_zero_diff_force_quarters": 1928,
+        "total_force_quarters": 1935,
+        "authentic_ho_source_exceptions": [
+          "Greater Manchester 2019-09: PFA 74,692 vs sum(CSP) 47,536 (+27,156 during July 2019 iOPS migration); 2019-12 & 2020-03 (-4 each)",
+          "Suffolk FY 2015/16 (4 quarters): small pre-Unassigned-Suffolk residual (-436, -158, -110, +71)"
+        ]
+      }
+    },
+    "knife_quarterly_2009_2026": {
+      "output_csv": "data/historical/knife_quarterly_2009_2026.csv",
+      "source_rows_parsed": 22484,
+      "output_rows": 25696,
+      "quarters_count": 73,
+      "first_quarter": "2008-06",
+      "last_quarter": "2026-06",
+      "forces_count": 44,
+      "methodology_break_note": "From April 2019 (quarter_end >= 2019-06), forces transitioned to the National Data Quality Improvement Service (NDQIS) automated flagging methodology; Gloucestershire and British Transport Police continue submitting aggregate returns. Do not compare pre-2019 and post-2019 levels without accounting for the April 2019 methodology break."
+    }
+  },
+  "police_uk_archives": {
+    "archive_2020_10": {
+      "filename": "2020-10.zip",
+      "url": "https://data.police.uk/data/archive/2020-10.zip",
+      "size_bytes": 1671467066,
+      "sha256": "76ec0cd5c71dd11e7b616a2b99070ee87e45dcc35780454e82bcea59132c7f0f",
+      "window": "2017-11..2020-10",
+      "street_csvs_parsed": 1599,
+      "street_rows_parsed": 19559000,
+      "deleted_after_extraction": true
+    },
+    "archive_2023_10": {
+      "filename": "2023-10.zip",
+      "url": "https://data.police.uk/data/archive/2023-10.zip",
+      "size_bytes": 1696340591,
+      "sha256": "3a02074e9446628027d38c5a6fcb81be6318633cc1b6e508ff0a77dd0e8f580d",
+      "window": "2020-11..2023-10",
+      "street_csvs_parsed": 1566,
+      "street_rows_parsed": 18531744,
+      "deleted_after_extraction": true
+    },
+    "archive_2026_10": {
+      "filename": "2026-10.zip",
+      "url": "https://data.police.uk/data/archive/2026-10.zip",
+      "size_bytes": 1732978348,
+      "sha256": "b7d4fce1167c48fe4fc367fdeda9f495849891cb3e8b89c7c70f166b2d1bcf1a",
+      "window": "2023-11..2026-10",
+      "street_csvs_parsed": 1561,
+      "street_rows_parsed": 17789286,
+      "deleted_after_extraction": true
+    }
+  },
+  "police_uk_panels": {
+    "total_street_incidents_processed_108m": 55880030,
+    "police_uk_monthly_2017_2026": {
+      "output_csv": "data/historical/police_uk_monthly_2017_2026.csv",
+      "output_rows": 66037,
+      "months_count": 108,
+      "first_month": "2017-11",
+      "last_month": "2026-10",
+      "missing_provider_months_omitted_never_zero": 135
+    },
+    "police_uk_district_monthly_2017_2026": {
+      "output_csv": "data/historical/police_uk_district_monthly_2017_2026.csv",
+      "output_rows": 457999,
+      "harmonised_districts_count": 318,
+      "boundary_harmonised_districts": [
+        "Bournemouth, Christchurch and Poole",
+        "Buckinghamshire",
+        "Cumberland",
+        "Dorset",
+        "East Suffolk",
+        "Folkestone and Hythe",
+        "North Northamptonshire",
+        "North Yorkshire",
+        "Somerset",
+        "St Helens",
+        "West Northamptonshire",
+        "West Suffolk",
+        "Westmorland and Furness"
+      ],
+      "omitted_missing_primary_force_district_months": 1052,
+      "lsoa_vintage_transition_audit": {
+        "Weymouth and Portland (2011 LSOA raw)": "2017-11..2023-05 (67m) -> harmonised into Dorset",
+        "Shepway (2011 LSOA raw)": "2017-11..2023-05 (67m) -> harmonised into Folkestone and Hythe",
+        "Folkestone and Hythe (2021 LSOA raw)": "2021-04..2026-10 (66m)"
+      },
+      "lad_harmonisation_map": {
+        "Shepway": "Folkestone and Hythe",
+        "Weymouth and Portland": "Dorset",
+        "West Dorset": "Dorset",
+        "North Dorset": "Dorset",
+        "East Dorset": "Dorset",
+        "Purbeck": "Dorset",
+        "Bournemouth": "Bournemouth, Christchurch and Poole",
+        "Poole": "Bournemouth, Christchurch and Poole",
+        "Christchurch": "Bournemouth, Christchurch and Poole",
+        "Forest Heath": "West Suffolk",
+        "St Edmundsbury": "West Suffolk",
+        "Suffolk Coastal": "East Suffolk",
+        "Waveney": "East Suffolk",
+        "Taunton Deane": "Somerset",
+        "West Somerset": "Somerset",
+        "Somerset West and Taunton": "Somerset",
+        "South Somerset": "Somerset",
+        "Mendip": "Somerset",
+        "Sedgemoor": "Somerset",
+        "Aylesbury Vale": "Buckinghamshire",
+        "Chiltern": "Buckinghamshire",
+        "South Bucks": "Buckinghamshire",
+        "Wycombe": "Buckinghamshire",
+        "Corby": "North Northamptonshire",
+        "East Northamptonshire": "North Northamptonshire",
+        "Kettering": "North Northamptonshire",
+        "Wellingborough": "North Northamptonshire",
+        "Daventry": "West Northamptonshire",
+        "Northampton": "West Northamptonshire",
+        "South Northamptonshire": "West Northamptonshire",
+        "Allerdale": "Cumberland",
+        "Carlisle": "Cumberland",
+        "Copeland": "Cumberland",
+        "Barrow-in-Furness": "Westmorland and Furness",
+        "Eden": "Westmorland and Furness",
+        "South Lakeland": "Westmorland and Furness",
+        "Craven": "North Yorkshire",
+        "Hambleton": "North Yorkshire",
+        "Harrogate": "North Yorkshire",
+        "Richmondshire": "North Yorkshire",
+        "Ryedale": "North Yorkshire",
+        "Scarborough": "North Yorkshire",
+        "Selby": "North Yorkshire",
+        "Bristol, City of": "Bristol",
+        "Herefordshire, County of": "Herefordshire",
+        "Kingston upon Hull, City of": "Kingston upon Hull",
+        "Durham": "County Durham",
+        "St. Edmundsbury": "West Suffolk",
+        "St. Helens": "St Helens",
+        "Rhondda, Cynon, Taff": "Rhondda Cynon Taf"
+      }
+    },
+    "police_uk_monthly_coverage_2017_2026": {
+      "output_json": "data/historical/police_uk_monthly_coverage_2017_2026.json"
+    },
+    "validation_street_backgrounds": {
+      "output_json": "data/historical/validation_street_backgrounds.json",
+      "size_bytes": 1426562,
+      "footprints": [
+        {
+          "footprint_id": "birmingham_centre",
+          "force_id": "west-midlands",
+          "categories": [
+            "vehicle-crime",
+            "burglary"
+          ],
+          "months_present": 36,
+          "incidents_count": 5904,
+          "unique_streets_count": 395
+        },
+        {
+          "footprint_id": "leeds_centre",
+          "force_id": "west-yorkshire",
+          "categories": [
+            "shoplifting",
+            "violent-crime"
+          ],
+          "months_present": 36,
+          "incidents_count": 22147,
+          "unique_streets_count": 366
+        },
+        {
+          "footprint_id": "bristol_centre",
+          "force_id": "avon-and-somerset",
+          "categories": [
+            "shoplifting",
+            "burglary"
+          ],
+          "months_present": 36,
+          "incidents_count": 7373,
+          "unique_streets_count": 539
+        },
+        {
+          "footprint_id": "newcastle_centre",
+          "force_id": "northumbria",
+          "categories": [
+            "robbery",
+            "vehicle-crime"
+          ],
+          "months_present": 36,
+          "incidents_count": 1887,
+          "unique_streets_count": 408
+        }
+      ]
+    },
+    "quarantined_corrupt_stubs": [
+      {
+        "force_id": "greater-manchester",
+        "month": "2022-08",
+        "raw_rows": 14,
+        "force_median_rows": 32672,
+        "pct_of_median": 0.043,
+        "action": "Quarantined as corrupt partial-upload stub; treated as missing."
+      }
+    ],
+    "partial_upload_warnings": [
+      {
+        "force_id": "dyfed-powys",
+        "month": "2024-02",
+        "raw_rows": 300,
+        "force_median_rows": 3646,
+        "pct_of_median": 8.23,
+        "note": "Partial upload (<15% of force median); retained transparently with QA warning."
+      },
+      {
+        "force_id": "dyfed-powys",
+        "month": "2024-03",
+        "raw_rows": 164,
+        "force_median_rows": 3646,
+        "pct_of_median": 4.5,
+        "note": "Partial upload (<15% of force median); retained transparently with QA warning."
+      },
+      {
+        "force_id": "dyfed-powys",
+        "month": "2024-04",
+        "raw_rows": 283,
+        "force_median_rows": 3646,
+        "pct_of_median": 7.76,
+        "note": "Partial upload (<15% of force median); retained transparently with QA warning."
+      }
+    ]
+  }
+}
