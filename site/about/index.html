@@ -21,11 +21,15 @@ article.guide{font-size:1.07rem;line-height:1.7;padding-top:2.2rem;padding-botto
 <body>
 <header class="guide-head"><div class="guide"><a href="/">← Observatory</a><a href="https://github.com/postrv/uk-crime-observatory">Source code ↗</a></div></header>
 <article class="guide">
-<div class="kicker">Independent public research · v0.3.0 · December 2026</div>
+<div class="kicker">Independent public research · v0.4.0 · December 2026</div>
 <h1>Methods, data and privacy</h1>
 <p class="sub">How to read police outcomes, use local searches and check the source data.</p>
 <p>This volunteer project is maintained by <a href="https://github.com/postrv">postrv</a>. It receives no police reports or personal case files. For an incident, use <a href="https://www.police.uk/pu/contact-us/what-and-how-to-report/how-to-report/">official police reporting channels</a>.</p>
 
+<h2>Can a ranking method improve case review?</h2>
+<p>The <a href="/#evaluation">evaluation workspace</a> compares five ways of prioritising reports across 2,080 simulations. It uses 24 earlier months for training, then 12 held-out months for testing. Six areas were outside the earlier four-city exercise. Three distinct reviews recovered 76.4% of injected series using recurrence and 76.1% using window counts there. Their paired interval includes zero. No real case links were verified.</p>
+<p>The <a href="/downloads/prospective_register.json">frozen register</a> covers January to December 2027. Earlier dates are contextual. The studies compare district-level reporting, with checks for changes nearby, unrelated offences and missing data. They cannot identify people responsible for crime. All three studies await a full year of observations.</p>
+<p><a href="https://github.com/postrv/uk-crime-observatory/blob/v0.4.0/docs/SEASONAL_BENCHMARK.md">Ranking methods</a> · <a href="https://github.com/postrv/uk-crime-observatory/blob/v0.4.0/docs/PROSPECTIVE_EVENTS.md">Follow-up design</a> · <a href="https://github.com/postrv/uk-crime-observatory/blob/v0.4.0/docs/BLIND_PILOT.md">Offline pilot protocol</a></p>
 <h2>What the map covers</h2>
 <p>The <a href="https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables">22 October 2026 Home Office release</a> includes 5,152,584 recorded offences excluding fraud across the 43 territorial police forces in England and Wales for the year ending June 2026. British Transport Police recorded another 94,066. Together they reconcile to 5,246,650 in the <a href="https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/datasets/policeforceareadatatables">ONS force tables</a>. Scotland and Northern Ireland have separate series. These sources measure recorded offences. They cannot establish unreported crime or conviction rates.</p>
 <p>The 28 groups overlap. Adding their totals would double count offences. “Selected serious offences” is a custom basket. The workbooks do not identify every indictable offence or the court that heard a case. Search 144 codes with numeric counts by title or code. Of these, 129 recorded at least one offence in the latest year. A further 32 expired codes have unavailable recorded counts in the <a href="/data/code_index.json">complete index</a>.</p>

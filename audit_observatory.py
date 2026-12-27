@@ -25,7 +25,7 @@ Runs 24 independent checks covering v0.1.0 frozen invariants + v0.2.0 All-Crime 
  21. v0.3.0 Historical 9–18 year panels (`data/historical/verify_historical.py` PASS & manifest verified)
  22. v0.3.0 Verified UK Intervention Register (10 entries, Art. 10 offline custody flag) & Causal Engine (48 specs, 0.000000 Python↔Node parity)
  23. v0.3.0 Retrospective Validation (37,311 events, 192 held-out trials), Python `pipeline/test_*.py` suite & JS validation modules
- 24. v0.3.0 Cloudflare `<24 MiB` per-asset cap across all `site/`, `site/downloads/manifest.json` (`schema_version: 3`, 32 artifacts) & `observatory-analyst-kit.zip` integrity
+ 24. v0.4.0 Cloudflare `<24 MiB` per-asset cap across all `site/`, `site/downloads/manifest.json` (`schema_version: 3`, 32 artifacts) & `observatory-analyst-kit.zip` integrity
 
 Writes structured audit ledger to `uk_crime_observatory/verification_log.json`.
 """
@@ -274,6 +274,7 @@ def check_06_js_syntax() -> None:
         "site/synthetic_control.js",
         "site/investigative_value.js",
         "site/causal_validation_ui.js",
+        "site/evaluation.js",
         "stats/compare_areas.cjs",
         "infra/worker/src/index.js",
     ]
@@ -969,8 +970,8 @@ def check_24_cloudflare_assets_manifest_v3_and_analyst_kit() -> None:
     if man.get("schema_version") != 3:
         errors.append(f"expected manifest schema_version=3, got {man.get('schema_version')}")
     files = man.get("files", [])
-    if len(files) != 32:
-        errors.append(f"expected 32 download entries in manifest.json, got {len(files)}")
+    if len(files) != 36:
+        errors.append(f"expected 36 download entries in manifest.json, got {len(files)}")
     for entry in files:
         rel_url = str(entry.get("url") or "").lstrip("/")
         fp = OBS_ROOT / "site" / rel_url
@@ -999,7 +1000,7 @@ def check_24_cloudflare_assets_manifest_v3_and_analyst_kit() -> None:
 
     record(
         "CHK-24",
-        f"v0.3.0 Cloudflare <24 MiB cap (max {largest_file[1]/1048576:.2f} MiB), manifest v3 ({len(files)} files) & Analyst Kit ZIP ({kit_count} files)",
+        f"v0.4.0 Cloudflare <24 MiB cap (max {largest_file[1]/1048576:.2f} MiB), manifest v3 ({len(files)} files) & Analyst Kit ZIP ({kit_count} files)",
         not errors,
         {
             "largest_site_asset": {"path": largest_file[0], "mib": round(largest_file[1] / 1048576, 2)},
@@ -1011,8 +1012,38 @@ def check_24_cloudflare_assets_manifest_v3_and_analyst_kit() -> None:
     )
 
 
+def check_evaluation() -> None:
+    def load_json(file):
+        return json.loads((OBS_ROOT / file).read_bytes())
+
+    for name, key in (("seasonal_benchmark", "CHK-25"), ("prospective_events_v4", "CHK-26")):
+        try:
+            data = load_json(f"site/data/{name}.json")
+            assert data == load_json(f"results/{name}.json")
+            if key == "CHK-25":
+                design = data["design"]
+                assert design["n_areas"] == 10 and design["n_panels"] == 26
+                assert design["n_trials"] == data["overall"]["n_trials"] == 2080
+                assert data["by_split"]["held_out"]["n_trials"] == 1440
+                assert sum(d["n_trials"] for d in data["by_decile"].values()) == 2080
+                assert sum(d["n_train_reports"] + d["n_test_reports"] for d in design["panels"]) == design["n_reports"] == 51875
+                with zipfile.ZipFile(OBS_ROOT / "build/review/observatory-analyst-kit.zip") as z:
+                    assert z.read("stats/blind_pilot.py") == (OBS_ROOT / "stats/blind_pilot.py").read_bytes()
+                record(key, "Ten areas, 2,080 simulated trials, 1,440 geographic holdouts and offline pilot", True, {})
+            else:
+                digest = hashlib.sha256((OBS_ROOT / "data/prospective_events_v4.json").read_bytes()).hexdigest()
+                assert data["register_sha256"] == digest
+                assert data["status"] == "pending" and len(data["studies"]) == 3
+                assert all(s["result"] is None for s in data["studies"])
+                coverage = load_json("site/data/coverage_audit.json")
+                assert (coverage["provider_months"],len(coverage["partial"]),len(coverage["exceptions"])) == (4860,3,7)
+                record(key, "Prospective register digest, pending outcomes and archive exceptions", True, {})
+        except Exception as error:
+            record(key, name, False, {"error": repr(error)})
+
+
 def main() -> int:
-    print("Running Independent End-to-End Observatory Audit (v0.3.0 · 24 Checks)...\n")
+    print("Running Independent End-to-End Observatory Audit (v0.4.0 · 26 Checks)...\n")
     check_01_parent_sha256()
     check_02_astra_parity()
     check_03_json_files()
@@ -1038,12 +1069,14 @@ def main() -> int:
     check_23_retrospective_validation_and_python_tests()
     check_24_cloudflare_assets_manifest_v3_and_analyst_kit()
 
+    check_evaluation()
+
     passed_n = sum(1 for c in CHECKS if c["status"] == "PASS")
     total_n = len(CHECKS)
     failed_n = total_n - passed_n
 
     report = {
-        "audit_title": "UK Crime & Justice Open Observatory (v0.3.0) — Independent Verification Ledger",
+        "audit_title": "UK Crime & Justice Open Observatory (v0.4.0) — Independent Verification Ledger",
         "audited_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "scorecard": f"{passed_n}/{total_n} PASS",
         "passed": passed_n,

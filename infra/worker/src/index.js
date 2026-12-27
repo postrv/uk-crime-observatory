@@ -1595,6 +1595,20 @@ async function api(request, env, url, path) {
   if (path === "/v1/interventions") return interventions(request, env, url.searchParams);
   if (path === "/v1/historical") return historical(request, env, url.searchParams);
   if (path === "/v1/validation") return validation(request, env, url.searchParams);
+  const evaluationAssets = new Map([
+    ["/v1/evaluation", "seasonal_benchmark"],
+    ["/v1/prospective", "prospective_events_v4"],
+    ["/v1/coverage-audit", "coverage_audit"],
+  ]);
+  if (evaluationAssets.has(path)) {
+    if (url.searchParams.size) return errorResponse(request, env, 400, "invalid_parameter", "No parameters accepted.");
+    const name = evaluationAssets.get(path);
+    const { data, raw } = await dataset(env, name);
+    return jsonResponse(request, env, {
+      ...data,
+      lineage: { object_key: "/data/" + name + ".json", sha256_digest: await sha256Hex(raw), release: "v0.4.0" },
+    }, { cacheControl: "public, max-age=300, must-revalidate" });
+  }
   if (path === "/v1/taxonomy") {
     const { data, raw } = await dataset(env, "offence_taxonomy");
     return jsonResponse(

@@ -1,14 +1,15 @@
 {
   "schema_version": 3,
+  "observatory_version": "0.4.0",
   "home_office_release_date": "2026-10-22",
   "source": "https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables",
   "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
   "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "methodology": "https://github.com/postrv/uk-crime-observatory/blob/v0.3.0/docs/STATISTICAL_METHODOLOGY.md",
+  "methodology": "https://github.com/postrv/uk-crime-observatory/blob/v0.4.0/docs/STATISTICAL_METHODOLOGY.md",
   "additional_sources": {
     "police_uk": "https://data.police.uk/data/archive/",
-    "historical_provenance": "https://github.com/postrv/uk-crime-observatory/blob/v0.3.0/data/historical/historical_manifest.json",
-    "interventions": "https://github.com/postrv/uk-crime-observatory/blob/v0.3.0/docs/INTERVENTION_REGISTER.md"
+    "historical_provenance": "https://github.com/postrv/uk-crime-observatory/blob/v0.4.0/data/historical/historical_manifest.json",
+    "interventions": "https://github.com/postrv/uk-crime-observatory/blob/v0.4.0/docs/INTERVENTION_REGISTER.md"
   },
   "files": [
     {
@@ -238,6 +239,34 @@
       "sha256": "fd4904772c90adf259e66261417aeabd578fc9527187ec3883b5fd5eccaaa84e",
       "parquet_only": true,
       "parquet_only_reason": "Large district CSV distributed as ZSTD Parquet. The source CSV is available in the repository."
+    },
+    {
+      "url": "/downloads/review_benchmark.csv",
+      "rows": 1065,
+      "bytes": 111254,
+      "source": "results/seasonal_benchmark.json",
+      "sha256": "cfcd7455a39295016825960154962e99de45bf2aa95ba14bb36d31ce9b1a82ac"
+    },
+    {
+      "url": "/downloads/provider_coverage.csv",
+      "rows": 4860,
+      "bytes": 235183,
+      "source": "data/historical/police_uk_monthly_coverage_2017_2026.json",
+      "sha256": "c35723f55416f8d036f70ac28e3fda5a649b7c7cc75b50150a7a5d6841e28c1b"
+    },
+    {
+      "url": "/downloads/district_reconciliation.csv",
+      "rows": 7,
+      "bytes": 315,
+      "source": "data/historical/csp_quarterly_2015_2026.csv",
+      "sha256": "83c0c16684f7927311079d7205168ba859e9990e4e749dec1d0cd64298cd28a9"
+    },
+    {
+      "url": "/downloads/prospective_register.json",
+      "rows": 3,
+      "bytes": 9793,
+      "source": "data/prospective_events_v4.json",
+      "sha256": "f797fe39fbad634b5154f6aaf4b425b9ebcff73c5bb0b4024013a94fd86294d6"
     }
   ]
 }

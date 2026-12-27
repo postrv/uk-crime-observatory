@@ -10,6 +10,7 @@
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./atlas.css">
   <link rel="stylesheet" href="./pattern_review.css">
+  <link rel="stylesheet" href="./evaluation.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -32,6 +33,7 @@
         <button class="nav-tab" role="tab" aria-selected="false" data-tab="outcomes" id="tab-btn-outcomes">
           Outcomes
         </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="evaluation" id="tab-btn-evaluation">Evaluation</button>
         <button class="nav-tab" role="tab" aria-selected="false" data-tab="health" id="tab-btn-health">
           Data quality
         </button>
@@ -42,7 +44,7 @@
           Research register
         </button>
         <button class="nav-tab" role="tab" aria-selected="false" data-tab="interventions" id="tab-btn-interventions">
-          Causal &amp; validation
+          Interventions
         </button>
         <button class="nav-tab" role="tab" aria-selected="false" data-tab="architecture" id="tab-btn-architecture">
           Running costs
@@ -704,10 +706,13 @@
     <!-- ================================================================ -->
     <!-- TAB 7: CAUSAL INTERVENTIONS & RETROSPECTIVE VALIDATION LAB       -->
     <!-- ================================================================ -->
+    <section class="tab-panel" id="panel-evaluation" role="tabpanel" aria-labelledby="tab-btn-evaluation">
+      <p role="status">Loading evaluation results…</p>
+    </section>
     <section class="tab-panel" id="panel-interventions" role="tabpanel" aria-labelledby="tab-btn-interventions">
       <div class="section-header">
         <div>
-          <p class="section-kicker">Historical comparisons · v0.3.0</p>
+          <p class="section-kicker">Historical comparisons · exploratory</p>
           <h2>Policy changes and case review</h2>
           <p class="section-desc">Compare recorded crime around a policy change or local event. Explore how well different review methods recover simulated crime series.</p>
         </div>
@@ -861,7 +866,7 @@
           <div>
             <p class="section-kicker">Offline tools for authorised analysts</p>
             <h3>Review cases in an approved environment</h3>
-            <p class="card-sub"><a href="https://github.com/postrv/uk-crime-observatory/releases/download/v0.3.0/observatory-analyst-kit.zip">Download the offline analyst kit</a> to try these commands on synthetic examples. Keep case material inside authorised systems.</p>
+            <p class="card-sub"><a href="https://github.com/postrv/uk-crime-observatory/releases/download/v0.4.0/observatory-analyst-kit.zip">Download the offline analyst kit</a> to try these commands on synthetic examples. Keep case material inside authorised systems.</p>
           </div>
         </div>
 
@@ -908,7 +913,7 @@
         </details>
 
         <p class="card-sub" style="margin-top:12px">
-          Offline Analyst Kit bundle: <code>build/review/observatory-analyst-kit.zip</code> · Documentation:
+          <a href="https://github.com/postrv/uk-crime-observatory/releases/download/v0.4.0/observatory-analyst-kit.zip">Offline analyst kit</a> · Documentation:
           <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/INTERVENTION_REGISTER.md" target="_blank" rel="noopener">Intervention Register ↗</a> ·
           <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/RETROSPECTIVE_VALIDATION.md" target="_blank" rel="noopener">Retrospective Validation ↗</a> ·
           <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/INVESTIGATIVE_VALUE.md" target="_blank" rel="noopener">Investigative Value ↗</a> ·
@@ -1021,6 +1026,7 @@
   <script src="./synthetic_control.js" defer></script>
   <script src="./investigative_value.js" defer></script>
   <script src="./causal_validation_ui.js" defer></script>
+  <script src="./evaluation.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>

@@ -1,9 +1,18 @@
-# Observatory Offline Police Analyst Kit (v0.3.0)
+# Observatory Offline Police Analyst Kit (v0.4.0)
 
 This self-contained offline toolkit runs strictly on local aggregate files using **Python 3.10+/3.12 standard library and Node 20+/24+ standard library only**, with **zero external dependencies and zero network calls**. Extract the ZIP before running commands.
 
 > **Legal & Data-Protection Notice (DPA 2018 / UK GDPR Art. 10):**
 > Keep operational data, offender custody timelines, linked case tables and analytical outputs strictly inside approved police environments — never inside this folder, public websites, GitHub, or synced cloud drives.
+
+## Blinded review pilot
+
+Read the [pilot protocol](docs/BLIND_PILOT.md) first. The following commands use invented cases only. Run from the extracted directory with a fresh RUN folder name. An inconclusive outcome due to too few independent blocks is intentional.
+
+```sh
+python3 -B stats/blind_pilot.py allocate docs/pilot_frame.csv RUN --budget 2 --audit 2 --seed 271828 --primary recurrence --minimum 1
+python3 -B stats/blind_pilot.py score RUN/private/allocation.json docs/pilot_returns.csv
+```
 
 ## 1. Protocols & aggregate examples
 

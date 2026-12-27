@@ -2,7 +2,13 @@
 
 [Public site](https://uk-crime-observatory.laurence-avent.workers.dev/) · [Coverage](docs/COVERAGE.md) · [Statistical methods](docs/STATISTICAL_METHODOLOGY.md) · [Source checks](https://github.com/postrv/uk-crime-observatory/tree/public-data)
 
-[Version 0.3.0](https://github.com/postrv/uk-crime-observatory/releases/tag/v0.3.0) adds historical panels spanning 9 to 18 years, retrospective comparisons around policy and local events, simulated tests of case review, and up to 36 months of local history. The footer shows the deployed version.
+[Version 0.4.0](https://github.com/postrv/uk-crime-observatory/releases/tag/v0.4.0) adds a [case-review evaluation workspace](https://uk-crime-observatory.laurence-avent.workers.dev/#evaluation), three forward-looking district studies, a blinded offline pilot and source reconciliation downloads.
+
+## What the new evaluation found
+
+The [seasonal benchmark](docs/SEASONAL_BENCHMARK.md) uses 51,875 reports, ten areas, nine categories and 2,080 simulated trials. It compares the same review budget across five ranking rules. In the six new areas, recurrence recovered 1,100 of 1,440 injected series with three distinct reviews. Counting reports found 1,096. The paired difference of +0.28 percentage points has a 95% area resampling interval from −1.11 to +2.22. Seasonal ranking recovered 1,053. There is no clear improvement over counting. The predominantly sparse rural series and high-volume city series behave differently. Public reports have no verified linkage labels.
+
+The [prospective register](data/prospective_events_v4.json) fixes three district comparisons for January–December 2027. The [scoring plan](docs/PROSPECTIVE_EVENTS.md) includes neighbouring areas, negative controls, earlier dates, reporting gates, a pre-trend check and correction for multiple testing. Results are pending. An authorised analyst can run the [blinded pilot](docs/BLIND_PILOT.md) offline. No operational partner trial has taken place.
 
 ## Start with a question
 
@@ -16,17 +22,17 @@
 
 Choose a category in **Local search** and select **Review patterns**. The [analyst guide](docs/PATTERN_REVIEW.md) explains repeat reports, the optional 24- or 36-month history and comparisons around an independently dated event. The review brief and monthly CSV omit the centre and individual records. Full dossiers include search details.
 
-Open **Causal & validation** for 48 exploratory comparisons across nine public [register entries](docs/INTERVENTION_REGISTER.md). The tenth entry is an [offline custody protocol](docs/CUSTODY_PROTOCOL_OFFLINE.md). The register and retrospective analyses were first published together. See the [policy comparisons](figures/fig7_synthetic_control_interventions.png).
+Open **Interventions** for 48 exploratory comparisons across nine public [register entries](docs/INTERVENTION_REGISTER.md). The tenth entry is an [offline custody protocol](docs/CUSTODY_PROTOCOL_OFFLINE.md). The register and retrospective analyses were first published together. See the [policy comparisons](figures/fig7_synthetic_control_interventions.png).
 
-The [simulation](docs/RETROSPECTIVE_VALIDATION.md) added synthetic series to backgrounds drawn from 37,311 Police.uk reports across four cities. It excluded the busiest 15% of locations when choosing anchors. That choice can favour recurrence ranking over the busy-location baseline. The [workload model](docs/INVESTIGATIVE_VALUE.md) uses assumed review times. The [benchmark](figures/fig8_validation_and_investigative_value.png) does not measure confirmed links or actual police time saved.
+The earlier [four-city simulation](docs/RETROSPECTIVE_VALIDATION.md) added synthetic series to backgrounds drawn from 37,311 Police.uk reports across four cities. It excluded the busiest 15% of locations when choosing anchors. That choice can favour recurrence ranking over the busy-location baseline. The [workload model](docs/INVESTIGATIVE_VALUE.md) uses assumed review times. The [benchmark](figures/fig8_validation_and_investigative_value.png) does not measure confirmed links or actual police time saved.
 
-For authorised analysts, the [standalone offline kit](https://github.com/postrv/uk-crime-observatory/releases/download/v0.3.0/observatory-analyst-kit.zip) bundles [aggregate feature review](docs/REVIEW_FEATURES.md), [synthetic-control area comparisons](docs/COMPARE_AREAS.md), partner-series validation (`stats/validate_partner_series.py`) and prospective review-ledger accounting (`stats/review_ledger.py`). Preserve identifiers and operational material within approved systems.
+For authorised analysts, the [standalone offline kit](https://github.com/postrv/uk-crime-observatory/releases/download/v0.4.0/observatory-analyst-kit.zip) bundles [aggregate feature review](docs/REVIEW_FEATURES.md), [synthetic-control area comparisons](docs/COMPARE_AREAS.md), partner-series validation (`stats/validate_partner_series.py`) and prospective review-ledger accounting (`stats/review_ledger.py`). Preserve identifiers and operational material within approved systems.
 
 ## Scope
 
 The reviewed [Home Office release](https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables) of 22 October 2026 covers recorded offences through June 2026. Across 43 territorial forces in England and Wales the total excluding fraud is 5,152,584. British Transport Police contributes a separate 94,066. Scotland and Northern Ireland are separate series. The 28 groups overlap. The serious-offence basket is a custom selection. The workbooks do not establish trial venue or a total of all indictable offences.
 
-The [downloads](site/downloads/manifest.json) (`schema_version: 3`, 32 files, every static asset strictly `< 24 MiB`) publish 15 CSV/ZSTD-Parquet table pairs plus two Parquet-only district panels covering 14-year PFA quarterly series (`2012–2026`), 11-year CSP quarterly series (`2015–2026`), 18-year knife crime (`2008–2026`), 9-year Police.uk monthly feeds (`2017–2026`) and 48 causal intervention scorecards alongside all v0.1.0 and v0.2.0 tables. The March and June 2026 years overlap by nine months. The two years ending in June are disjoint. See the [outcome composition](figures/fig5_all_crime_outcome_anatomy.png), [force comparisons](figures/fig6_national_indictable_scorecard_heatmap.png), [causal interventions](figures/fig7_synthetic_control_interventions.png), [retrospective validation](figures/fig8_validation_and_investigative_value.png) and [source catalogue](data/sources_catalog.json).
+The [downloads](site/downloads/manifest.json) (`schema_version: 3`, 36 files, every static asset strictly `< 24 MiB`) include the evaluation CSV, coverage and reconciliation CSVs, the prospective register, 15 CSV/ZSTD-Parquet table pairs plus two Parquet-only district panels covering 14-year PFA quarterly series (`2012–2026`), 11-year CSP quarterly series (`2015–2026`), 18-year knife crime (`2008–2026`), 9-year Police.uk monthly feeds (`2017–2026`) and 48 exploratory intervention scorecards alongside all v0.1.0 and v0.2.0 tables. The March and June 2026 years overlap by nine months. The two years ending in June are disjoint. See the [outcome composition](figures/fig5_all_crime_outcome_anatomy.png), [force comparisons](figures/fig6_national_indictable_scorecard_heatmap.png), [causal interventions](figures/fig7_synthetic_control_interventions.png), [retrospective validation](figures/fig8_validation_and_investigative_value.png) and [source catalogue](data/sources_catalog.json).
 
 ## Running the site
 
@@ -67,10 +73,15 @@ wrangler dev --local --config infra/wrangler.toml --test-scheduled
 | /v1/outcomes?scope=all_crime&offence=shoplifting&area=cheshire | Recorded cohort, three denominators and source lineage |
 | /v1/codes?q=stalking | Workbook descriptions and force counts. Use ?code=46 for an exact match |
 | /v1/taxonomy · /v1/boundaries · /v1/forces | Group definitions, map and geography |
+| /v1/evaluation | Five-method benchmark, results by setting, offence, series and area, paired uncertainty |
+| /v1/prospective | Registered studies, historical replays, decision rules and sensitivity checks |
+| /v1/coverage-audit | Missing and partially reported months, feed disagreements and district discrepancies |
 | /v1/health · /v1/gaps | Service checks and reviewed Police.uk matrix |
 | /v1/foi/campaigns · /v1/foi/claims | Campaigns and reservation status |
 | /v1/accountability · /v1/predictions · /v1/predictions?version=v2 | Research questions and forecasts |
 | /v1/interventions · /v1/historical · /v1/validation | Verified UK intervention register, 9–18 yr historical series & retrospective validation summary |
+
+The [deployment verifier](docs/VERIFY_DEPLOYMENT.md) checks released bytes, public API provenance and cache revalidation. The [offline replay commands](pipeline/README.md) also run on pushes and pull requests.
 
 Cloudflare checks source health every six hours. GitHub Actions checks source availability daily. A new official release requires review before replacing the statistics. The checked-in Wrangler config has a placeholder database ID. No hosted data, bills or application code are updated by a local preview.
 

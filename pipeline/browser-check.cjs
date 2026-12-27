@@ -38,10 +38,46 @@ async function verify(browser,width){
   assert.match(await text(),/221,467/);
   assert.equal(await p.locator("#quarters .in-year").count(),4);
   assert.match(await p.innerText("#map-key"),/14.3%/);
-  const tabs=["map","outcomes","health","foi","accountability","interventions","architecture"];
+  const tabs=["map","outcomes","evaluation","health","foi","accountability","interventions","architecture"];
   for(const t of tabs){
     await p.click("#tab-btn-"+t);
     assert(await p.isVisible("#panel-"+t));
+    if(t==="evaluation"){
+      await p.waitForSelector("#ev-group");
+      assert.match(await p.innerText("#ev-summary"),/1,100/);
+      assert.equal(await p.locator("#ev-summary .ev-rail").count(),5);
+      await select("ev-method","seasonal");
+      assert.match(await p.innerText("#ev-summary"),/-2.99 pp/);
+      await select("ev-budget","5");
+      await select("ev-group","by_area/leeds_centre");
+      assert.match(await p.innerText("#ev-summary"),/interval unavailable/);
+      if(width===1440){
+        const choices=await p.locator("#ev-group option").evaluateAll(nodes=>nodes.map(o=>o.value));
+        assert(choices.length>=40);
+        for(const id of choices){
+          await select("ev-group",id);
+          assert.doesNotMatch(await p.innerText("#ev-summary"),/undefined|NaN|Infinity/);
+          assert.equal(await p.locator("#ev-summary .ev-rail").count(),5);
+        }
+      }
+      await p.click("#ev-btn-future");
+      for(const id of ["0","1","2"]){
+        await select("ev-study",id);
+        assert.equal(await p.locator("#ev-years tr").count(),4);
+        assert.doesNotMatch(await p.innerText("#ev-page-future"),/undefined|NaN|Infinity/);
+        if(id==="1") assert.match(await p.innerText("#ev-study-details"),/cannot flag/);
+      }
+      await p.click("#ev-btn-pilot");
+      assert.equal(await p.locator("#ev-page-pilot [href*='observatory-analyst-kit.zip']").count(),1);
+      assert.equal(await p.locator("#panel-evaluation input[type=file]").count(),0);
+      await p.click("#ev-btn-sources");
+      assert.equal(await p.locator("#ev-page-sources tbody tr").count(),12);
+      await p.click("#ev-btn-benchmark");
+      await p.emulateMedia({media:"print"});
+      assert(!await p.isVisible("#ev-print"));
+      assert(await p.isVisible("#ev-print-title"));
+      await p.emulateMedia({media:"screen"});
+    }
     if(t==="interventions"){
       await p.waitForSelector("#causal-svg-wrap svg");
       await p.waitForSelector("#val-dca-svg-wrap svg");
@@ -197,7 +233,7 @@ async function verify(browser,width){
     assert.match(await p.innerText("#pattern-review"),/5 of 6 available/);
   }
   assert.deepEqual(errors,[]);
-  console.log(width+"px passed map, code, navigation, causal & validation lab, 14yr sparkline, six snapshots, 24m/36m local feed, event study and exports");
+  console.log(width+"px passed map, code, navigation, evaluation and print, causal & validation lab, 14yr sparkline, six snapshots, 24m/36m local feed, event study and exports");
   await p.close();
 }
 (async()=>{

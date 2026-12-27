@@ -545,3 +545,30 @@ test("v0.3.0 /v1/validation serves published retrospective validation summary, s
   assert.equal((await api("validation?section=nonexistent")).status, 404);
   assert.equal((await api("validation?bad=1")).status, 400);
 });
+
+test("v0.4 evaluation routes expose aggregate results, exact source digests and conditional GET", async t => {
+  const {api}=setup(t);
+  const entries = [
+    ["evaluation", "seasonal_benchmark", body=>assert.equal(body.by_split.held_out.n_trials,1440)],
+    ["prospective","prospective_events_v4", body=>{
+      assert.equal(body.status,"pending");
+      assert.ok(body.studies.every(s=>s.result===null));
+    }],
+    ["coverage-audit","coverage_audit",body=>assert.equal(body.exceptions.length,7)]
+  ];
+  for(const [path, name, verify] of entries){
+    const reply=await api(path);
+    assert.equal(reply.status,200);
+    const {lineage,...values}=await reply.json();
+    const raw=readFileSync(new URL("../../../site/data/"+name+".json",import.meta.url));
+    assert.deepEqual(values,JSON.parse(raw));
+    assert.equal(lineage.release,"v0.4.0");
+    assert.equal(lineage.sha256_digest,Buffer.from(await crypto.subtle.digest("SHA-256",raw)).toString("hex"));
+    verify(values);
+    const etag=reply.headers.get("etag");
+    assert.ok(etag);
+    assert.equal((await api(path,"GET",null,null,{"If-None-Match":etag})).status,304);
+    assert.equal((await api(path+"?area=invalid")).status,400);
+    assert.equal((await api(path,"POST",{})).status,405);
+  }
+});

@@ -1,4 +1,4 @@
-/* UK Crime & Justice Open Observatory (v0.3.0) — Zero-Build Static Civic Web App
+/* UK Crime & Justice Open Observatory (v0.4.0) — Zero-Build Static Civic Web App
  * Self-hosted Leaflet 1.9.4 + Universal Arbitrary-Crime Interrogation Engine
  * Runs offline via local HTTP server or on Cloudflare Workers Static Assets (<£100/mo).
  * The national map is local. Street searches use third-party services.
@@ -166,7 +166,7 @@
   }
 
   function setActiveTab(tabId, updateHash = true) {
-    const valid = ["map", "outcomes", "health", "foi", "accountability", "interventions", "architecture"];
+    const valid = ["map", "outcomes", "health", "foi", "accountability", "evaluation", "interventions", "architecture"];
     const target = valid.includes(tabId) ? tabId : "map";
     STATE.activeTab = target;
     $$(".nav-tab").forEach((btn) => {
@@ -192,6 +192,7 @@
     }
     if (target === "health" && STATE.data.health) refreshHealth();
     if (target === "foi" && STATE.data.foi) refreshClaims();
+    if (target === "evaluation") window.ObservatoryEvaluation.render();
     if (target === "interventions") window.CausalValidationUI?.render(STATE.data.historical);
   }
 
@@ -2540,7 +2541,7 @@
     $("#int-month").value = months[0];
 
     $("#badge-vintage").textContent = ac?.meta?.release_label || "Home Office 22 Oct 2026";
-    $("#footer-build-meta").textContent = `v0.3.0 · Compiled ${ac?.meta?.built_at || "2026-12-27"} · ${ac.meta.n_models} models`;
+    $("#footer-build-meta").textContent = `v0.4.0 · Compiled ${ac?.meta?.built_at || "2026-12-27"} · ${ac.meta.n_models} models`;
   }
 
   function bindEvents() {

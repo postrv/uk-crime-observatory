@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproducibly package and offline-verify build/review/observatory-analyst-kit.zip (v0.3.0).
+"""Reproducibly package and offline-verify build/review/observatory-analyst-kit.zip (v0.4.0).
 
 Packages all zero-dependency offline police analyst CLIs, statistical engines, protocols,
 synthetic examples and unit tests into a deterministic ZIP archive, then extracts the ZIP
@@ -26,6 +26,11 @@ FIXED_ZIP_TIME = (2026, 12, 27, 14, 0, 0)
 # Exact source -> archive-path manifest (no operational data, no PII, zero external deps)
 STATIC_FILES: list[tuple[str, str]] = [
     ("LICENSE", "LICENSE"),
+    ("stats/blind_pilot.py", "stats/blind_pilot.py"),
+    ("pipeline/test_blind_pilot.py", "pipeline/test_blind_pilot.py"),
+    ("docs/BLIND_PILOT.md", "docs/BLIND_PILOT.md"),
+    ("docs/pilot_frame.csv", "docs/pilot_frame.csv"),
+    ("docs/pilot_returns.csv", "docs/pilot_returns.csv"),
     ("docs/analyst_kit/START_HERE.md", "START_HERE.md"),
     # Universal JS statistical engines
     ("site/recurrence.js", "site/recurrence.js"),
@@ -220,14 +225,22 @@ def verify_extracted_kit(zip_path: Path) -> dict[str, object]:
         assert rl_doc["cohort"]["totalWindows"] == 100
         assert rl_doc["warnings"] == []
 
-        # 6. Bundled Node test suite (all 5 test files!)
+        # Test the fictional masked packet workflow entirely inside the extracted kit.
+        run_cmd("pilot_allocate", [sys.executable, "stats/blind_pilot.py", "allocate",
+                "docs/pilot_frame.csv", "RUN", "--budget", "2", "--audit", "2", "--seed",
+                "271828", "--primary", "recurrence", "--minimum", "1"])
+        scored = json.loads(run_cmd("pilot_score", [sys.executable, "stats/blind_pilot.py", "score",
+                            "RUN/private/allocation.json", "docs/pilot_returns.csv"]))
+        assert scored["decision"] == "withheld_few_blocks" and scored["queue_union"]["new_series"] == 4
+
+        # Bundled Node test suite
         out_node = run_cmd("node_tests", ["node", "--test", *sorted(str(p.relative_to(root)) for p in (root / "site/test").glob("*.test.mjs"))])
 
         # 7. Bundled Python unittest suite
         out_py = run_cmd("python_tests", [sys.executable, "-m", "unittest", "discover", "-s", "pipeline", "-p", "test_*.py"])
 
         results = {
-            "cli_checks_passed": 6,
+            "cli_checks_passed": 8,
             "node_test_tail": out_node.strip().splitlines()[-6:],
             "python_test_ok": True,
         }
@@ -244,7 +257,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Built {summary['path']} ({summary['file_count']} files, {summary['bytes']:,} bytes, sha256={summary['sha256'][:16]}...)")
     if not args.skip_verify:
         ver = verify_extracted_kit(args.output)
-        print(f"Verified extracted kit offline: {ver['cli_checks_passed']}/6 CLIs passed + Node & Python test suites PASS.")
+        print(f"Verified extracted kit offline: {ver['cli_checks_passed']}/8 CLI checks passed + Node & Python test suites PASS.")
         for line in ver["node_test_tail"]:
             print(" ", line)
     return 0

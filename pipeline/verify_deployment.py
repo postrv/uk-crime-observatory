@@ -1,0 +1,207 @@
+#!/usr/bin/env python3
+"""Check a public Worker deployment against this checkout using GET requests only."""
+
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import hashlib
+import http.client
+import json
+from pathlib import Path
+import subprocess
+import sys
+import time
+import urllib.error
+import urllib.parse
+import urllib.request
+
+ROOT = Path(__file__).resolve().parents[1]
+SITE = ROOT / "site"
+VERSION = "0.4.0"
+DOWNLOAD_COUNT = 36
+MANIFEST = "/downloads/manifest.json"
+ENDPOINTS = {
+    "/v1/evaluation": "/data/seasonal_benchmark.json",
+    "/v1/prospective": "/data/prospective_events_v4.json",
+    "/v1/coverage-audit": "/data/coverage_audit.json",
+}
+
+
+def require(test, message):
+    if not test:
+        raise ValueError(message)
+
+
+def sha(data):
+    return hashlib.sha256(data).hexdigest()
+
+
+def tracked_files():
+    names = subprocess.check_output(["git", "ls-files", "-z", "--", "site"], cwd=ROOT)
+    for name in names.decode().split("\0"):
+        if name:
+            yield (ROOT / name).relative_to(SITE)
+
+
+def public_route(path):
+    if (any(part.startswith(".") or part in ("test", "tests", "__pycache__", "node_modules")
+            for part in path.parts)
+            or path.name in ("_headers", "_redirects", "_routes.json", "_worker.js")
+            or path.name.endswith((".py", ".pyc", ".test.mjs", ".test.js"))):
+        return None
+    route = "/" + path.as_posix()
+    return route.removesuffix("index.html") if path.name == "index.html" else route
+
+
+def snapshot(files):
+    """Freeze local expectations once. A retry must never change the target."""
+    assets = {}
+    data = {}
+    for path in files:
+        route = public_route(path)
+        if route is None:
+            continue
+        source = SITE / path
+        require(not source.is_symlink() and source.resolve().is_relative_to(SITE), f"Unsafe path {path}")
+        require(route not in assets, f"Duplicate asset route {route}")
+        body = source.read_bytes()
+        assets[route] = (len(body), sha(body))
+        if route == MANIFEST or route in ENDPOINTS.values():
+            data[route] = json.loads(body)
+
+    for route in ("/", "/about/", MANIFEST, *ENDPOINTS.values()):
+        require(route in assets, f"Missing release asset {route}")
+    manifest = data[MANIFEST]
+    require(manifest["observatory_version"] == VERSION, f"Expected release v{VERSION}")
+    require(manifest["home_office_release_date"], "Missing Home Office release date")
+    downloads = {route for route in assets if route.startswith("/downloads/") and route != MANIFEST}
+    entries = manifest["files"]
+    require(len(entries) == len(downloads) == DOWNLOAD_COUNT and {x["url"] for x in entries} == downloads,
+            f"Manifest must cover exactly {DOWNLOAD_COUNT} distinct tracked downloads")
+    for entry in entries:
+        route = entry["url"]
+        require(assets[route] == (entry["bytes"], entry["sha256"]), f"Local manifest mismatch for {route}")
+    return assets, data
+
+
+class NoRedirect(urllib.request.HTTPRedirectHandler):
+    def redirect_request(self, *args):
+        return None
+
+
+def fetch(origin, route, limit, etag=None):
+    headers = {"Accept-Encoding": "identity", "User-Agent": "Observatory-release-check/" + VERSION}
+    if etag:
+        headers["If-None-Match"] = etag
+    request = urllib.request.Request(origin + urllib.parse.quote(route), headers=headers)
+    try:
+        try:
+            response = urllib.request.build_opener(NoRedirect).open(request, timeout=15)
+        except urllib.error.HTTPError as exc:
+            response = exc  # urllib also raises on a successful conditional GET (304).
+        with response:
+            expected = 304 if etag else 200
+            require(response.status == expected, f"{route} returned HTTP {response.status}, expected {expected}")
+            body = response.read(limit + 1)
+            require(len(body) <= limit, f"{route} exceeded the expected response size")
+            if etag:
+                require(response.headers.get("ETag") == etag, f"{route} changed ETag on revalidation")
+            elif route.startswith("/v1/"):
+                require(response.headers.get_content_type() == "application/json", f"{route} did not return JSON")
+            return body, response.headers.get("ETag")
+    except (OSError, http.client.HTTPException) as exc:
+        raise ValueError(f"{route} request failed ({exc})") from exc
+
+
+def api_json(origin, route):
+    body, etag = fetch(origin, route, 2 * 1024 * 1024)
+    try:
+        doc = json.loads(body)
+    except ValueError as exc:
+        raise ValueError(f"{route} returned malformed JSON") from exc
+    require(isinstance(doc, dict), f"{route} must return an object")
+    return doc, etag
+
+
+def check_health(origin, release):
+    health, _ = api_json(origin, "/v1/health")
+    require(health.get("service") == "uk-crime-observatory-api" and health.get("release") == release,
+            f"/v1/health expected the Observatory API with Home Office release {release}")
+    require(health.get("status") in ("ok", "degraded", "awaiting_probe") and isinstance(health.get("sources"), list),
+            "/v1/health has an unexpected status or missing source list")
+    return {
+        "status": health["status"], "last_probe_at": health.get("last_probe_at"),
+        "failure_state_counts": health.get("failure_state_counts"),
+        "sources": [{k: row.get(k) for k in ("source_id", "state", "http_status", "checked_at")}
+                    for row in health["sources"] if isinstance(row, dict)],
+    }
+
+
+def check_api(origin, route, asset, expected, digest):
+    doc, etag = api_json(origin, route)
+    lineage = doc.pop("lineage", None)
+    require(isinstance(lineage, dict) and lineage.get("release") == "v" + VERSION
+            and lineage.get("object_key") == asset and lineage.get("sha256_digest") == digest,
+            f"{route} has stale or missing lineage for {asset} at v{VERSION}")
+    require(doc == expected, f"{route} JSON differs from {asset}")
+    require(etag, f"{route} lacks an ETag")
+    fetch(origin, route, 0, etag)
+    return {"sha256": digest, "conditional_get": 304}
+
+
+def check_once(origin, assets, data):
+    def verify_file(route):
+        size, digest = assets[route]
+        body, _ = fetch(origin, route, size)
+        require(len(body) == size and sha(body) == digest, f"{route} does not match the local SHA-256")
+
+    # Check small release indicators first to avoid re-downloading a stale deployment.
+    verify_file(MANIFEST)
+    health = check_health(origin, data[MANIFEST]["home_office_release_date"])
+    api = {}
+    for route, asset in ENDPOINTS.items():
+        api[route] = check_api(origin, route, asset, data[asset], assets[asset][1])
+    with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
+        list(pool.map(verify_file, sorted(assets.keys() - {MANIFEST})))
+    return {
+        "url": origin, "release": "v" + VERSION, "assets_verified": len(assets),
+        "downloads_verified": DOWNLOAD_COUNT, "manifest_sha256": assets[MANIFEST][1],
+        "api": api, "health": health,
+    }
+
+
+def main(argv=None):
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--url", required=True, help="Worker origin, e.g. http://localhost:8794/")
+    parser.add_argument("--attempts", type=int, default=8, help="Total passes including the first (default 8)")
+    args = parser.parse_args(argv)
+    if not 1 <= args.attempts <= 20:
+        parser.error("--attempts must be between 1 and 20")
+    try:
+        url = urllib.parse.urlsplit(args.url)
+        require(url.scheme in ("https", "http") and url.hostname and url.username is None
+                and url.path in ("", "/") and not url.query and not url.fragment and url.port != 0,
+                "Supply a bare HTTP(S) origin without credentials, path, query or fragment")
+        origin = f"{url.scheme}://{url.netloc}"
+        assets, data = snapshot(tracked_files())
+    except (OSError, ValueError, KeyError, TypeError, subprocess.CalledProcessError) as exc:
+        parser.error(f"Invalid local release or URL ({exc})")
+
+    for attempt in range(1, args.attempts + 1):
+        try:
+            report = check_once(origin, assets, data)
+        except ValueError as exc:
+            print(f"Attempt {attempt}/{args.attempts} failed. {exc}", file=sys.stderr)
+            if attempt == args.attempts:
+                return 1
+            delay = min(2**attempt, 30)
+            print(f"Retrying the full check in {delay}s.", file=sys.stderr)
+            time.sleep(delay)
+        else:
+            print(json.dumps({"attempt": attempt, **report}, indent=2))
+            return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

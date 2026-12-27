@@ -8,11 +8,29 @@ python3 -m venv .venv
 .venv/bin/python -m unittest discover -s pipeline -p 'test_*.py'
 .venv/bin/python foi/wdtk_engine.py self-test
 .venv/bin/python pipeline/release.py --model
-node --test infra/worker/test/*.mjs
+node --test site/test/*.test.mjs infra/worker/test/*.mjs
+.venv/bin/python pipeline/build_analyst_kit.py
 .venv/bin/python audit_observatory.py
 ```
 
-The release command verifies the published prediction chain against the exact bytes of its input files. It rebuilds the website bundles, copies the API inputs and exports seven CSV and Parquet pairs in `site/downloads`. The manifest records each path, source, byte count, number of records and digest. Adding `--model` runs the statistical model in a temporary directory, checks all 301 scorecards against published counts and shrunken rates and leaves the original files intact. Omit it for a faster local release.
+The release command verifies the published prediction chain against the exact bytes of its input files. It rebuilds the website bundles, copies the API inputs and exports 15 CSV and Parquet pairs, two district Parquet tables and four evaluation downloads in `site/downloads`. The manifest records each path, source, byte count, number of records and digest. Adding `--model` runs the statistical model in a temporary directory, checks the pilot and all 1,204 national scorecards against published counts and shrunken rates and leaves the original files intact. Omit it for a faster local release.
+
+## Replaying the statistical evidence
+
+Use the pinned Python dependencies from the repository root and Node 24. The full replay jobs run on push, pull request and manual verification. The daily health check uses the lightweight audit instead.
+
+```sh
+.venv/bin/python pipeline/replay_models.py interventions
+.venv/bin/python pipeline/replay_models.py validation
+.venv/bin/python stats/seasonal_benchmark.py --check
+.venv/bin/python stats/prospective_events.py --check
+.venv/bin/python pipeline/publish_evaluation.py
+git diff --exit-code -- site/data site/downloads
+```
+
+The earlier analyses run in temporary directories. The replay ignores generation times and elapsed runtime. It requires identical decisions, ranks, counts and exported diagnostic p-values. Fit components allow an absolute difference of 0.01 in native units across numerical libraries and exported effect fields allow 0.005. Other floating fields allow at most 1e-9. The v0.4 snapshots use the model-specific check commands. A decision change fails the release check.
+
+The [validation extension](../data/historical/validation_extension.json) was extracted from the [October 2026 archive](https://data.police.uk/data/archive/2026-10.zip). Use `python pipeline/build_validation_extension.py /path/to/2026-10.zip --check` to replay the extraction locally. The extractor verifies the 1.73 GB ZIP against the pinned SHA-256 and checks every included provider-month against the archived count. Ordinary builds use the compact frozen extract.
 
 ## Scheduled check
 

@@ -1,5 +1,9 @@
 # How to interpret the Observatory
 
+## Evaluation and prospective analysis in v0.4.0
+
+The [seasonal benchmark](SEASONAL_BENCHMARK.md) compares five rules under the same review budget, with paired uncertainty and separate sparse-area checks. The [prospective studies](PROSPECTIVE_EVENTS.md) specify a 2027 test window and evidence that would prevent a finding. The [offline pilot](BLIND_PILOT.md) tests incremental corroborated series per 100 reviewer hours on independently adjudicated material. Only a fictional pilot rehearsal has been completed.
+
 The force explorer compares recorded offences and their published police outcomes. The local map answers a different question about reports near a selected location. A force comparison can suggest an audit question. It cannot establish how officers handled a particular crime, identify an offender or measure the likelihood of conviction.
 
 [Coverage and definitions](COVERAGE.md) · [Current model](../stats/all_crime_observatory_model.py) · [Force scorecards](../results/all_crime_scorecards_ye_jun2026.csv) · [Local calculations](../site/interrogate_engine.js)
