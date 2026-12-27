@@ -201,6 +201,10 @@
     }
 
     $("#sel-force").value = STATE.selectedForce;
+    if (STATE.activeTab==="outcomes" && STATE.initialized) {
+      const q = new URLSearchParams({force:STATE.selectedForce,offence:STATE.offence,metric:STATE.metric,year:STATE.period,view:STATE.view});
+      history.replaceState(null,"","?"+q.toString()+location.hash);
+    }
     renderFunnelPlot(rows);
     renderAnomalyBarChart(rows);
     renderForceInspector(rows);
@@ -597,6 +601,7 @@
   /* ===================================================================== */
   async function refreshHealth() {
     const el = $("#service-health");
+    if (!STATE.daily && !STATE.dailyLoading) loadDaily();
     try {
       const h = await fetchJson("/v1/health");
       const police = h.sources?.find(s => s.source_id === "police_uk_street_dates");
@@ -608,17 +613,53 @@
       if (feeds.length) info.push("WhatDoTheyKnow · " + feeds.map(s=>s.state).join(", ") + ".");
       if (daily?.wdtk?.status === "ok") info.push(`${daily.wdtk.responses} responses in the latest daily feed check.`);
       if (daily?.home_office?.status === "ok" && daily.home_office.review_required) info.push("A newer Home Office release needs review. The outcomes page still uses the dated release shown there.");
-      el.textContent = (info.join(" ") || "Awaiting the first automated feed check.") + " The matrix below is a separate dated snapshot.";
+      el.textContent = (info.join(" ") || "Awaiting the first automated feed check.");
     } catch {
       el.textContent = "Automated feed status unavailable. The dated snapshot below is still available.";
     }
+  }
+
+  async function loadDaily() {
+    const note = $("#daily-note"), toggle = $("#use-daily");
+    STATE.dailyLoading = true;
+    try {
+      const base = "https://raw.githubusercontent.com/postrv/uk-crime-observatory/public-data/";
+      const [summary,matrix] = await Promise.all(["latest.json","police_uk_matrix.json"].map(name=>fetchJson(base+name)));
+      const x = summary.police_uk, orig = STATE.data.health.police_uk;
+      const date = Date.parse(matrix.checked_at);
+      if (summary.checked_at!==matrix.checked_at || !Number.isFinite(date) ||
+          Date.now()-date>48*3600000 || date<Date.parse(orig.checked_at) ||
+          date>Date.now()+600000 || x?.status!=="ok" || matrix.months?.length!==24 ||
+          matrix.months[23]!==x.latest_month || x.providers!==orig.force_rows.length ||
+          !matrix.months.every(m=>/^20[0-9]{2}-(0[1-9]|1[0-2])$/.test(m))) throw Error("stale");
+      const labels = {A:"available",B:"backfilled_late",C:"available_with_caveat",M:"missing"};
+      let missing = 0, late = 0;
+      const rows = orig.force_rows.map(row=>{
+        const seq = matrix.by_provider[row.id];
+        if (typeof seq!=="string" || !/^[ABCM]{24}$/.test(seq)) throw Error("invalid");
+        const missed = seq.split("M").length-1, backfilled = seq.split("B").length-1;
+        missing+=missed; late+=backfilled;
+        return {...row, missing_count:missed, backfilled_count:backfilled, initial_gap_count:missed+backfilled,
+          has_caveat:seq.includes("C"), by_month:Object.fromEntries(matrix.months.map((m,i)=>[m,{s:labels[seq[i]]}]))};
+      });
+      if(x.missing_provider_months!==missing || x.backfilled_provider_months!==late) throw Error("totals");
+      STATE.daily = {...orig, checked_at:matrix.checked_at, latest_month:x.latest_month, reporting_lag_days:x.lag_days,
+        total_initial_gaps:missing+late,total_missing_force_months:missing,total_backfilled_late:late,
+        completeness_pct:100*(1-missing/(24*rows.length)),force_rows:rows,months:matrix.months};
+      toggle.disabled=false; toggle.checked=true;
+      note.textContent="Daily check "+matrix.checked_at+" · FOI feeds "+(summary.wdtk?.status || "unknown")+
+        (summary.home_office?.review_required ? " · Home Office update awaiting review" : "");
+      renderHealthTab();
+    } catch {
+      note.textContent="Daily matrix unavailable, stale or updating. Showing the reviewed release.";
+    } finally { STATE.dailyLoading=false; }
   }
 
   function renderHealthTab() {
     const h = STATE.data.health;
     if (!h) return;
 
-    const p = h.police_uk || {};
+    const p = ($("#use-daily").checked && STATE.daily) || h.police_uk || {};
     $("#health-kpis").innerHTML = `
       <article class="kpi-card">
         <span class="kpi-label">Latest Police.uk Month</span>
@@ -633,12 +674,12 @@
       <article class="kpi-card">
         <span class="kpi-label">Stop &amp; Search Gaps (E&amp;W)</span>
         <strong class="kpi-val" style="color:var(--amber)">${fmtInt(p.stop_search_missing)} / 1,032</strong>
-        <span class="kpi-sub">${fmtInt(p.stop_search_latest_missing)} / 43 missing in ${esc(p.latest_month || "latest")}</span>
+        <span class="kpi-sub">${fmtInt(p.stop_search_latest_missing)} / 43 missing in ${esc(h.police_uk.latest_month)} (reviewed)</span>
       </article>
       <article class="kpi-card">
         <span class="kpi-label">Overall Street Completeness</span>
         <strong class="kpi-val">${fmtPct(p.completeness_pct, 2)}</strong>
-        <span class="kpi-sub">45 providers · Court blackout ${fmtInt(p.court_blackout_months)}m</span>
+        <span class="kpi-sub">45 providers · Street crime only</span>
       </article>
     `;
 
@@ -1184,6 +1225,7 @@
       });
     });
 
+    $("#use-daily").addEventListener("change",renderHealthTab);
     $("#chk-gaps-only").addEventListener("change", (e) => {
       STATE.gapsOnly = e.target.checked;
       renderHealthTab();
@@ -1250,9 +1292,18 @@
       ]);
       STATE.data = { outcomes, health, foi, accountability, cost };
       bindEvents();
-      setActiveTab(hash, false);
       hydrateHero();
       populateOffenceSelector();
+      const q = new URLSearchParams(location.search);
+      for (const [key,name,field] of [["force","selectedForce","force"],["offence","offence","offence"],
+           ["metric","metric","metric"],["year","period","period"],["view","view","view"]]) {
+        const el = $("#sel-"+field);
+        if (q.has(key) && Array.from(el.options).some(o=>o.value===q.get(key))) {
+          el.value = STATE[name] = q.get(key);
+        }
+      }
+      setActiveTab(hash, false);
+      requestAnimationFrame(()=>{STATE.initialized=true;});
       renderOutcomesTab();
       renderHealthTab();
       renderFoiTab();
