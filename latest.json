@@ -1,0 +1,29 @@
+{
+  "checked_at": "2026-12-27T02:28:18Z",
+  "home_office": {
+    "newest_period": "2026-06",
+    "pinned_release": "2026-10-22",
+    "review_required": false,
+    "status": "ok"
+  },
+  "police_uk": {
+    "backfilled_provider_months": 29,
+    "lag_days": 57,
+    "latest_gap_slugs": [
+      "btp",
+      "greater-manchester",
+      "nottinghamshire"
+    ],
+    "latest_month": "2026-10",
+    "missing_provider_months": 48,
+    "months": 24,
+    "providers": 45,
+    "status": "ok"
+  },
+  "schema_version": 1,
+  "wdtk": {
+    "feeds_ok": 0,
+    "feeds_tested": 1,
+    "status": "unavailable"
+  }
+}
