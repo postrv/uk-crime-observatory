@@ -47,6 +47,15 @@ async function verify(browser,width){
       await p.waitForSelector("#val-dca-svg-wrap svg");
       assert.match(await p.innerText("#causal-verdict-badge"),/Null/i);
       if(width>1000){
+        const register = require("../site/data/intervention_register.json").interventions;
+        const choices = await p.locator("#int-causal-select option").evaluateAll(options => options.map(o => o.value));
+        assert.deepEqual(choices.sort(), register.map(item => item.id).sort());
+        for (const item of register.filter(entry => entry.public_data_eligible)) {
+          await select("int-causal-select",item.id);
+          assert.equal(await p.inputValue("#int-causal-select"),item.id);
+          assert(await p.isVisible("#causal-svg-wrap svg"),item.id);
+          assert((await p.innerText("#causal-verdict-badge")).trim(),item.id);
+        }
         await select("int-causal-select","INT-COHORT-LARGE-SITES");
         await p.waitForSelector("#causal-svg-wrap svg");
         assert.match(await p.innerText("#causal-scorecard-wrap"),/Joint Pre-Trend Sup-t/i);

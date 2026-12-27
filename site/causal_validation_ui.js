@@ -194,8 +194,15 @@
       const groups = [
         { label: "Local Accommodation Sites (SCM & Staggered Cohort)", domain: "verified_local_site_opening_closure" },
         { label: "National Sentencing & Policing Interventions (14–18 yr ITS)", domain: "national_sentencing_legislative" },
+        { label: "Enforcement operations · national series", domain: "local_regional_enforcement" },
         { label: "Offline Authorised-Partner Protocol (UK GDPR Art. 10)", domain: "offline_authorised_partner_protocol" },
       ];
+      const knownDomains = new Set(groups.map(group => group.domain));
+      for (const { domain } of entries) {
+        if (knownDomains.has(domain)) continue;
+        knownDomains.add(domain);
+        groups.push({ label: String(domain || "Other interventions").replaceAll("_", " "), domain });
+      }
       selInt.innerHTML = groups
         .map((g) => {
           const items = entries.filter((e) => e.domain === g.domain);
