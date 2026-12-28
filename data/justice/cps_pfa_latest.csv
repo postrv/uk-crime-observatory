@@ -1,0 +1,45 @@
+rolling_period,force,cps_source_force_name,is_territorial_ew43,cps_area,referrals,pre_charge_decisions,legal_decisions,charged,charge_rate_pct,avg_days_referral_to_charge,total_prosecutions,convictions,conviction_rate_pct,non_convictions,non_conviction_rate_pct,avg_days_charge_to_finalisation
+Q2 25-26 to Q1 26-27,Avon and Somerset,Avon & Somerset,true,South West,4931,4785,3763,3100,82.38,42.3,10922,9168,83.94,1754,16.06,264.8
+Q2 25-26 to Q1 26-27,Bedfordshire,Bedfordshire,true,Thames and Chiltern,2130,2131,1741,1460,83.86,36.1,4407,3466,78.65,941,21.35,347.9
+Q2 25-26 to Q1 26-27,British Transport Police,British Transport Police,false,National / Cross-Area,2996,3229,2674,2030,75.92,48.8,6009,4758,79.18,1251,20.82,295.9
+Q2 25-26 to Q1 26-27,Cambridgeshire,Cambridgeshire,true,East of England,2669,2698,2235,1867,83.53,42.8,5250,4443,84.63,807,15.37,248.0
+Q2 25-26 to Q1 26-27,Cheshire,Cheshire,true,Merseyside & Cheshire,5062,5300,4734,3903,82.45,45.7,11224,9602,85.55,1622,14.45,184.1
+Q2 25-26 to Q1 26-27,"London, City of",City of London Police,true,London North,621,634,514,442,85.99,83.6,1546,1206,78.01,340,21.99,462.5
+Q2 25-26 to Q1 26-27,Cleveland,Cleveland,true,North East,3293,3544,2951,2475,83.87,44.1,7545,6373,84.47,1172,15.53,202.5
+Q2 25-26 to Q1 26-27,Cumbria,Cumbria,true,North West,2434,2350,1944,1345,69.19,40.9,5312,4575,86.13,737,13.87,173.4
+Q2 25-26 to Q1 26-27,Derbyshire,Derbyshire,true,East Midlands,3812,3943,3345,2634,78.74,42.6,9031,7545,83.55,1486,16.45,242.3
+Q2 25-26 to Q1 26-27,Devon and Cornwall,Devon & Cornwall,true,South West,4338,4365,3276,2775,84.71,46.5,9939,8566,86.19,1373,13.81,238.1
+Q2 25-26 to Q1 26-27,Dorset,Dorset,true,Wessex,2571,2707,2076,1503,72.40,47.0,5211,4393,84.30,818,15.70,271.9
+Q2 25-26 to Q1 26-27,Durham,Durham,true,North East,2617,2149,1738,1279,73.59,34.1,5898,4960,84.10,938,15.90,224.6
+Q2 25-26 to Q1 26-27,Dyfed-Powys,Dyfed-Powys,true,Cymru Wales,1572,1618,1309,1089,83.19,54.4,3442,2929,85.10,513,14.90,129.4
+Q2 25-26 to Q1 26-27,Essex,Essex,true,East of England,7201,6525,5533,4369,78.96,36.4,13591,11329,83.36,2262,16.64,356.3
+Q2 25-26 to Q1 26-27,Gloucestershire,Gloucestershire,true,South West,1387,1522,1136,961,84.60,50.9,3288,2821,85.80,467,14.20,266.6
+Q2 25-26 to Q1 26-27,Greater Manchester,Greater Manchester,true,North West,15028,14940,11050,8704,78.77,27.2,28539,23622,82.77,4917,17.23,308.2
+Q2 25-26 to Q1 26-27,Gwent,Gwent,true,Cymru Wales,2082,2163,1737,1403,80.77,49.2,4565,3721,81.51,844,18.49,194.7
+Q2 25-26 to Q1 26-27,Hampshire,Hampshire,true,Wessex,5826,5624,4477,3732,83.36,35.7,13189,11292,85.62,1897,14.38,267.0
+Q2 25-26 to Q1 26-27,Hertfordshire,Hertfordshire,true,Thames and Chiltern,2437,2484,2019,1650,81.72,46.2,6594,5341,81.00,1253,19.00,345.5
+Q2 25-26 to Q1 26-27,Humberside,Humberside,true,Yorkshire & Humberside,3940,4022,3343,2745,82.11,38.8,9232,7563,81.92,1669,18.08,213.8
+Q2 25-26 to Q1 26-27,Kent,Kent,true,South East,7103,5383,4570,3823,83.65,19.3,14412,11750,81.53,2662,18.47,434.1
+Q2 25-26 to Q1 26-27,Lancashire,Lancashire,true,North West,7083,7266,5857,5128,87.55,34.1,15719,12910,82.13,2809,17.87,231.9
+Q2 25-26 to Q1 26-27,Leicestershire,Leicestershire,true,East Midlands,4053,4062,3446,2769,80.35,39.5,7930,6522,82.24,1408,17.76,254.9
+Q2 25-26 to Q1 26-27,Lincolnshire,Lincolnshire,true,East Midlands,1478,1531,1210,1052,86.94,49.3,5372,4647,86.50,725,13.50,310.6
+Q2 25-26 to Q1 26-27,Merseyside,Merseyside,true,Merseyside & Cheshire,8110,8579,7556,6467,85.59,44.0,18547,15763,84.99,2784,15.01,193.4
+Q2 25-26 to Q1 26-27,Metropolitan Police,Metropolitan Police,true,London North / London South,34618,35389,25695,21489,83.63,46.8,69274,52484,75.76,16790,24.24,303.4
+Q2 25-26 to Q1 26-27,Norfolk,Norfolk,true,East of England,3330,3098,2703,2077,76.84,48.4,8011,6758,84.36,1253,15.64,325.3
+Q2 25-26 to Q1 26-27,North Wales,North Wales,true,Cymru Wales,2687,3025,2589,1909,73.74,59.6,7105,6154,86.62,951,13.38,182.3
+Q2 25-26 to Q1 26-27,North Yorkshire,North Yorkshire,true,Yorkshire & Humberside,2287,2440,2161,1723,79.73,60.3,5910,4921,83.27,989,16.73,195.7
+Q2 25-26 to Q1 26-27,Northamptonshire,Northamptonshire,true,East Midlands,1871,2074,1569,1316,83.88,43.3,5889,4962,84.26,927,15.74,295.3
+Q2 25-26 to Q1 26-27,Northumbria,Northumbria,true,North East,5818,5922,4853,3783,77.95,40.7,14157,11475,81.06,2682,18.94,242.3
+Q2 25-26 to Q1 26-27,Nottinghamshire,Nottinghamshire,true,East Midlands,4731,4824,4033,3373,83.64,44.0,10785,9277,86.02,1508,13.98,279.5
+Q2 25-26 to Q1 26-27,South Wales,South Wales,true,Cymru Wales,7336,6985,5995,4554,75.96,38.0,14625,12340,84.38,2285,15.62,173.3
+Q2 25-26 to Q1 26-27,South Yorkshire,South Yorkshire,true,Yorkshire & Humberside,6584,6859,5807,4570,78.70,48.1,11989,9895,82.53,2094,17.47,261.1
+Q2 25-26 to Q1 26-27,Staffordshire,Staffordshire,true,West Midlands,5121,5025,4229,3078,72.78,40.3,10095,7713,76.40,2382,23.60,302.2
+Q2 25-26 to Q1 26-27,Suffolk,Suffolk,true,East of England,2607,2432,2062,1487,72.11,56.8,5592,4735,84.67,857,15.33,308.3
+Q2 25-26 to Q1 26-27,Surrey,Surrey,true,South East,3238,2780,2249,1774,78.88,28.1,7317,5987,81.82,1330,18.18,355.5
+Q2 25-26 to Q1 26-27,Sussex,Sussex,true,South East,4629,4219,3699,3065,82.86,40.3,10690,9081,84.95,1609,15.05,349.0
+Q2 25-26 to Q1 26-27,Thames Valley,Thames Valley,true,Thames and Chiltern,6364,6964,5685,4808,84.57,51.4,14879,12412,83.42,2467,16.58,289.5
+Q2 25-26 to Q1 26-27,Warwickshire,Warwickshire,true,West Midlands,1573,1580,1197,925,77.28,51.4,3381,2589,76.57,792,23.43,349.4
+Q2 25-26 to Q1 26-27,West Mercia,West Mercia,true,West Midlands,4275,4213,3383,2426,71.71,53.0,9518,7633,80.20,1885,19.80,349.4
+Q2 25-26 to Q1 26-27,West Midlands,West Midlands,true,West Midlands,13264,14063,11124,9237,83.04,37.8,22900,17395,75.96,5505,24.04,282.8
+Q2 25-26 to Q1 26-27,West Yorkshire,West Yorkshire,true,Yorkshire & Humberside,10468,11433,9756,8102,83.05,52.3,23842,19549,81.99,4293,18.01,238.8
+Q2 25-26 to Q1 26-27,Wiltshire,Wiltshire,true,Wessex,1971,2110,1675,1184,70.69,59.1,3988,3331,83.53,657,16.47,273.3

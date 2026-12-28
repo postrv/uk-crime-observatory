@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Reproducibly package and offline-verify build/review/observatory-analyst-kit.zip (v0.8.0).
+"""Reproducibly package and offline-verify build/review/observatory-analyst-kit.zip (v0.9.0).
 
 Packages all zero-dependency offline police analyst CLIs, statistical engines, protocols,
 synthetic examples and unit tests into a deterministic ZIP archive, then extracts the ZIP
@@ -21,7 +21,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_OUT = ROOT / "build" / "review" / "observatory-analyst-kit.zip"
-FIXED_ZIP_TIME = (2026, 12, 27, 14, 0, 0)
+FIXED_ZIP_TIME = (2026, 12, 28, 1, 40, 0)
 
 # Exact source -> archive-path manifest (no operational data, no PII, zero external deps)
 STATIC_FILES: list[tuple[str, str]] = [
@@ -44,15 +44,21 @@ STATIC_FILES: list[tuple[str, str]] = [
     ("site/event_study.js", "site/event_study.js"),
     ("site/synthetic_control.js", "site/synthetic_control.js"),
     ("site/investigative_value.js", "site/investigative_value.js"),
+    ("site/corridor.js", "site/corridor.js"),
+    ("site/recover/recovery_engine.js", "site/recover/recovery_engine.js"),
     # Offline CLI tools (stdlib Python & Node only)
+    ("stats/justice_brief_cli.py", "stats/justice_brief_cli.py"),
     ("stats/review_features.py", "stats/review_features.py"),
     ("stats/compare_areas.cjs", "stats/compare_areas.cjs"),
     ("stats/validate_partner_series.py", "stats/validate_partner_series.py"),
     ("stats/review_ledger.py", "stats/review_ledger.py"),
     ("stats/retrospective_validation.py", "stats/retrospective_validation.py"),
-    # Bundled reference data needed for self-contained offline unit tests
+    # Bundled reference data needed for self-contained offline CLIs & unit tests
     ("data/intervention_register.json", "data/intervention_register.json"),
     ("site/data/showcase_fixtures_bundle.json", "site/data/showcase_fixtures_bundle.json"),
+    ("site/data/dossiers_bundle.json", "site/data/dossiers_bundle.json"),
+    ("site/data/justice_bundle.json", "site/data/justice_bundle.json"),
+    ("site/data/uk_town_centroids.json", "site/data/uk_town_centroids.json"),
     ("results/retrospective_validation_results.json", "results/retrospective_validation_results.json"),
     # Offline unit tests
     ("pipeline/test_review_features.py", "pipeline/test_review_features.py"),
@@ -63,6 +69,7 @@ STATIC_FILES: list[tuple[str, str]] = [
     ("site/test/synthetic_control.test.mjs", "site/test/synthetic_control.test.mjs"),
     ("site/test/investigative_value.test.mjs", "site/test/investigative_value.test.mjs"),
     # Documentation & protocols
+    ("docs/JUSTICE_OBSERVATORY.md", "docs/JUSTICE_OBSERVATORY.md"),
     ("docs/PATTERN_REVIEW.md", "docs/PATTERN_REVIEW.md"),
     ("docs/REVIEW_FEATURES.md", "docs/REVIEW_FEATURES.md"),
     ("docs/COMPARE_AREAS.md", "docs/COMPARE_AREAS.md"),
@@ -246,14 +253,44 @@ def verify_extracted_kit(zip_path: Path) -> dict[str, object]:
                             "RUN/private/allocation.json", "docs/pilot_returns.csv"]))
         assert scored["decision"] == "withheld_few_blocks" and scored["queue_union"]["new_series"] == 4
 
+        # 6. v0.9.0 justice_brief_cli.py offline checks (--list, --force + --corridors, --bottlenecks)
+        jb_list = json.loads(run_cmd("justice_brief_list", [sys.executable, "stats/justice_brief_cli.py", "--list", "--json"]))
+        assert jb_list["count"] == 46 and len(jb_list["forces"]) == 46
+        jb_dorset = json.loads(run_cmd("justice_brief_dorset", [sys.executable, "stats/justice_brief_cli.py", "--force", "dorset", "--corridors", "--json"]))
+        assert jb_dorset["slug"] == "dorset" and jb_dorset["corridors"]["coarse_towns_count"] >= 5
+        jb_scot = json.loads(run_cmd("justice_brief_scotland", [sys.executable, "stats/justice_brief_cli.py", "--force", "scotland", "--json"]))
+        assert jb_scot["slug"] == "scotland"
+        jb_bot = json.loads(run_cmd("justice_brief_bottlenecks", [sys.executable, "stats/justice_brief_cli.py", "--bottlenecks", "--json"]))
+        assert len(jb_bot["tests"]) == 5
+
+        # 7. v0.9.0 Node offline checks for site/corridor.js & site/recover/recovery_engine.js
+        node_v9 = run_cmd(
+            "node_v9_engines",
+            [
+                "node", "-e",
+                "const fs=require('node:fs');"
+                "const C=require('./site/corridor.js');"
+                "const R=require('./site/recover/recovery_engine.js');"
+                "const cent=JSON.parse(fs.readFileSync('./site/data/uk_town_centroids.json','utf8'));"
+                "const idx=C.buildCentroidIndex(cent);"
+                "const d=C.distanceBetweenPlaces('Poole','Lyme Regis',idx);"
+                "if(!d||!d.ok||d.distance_km<50)throw new Error('corridor distance failed');"
+                "const links=R.buildWatchLinks({profileId:'watches',brand:'Omega',model:'Seamaster',keywords:'blue dial'});"
+                "if(!links||!links.marketplace_links||links.marketplace_links.length<5)throw new Error('recovery links failed');"
+                "if(!links.marketplace_links.every(x=>R.isAllowedHttpsUrl(x.url)))throw new Error('unsafe recovery url');"
+                "console.log(JSON.stringify({km:d.distance_km,links:links.marketplace_links.length}));",
+            ],
+        )
+        assert json.loads(node_v9)["links"] >= 5
+
         # Bundled Node test suite
         out_node = run_cmd("node_tests", ["node", "--test", *sorted(str(p.relative_to(root)) for p in (root / "site/test").glob("*.test.mjs"))])
 
-        # 7. Bundled Python unittest suite
+        # Bundled Python unittest suite
         out_py = run_cmd("python_tests", [sys.executable, "-m", "unittest", "discover", "-s", "pipeline", "-p", "test_*.py"])
 
         results = {
-            "cli_checks_passed": 8,
+            "cli_checks_passed": 13,
             "node_test_tail": out_node.strip().splitlines()[-6:],
             "python_test_ok": True,
         }
@@ -270,7 +307,7 @@ def main(argv: list[str] | None = None) -> int:
     print(f"Built {summary['path']} ({summary['file_count']} files, {summary['bytes']:,} bytes, sha256={summary['sha256'][:16]}...)")
     if not args.skip_verify:
         ver = verify_extracted_kit(args.output)
-        print(f"Verified extracted kit offline: {ver['cli_checks_passed']}/8 CLI checks passed + Node & Python test suites PASS.")
+        print(f"Verified extracted kit offline: {ver['cli_checks_passed']}/13 CLI & engine checks passed + Node & Python test suites PASS.")
         for line in ver["node_test_tail"]:
             print(" ", line)
     return 0

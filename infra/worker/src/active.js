@@ -1,4 +1,5 @@
 // Only the explicitly reviewed projection can reach visitors. No stale fallback.
+export const SITE_RELEASE = "v0.9.0";
 const publicKeys = "id force nation place category start end published ref refType url tags summary checked expires".split(" ");
 
 export async function activeRegister(db, day = new Date().toISOString().slice(0,10)) {
@@ -37,5 +38,5 @@ export function publicCoverage(report,register, day = new Date().toISOString().s
       next_expiry:records.map(x=>x.expires).sort()[0]||null,
       due_pages:new Set(records.filter(r=>r.expires<=nextWeek).map(x=>x.url)).size};
   });
-  return {checked:report.checked,as_of:day,release:"v0.8.0",forces};
+  return {checked:report.checked,as_of:day,release:SITE_RELEASE,forces};
 }

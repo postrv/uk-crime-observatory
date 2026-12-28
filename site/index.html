@@ -15,6 +15,8 @@
   <link rel="stylesheet" href="./nations.css">
   <link rel="stylesheet" href="./research6.css">
   <link rel="stylesheet" href="./reading.css">
+  <link rel="stylesheet" href="./justice.css">
+  <link rel="stylesheet" href="./command_palette.css">
 </head>
 <body>
   <a class="skip-link" href="#main-content">Skip to main content</a>
@@ -36,6 +38,9 @@
         </button>
         <button class="nav-tab" role="tab" aria-selected="false" data-tab="outcomes" id="tab-btn-outcomes">
           Outcomes
+        </button>
+        <button class="nav-tab" role="tab" aria-selected="false" data-tab="justice" id="tab-btn-justice">
+          Justice &amp; harm
         </button>
         <button class="nav-tab" role="tab" aria-selected="false" data-tab="nations" id="tab-btn-nations">UK trends</button>
         <button class="nav-tab" role="tab" aria-selected="false" data-tab="research" id="tab-btn-research">Research</button>
@@ -60,9 +65,12 @@
     </nav>
       <div class="header-links">
         <a class="find-link" href="/find/">Find similar reports <span aria-hidden="true">→</span></a>
+        <a href="/dossier/">360° Dossiers</a>
+        <a href="/recover/">Recovery kit</a>
         <a href="/sources/">Appeals index</a>
         <a href="/about/">Methods <span aria-hidden="true">↗</span></a>
         <a href="https://github.com/postrv/uk-crime-observatory" aria-label="GitHub repository">GitHub <span aria-hidden="true">↗</span></a>
+        <button type="button" class="cmd-trigger-btn" id="cmd-palette-trigger" aria-label="Open quick jump search (Command K or slash)">Search <kbd>⌘K</kbd></button>
       </div>
     </div>
   </header>
@@ -380,6 +388,54 @@
     <!-- ================================================================ -->
     <!-- TAB 3: DATA QUALITY & MISSING-UPLOADS MONITOR                    -->
     <!-- ================================================================ -->
+    <!-- ================================================================ -->
+    <!-- TAB: JUSTICE & HARM (v0.9.0 WHOLE-SYSTEM PIPELINE & ONS CSS)     -->
+    <!-- ================================================================ -->
+    <section class="tab-panel" id="panel-justice" role="tabpanel" aria-labelledby="tab-btn-justice">
+      <div class="section-header">
+        <div>
+          <p class="section-kicker">Crime severity and justice outcomes · v0.9.0</p>
+          <h2>Justice &amp; harm observatory</h2>
+          <p class="section-desc">Compare charge rates across England and Wales with and without severity weights. Explore court delays, prison capacity, asset recovery and immigration returns separately.</p>
+        </div>
+        <div class="caveat-box">
+          <a href="/dossier/"><strong>Browse printable briefs for 46 forces →</strong></a> Search with <code>⌘K</code>, <code>Ctrl+K</code> or <code>/</code>.
+        </div>
+      </div>
+
+      <div id="justice-load-status" class="status-banner" role="alert" hidden></div>
+
+      <div class="jh-charter-strip">
+        <strong>How to read these figures</strong> · <span id="justice-charter-text">Loading guidance…</span>
+      </div>
+
+      <div class="justice-kpi-strip" id="justice-kpi-strip"></div>
+
+      <div class="jh-subtabs" id="justice-subtabs" role="tablist" aria-label="Justice and harm sub-views">
+        <button type="button" class="jh-subtab is-active" role="tab" aria-selected="true" data-jview="harm" id="jh-subtab-harm">Charge rates by severity</button>
+        <button type="button" class="jh-subtab" role="tab" aria-selected="false" data-jview="courts" id="jh-subtab-courts">Courts and prisons</button>
+        <button type="button" class="jh-subtab" role="tab" aria-selected="false" data-jview="poca" id="jh-subtab-poca">Asset recovery</button>
+        <button type="button" class="jh-subtab" role="tab" aria-selected="false" data-jview="fno" id="jh-subtab-fno">Foreign national offender returns</button>
+      </div>
+
+      <div id="justice-view-stage">
+        <p class="muted-note">Loading v0.9.0 Justice &amp; Harm datasets…</p>
+      </div>
+
+      <div class="causal-downloads-bar" style="margin-top:16px">
+        <strong>v0.9.0 Multi-Agency Downloads (OGL v3.0 · CSV &amp; ZSTD Parquet):</strong>
+        <a href="/downloads/force_harm_scorecards.csv">Force Harm Scorecards</a> ·
+        <a href="/downloads/justice_system_timeseries.csv">Justice Timeseries</a> ·
+        <a href="/downloads/ons_css_pfa.csv">ONS CSS PFA</a> ·
+        <a href="/downloads/moj_crown_court_quarterly.csv">MoJ Crown Court</a> ·
+        <a href="/downloads/cps_area_quarterly.csv">CPS Area Quarterly</a> ·
+        <a href="/downloads/poca_asset_recovery.csv">POCA Asset Recovery</a> ·
+        <a href="/downloads/fno_returns_quarterly.csv">FNO 67q Returns</a> ·
+        <a href="/downloads/hmpps_prison_capacity.csv">HMPPS Weekly Capacity</a> ·
+        <a href="/v1/openapi.json">OpenAPI 3.1 JSON</a>
+      </div>
+    </section>
+
     <section class="tab-panel" id="panel-nations" role="tabpanel" aria-labelledby="tab-btn-nations"><div id="nations-root"></div></section>
     <section class="tab-panel" id="panel-research" role="tabpanel" aria-labelledby="tab-btn-research"><div id="research6"></div></section>
     <section class="tab-panel" id="panel-health" role="tabpanel" aria-labelledby="tab-btn-health">
@@ -485,7 +541,7 @@
         <div>
           <p class="section-kicker">Freedom of Information · 10 National Campaigns · 375 Verified Links</p>
           <h2>Prepare a public information request</h2>
-          <p class="section-desc">Check prior disclosures first. Choose any of the <strong>10 national research topics</strong> and target authority (FOIA 2000 or FOISA 2002 Scotland) to review a Section 12-safe draft on WhatDoTheyKnow. Shared reservations help avoid Section 14 duplicate requests.</p>
+          <p class="section-desc">Check prior disclosures first. Choose any of the <strong>10 national research topics</strong> and target authority (FOIA 2000 or FOISA 2002 Scotland) to review a draft designed to limit the workload on WhatDoTheyKnow. Shared reservations help avoid Section 14 duplicate requests.</p>
         </div>
         <div class="caveat-box">WhatDoTheyKnow normally publishes your name and request. Ask for aggregate figures only. Never include personal case details. <a href="https://www.whatdotheyknow.com/help/privacy">Privacy guidance</a></div>
       </div>
@@ -882,7 +938,7 @@
           <div>
             <p class="section-kicker">Offline tools for authorised analysts</p>
             <h3>Review cases in an approved environment</h3>
-            <p class="card-sub"><a href="https://github.com/postrv/uk-crime-observatory/releases/download/v0.8.0/observatory-analyst-kit.zip">Download the offline analyst kit</a> to try these commands on synthetic examples. Keep case material inside authorised systems.</p>
+            <p class="card-sub"><a href="https://github.com/postrv/uk-crime-observatory/releases/download/v0.9.0/observatory-analyst-kit.zip">Download the offline analyst kit</a> to try these commands on synthetic examples. Keep case material inside authorised systems.</p>
           </div>
         </div>
 
@@ -929,7 +985,7 @@
         </details>
 
         <p class="card-sub" style="margin-top:12px">
-          <a href="https://github.com/postrv/uk-crime-observatory/releases/download/v0.8.0/observatory-analyst-kit.zip">Offline analyst kit</a> · Documentation:
+          <a href="https://github.com/postrv/uk-crime-observatory/releases/download/v0.9.0/observatory-analyst-kit.zip">Offline analyst kit</a> · Documentation:
           <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/INTERVENTION_REGISTER.md" target="_blank" rel="noopener">Intervention Register ↗</a> ·
           <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/RETROSPECTIVE_VALIDATION.md" target="_blank" rel="noopener">Retrospective Validation ↗</a> ·
           <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/INVESTIGATIVE_VALUE.md" target="_blank" rel="noopener">Investigative Value ↗</a> ·
@@ -1026,8 +1082,7 @@
       <div>
         <strong>UK Crime &amp; Justice Open Observatory</strong> · Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.
         <p class="footer-note">
-          Source organisations (Home Office, ONS, Police.uk, Scottish Government, PSNI, MoJ, CPS, NCA) do not endorse these derived calculations. <a href="/sources/">Appeals index</a>
-        <a href="/about/">Methods, privacy and corrections</a> · <a href="/downloads/manifest.json">Data manifest</a>
+          Source organisations (Home Office, ONS, Police.uk, Scottish Government, PSNI, MoJ, CPS, NCA) do not endorse these derived calculations. <a href="/dossier/">360° Dossiers</a> · <a href="/recover/">Recovery kit</a> · <a href="/sources/">Appeals index</a> · <a href="/about/">Methods, privacy and corrections</a> · <a href="/v1/openapi.json">OpenAPI 3.1</a> · <a href="/downloads/manifest.json">Data manifest</a>
         </p>
       </div>
       <div class="footer-meta" id="footer-build-meta"></div>
@@ -1048,6 +1103,8 @@
   <script src="./nations.js" defer></script>
   <script src="./research6.js" defer></script>
   <script src="./reading.js" defer></script>
+  <script src="./justice_ui.js" defer></script>
+  <script src="./command_palette.js" defer></script>
   <script src="./app.js" defer></script>
 </body>
 </html>

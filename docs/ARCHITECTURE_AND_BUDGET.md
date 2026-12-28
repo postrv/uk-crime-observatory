@@ -37,6 +37,10 @@ The v0.3.0 additions add **£0 per month** in incremental running cost and requi
 - **Per-file 25 MiB static limit:** National historical panels (`pfa_quarterly_2012_2026`, `knife_quarterly_2009_2026`, `police_uk_monthly_2017_2026`, `intervention_scorecards`) publish as both CSV and ZSTD Parquet in `site/downloads/`. The two district panels whose raw CSVs exceed Cloudflare's 25 MiB per-file limit (`csp_quarterly_2015_2026` at 25.1 MB and `police_uk_district_monthly_2017_2026` at 29.6 MB) publish strictly as lossless ZSTD Parquet (~1–3 MB each). `pipeline/release.py` verifies every file under `site/` stays strictly below 24 MiB.
 - **Offline Art. 10 custody boundary:** Individual offender custody-interval analysis (`INT-OFFLINE-CUSTODY`) remains strictly excluded from public storage and runs only inside the offline Police Analyst Toolkit at £0 public cloud cost.
 
+## Justice statistics, force dossiers and OpenAPI in v0.9.0
+
+The site adds six groups of justice statistics, 46 dossiers, 391 approximate places, 16 new downloads and five read endpoints. The filtered dossier endpoint reads the active D1 register. Register failures return an unavailable count and the site omits the affected appeals. The recovery kit prepares searches in the browser. The architecture introduces no scheduled tasks or database writes. Estimated incremental spend is £0 per month within existing allowances. The estimate depends on traffic and account-wide usage.
+
 ## Publication boundary
 
 Aggregate data, source links, code and public definitions may be published. The live application accepts reservation actions rather than personal evidence. Keep any returned files in a separate review environment and publish only checked, disclosure-controlled aggregates. Revalidate each source's terms before reuse. Never publish raw correspondence, local operator settings or billing identifiers.

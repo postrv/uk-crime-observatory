@@ -1,0 +1,173 @@
+/* Justice & Harm Workspace (v0.9.0) */
+.justice-kpi-strip {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: 11px;
+  margin-bottom: 18px;
+}
+
+.jh-subtabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 0 0 16px;
+}
+.jh-subtab {
+  appearance: none;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #142e3c;
+  border-radius: 999px;
+  padding: 8px 16px;
+  font: 620 13.5px/1.2 var(--font-sans);
+  cursor: pointer;
+  transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+.jh-subtab:hover {
+  background: #eef5f7;
+  border-color: #94a3b8;
+}
+.jh-subtab.is-active {
+  background: #102d3c;
+  color: #ffffff;
+  border-color: #102d3c;
+}
+
+.jh-charter-strip {
+  background: #f0f6fa;
+  border: 1px solid #bfdbfe;
+  border-left: 4px solid #102d3c;
+  border-radius: 8px;
+  padding: 10px 14px;
+  font-size: 12.5px;
+  color: #142e3c;
+  margin-bottom: 16px;
+  line-height: 1.5;
+}
+
+.jh-inspector-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 10px;
+  flex-wrap: wrap;
+}
+.jh-inspector-head h3 {
+  margin: 2px 0 0;
+  font-size: 20px;
+  color: #102d3c;
+}
+
+.grade-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 3px 9px;
+  border-radius: 999px;
+  font-size: 11.5px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.grade-a { background: #d1fae5; color: #065f46; border: 1px solid #6ee7b7; }
+.grade-b { background: #e0f2fe; color: #075985; border: 1px solid #7dd3fc; }
+.grade-c { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.grade-df { background: #fee2e2; color: #991b1b; border: 1px solid #fca5a5; }
+
+.lg-bar-emerald { height: 10px !important; width: 12px !important; background: #047857; border-radius: 50%; }
+.lg-bar-blue { height: 10px !important; width: 12px !important; background: #1d4ed8; border-radius: 50%; }
+.lg-bar-crimson { height: 10px !important; width: 12px !important; background: #b91c1c; border-radius: 50%; }
+
+.jh-table-filters {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.jh-table-filters input,
+.jh-table-filters select {
+  font-size: 13px;
+  padding: 6px 10px;
+  border: 1px solid #cbd5e1;
+  border-radius: 7px;
+  background: #ffffff;
+  color: #142e3c;
+  max-width: 100%;
+}
+.jh-sort-btn {
+  appearance: none;
+  background: none;
+  border: 0;
+  padding: 0;
+  font: inherit;
+  color: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.jh-sort-btn.is-active { color: #006b65; text-decoration: underline; }
+.jh-table tr.is-selected-row { background: #eef7f6; }
+.jh-dossier-link {
+  font-weight: 650;
+  white-space: nowrap;
+  color: #006b65;
+  text-decoration: none;
+}
+.jh-dossier-link:hover { text-decoration: underline; }
+
+.jh-econ-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+.jh-econ-card {
+  background: #f8fafc;
+  border: 1px solid #d7e1e6;
+  border-radius: 9px;
+  padding: 13px 14px;
+  min-width: 0;
+}
+.jh-econ-top {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 8px;
+  font-size: 13.5px;
+  color: #102d3c;
+}
+.jh-econ-stat {
+  margin: 0 0 8px;
+  font-size: 12.5px;
+  color: #1e293b;
+  line-height: 1.5;
+}
+
+.jh-fno-banner {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 14px;
+  flex-wrap: wrap;
+}
+.jh-fno-banner > div:first-child { flex: 1 1 420px; }
+.jh-fno-foi-actions {
+  display: flex;
+  gap: 8px;
+  flex-wrap: wrap;
+}
+
+.jh-pt:focus-visible { outline: 2px solid #0f172a; outline-offset: 2px; }
+
+@media (max-width: 1180px) {
+  .justice-kpi-strip { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .jh-econ-grid { grid-template-columns: minmax(0, 1fr); }
+}
+@media (max-width: 740px) {
+  .masthead-inner { row-gap: 8px; }
+  .justice-kpi-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .jh-subtab { font-size: 12.5px; padding: 7px 12px; }
+  .jh-table-filters { width: 100%; }
+  .jh-table-filters input, .jh-table-filters select { flex: 1 1 140px; min-width: 0; }
+}
+@media (max-width: 370px) {
+  .justice-kpi-strip { grid-template-columns: minmax(0, 1fr); }
+}

@@ -2,7 +2,7 @@
  * UK Crime Observatory. Public metadata from static assets, aggregate probes and
  * time-limited shared coordination in D1. No FOI is sent by this application.
  */
-import {activeRegister, expireReviews, publicCoverage} from "./active.js";
+import {SITE_RELEASE, activeRegister, expireReviews, publicCoverage} from "./active.js";
 import {intakeStatus, runIntake} from "./intake.js";
 
 const RELEASE = "2026-10-22";
@@ -1569,6 +1569,327 @@ async function validation(request, env, query) {
   );
 }
 
+const JUSTICE_SECTIONS = Object.freeze({
+  harm: (d) => d.harm_vs_volume,
+  econometrics: (d) => d.bottleneck_econometrics,
+  timeseries: (d) => d.system_timeseries_preview,
+  poca: (d) => d.bottleneck_econometrics?.test_4_poca_economic_crime_funnel ?? null,
+  fno: (d) => d.bottleneck_econometrics?.test_5_fno_returns_structural_audit ?? null,
+  courts: (d) => d.bottleneck_econometrics?.test_2_crown_court_backlog_and_timeliness ?? null,
+  prisons: (d) => d.bottleneck_econometrics?.test_1_prison_remand_and_backlog ?? null,
+});
+
+const FORCE_QUERY_RE = /^[a-z0-9 ,.&_-]{2,80}$/i;
+const TOWN_QUERY_RE = /^[a-z0-9 '._-]{2,80}$/i;
+const CORRIDOR_QUERY_RE = /^[a-z0-9()-]{1,20}$/i;
+
+async function justicePipeline(request, env, query) {
+  for (const key of query.keys()) {
+    if (key !== "section" || query.getAll(key).length > 1) {
+      return errorResponse(
+        request,
+        env,
+        400,
+        "invalid_parameter",
+        "Use optional section (all, harm, econometrics, timeseries, poca, fno, courts, prisons).",
+      );
+    }
+  }
+  const section = (query.get("section") || "all").trim().toLowerCase();
+  if (section !== "all" && !Object.hasOwn(JUSTICE_SECTIONS, section)) {
+    return errorResponse(
+      request,
+      env,
+      400,
+      "invalid_section",
+      "Choose section: all, harm, econometrics, timeseries, poca, fno, courts or prisons.",
+    );
+  }
+  const { data, raw } = await dataset(env, "justice_bundle");
+  const charter = data.metadata?.unit_separation_charter || null;
+  const lineage = {
+    object_key: "/data/justice_bundle.json",
+    release: SITE_RELEASE,
+    licence: "OGL-v3.0",
+    sha256_digest: await sha256Hex(raw),
+    served_from: "static_assets",
+  };
+  if (section === "all") {
+    return jsonResponse(
+      request,
+      env,
+      { ...data, section: "all", unit_separation_charter: charter, lineage },
+      { cacheControl: "public, max-age=3600, stale-while-revalidate=86400" },
+    );
+  }
+  return jsonResponse(
+    request,
+    env,
+    {
+      schema_version: data.schema_version,
+      observatory_version: data.observatory_version,
+      generated_at_utc: data.generated_at_utc,
+      section,
+      unit_separation_charter: charter,
+      data: JUSTICE_SECTIONS[section](data),
+      downloads: data.downloads,
+      lineage,
+    },
+    { cacheControl: "public, max-age=3600, stale-while-revalidate=86400" },
+  );
+}
+
+async function severityScorecards(request, env, query) {
+  for (const key of query.keys()) {
+    if (!["force", "quadrant"].includes(key) || query.getAll(key).length > 1) {
+      return errorResponse(
+        request,
+        env,
+        400,
+        "invalid_parameter",
+        "Use optional force or quadrant filters.",
+      );
+    }
+  }
+  const forceRaw = query.has("force") ? query.get("force").trim() : null;
+  const quadRaw = query.has("quadrant") ? query.get("quadrant").trim() : null;
+  if (forceRaw !== null && (!FORCE_QUERY_RE.test(forceRaw) || !signature(forceRaw))) {
+    return errorResponse(request, env, 400, "invalid_force", "Supply a valid force slug or name.");
+  }
+  if (quadRaw !== null && (!signature(quadRaw) || quadRaw.length < 2 || quadRaw.length > 60)) {
+    return errorResponse(request, env, 400, "invalid_quadrant", "Supply a valid quadrant label.");
+  }
+  const { data, raw } = await dataset(env, "justice_bundle");
+  const hv = data.harm_vs_volume || {};
+  const fSig = forceRaw ? signature(forceRaw) : "";
+  const qSig = quadRaw ? signature(quadRaw) : "";
+  const scorecards = (hv.force_scorecards || []).filter((row) => {
+    if (
+      fSig &&
+      signature(row.slug) !== fSig &&
+      signature(row.force) !== fSig &&
+      signature(row.wdtk_slug) !== fSig
+    ) {
+      return false;
+    }
+    if (qSig && signature(row.quadrant) !== qSig) return false;
+    return true;
+  });
+  if ((fSig || qSig) && !scorecards.length) {
+    return errorResponse(
+      request,
+      env,
+      404,
+      "no_matching_force",
+      "No ONS Crime Severity / Harm-Weighted scorecard matched the requested filter.",
+    );
+  }
+  return jsonResponse(
+    request,
+    env,
+    {
+      period: hv.period,
+      ons_css_reference_fy: hv.ons_css_reference_fy,
+      active_offence_codes_matched: hv.active_offence_codes_matched,
+      code_weight_coverage_pct: hv.code_weight_coverage_pct,
+      national_ew_benchmark_clean42: hv.national_ew_benchmark_clean42,
+      correlation_volume_vs_harm_clean42: hv.correlation_volume_vs_harm_clean42,
+      quadrant_counts_clean42: hv.quadrant_counts_clean42,
+      unit_separation_charter: data.metadata?.unit_separation_charter || null,
+      count: scorecards.length,
+      scorecards,
+      lineage: {
+        object_key: "/data/justice_bundle.json",
+        release: SITE_RELEASE,
+        licence: "OGL-v3.0",
+        sha256_digest: await sha256Hex(raw),
+        served_from: "static_assets",
+      },
+    },
+    { cacheControl: "public, max-age=3600, stale-while-revalidate=86400" },
+  );
+}
+
+async function resolveActiveAppealsForForce(env, slug) {
+  // An empty register is authoritative. Failure must never restore a withdrawn page.
+  try {
+    const {data} = await activeRegister(env.DB);
+    const matching = data.items.filter(item => item.force === slug);
+    return {
+      count: matching.length,
+      source: "d1_active_register",
+      checked: matching.length ? matching.map(x => x.checked).sort().at(-1) : null,
+      categories: [...new Set(matching.map(x => x.category))].sort(),
+    };
+  } catch {
+    return { count: null, source: "unavailable", checked: null, categories: [] };
+  }
+}
+
+async function forceDossier(request, env, query) {
+  for (const key of query.keys()) {
+    if (key !== "force" || query.getAll(key).length > 1) {
+      return errorResponse(request, env, 400, "invalid_parameter", "Use optional force slug or name.");
+    }
+  }
+  const { data, raw } = await dataset(env, "dossiers_bundle");
+  const lineage = {
+    object_key: "/data/dossiers_bundle.json",
+    release: SITE_RELEASE,
+    licence: "OGL-v3.0",
+    sha256_digest: await sha256Hex(raw),
+    served_from: "static_assets",
+  };
+  if (!query.has("force")) {
+    return jsonResponse(
+      request,
+      env,
+      {
+        schema_version: data.schema_version,
+        observatory_version: data.observatory_version,
+        generated_at_utc: data.generated_at_utc,
+        unit_separation_charter: data.unit_separation_charter,
+        count: (data.directory || []).length,
+        forces: data.directory || [],
+        lineage,
+      },
+      { cacheControl: "public, max-age=3600, stale-while-revalidate=86400" },
+    );
+  }
+  const forceRaw = query.get("force").trim();
+  if ((!FORCE_QUERY_RE.test(forceRaw) || !signature(forceRaw))) {
+    return errorResponse(request, env, 400, "invalid_force", "Supply a valid force slug or name (2-80 chars).");
+  }
+  const fSig = signature(forceRaw);
+  const dossiers = data.dossiers || {};
+  let match = Object.hasOwn(dossiers, forceRaw.toLowerCase()) ? dossiers[forceRaw.toLowerCase()] : null;
+  if (!match) {
+    match =
+      Object.values(dossiers).find(
+        (d) =>
+          signature(d.slug) === fSig ||
+          signature(d.force_name) === fSig ||
+          signature(d.wdtk_slug) === fSig,
+      ) || null;
+  }
+  if (!match) {
+    return errorResponse(request, env, 404, "no_matching_force", "No Force 360-degree Dossier found for that force.");
+  }
+  const activeAppeals = await resolveActiveAppealsForForce(env, match.slug);
+  return jsonResponse(
+    request,
+    env,
+    {
+      ...match,
+      active_appeals: activeAppeals,
+      lineage,
+    },
+    { cacheControl: "no-store" },
+  );
+}
+
+async function corridors(request, env, query) {
+  for (const key of query.keys()) {
+    if (!["town", "corridor"].includes(key) || query.getAll(key).length > 1) {
+      return errorResponse(request, env, 400, "invalid_parameter", "Use optional town or corridor query parameters.");
+    }
+  }
+  const townRaw = query.has("town") ? query.get("town").trim() : null;
+  const corridorRaw = query.has("corridor") ? query.get("corridor").trim() : null;
+  if (townRaw !== null && (!TOWN_QUERY_RE.test(townRaw) || !signature(townRaw))) {
+    return errorResponse(request, env, 400, "invalid_town", "Supply a valid UK town name (2-80 chars).");
+  }
+  if (corridorRaw !== null && !CORRIDOR_QUERY_RE.test(corridorRaw)) {
+    return errorResponse(request, env, 400, "invalid_corridor", "Supply a valid corridor code (e.g. M1, A303).");
+  }
+  const { data, raw } = await dataset(env, "uk_town_centroids");
+  const lineage = {
+    object_key: "/data/uk_town_centroids.json",
+    release: SITE_RELEASE,
+    licence: "Mixed open licences. See sources.",
+    sha256_digest: await sha256Hex(raw),
+    served_from: "static_assets",
+  };
+  if (townRaw === null && corridorRaw === null) {
+    return jsonResponse(
+      request,
+      env,
+      { ...data, lineage },
+      { cacheControl: "public, max-age=3600, stale-while-revalidate=86400" },
+    );
+  }
+  const townsObj = data.towns || {};
+  const aliases = data.aliases || {};
+  let matches = [];
+  if (townRaw !== null) {
+    const low = townRaw.toLowerCase();
+    const aliased = Object.hasOwn(aliases, low) ? aliases[low] : low;
+    if (Object.hasOwn(townsObj, aliased)) {
+      matches = [{ key: aliased, ...townsObj[aliased] }];
+    } else {
+      const qSig = signature(aliased);
+      const exactSig = Object.entries(townsObj).filter(
+        ([k, v]) => signature(k) === qSig || signature(v.name) === qSig,
+      );
+      const list = exactSig.length
+        ? exactSig
+        : Object.entries(townsObj).filter(
+            ([k, v]) => signature(k).includes(qSig) || signature(v.name).includes(qSig),
+          );
+      matches = list.map(([key, v]) => ({ key, ...v }));
+    }
+  } else {
+    matches = Object.entries(townsObj).map(([key, v]) => ({ key, ...v }));
+  }
+  if (corridorRaw !== null) {
+    const cUp = corridorRaw.toUpperCase();
+    matches = matches.filter((m) => (m.corridors || []).some((c) => String(c).toUpperCase() === cUp));
+  }
+  if (!matches.length) {
+    return errorResponse(
+      request,
+      env,
+      404,
+      townRaw !== null ? "no_matching_town" : "no_matching_corridor",
+      "No coarse UK town centroid matched the requested query.",
+    );
+  }
+  return jsonResponse(
+    request,
+    env,
+    {
+      schema_version: data.schema_version,
+      precision: data.precision,
+      sources: data.sources,
+      privacy_and_epistemic_notice: data.privacy_and_epistemic_notice,
+      query: { ...(townRaw !== null ? { town: townRaw } : {}), ...(corridorRaw !== null ? { corridor: corridorRaw.toUpperCase() } : {}) },
+      count: matches.length,
+      matches,
+      lineage,
+    },
+    { cacheControl: "public, max-age=3600, stale-while-revalidate=86400" },
+  );
+}
+
+async function openApiSpec(request, env, query) {
+  if (query.size) {
+    return errorResponse(request, env, 400, "invalid_parameter", "No parameters accepted.");
+  }
+  const raw = await rawAsset(env, "/data/openapi.json");
+  if (raw == null) {
+    return errorResponse(request, env, 404, "openapi_unavailable", "OpenAPI specification not published.");
+  }
+  const headers = new Headers(buildCorsHeaders(env));
+  headers.set("Content-Type", "application/openapi+json; charset=utf-8");
+  headers.set("Cache-Control", "public, max-age=3600, stale-while-revalidate=86400");
+  const etag = `W/"${(await sha256Hex(raw)).slice(0, 32)}"`;
+  headers.set("ETag", etag);
+  if ((request.headers.get("If-None-Match") || "").trim() === etag) {
+    return new Response(null, { status: 304, headers });
+  }
+  return new Response(raw, { status: 200, headers });
+}
+
 async function api(request, env, url, path) {
   if (path === "/v1/foi/claims") return claims(request, env, url);
   if (request.method !== "GET")
@@ -1598,11 +1919,16 @@ async function api(request, env, url, path) {
   if (path === "/v1/interventions") return interventions(request, env, url.searchParams);
   if (path === "/v1/historical") return historical(request, env, url.searchParams);
   if (path === "/v1/validation") return validation(request, env, url.searchParams);
+  if (path === "/v1/justice") return justicePipeline(request, env, url.searchParams);
+  if (path === "/v1/severity") return severityScorecards(request, env, url.searchParams);
+  if (path === "/v1/dossier") return forceDossier(request, env, url.searchParams);
+  if (path === "/v1/corridors") return corridors(request, env, url.searchParams);
+  if (path === "/v1/openapi.json") return openApiSpec(request, env, url.searchParams);
   if (path === "/v1/appeals" || path === "/v1/appeal-sources") {
     if (url.searchParams.size) return errorResponse(request,env,400,"invalid_parameter","No parameters accepted.");
     const {data,versions} = await activeRegister(env.DB);
     const payload = path === "/v1/appeals"
-      ? {...data,lineage:{object_key:"d1/appeals_public",release:"v0.8.0",
+      ? {...data,lineage:{object_key:"d1/appeals_public",release:SITE_RELEASE,
           sha256_digest:await sha256Hex(JSON.stringify(data)),version:await sha256Hex(JSON.stringify(versions))}}
       : publicCoverage(await intakeStatus(env),data);
     return jsonResponse(request,env,payload,{cacheControl:"no-store"});
@@ -1624,7 +1950,7 @@ async function api(request, env, url, path) {
     const { data, raw } = await dataset(env, name);
     return jsonResponse(request, env, {
       ...data,
-      lineage: { object_key: "/data/" + name + ".json", sha256_digest: await sha256Hex(raw), release: "v0.8.0" },
+      lineage: { object_key: "/data/" + name + ".json", sha256_digest: await sha256Hex(raw), release: SITE_RELEASE },
     }, { cacheControl: "public, max-age=300, must-revalidate" });
   }
   if (path === "/v1/taxonomy") {

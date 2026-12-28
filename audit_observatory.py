@@ -1,15 +1,15 @@
 #!/usr/bin/env python3
-"""Independent End-to-End Verification Auditor for the UK Crime & Justice Open Observatory (v0.3.0).
+"""Independent End-to-End Verification Auditor for the UK Crime & Justice Open Observatory (v0.9.0).
 
-Runs 24 independent checks covering v0.1.0 frozen invariants + v0.2.0 All-Crime & Interactive Map + v0.3.0 Historical, Causal & Validation:
+Runs 30 independent checks covering v0.1–v0.8 frozen invariants + v0.9.0 Multi-Agency Justice Observatory, Harm-Weighted Clearance, Force 360° Dossiers, Zero-Network Recovery Kit, Corridors & OpenAPI 3.1.0:
   1. Parent Carns SHA256SUMS integrity (79/79 OK — zero Carns drift)
   2. 100% parity with astra_pilot_ref/verify.py & home_office_outcomes/verify.py
   3. All Observatory JSON & GeoJSON files valid & non-empty
   4. All v0.1.0 & v0.2.0 CSV files valid with exact expected row counts
   5. infra/d1_schema.sql loads cleanly in sqlite3 + enforces Section 14 unique index
-  6. JavaScript syntax checks for the application, causal/validation modules, statistics and Worker
+  6. JavaScript syntax checks for the application, causal/validation/justice/dossier/recover modules, statistics and Worker
   7. GitHub Actions workflow YAML valid (`.github/workflows/refresh_and_verify.yml`)
-  8. All 8 publication PNG figures (`fig1`–`fig8`) valid non-corrupt high-res images
+  8. All 10 publication PNG figures (`fig1`–`fig10`) valid non-corrupt 300-DPI images
   9. infra/cost_model.json item sums accurate & every tier strictly < £100/mo
  10. data/foi_campaign_links.json (375 links / 10 campaigns), 57 authorities HTTP-200, NCA exempt (CAMP-06 & CAMP-10)
  11. Frozen v0.1.0 results/national_observatory_results.json mathematical identities & Dorset parity
@@ -25,7 +25,13 @@ Runs 24 independent checks covering v0.1.0 frozen invariants + v0.2.0 All-Crime 
  21. v0.3.0 Historical 9–18 year panels (`data/historical/verify_historical.py` PASS & manifest verified)
  22. v0.3.0 Verified UK Intervention Register (10 entries, Art. 10 offline custody flag) & Causal Engine (48 specs, 0.000000 Python↔Node parity)
  23. v0.3.0 Retrospective Validation (37,311 events, 192 held-out trials), Python `pipeline/test_*.py` suite & JS validation modules
- 24. v0.8.0 Cloudflare `<24 MiB` per-asset cap across all `site/`, `site/downloads/manifest.json` (`schema_version: 3`, 38 artifacts) & `observatory-analyst-kit.zip` integrity
+ 24. v0.9.0 Cloudflare `<24 MiB` per-asset cap across all `site/`, `site/downloads/manifest.json` (`schema_version: 3`, 54 artifacts) & `observatory-analyst-kit.zip` integrity
+ 25. v0.4.0–v0.8.0 Seasonal benchmark (10 areas, 2,080 trials, 1,440 holdouts) & offline blind pilot parity
+ 26. v0.4.0–v0.8.0 Prospective events register digest, pending outcomes & archive coverage exceptions
+ 27. v0.9.0 Official Justice & ONS CSS Data Integrity (`data/justice/verify_justice.py`, 6 OGL v3.0 tables, HTTP 200/SHA-256, zero nationality profiling, 391 coarse towns / 45/45 appeals)
+ 28. v0.9.0 Harm-Weighted Clearance & Justice Bottleneck Model (`129/129` active codes, `TEST-01..TEST-05`, 46 Force Dossiers, zero NaN/Inf, `dossier.js` `cell[0]` vs `cell[3]` check)
+ 29. v0.9.0 Zero-Network `/recover/` CSP (`connect-src 'none'`), Corridor Engine, OpenAPI 3.1.0 (`31` paths) & Node/Worker test suites
+ 30. v0.9.0 Unified UI (`site/dossier/`, `site/justice_ui.js`, `site/command_palette.js`), site bundles & Offline Analyst Kit v0.9.0 contents parity
 
 Writes structured audit ledger to `uk_crime_observatory/verification_log.json`.
 """
@@ -275,6 +281,12 @@ def check_06_js_syntax() -> None:
         "site/investigative_value.js",
         "site/causal_validation_ui.js",
         "site/evaluation.js",
+        "site/justice_ui.js",
+        "site/command_palette.js",
+        "site/corridor.js",
+        "site/dossier/dossier.js",
+        "site/recover/recovery_engine.js",
+        "site/recover/recover.js",
         "stats/compare_areas.cjs",
         "infra/worker/src/index.js",
     ]
@@ -320,6 +332,8 @@ def check_08_png_figures() -> None:
         "figures/fig6_national_indictable_scorecard_heatmap.png",
         "figures/fig7_synthetic_control_interventions.png",
         "figures/fig8_validation_and_investigative_value.png",
+        "figures/fig9_harm_vs_volume_clearance.png",
+        "figures/fig10_whole_system_justice_bottlenecks.png",
     ]
     info = {}
     errors = []
@@ -340,7 +354,7 @@ def check_08_png_figures() -> None:
                     errors.append(f"{rel} low resolution {im.size}")
         except Exception as exc:
             errors.append(f"{rel}: {exc}")
-    record("CHK-08", "All 8 publication figures (fig1–fig8) valid non-corrupt 300-DPI PNGs", not errors, {"figures": info, "errors": errors})
+    record("CHK-08", "All 10 publication figures (fig1–fig10) valid non-corrupt 300-DPI PNGs", not errors, {"figures": info, "errors": errors})
 
 
 def check_09_cost_model() -> None:
@@ -978,8 +992,8 @@ def check_24_cloudflare_assets_manifest_v3_and_analyst_kit() -> None:
     if man.get("schema_version") != 3:
         errors.append(f"expected manifest schema_version=3, got {man.get('schema_version')}")
     files = man.get("files", [])
-    if len(files) != 38:
-        errors.append(f"expected 38 download entries in manifest.json, got {len(files)}")
+    if len(files) != 54:
+        errors.append(f"expected 54 download entries in manifest.json, got {len(files)}")
     for entry in files:
         rel_url = str(entry.get("url") or "").lstrip("/")
         fp = OBS_ROOT / "site" / rel_url
@@ -1001,14 +1015,14 @@ def check_24_cloudflare_assets_manifest_v3_and_analyst_kit() -> None:
                     errors.append(f"corrupt member in analyst kit ZIP: {bad_zip}")
                 kit_names = zf.namelist()
                 kit_count = len(kit_names)
-                if kit_count < 30:
+                if kit_count < 50:
                     errors.append(f"analyst kit ZIP unexpectedly small ({kit_count} entries)")
         except Exception as exc:
             errors.append(f"invalid analyst kit ZIP: {exc}")
 
     record(
         "CHK-24",
-        f"v0.8.0 Cloudflare <24 MiB cap (max {largest_file[1]/1048576:.2f} MiB), manifest v3 ({len(files)} files) & Analyst Kit ZIP ({kit_count} files)",
+        f"v0.9.0 Cloudflare <24 MiB cap (max {largest_file[1]/1048576:.2f} MiB), manifest v3 ({len(files)} files) & Analyst Kit ZIP ({kit_count} files)",
         not errors,
         {
             "largest_site_asset": {"path": largest_file[0], "mib": round(largest_file[1] / 1048576, 2)},
@@ -1050,8 +1064,261 @@ def check_evaluation() -> None:
             record(key, name, False, {"error": repr(error)})
 
 
+def check_27_justice_data_and_centroids() -> None:
+    errors = []
+    script = OBS_ROOT / "data/justice/verify_justice.py"
+    proc = subprocess.run([sys.executable, str(script)], cwd=OBS_ROOT, capture_output=True, text=True)
+    if proc.returncode != 0:
+        errors.append(f"verify_justice.py failed (rc={proc.returncode}): {proc.stderr.strip()[-300:]}")
+
+    required_csvs = [
+        "data/justice/ons_css_pfa.csv",
+        "data/justice/moj_crown_court_quarterly.csv",
+        "data/justice/cps_area_quarterly.csv",
+        "data/justice/poca_asset_recovery.csv",
+        "data/justice/fno_returns_quarterly.csv",
+        "data/justice/hmpps_prison_capacity.csv",
+    ]
+    for rel in required_csvs:
+        if not (OBS_ROOT / rel).is_file():
+            errors.append(f"missing {rel}")
+
+    man = json.loads((OBS_ROOT / "data/justice/justice_manifest.json").read_text(encoding="utf-8"))
+    datasets = man.get("datasets", {})
+    raw_sources = man.get("raw_sources", {})
+    if len(datasets) < 6:
+        errors.append(f"expected >=6 datasets in justice_manifest.json, got {len(datasets)}")
+    for dkey, dmeta in datasets.items():
+        if not dmeta.get("unit_boundary_warning"):
+            errors.append(f"{dkey} missing unit_boundary_warning")
+        for out_key, out_meta in (dmeta.get("outputs") or {}).items():
+            op = OBS_ROOT / out_meta["path"]
+            if not op.is_file():
+                errors.append(f"missing manifest output {out_meta['path']}")
+            elif hashlib.sha256(op.read_bytes()).hexdigest() != out_meta["sha256"]:
+                errors.append(f"SHA-256 mismatch on {out_meta['path']}")
+    for rkey, rmeta in raw_sources.items():
+        if rmeta.get("http_verified_status") != 200:
+            errors.append(f"raw source {rkey} not HTTP 200")
+        if "sample_bulletins" in rmeta:
+            bulletins = rmeta.get("sample_bulletins") or []
+            if len(bulletins) != 47 or len(bulletins) != rmeta.get("bulletins_ingested"):
+                errors.append(f"raw source {rkey} missing bulletins")
+            for b in bulletins:
+                if b.get("http_status") != 200 or not re.fullmatch(r"[0-9a-f]{64}", str(b.get("sha256", ""))):
+                    errors.append(f"raw source {rkey} bulletin missing HTTP 200 or SHA-256")
+        elif not re.fullmatch(r"[0-9a-f]{64}", str(rmeta.get("sha256", ""))):
+            errors.append(f"raw source {rkey} missing valid SHA-256")
+
+    # Verify zero nationality profiling / zero PII columns in FNO returns table
+    with (OBS_ROOT / "data/justice/fno_returns_quarterly.csv").open(encoding="utf-8", newline="") as fh:
+        fno_header = [c.lower() for c in next(csv.reader(fh))]
+    forbidden_fno_cols = {"nationality", "citizenship", "country_of_origin", "country", "name", "offender_name", "ethnicity"}
+    bad_cols = sorted(set(fno_header) & forbidden_fno_cols)
+    if bad_cols:
+        errors.append(f"fno_returns_quarterly.csv contains prohibited profiling columns: {bad_cols}")
+
+    # Verify 391 coarse UK town centroids covering 45/45 appeals.json places
+    tc = json.loads((OBS_ROOT / "data/uk_town_centroids.json").read_text(encoding="utf-8"))
+    appeals = json.loads((OBS_ROOT / "site/data/appeals.json").read_text(encoding="utf-8"))
+    if tc.get("towns_count") != 391 or len(tc.get("towns", {})) != 391:
+        errors.append(f"expected 391 coarse towns, got {tc.get('towns_count')}")
+    if tc.get("appeals_places_covered") != 45:
+        errors.append(f"expected 45 appeals places covered, got {tc.get('appeals_places_covered')}")
+    aliases = tc.get("aliases", {})
+    towns_map = tc.get("towns", {})
+    appeal_places = sorted({str(it.get("place", "")).strip() for it in appeals.get("items", []) if it.get("place")})
+    missing_places = []
+    for pl in appeal_places:
+        k = re.sub(r"\s+", " ", pl.lower().replace("\u2019", "'").replace("\u2018", "'")).strip()
+        resolved = aliases.get(k, k)
+        if resolved not in towns_map:
+            missing_places.append(pl)
+    if missing_places:
+        errors.append(f"uncovered appeals places in uk_town_centroids.json: {missing_places}")
+
+    record(
+        "CHK-27",
+        f"v0.9.0 Justice & ONS CSS sources (64 inputs, 391 places, {len(appeal_places)} names in the frozen appeal fixture)",
+        not errors,
+        {
+            "verify_justice_rc": proc.returncode,
+            "raw_sources_verified": len(raw_sources),
+            "towns_count": tc.get("towns_count"),
+            "appeals_places_checked": len(appeal_places),
+            "errors": errors[:15],
+        },
+    )
+
+
+def check_28_harm_clearance_and_bottleneck_model() -> None:
+    errors = []
+    def strict_load(path: Path) -> Any:
+        return json.loads(
+            path.read_text(encoding="utf-8"),
+            parse_constant=lambda x: (_ for _ in ()).throw(ValueError(f"Non-finite JSON constant: {x}")),
+        )
+
+    jp = strict_load(OBS_ROOT / "results/justice_pipeline_results.json")
+    hv = jp.get("harm_vs_volume", {})
+    if hv.get("active_offence_codes_matched") != 129 or float(hv.get("code_weight_coverage_pct", 0)) != 100.0:
+        errors.append(f"expected 129/129 (100.0%) active code coverage, got {hv.get('active_offence_codes_matched')} / {hv.get('code_weight_coverage_pct')}")
+
+    econ = jp.get("bottleneck_econometrics", {})
+    expected_tests = [
+        ("test_1_prison_remand_and_backlog", "TEST-01"),
+        ("test_2_crown_court_backlog_and_timeliness", "TEST-02"),
+        ("test_3_cross_force_variance_decomposition", "TEST-03"),
+        ("test_4_poca_economic_crime_funnel", "TEST-04"),
+        ("test_5_fno_returns_structural_audit", "TEST-05"),
+    ]
+    verdicts = {}
+    for tkey, tid in expected_tests:
+        block = econ.get(tkey)
+        if not isinstance(block, dict) or block.get("test_id") != tid or not block.get("verdict"):
+            errors.append(f"missing or malformed econometric test {tid}")
+        else:
+            verdicts[tid] = block["verdict"]
+
+    dossiers = jp.get("force_dossiers", {})
+    if len(dossiers) != 46:
+        errors.append(f"expected 46 Force 360° Dossiers, got {len(dossiers)}")
+
+    with (OBS_ROOT / "results/force_harm_scorecards.csv").open(encoding="utf-8", newline="") as fh:
+        f_rows = list(csv.DictReader(fh))
+    if len(f_rows) != 43:
+        errors.append(f"expected 43 rows in force_harm_scorecards.csv, got {len(f_rows)}")
+
+    with (OBS_ROOT / "results/justice_system_timeseries.csv").open(encoding="utf-8", newline="") as fh:
+        t_rows = list(csv.DictReader(fh))
+    if len(t_rows) != 43:
+        errors.append(f"expected 43 quarterly rows in justice_system_timeseries.csv, got {len(t_rows)}")
+
+    # Verify site/dossier/dossier.js force-rate accuracy fix (cell[0] shrunk force rate vs cell[3] benchmark)
+    dos_js = (OBS_ROOT / "site/dossier/dossier.js").read_text(encoding="utf-8")
+    if "const chg = Array.isArray(cell) ? cell[0] : null;" not in dos_js or "const bench = Array.isArray(cell) ? cell[3] : null;" not in dos_js:
+        errors.append("site/dossier/dossier.js missing verified cell[0] force rate vs cell[3] benchmark extraction")
+
+    record(
+        "CHK-28",
+        "v0.9.0 Harm-Weighted Clearance & Justice Bottleneck Model (129/129 codes, TEST-01..05, 46 dossiers, zero NaN/Inf, dossier.js cell[0]/cell[3])",
+        not errors,
+        {
+            "active_codes_matched": hv.get("active_offence_codes_matched"),
+            "code_weight_coverage_pct": hv.get("code_weight_coverage_pct"),
+            "scorecards_rows": len(f_rows),
+            "timeseries_rows": len(t_rows),
+            "dossiers_count": len(dossiers),
+            "verdicts": verdicts,
+            "errors": errors,
+        },
+    )
+
+
+def check_29_recover_corridor_openapi_and_api_tests() -> None:
+    errors = []
+    rec_html = (OBS_ROOT / "site/recover/index.html").read_text(encoding="utf-8")
+    if "connect-src 'none'" not in rec_html:
+        errors.append("site/recover/index.html missing strict connect-src 'none' CSP")
+
+    oa_proc = subprocess.run([sys.executable, str(OBS_ROOT / "pipeline/build_openapi.py"), "--check"], cwd=OBS_ROOT, capture_output=True, text=True)
+    if oa_proc.returncode != 0:
+        errors.append(f"build_openapi.py --check failed: {oa_proc.stderr.strip() or oa_proc.stdout.strip()}")
+    oa_doc = json.loads((OBS_ROOT / "site/data/openapi.json").read_text(encoding="utf-8"))
+    n_paths = len(oa_doc.get("paths", {}))
+    if oa_doc.get("openapi") != "3.1.0" or n_paths < 31:
+        errors.append(f"expected OpenAPI 3.1.0 with >=31 paths, got {oa_doc.get('openapi')} with {n_paths}")
+
+    node_proc = subprocess.run(
+        [
+            "node", "--test",
+            str(OBS_ROOT / "site/test/recovery_engine.test.mjs"),
+            str(OBS_ROOT / "site/test/corridor.test.mjs"),
+            str(OBS_ROOT / "infra/worker/test/api.mjs"),
+        ],
+        cwd=OBS_ROOT,
+        capture_output=True,
+        text=True,
+    )
+    if node_proc.returncode != 0:
+        errors.append(f"v0.9.0 Node/Worker tests failed: {(node_proc.stdout + node_proc.stderr)[-400:]}")
+
+    record(
+        "CHK-29",
+        f"v0.9.0 Zero-Network /recover/ CSP, Corridor Engine, OpenAPI {oa_doc.get('openapi')} ({n_paths} paths) & API Tests",
+        not errors,
+        {
+            "recover_csp_connect_none": "connect-src 'none'" in rec_html,
+            "openapi_version": oa_doc.get("openapi"),
+            "openapi_paths": n_paths,
+            "node_suites_rc": node_proc.returncode,
+            "errors": errors,
+        },
+    )
+
+
+def check_30_unified_ui_dossiers_and_analyst_kit_v9() -> None:
+    errors = []
+    required_files = [
+        "site/dossier/index.html",
+        "site/dossier/dossier.js",
+        "site/dossier/dossier.css",
+        "site/justice_ui.js",
+        "site/justice.css",
+        "site/command_palette.js",
+        "site/command_palette.css",
+        "site/data/justice_bundle.json",
+        "site/data/dossiers_bundle.json",
+        "site/data/uk_town_centroids.json",
+        "site/data/openapi.json",
+        "stats/justice_brief_cli.py",
+    ]
+    for rel in required_files:
+        p = OBS_ROOT / rel
+        if not p.is_file() or p.stat().st_size == 0:
+            errors.append(f"missing or empty {rel}")
+
+    kit_path = OBS_ROOT / "build/review/observatory-analyst-kit.zip"
+    kit_parity_members = [
+        "stats/justice_brief_cli.py",
+        "site/corridor.js",
+        "site/recover/recovery_engine.js",
+        "site/data/dossiers_bundle.json",
+        "site/data/justice_bundle.json",
+        "site/data/uk_town_centroids.json",
+        "docs/JUSTICE_OBSERVATORY.md",
+    ]
+    kit_total = 0
+    if not kit_path.is_file():
+        errors.append("missing build/review/observatory-analyst-kit.zip")
+    else:
+        with zipfile.ZipFile(kit_path, "r") as zf:
+            bad = zf.testzip()
+            if bad is not None:
+                errors.append(f"corrupt ZIP member: {bad}")
+            names = set(zf.namelist())
+            kit_total = len(names)
+            for m in kit_parity_members:
+                if m not in names:
+                    errors.append(f"analyst kit missing v0.9.0 member: {m}")
+                elif zf.read(m) != (OBS_ROOT / m).read_bytes():
+                    errors.append(f"analyst kit member out of sync with repo: {m}")
+
+    record(
+        "CHK-30",
+        f"v0.9.0 Unified UI, 46-Force Dossiers & Offline Analyst Kit v0.9.0 ({kit_total} entries, 7/7 v0.9 members byte-verified)",
+        not errors,
+        {
+            "ui_and_bundles_checked": len(required_files),
+            "analyst_kit_total_entries": kit_total,
+            "v9_kit_members_verified": len(kit_parity_members),
+            "errors": errors,
+        },
+    )
+
+
 def main() -> int:
-    print("Running Independent End-to-End Observatory Audit (v0.8.0 · 26 Checks)...\n")
+    print("Running Independent End-to-End Observatory Audit (v0.9.0 · 30 Checks)...\n")
     check_01_parent_sha256()
     check_02_astra_parity()
     check_03_json_files()
@@ -1078,13 +1345,17 @@ def main() -> int:
     check_24_cloudflare_assets_manifest_v3_and_analyst_kit()
 
     check_evaluation()
+    check_27_justice_data_and_centroids()
+    check_28_harm_clearance_and_bottleneck_model()
+    check_29_recover_corridor_openapi_and_api_tests()
+    check_30_unified_ui_dossiers_and_analyst_kit_v9()
 
     passed_n = sum(1 for c in CHECKS if c["status"] == "PASS")
     total_n = len(CHECKS)
     failed_n = total_n - passed_n
 
     report = {
-        "audit_title": "UK Crime & Justice Open Observatory (v0.8.0) — Independent Verification Ledger",
+        "audit_title": "UK Crime & Justice Open Observatory (v0.9.0) — Independent Verification Ledger",
         "audited_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "scorecard": f"{passed_n}/{total_n} PASS",
         "passed": passed_n,

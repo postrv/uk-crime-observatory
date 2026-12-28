@@ -6,6 +6,7 @@ import argparse
 import csv
 import hashlib
 import json
+import math
 from pathlib import Path
 import shutil
 import sqlite3
@@ -29,6 +30,7 @@ DATA = ROOT / "data"
 HO = DATA / "home_office_outcomes"
 ALL_CRIME = DATA / "all_crime_outcomes"
 HISTORICAL = DATA / "historical"
+JUSTICE = DATA / "justice"
 SITE = ROOT / "site"
 OUT = SITE / "downloads"
 RESULTS = ROOT / "results" / "national_observatory_results.json"
@@ -38,6 +40,9 @@ INTERVENTION_REG = DATA / "intervention_register.json"
 INTERVENTION_SC = ROOT / "results" / "intervention_scorecards.csv"
 CAUSAL_RES = ROOT / "results" / "causal_intervention_results.json"
 RETRO_VAL = ROOT / "results" / "retrospective_validation_results.json"
+JUSTICE_RES = ROOT / "results" / "justice_pipeline_results.json"
+TOWN_CENTROIDS = DATA / "uk_town_centroids.json"
+OPENAPI_SCRIPT = ROOT / "pipeline" / "build_openapi.py"
 PRED_V2 = DATA / "prospective_predictions_v2.json"
 PIN = "2026-10-22"
 MAX_SITE_ASSET_BYTES = 24 * 1024 * 1024  # Strictly under Cloudflare's 25 MiB per-file static limit
@@ -72,6 +77,18 @@ V3_PAIR_TABLES = {
 V3_PARQUET_ONLY_TABLES = {
     "csp_quarterly_2015_2026": (HISTORICAL / "csp_quarterly_2015_2026.csv", 289314),
     "police_uk_district_monthly_2017_2026": (HISTORICAL / "police_uk_district_monthly_2017_2026.csv", 457999),
+}
+
+# Additive v0.9.0 whole-system justice pipeline & ONS Crime Severity tables (all CSVs < 700 KB -> BOTH CSV + ZSTD Parquet)
+V9_PAIR_TABLES = {
+    "force_harm_scorecards": (ROOT / "results" / "force_harm_scorecards.csv", 43),
+    "justice_system_timeseries": (ROOT / "results" / "justice_system_timeseries.csv", 43),
+    "ons_css_pfa": (JUSTICE / "ons_css_pfa.csv", 8855),
+    "moj_crown_court_quarterly": (JUSTICE / "moj_crown_court_quarterly.csv", 43),
+    "cps_area_quarterly": (JUSTICE / "cps_area_quarterly.csv", 468),
+    "poca_asset_recovery": (JUSTICE / "poca_asset_recovery.csv", 621),
+    "fno_returns_quarterly": (JUSTICE / "fno_returns_quarterly.csv", 220),
+    "hmpps_prison_capacity": (JUSTICE / "hmpps_prison_capacity.csv", 229),
 }
 
 
@@ -150,13 +167,21 @@ def verify() -> None:
     custody = next((x for x in reg_int["interventions"] if x["id"] == "INT-OFFLINE-CUSTODY"), None)
     assert custody is not None and custody["public_data_eligible"] is False
 
-    # 5. D1 schema integrity & release pin
+    # 5. v0.9.0 Whole-system justice datasets, harm scorecards, 46 force dossiers & 391 town centroids
+    run(JUSTICE / "verify_justice.py")
+    j_res = load(JUSTICE_RES)
+    assert len(j_res["harm_vs_volume"]["force_scorecards"]) == 43
+    assert len(j_res["force_dossiers"]) == 46
+    tc = load(TOWN_CENTROIDS)
+    assert tc["towns_count"] == len(tc["towns"]) == 391
+
+    # 6. D1 schema integrity & release pin
     with sqlite3.connect(":memory:") as db:
         db.executescript((ROOT / "infra" / "d1_schema.sql").read_text(encoding="utf-8"))
         assert db.execute("pragma integrity_check").fetchone() == ("ok",)
     assert load(RESULTS)["metadata"]["source_release"]["release_date"] == PIN
     print(
-        "Register chains, source digests, all-crime parity, 9-18yr historical panels, 10 interventions, 375 FOI targets and local schema verified."
+        "Register chains, source digests, all-crime parity, 9-18yr historical panels, v0.9 justice datasets, 46 dossiers, 10 interventions, 375 FOI targets and local schema verified."
     )
 
 
@@ -226,6 +251,36 @@ def model_check() -> None:
                     a, b = other[field], row[field]
                     assert a == b or (a and b and abs(float(a) - float(b)) < 0.01), (key, field, a, b)
         print("Reproduced national statistics and 1,204 scorecards in isolation.")
+
+        # Recompute the justice model without reading published results. Aggregate
+        # source files are immutable. Compare all output rows after JSON rounding.
+        justice_script = script.parent / "justice_pipeline_model.py"
+        shutil.copyfile(ROOT / "stats" / justice_script.name, justice_script)
+        shutil.copytree(JUSTICE, base / "data" / JUSTICE.name)
+        for path in [
+            "data/police_uk_health.json",
+            "data/historical/police_uk_monthly_coverage_2017_2026.json",
+            "data/historical/csp_quarterly_2015_2026.csv",
+            "data/historical/pfa_quarterly_2012_2026.csv",
+            "site/data/code_index.json", "site/data/forces_directory.json",
+            "site/data/appeal-sources.json", "site/data/discovery8.json",
+            "site/data/nations-annual.json", "site/data/nations-psni.json",
+        ]:
+            (base / path).parent.mkdir(parents=True, exist_ok=True)
+            shutil.copyfile(ROOT / path, base / path)
+        run(justice_script)
+        reviewed = load(JUSTICE_RES)
+        replay = load(base / "results" / JUSTICE_RES.name)
+        for section in ("force_dossiers", "harm_vs_volume", "system_timeseries_preview"):
+            assert replay[section] == reviewed[section], f"Justice model drift in {section}"
+        protocol = "econometric_protocol"
+        for name, audit in reviewed["bottleneck_econometrics"].items():
+            fresh_audit = replay["bottleneck_econometrics"][name]
+            if name == protocol:
+                assert fresh_audit["quarterly_contrasts"] == audit["quarterly_contrasts"]
+            else:
+                assert fresh_audit["verdict"] == audit["verdict"], name
+        print("Reproduced 43 severity scorecards, 46 dossiers, the quarterly panel and seven quarterly contrasts.")
 
 
 def build_forces_directory() -> dict:
@@ -478,6 +533,79 @@ def build_historical_summary() -> dict:
     }
 
 
+def build_justice_and_dossier_bundles() -> tuple[dict, dict]:
+    """Split results/justice_pipeline_results.json into compact justice_bundle.json and dossiers_bundle.json."""
+    j_res = load(JUSTICE_RES)
+    foi_links = load(DATA / "foi_campaign_links.json").get("links", [])
+    campaigns_by_wdtk: dict[str, list[str]] = {}
+    for link in foi_links:
+        slug = link.get("wdtk_slug")
+        cid = link.get("campaign_id")
+        if slug and cid:
+            lst = campaigns_by_wdtk.setdefault(slug, [])
+            if cid not in lst:
+                lst.append(cid)
+    for lst in campaigns_by_wdtk.values():
+        lst.sort()
+
+    charter = j_res["metadata"]["unit_separation_charter"]
+    justice_bundle = {
+        "schema_version": j_res.get("schema_version", "1.0.0"),
+        "observatory_version": j_res.get("observatory_version", "0.9.0"),
+        "generated_at_utc": j_res.get("generated_at_utc"),
+        "seed": j_res.get("seed"),
+        "metadata": j_res["metadata"],
+        "harm_vs_volume": j_res["harm_vs_volume"],
+        "bottleneck_econometrics": j_res["bottleneck_econometrics"],
+        "system_timeseries_preview": j_res["system_timeseries_preview"],
+        "downloads": {
+            f"{name}_csv": f"/downloads/{name}.csv" for name in V9_PAIR_TABLES
+        } | {
+            f"{name}_parquet": f"/downloads/{name}.parquet" for name in V9_PAIR_TABLES
+        },
+    }
+
+    directory = []
+    dossiers_out: dict[str, dict] = {}
+    for slug, dossier in j_res["force_dossiers"].items():
+        wdtk = dossier.get("wdtk_slug")
+        rec_camps = campaigns_by_wdtk.get(wdtk, []) if wdtk else []
+        enriched = {**dossier, "recommended_foi_campaigns": rec_camps}
+        dossiers_out[slug] = enriched
+        pol = dossier.get("police_outcomes_ye_jun2026") or {}
+        css = dossier.get("ons_crime_severity") or {}
+        trans = dossier.get("transparency") or {}
+        directory.append(
+            {
+                "slug": slug,
+                "force_name": dossier.get("force_name"),
+                "jurisdiction": dossier.get("jurisdiction"),
+                "territorial": bool(dossier.get("territorial")),
+                "wdtk_slug": wdtk,
+                "population_mid2025": dossier.get("population_mid2025"),
+                "suppress_per_capita_default": bool(dossier.get("suppress_per_capita_default")),
+                "transparency_score": trans.get("score_0_100"),
+                "transparency_grade": trans.get("grade"),
+                "volume_charge_pct": pol.get("volume_charge_pct"),
+                "harm_weighted_charge_pct": pol.get("harm_weighted_charge_pct"),
+                "quadrant": pol.get("quadrant"),
+                "css_fy2024_25": css.get("css_fy2024_25"),
+                "recommended_foi_campaigns": rec_camps,
+            }
+        )
+
+    dossiers_bundle = {
+        "schema_version": j_res.get("schema_version", "1.0.0"),
+        "observatory_version": j_res.get("observatory_version", "0.9.0"),
+        "generated_at_utc": j_res.get("generated_at_utc"),
+        "unit_separation_charter": charter,
+        "count": len(directory),
+        "directory": directory,
+        "dossiers": dossiers_out,
+    }
+    return justice_bundle, dossiers_bundle
+
+
 def export() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     (SITE / "data").mkdir(parents=True, exist_ok=True)
@@ -492,6 +620,7 @@ def export() -> None:
         (PRED_V2, SITE / "data" / "prospective_predictions_v2.json"),
         (INTERVENTION_REG, SITE / "data" / "intervention_register.json"),
         (CAUSAL_RES, SITE / "data" / "causal_intervention_results.json"),
+        (TOWN_CENTROIDS, SITE / "data" / "uk_town_centroids.json"),
     ]
     for src, dst in static_copies:
         shutil.copyfile(src, dst)
@@ -501,6 +630,19 @@ def export() -> None:
         json.dumps(forces_dir, ensure_ascii=False, separators=(",", ":")),
         encoding="utf-8",
     )
+
+    justice_bundle, dossiers_bundle = build_justice_and_dossier_bundles()
+    for fname, payload in (
+        ("justice_bundle.json", justice_bundle),
+        ("dossiers_bundle.json", dossiers_bundle),
+    ):
+        text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+        sz = len(text.encode("utf-8"))
+        assert sz < 1024 * 1024, f"{fname} exceeds 1 MiB budget: {sz} bytes"
+        (SITE / "data" / fname).write_text(text, encoding="utf-8")
+
+    # Deterministically regenerate OpenAPI 3.1.0 specification in site/data/openapi.json
+    run(OPENAPI_SCRIPT)
 
     hist_summary = build_historical_summary()
     hist_text = json.dumps(hist_summary, ensure_ascii=False, separators=(",", ":"))
@@ -519,7 +661,7 @@ def export() -> None:
     assert len(val_text.encode("utf-8")) < 2 * 1024 * 1024, "validation_summary.json exceeds 2 MiB cap"
     (SITE / "data" / "validation_summary.json").write_text(val_text, encoding="utf-8")
 
-    # Combine frozen v0.1.0 (7) + v0.2.0 (4) + v0.3.0 CSV+Parquet pairs (4, incl. intervention_scorecards)
+    # Combine frozen v0.1.0 (7) + v0.2.0 (4) + v0.3.0 (4) + v0.9.0 (8) CSV+Parquet pairs = 23 pairs
     with INTERVENTION_SC.open(encoding="utf-8", newline="") as fh:
         n_int_rows = sum(1 for _ in csv.DictReader(fh))
     assert n_int_rows == 48, f"Expected 48 intervention_scorecards rows, got {n_int_rows}"
@@ -528,6 +670,7 @@ def export() -> None:
         **V2_TABLES,
         **V3_PAIR_TABLES,
         "intervention_scorecards": (INTERVENTION_SC, n_int_rows),
+        **V9_PAIR_TABLES,
     }
 
     # Remove any accidental oversized district CSVs from site/downloads/ so Cloudflare 25 MiB limit holds
@@ -581,11 +724,18 @@ def export() -> None:
         text_id_cols = {
             "offence_code": pa.string(),
             "quarter_end": pa.string(),
+            "quarter_end_month": pa.string(),
             "financial_year": pa.string(),
+            "period": pa.string(),
+            "cps_quarter": pa.string(),
+            "snapshot_date": pa.string(),
             "month": pa.string(),
             "force_id": pa.string(),
             "primary_force_id": pa.string(),
             "offence_id": pa.string(),
+            "pfa_code": pa.string(),
+            "geography_code": pa.string(),
+            "slug": pa.string(),
         }
         for name, src, expected, emit_csv in all_exports:
             dst = OUT / (name + ".parquet")
@@ -600,10 +750,35 @@ def export() -> None:
                 ),
             )
             assert table.num_rows == expected, (name, table.num_rows, expected)
-            papq.write_table(table, str(dst), compression="zstd")
-            reloaded = papq.read_table(str(dst))
-            assert reloaded.schema.equals(table.schema), name
-            assert reloaded.equals(table), name
+            # When running locally without duckdb, preserve byte-identical existing Parquet files
+            # if their columns and row values already match the source CSV 100%.
+            keep_existing = False
+            if dst.exists():
+                existing = papq.read_table(str(dst))
+                if (
+                    existing.num_rows == table.num_rows
+                    and existing.column_names == table.column_names
+                ):
+                    old_d = existing.to_pydict()
+                    new_d = table.to_pydict()
+                    keep_existing = all(
+                        all(
+                            a == b
+                            or (
+                                isinstance(a, float)
+                                and isinstance(b, float)
+                                and math.isnan(a)
+                                and math.isnan(b)
+                            )
+                            for a, b in zip(old_d[c], new_d[c])
+                        )
+                        for c in table.column_names
+                    )
+            if not keep_existing:
+                papq.write_table(table, str(dst), compression="zstd")
+                reloaded = papq.read_table(str(dst))
+                assert reloaded.schema.equals(table.schema), name
+                assert reloaded.equals(table), name
             emitted = []
             if emit_csv:
                 public_csv = OUT / (name + ".csv")
@@ -631,16 +806,18 @@ def export() -> None:
     files.extend(experiments())
     manifest = {
         "schema_version": 3,
-        "observatory_version": "0.8.0",
+        "observatory_version": "0.9.0",
         "home_office_release_date": PIN,
         "source": "https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables",
         "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
         "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-        "methodology": "https://github.com/postrv/uk-crime-observatory/blob/v0.8.0/docs/STATISTICAL_METHODOLOGY.md",
+        "methodology": "https://github.com/postrv/uk-crime-observatory/blob/v0.9.0/docs/STATISTICAL_METHODOLOGY.md",
         "additional_sources": {
             "police_uk": "https://data.police.uk/data/archive/",
-            "historical_provenance": "https://github.com/postrv/uk-crime-observatory/blob/v0.8.0/data/historical/historical_manifest.json",
-            "interventions": "https://github.com/postrv/uk-crime-observatory/blob/v0.8.0/docs/INTERVENTION_REGISTER.md",
+            "historical_provenance": "https://github.com/postrv/uk-crime-observatory/blob/v0.9.0/data/historical/historical_manifest.json",
+            "interventions": "https://github.com/postrv/uk-crime-observatory/blob/v0.9.0/docs/INTERVENTION_REGISTER.md",
+            "justice_provenance": "https://github.com/postrv/uk-crime-observatory/blob/v0.9.0/data/justice/justice_manifest.json",
+            "justice_methodology": "https://github.com/postrv/uk-crime-observatory/blob/v0.9.0/docs/JUSTICE_OBSERVATORY.md",
         },
         "files": files,
     }

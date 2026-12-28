@@ -14,6 +14,8 @@
     "v020_architecture_note": "v0.2.0 all-crime expansion (28 offences x 43 forces x 9 quarters, ONS PFA GeoJSON 49.3 KB gzipped, self-hosted Leaflet in site/vendor/leaflet/, 10 FOI campaigns / 375 links, and browser-direct CORS interrogation of data.police.uk and api.postcodes.io) adds £0.00/mo and 0 Worker subrequests across all tiers.",
     "v030_incremental_cost_gbp_monthly": 0.0,
     "v030_architecture_note": "v0.3.0 9-to-18 year historical panels (55.88M Police.uk incidents aggregated offline into ZSTD Parquet, with >24 MiB district CSVs published Parquet-only under Cloudflare's 25 MiB per-file static asset limit), 10 verified interventions, pure-JS Synthetic Control + Callaway-Sant'Anna + Investigative Value engines, and static-asset endpoints (/v1/interventions, /v1/historical, /v1/validation) add £0.00/mo and 0 D1 writes across all tiers.",
+    "v090_incremental_cost_gbp_monthly": 0.0,
+    "v090_architecture_note": "v0.9.0 adds 46 force dossiers, 391 approximate place records, 16 downloads and five read endpoints. A force dossier reads the active D1 register. No new scheduled work or D1 writes. Additional cost is estimated at £0 within existing allowances.",
     "scope": "Illustrative incremental infrastructure only. Excludes staff, support, existing plan charges and paid integrations. No automatic upgrades or account-level spending limits are configured."
   },
   "tiers": [

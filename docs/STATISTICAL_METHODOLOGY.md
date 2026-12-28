@@ -222,3 +222,23 @@ To test whether the open-data local recurrence screen ([recurrence.js](../site/r
 $$\mathrm{NB}(p_t) = \frac{\mathrm{TP}}{H_{100}} - \frac{\mathrm{FP}}{H_{100}} \cdot \frac{p_t}{1 - p_t}.$$
 
 The recurrence screen delivers positive net benefit across $p_t \in [0.02, 0.16]$ (at $p_t = 0.10$, 9:1 false-lead tolerance: $+0.0073$ Top-1, $+0.0130$ Top-3, $+0.0064$ Top-5 per 100h), beating both busy-location triage ($-0.0006$ to $-0.0064$) and Review-All ($-14.37$). Even so, open Police.uk feeds cannot replace police-held records: in the parent Phase 4 audit of 19 convicted residential burglary series, only 2 (10.5%) had a pre-subsequent public appeal, confirming that authoritative operational linkage requires exact timestamps, MO, property and forensic fields inside an authorised offline environment.
+
+## 11. ONS harm-weighted clearance and whole-system justice bottlenecks
+
+Version 0.9.0 adds a whole-system [justice pipeline engine](../stats/justice_pipeline_model.py) ([methodology & unit charter](JUSTICE_OBSERVATORY.md), [43-force scorecards](../results/force_harm_scorecards.csv), [quarterly system panel](../results/justice_system_timeseries.csv), [results JSON](../results/justice_pipeline_results.json), [Figure 9](../figures/fig9_harm_vs_volume_clearance.png), [Figure 10](../figures/fig10_whole_system_justice_bottlenecks.png)) linking six OGL v3.0 government releases while strictly separating incompatible statistical units (offences, suspects/defendants, court cases, prison stocks, immigration returns and non-additive POCA stages).
+
+### Harm-weighted clearance estimator and Empirical Bayes shrinkage
+
+For each territorial force $j$ and active non-fraud Home Office offence code $c$ in the year ending June 2026 (`129` positive codes, `100.000%` of `5,152,584` E&W offences mapped unambiguously to official ONS Crime Severity Score weights $w_c > 0$ from [`ons_css_weights.csv`](../data/justice/ons_css_weights.csv)), define total harm $W_j = \sum_c w_c n_{jc}$ and total volume $N_j = \sum_c n_{jc}$, excluding negative-pending code rows (Humberside `28K` and `62A`, with Humberside withheld from the 42-force clean benchmark while preserving raw counts). For outcome counts $y_{jc}$ (charge/summons `O1`, no suspect `O18`, or victim non-support `O14+O16`):
+
+$$\hat p^{\text{harm}}_j = 100 \cdot \frac{\sum_c w_c y_{jc}}{W_j}, \qquad \Delta^{\text{vol}-\text{harm}}_j = \hat p^{\text{vol}}_j - \hat p^{\text{harm}}_j.$$
+
+The difference of 1.05 percentage points compares two summaries of the same 5,058,256 recorded offences in the 42 included forces. The charge or summons share is 8.76% by count and 7.71% by severity weight. The Observatory applies the published weights. ONS does not publish this charge measure.
+
+With recorded counts fixed, 2,000 binomial simulations per code and force feed both estimates and their difference. The simulation holds all-zero and all-charged cells fixed. A separate delta-method check uses a half-count correction. The model also reports extreme assignments of pending outcomes, weight concentration and empirical Bayes estimates. Recording errors, uncertainty in the weights and dependence between reports fall outside the simulation intervals.
+
+### Quarterly comparisons and separate populations
+
+The [justice analysis](JUSTICE_OBSERVATORY.md) gives sources, model specifications, alternative windows and raw and adjusted results. The post-hoc Holm check covers seven comparisons. The change in receipts less disposals has adjusted p = 0.0796. Quarterly changes in remand and open Crown Court cases are associated (adjusted p = 0.0354). Neither model identifies a causal direction.
+
+CPS percentages use legal charging decisions and completed prosecutions as their respective denominators. Same-year confiscation receipts and orders can concern different cohorts. The returns data count completed events and lack a matching eligible population. Court areas can span more than one police force. Repeated court totals in force dossiers must be counted only once.

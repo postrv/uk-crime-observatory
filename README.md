@@ -2,6 +2,13 @@
 
 [Public site](https://uk-crime-observatory.laurence-avent.workers.dev/) · [Coverage](docs/COVERAGE.md) · [Statistical methods](docs/STATISTICAL_METHODOLOGY.md) · [Source checks](https://github.com/postrv/uk-crime-observatory/tree/public-data)
 
+## [Version 0.9.0](https://github.com/postrv/uk-crime-observatory/releases/tag/v0.9.0)
+
+- [Compare charge rates and crime severity](https://uk-crime-observatory.laurence-avent.workers.dev/#justice). Across 5,058,256 recorded offences in 42 England and Wales forces, 8.76% had a charge or summons. Weighting those offences by ONS severity gives 7.71%. Two inconsistent source rows put Humberside outside the pooled comparison. See [methods and limitations](docs/JUSTICE_OBSERVATORY.md), [the force chart](figures/fig9_harm_vs_volume_clearance.png) and [quarterly trends](figures/fig10_whole_system_justice_bottlenecks.png).
+- [Browse 46 printable force dossiers](https://uk-crime-observatory.laurence-avent.workers.dev/dossier/). See police outcomes, CPS decisions, court caseloads and reviewed public appeals where available. The sources have separate populations and time periods. The grades measure data coverage. Scotland, Northern Ireland and British Transport Police have separate series.
+- [Prepare a stolen property search](https://uk-crime-observatory.laurence-avent.workers.dev/recover/). Seven checklists and search builders run locally. Opening an external link shares the search terms with that provider. Town distances and schematic road labels cannot establish a route or a link between incidents.
+- Use `⌘K`, `Ctrl+K` or `/` on the main page or directory to find places, offences and tools. The [OpenAPI description](https://uk-crime-observatory.laurence-avent.workers.dev/v1/openapi.json) covers 31 paths, including reservation operations.
+
 ## [Version 0.8.0](https://github.com/postrv/uk-crime-observatory/releases/tag/v0.8.0)
 
 - [Find public reports](https://uk-crime-observatory.laurence-avent.workers.dev/find/). Confirm automatic suggestions individually and check earlier appeals up to 400 days away. Relevant regional files load automatically with opt-out. [Matching and privacy](docs/MATCHING8.md)
@@ -48,13 +55,13 @@ Open **Interventions** for 48 exploratory comparisons across nine public [regist
 
 The earlier [four-city simulation](docs/RETROSPECTIVE_VALIDATION.md) added synthetic series to backgrounds drawn from 37,311 Police.uk reports across four cities. It excluded the busiest 15% of locations when choosing anchors. That choice can favour recurrence ranking over the busy-location baseline. The [workload model](docs/INVESTIGATIVE_VALUE.md) uses assumed review times. The [benchmark](figures/fig8_validation_and_investigative_value.png) does not measure confirmed links or actual police time saved.
 
-For authorised analysts, the [standalone offline kit](https://github.com/postrv/uk-crime-observatory/releases/download/v0.8.0/observatory-analyst-kit.zip) bundles [aggregate feature review](docs/REVIEW_FEATURES.md), [synthetic-control area comparisons](docs/COMPARE_AREAS.md), partner-series validation (`stats/validate_partner_series.py`) and prospective review-ledger accounting (`stats/review_ledger.py`). Preserve identifiers and operational material within approved systems.
+For authorised analysts, the [standalone offline kit](https://github.com/postrv/uk-crime-observatory/releases/download/v0.9.0/observatory-analyst-kit.zip) bundles [aggregate feature review](docs/REVIEW_FEATURES.md), [synthetic-control area comparisons](docs/COMPARE_AREAS.md), partner-series validation (`stats/validate_partner_series.py`) and prospective review-ledger accounting (`stats/review_ledger.py`). Preserve identifiers and operational material within approved systems.
 
 ## Scope
 
 The reviewed [Home Office release](https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables) of 22 October 2026 covers recorded offences through June 2026. Across 43 territorial forces in England and Wales the total excluding fraud is 5,152,584. British Transport Police contributes a separate 94,066. Scotland and Northern Ireland are separate series. The 28 groups overlap. The serious-offence basket is a custom selection. The workbooks do not establish trial venue or a total of all indictable offences.
 
-The [downloads](site/downloads/manifest.json) (`schema_version: 3`, 38 files, every static asset strictly `< 24 MiB`) include the experiments JSON and CSV, evaluation CSV, coverage and reconciliation CSVs, the prospective register, 15 CSV/ZSTD-Parquet table pairs plus two Parquet-only district panels covering 14-year PFA quarterly series (`2012–2026`), 11-year CSP quarterly series (`2015–2026`), 18-year knife crime (`2008–2026`), 9-year Police.uk monthly feeds (`2017–2026`) and 48 exploratory intervention scorecards alongside all v0.1.0 and v0.2.0 tables. The March and June 2026 years overlap by nine months. The two years ending in June are disjoint. See the [outcome composition](figures/fig5_all_crime_outcome_anatomy.png), [force comparisons](figures/fig6_national_indictable_scorecard_heatmap.png), [causal interventions](figures/fig7_synthetic_control_interventions.png), [retrospective validation](figures/fig8_validation_and_investigative_value.png) and [source catalogue](data/sources_catalog.json).
+The [downloads](site/downloads/manifest.json) (`schema_version: 3`, 54 verified SHA-256 artifacts, every static asset strictly `< 24 MiB`) include the eight v0.9.0 multi-agency justice CSV/ZSTD-Parquet table pairs (force harm scorecards, whole-system quarterly panel, ONS CSS PFA, MoJ Crown Court, CPS Area quarterly, POCA 6-year asset recovery, 67-quarter FNO returns and HMPPS weekly prison capacity), plus all v0.1–v0.8 experiments, evaluation, historical 9–18 year panels and outcome tables. The March and June 2026 years overlap by nine months. The two years ending in June are disjoint. See the [outcome composition](figures/fig5_all_crime_outcome_anatomy.png), [force comparisons](figures/fig6_national_indictable_scorecard_heatmap.png), [causal interventions](figures/fig7_synthetic_control_interventions.png), [retrospective validation](figures/fig8_validation_and_investigative_value.png), [harm vs. volume](figures/fig9_harm_vs_volume_clearance.png), [justice bottlenecks](figures/fig10_whole_system_justice_bottlenecks.png) and [source catalogue](data/sources_catalog.json).
 
 ## Running the site
 
@@ -114,6 +121,8 @@ wrangler dev --local --config infra/wrangler.toml --test-scheduled
 | /v1/foi/campaigns · /v1/foi/claims | Campaigns and reservation status |
 | /v1/accountability · /v1/predictions · /v1/predictions?version=v2 | Research questions and forecasts |
 | /v1/interventions · /v1/historical · /v1/validation | Verified UK intervention register, 9–18 yr historical series & retrospective validation summary |
+| /v1/justice · /v1/severity · /v1/dossier | Whole-system justice econometrics, ONS harm-weighted clearance & 46 Force 360° dossiers |
+| /v1/corridors · /v1/openapi.json | 391 approximate places, schematic road labels and an OpenAPI 3.1.0 description of 31 paths |
 
 The [deployment verifier](docs/VERIFY_DEPLOYMENT.md) checks released bytes, public API provenance and cache revalidation. The [offline replay commands](pipeline/README.md) also run on pushes and pull requests.
 
@@ -124,5 +133,7 @@ Preserve the [original register](data/prospective_predictions.json) and [nationa
 ## Corrections and licence
 
 Report reproducible errors via [GitHub](https://github.com/postrv/uk-crime-observatory/issues) with period, metric, source and expected result. Do not upload case files or correspondence. This project grew from the [Carns research project](https://github.com/postrv/carns-burglary-osint-analysis).
+
+The [place data](data/uk_town_centroids.json) include coordinates rounded from [GeoNames](https://www.geonames.org/export/) under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/) and contain OS data © Crown copyright and database right 2026. See the source list in the file for details.
 
 Original code uses the [MIT licence](LICENSE). Original text, letters and figures use [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Contains public sector information licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/). Other sources retain their respective terms.

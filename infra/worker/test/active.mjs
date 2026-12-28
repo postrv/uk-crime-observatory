@@ -22,7 +22,12 @@ function setup(t){
     db.prepare("INSERT INTO appeals_public(source_key,slug,checked,expires,state,document) VALUES(?,'dorset',?,?,'active',?)")
       .run(id.padStart(64,"0"),checked,expires,JSON.stringify([item]));
   }
-  const get=(path,options)=>worker.fetch(new Request("https://test.invalid"+path,options),{DB});
+  const ASSETS={fetch(request) {
+    const path=new URL(request.url).pathname;
+    assert.equal(path,"/data/dossiers_bundle.json");
+    return new Response(readFileSync(new URL("../../../site"+path,import.meta.url)));
+  }};
+  const get=(path,options)=>worker.fetch(new Request("https://test.invalid"+path,options),{DB,ASSETS});
   return {db,DB,day,insert,get};
 }
 test("Download and API serve only current projections, never the fixture",async t=>{
@@ -63,4 +68,18 @@ test("Database failure cannot fall through to static content",async t=>{
   const r=await get("/data/appeals.json");
   assert.equal(r.status,503);
   assert.equal(r.headers.get("cache-control"),"no-store");
+});
+
+test("A force dossier respects the active register even after the last page is withdrawn",async t=>{
+  const {get,day,insert,db}=setup(t);
+  insert("A201",day(-2),day(0));
+  const path="/v1/dossier?force=dorset";
+  const before=await get(path);
+  assert.equal((await before.json()).active_appeals.count,1);
+  db.exec("UPDATE appeals_public SET state='withdrawn',document=NULL,revision=revision+1");
+  const after=await get(path,{headers:{"If-None-Match":before.headers.get("etag")}});
+  assert.equal(after.status,200);
+  assert.equal(after.headers.get("cache-control"),"no-store");
+  assert.deepEqual((await after.json()).active_appeals,
+    {source:"d1_active_register",count:0,checked:null,categories:[]});
 });

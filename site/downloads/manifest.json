@@ -1,15 +1,17 @@
 {
   "schema_version": 3,
-  "observatory_version": "0.8.0",
+  "observatory_version": "0.9.0",
   "home_office_release_date": "2026-10-22",
   "source": "https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables",
   "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
   "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-  "methodology": "https://github.com/postrv/uk-crime-observatory/blob/v0.8.0/docs/STATISTICAL_METHODOLOGY.md",
+  "methodology": "https://github.com/postrv/uk-crime-observatory/blob/v0.9.0/docs/STATISTICAL_METHODOLOGY.md",
   "additional_sources": {
     "police_uk": "https://data.police.uk/data/archive/",
-    "historical_provenance": "https://github.com/postrv/uk-crime-observatory/blob/v0.8.0/data/historical/historical_manifest.json",
-    "interventions": "https://github.com/postrv/uk-crime-observatory/blob/v0.8.0/docs/INTERVENTION_REGISTER.md"
+    "historical_provenance": "https://github.com/postrv/uk-crime-observatory/blob/v0.9.0/data/historical/historical_manifest.json",
+    "interventions": "https://github.com/postrv/uk-crime-observatory/blob/v0.9.0/docs/INTERVENTION_REGISTER.md",
+    "justice_provenance": "https://github.com/postrv/uk-crime-observatory/blob/v0.9.0/data/justice/justice_manifest.json",
+    "justice_methodology": "https://github.com/postrv/uk-crime-observatory/blob/v0.9.0/docs/JUSTICE_OBSERVATORY.md"
   },
   "files": [
     {
@@ -221,6 +223,118 @@
       "bytes": 10136,
       "source": "results/intervention_scorecards.csv",
       "sha256": "248547202265ff5ee44a273e8cfb12244c40a0cd778228a254cab354f4879b78"
+    },
+    {
+      "url": "/downloads/force_harm_scorecards.csv",
+      "rows": 43,
+      "bytes": 25917,
+      "source": "results/force_harm_scorecards.csv",
+      "sha256": "9142935415ae2d2bde794aa1cdf1d492af298097045f99b90a03261892cfae97"
+    },
+    {
+      "url": "/downloads/force_harm_scorecards.parquet",
+      "rows": 43,
+      "bytes": 31084,
+      "source": "results/force_harm_scorecards.csv",
+      "sha256": "63c68cccd23044ae8375dd812c86656ae3d6f77d23d55514c650d01b035b3905"
+    },
+    {
+      "url": "/downloads/justice_system_timeseries.csv",
+      "rows": 43,
+      "bytes": 8567,
+      "source": "results/justice_system_timeseries.csv",
+      "sha256": "60d5c6aa09a70e69a143ae638bf60b71856142c76084a7bbeaa7710debe67ebe"
+    },
+    {
+      "url": "/downloads/justice_system_timeseries.parquet",
+      "rows": 43,
+      "bytes": 10969,
+      "source": "results/justice_system_timeseries.csv",
+      "sha256": "c6bc752e36108babb1cf924d14ac41e551ce71dd23e2a2448d0870b8693fd7dc"
+    },
+    {
+      "url": "/downloads/ons_css_pfa.csv",
+      "rows": 8855,
+      "bytes": 709606,
+      "source": "data/justice/ons_css_pfa.csv",
+      "sha256": "e0ba37f823ca7a578a1533caa53cc5071acdad6fceadefdd420d11cd1eec35e7"
+    },
+    {
+      "url": "/downloads/ons_css_pfa.parquet",
+      "rows": 8855,
+      "bytes": 59758,
+      "source": "data/justice/ons_css_pfa.csv",
+      "sha256": "81ff9e1ddc976d257fabf1b8a2fa2ccd35a9d06f388f84825e8a883d3d683271"
+    },
+    {
+      "url": "/downloads/moj_crown_court_quarterly.csv",
+      "rows": 43,
+      "bytes": 9466,
+      "source": "data/justice/moj_crown_court_quarterly.csv",
+      "sha256": "c6113d05f1d32c87e6b277a889db3e4892e19e4671d323b8032c4772e7811224"
+    },
+    {
+      "url": "/downloads/moj_crown_court_quarterly.parquet",
+      "rows": 43,
+      "bytes": 11074,
+      "source": "data/justice/moj_crown_court_quarterly.csv",
+      "sha256": "1fcf367178731cbafacb495d871baa7467cf6e49143acd23134fba5aab73ada3"
+    },
+    {
+      "url": "/downloads/cps_area_quarterly.csv",
+      "rows": 468,
+      "bytes": 45429,
+      "source": "data/justice/cps_area_quarterly.csv",
+      "sha256": "4fffec2bb8bccd54c47d5d286517fa67f967ee110a102fead887ea90906eb850"
+    },
+    {
+      "url": "/downloads/cps_area_quarterly.parquet",
+      "rows": 468,
+      "bytes": 10026,
+      "source": "data/justice/cps_area_quarterly.csv",
+      "sha256": "bc03c1a68ddeeea585a8955cc4f3e7cc9f55ed0de92e0790911711eee44eebbe"
+    },
+    {
+      "url": "/downloads/poca_asset_recovery.csv",
+      "rows": 621,
+      "bytes": 180723,
+      "source": "data/justice/poca_asset_recovery.csv",
+      "sha256": "558eedfe35eb8d6773a1e090b565935c83d7a5742f6cb488c22464c2523552e3"
+    },
+    {
+      "url": "/downloads/poca_asset_recovery.parquet",
+      "rows": 621,
+      "bytes": 9164,
+      "source": "data/justice/poca_asset_recovery.csv",
+      "sha256": "8c6fa03217dc896001feb5b82b3557ace51e9acab1a3a34267e1705e6be45e92"
+    },
+    {
+      "url": "/downloads/fno_returns_quarterly.csv",
+      "rows": 220,
+      "bytes": 86490,
+      "source": "data/justice/fno_returns_quarterly.csv",
+      "sha256": "68ace5e73c37b29ec31c8cce96363c1939fe44f51ec534d700e8de728a9f8a0c"
+    },
+    {
+      "url": "/downloads/fno_returns_quarterly.parquet",
+      "rows": 220,
+      "bytes": 5561,
+      "source": "data/justice/fno_returns_quarterly.csv",
+      "sha256": "f9daf824d01bec3bba9c861771f2e3d3d13bf8d27338a3734252529da54853c6"
+    },
+    {
+      "url": "/downloads/hmpps_prison_capacity.csv",
+      "rows": 229,
+      "bytes": 32253,
+      "source": "data/justice/hmpps_prison_capacity.csv",
+      "sha256": "83204af620c3805ca1c433b2b26afabcd2012da360098b444569c087d9d2fb13"
+    },
+    {
+      "url": "/downloads/hmpps_prison_capacity.parquet",
+      "rows": 229,
+      "bytes": 7776,
+      "source": "data/justice/hmpps_prison_capacity.csv",
+      "sha256": "e4eba411346029b8b6897a56da8e9f2c6088bd80c441d5f51601bee8a32d7e80"
     },
     {
       "url": "/downloads/csp_quarterly_2015_2026.parquet",

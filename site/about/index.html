@@ -21,11 +21,27 @@ article.guide{font-size:1.07rem;line-height:1.7;padding-top:2.2rem;padding-botto
 <body>
 <header class="guide-head"><div class="guide"><a href="/">← Observatory</a><a href="https://github.com/postrv/uk-crime-observatory">Source code ↗</a></div></header>
 <article class="guide">
-<p><a href="/find/">Compare public appeals</a> · <a href="/sources/">Sources by force</a> · <a href="/evidence/">Matching tests</a> · <a href="/#nations">UK trends</a> · <a href="/#research">Publication lag and calibration</a></p>
-<div class="kicker">Independent public research · v0.8.0 · December 2026</div>
+<p><a href="/#justice">Justice &amp; harm</a> · <a href="/dossier/">360° Force dossiers</a> · <a href="/recover/">Recovery kit</a> · <a href="/find/">Compare public appeals</a> · <a href="/sources/">Sources by force</a> · <a href="/evidence/">Matching tests</a> · <a href="/#nations">UK trends</a> · <a href="/#research">Publication lag and calibration</a></p>
+<div class="kicker">Independent public research · v0.9.0 · December 2026</div>
 <h1>Methods, data and privacy</h1>
 <p class="sub">How to read police outcomes, use local searches and check the source data.</p>
 <p>This volunteer project is maintained by <a href="https://github.com/postrv">postrv</a>. It receives no police reports or personal case files. For an incident, use <a href="https://www.police.uk/pu/contact-us/what-and-how-to-report/how-to-report/">official police reporting channels</a>.</p>
+
+<h2 id="justice">How severity changes the picture</h2>
+<p>The <a href="/#justice">Justice &amp; harm workspace</a> shows how often a recorded offence has a charge or summons. In the year to June 2026, that was 8.76% across 5,058,256 non-fraud offences in 42 England and Wales forces. Giving more weight to offences with higher ONS severity scores changes the figure to 7.71%. This is an Observatory calculation. Humberside is excluded from the pooled comparison because two source rows have inconsistent counts.</p>
+<p>The <a href="/dossier/">46 force dossiers</a> include court, prosecution and police data where available. These sources count different populations. The data coverage grade reflects the records we could obtain and reconcile. The <a href="/recover/">property recovery kit</a> prepares searches locally. Opening one shares your search terms with the chosen site.</p>
+<p>Distances use approximate place centres and schematic road lines. The <a href="/data/uk_town_centroids.json">place data and credits</a> include OS Open Names, ONS and <a href="https://www.geonames.org/">GeoNames</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> for the GeoNames records. Selected coordinates are rounded. A shared road label cannot establish a travel route.</p>
+<p><a href="/v1/justice">Justice API</a> · <a href="/v1/severity">Harm &amp; severity API</a> · <a href="/v1/dossier">46-force dossier API</a> · <a href="/v1/corridors">Coarse town corridors API</a> · <a href="/v1/openapi.json">OpenAPI 3.1.0 spec</a> · <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/JUSTICE_OBSERVATORY.md">Justice methodology ↗</a></p>
+
+<h2 id="developer-api">OpenAPI 3.1.0 developer reference</h2>
+<p>The 31 API paths include read endpoints and shared FOI reservations. See <a href="/v1/openapi.json">/v1/openapi.json</a>. Try the examples below.</p>
+<pre style="background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:13px;line-height:1.5"><code># Fetch whole-system justice summary &amp; Force 360° dossier via curl
+curl -sS "https://uk-crime-observatory.laurence-avent.workers.dev/v1/justice?section=harm" | jq .data.national_ew_benchmark_clean42
+curl -sS "https://uk-crime-observatory.laurence-avent.workers.dev/v1/severity?quadrant=High-Volume%20%2F%20Low-Harm" | jq .
+curl -sS "https://uk-crime-observatory.laurence-avent.workers.dev/v1/dossier?force=dorset" | jq .police_outcomes_ye_jun2026
+
+# Query published ZSTD Parquet directly in Python with DuckDB
+python3 -c "import duckdb; print(duckdb.sql(\"SELECT force, volume_charge_pct, harm_weighted_charge_pct, transparency_grade FROM 'https://uk-crime-observatory.laurence-avent.workers.dev/downloads/force_harm_scorecards.parquet' ORDER BY harm_weighted_charge_pct DESC LIMIT 10\").df())"</code></pre>
 
 <h2>How much changes with the review budget?</h2>
 <p>The <a href="/#experiments">experiments workspace</a> replays monthly decisions and compares different search radii at the same limit on newly opened reports. A separate district study measures forecast errors, false alerts and missed changes under simulated shocks. Earlier archive snapshots show which reports were available in each release. These exercises measure statistical behaviour. They cannot identify who committed an offence or establish the cause of a change.</p>
@@ -66,6 +82,14 @@ article.guide{font-size:1.07rem;line-height:1.7;padding-top:2.2rem;padding-botto
 
 <h2 id="downloads">Download the tables</h2>
 <div class="files">
+<span>Force harm-weighted clearance &amp; multi-agency scorecards (43 forces)</span><a href="/downloads/force_harm_scorecards.csv">CSV</a><a href="/downloads/force_harm_scorecards.parquet">Parquet</a>
+<span>Whole-system justice quarterly panel (2016-Q1–2026-Q3)</span><a href="/downloads/justice_system_timeseries.csv">CSV</a><a href="/downloads/justice_system_timeseries.parquet">Parquet</a>
+<span>ONS Crime Severity Score by Police Force Area (23 FYs)</span><a href="/downloads/ons_css_pfa.csv">CSV</a><a href="/downloads/ons_css_pfa.parquet">Parquet</a>
+<span>MoJ Crown Court backlog, receipts, disposals &amp; timeliness (43q)</span><a href="/downloads/moj_crown_court_quarterly.csv">CSV</a><a href="/downloads/moj_crown_court_quarterly.parquet">Parquet</a>
+<span>CPS Area quarterly prosecutions, convictions &amp; caseload</span><a href="/downloads/cps_area_quarterly.csv">CSV</a><a href="/downloads/cps_area_quarterly.parquet">Parquet</a>
+<span>Home Office POCA asset recovery 6-year pipeline &amp; ARIS</span><a href="/downloads/poca_asset_recovery.csv">CSV</a><a href="/downloads/poca_asset_recovery.parquet">Parquet</a>
+<span>Home Office FNO quarterly returns &amp; Ret_02d composition (67q)</span><a href="/downloads/fno_returns_quarterly.csv">CSV</a><a href="/downloads/fno_returns_quarterly.parquet">Parquet</a>
+<span>HMPPS weekly prison capacity &amp; OMSQ remand stock</span><a href="/downloads/hmpps_prison_capacity.csv">CSV</a><a href="/downloads/hmpps_prison_capacity.parquet">Parquet</a>
 <span>PFA quarterly recorded crime, 14 years (2012–2026)</span><a href="/downloads/pfa_quarterly_2012_2026.csv">CSV</a><a href="/downloads/pfa_quarterly_2012_2026.parquet">Parquet</a>
 <span>CSP district quarterly crime, 11 years (2015–2026)</span><span>Parquet only</span><a href="/downloads/csp_quarterly_2015_2026.parquet">Parquet</a>
 <span>Knife &amp; sharp-instrument crime, 18 years (2008–2026)</span><a href="/downloads/knife_quarterly_2009_2026.csv">CSV</a><a href="/downloads/knife_quarterly_2009_2026.parquet">Parquet</a>

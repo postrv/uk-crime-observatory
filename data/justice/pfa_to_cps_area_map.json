@@ -1,0 +1,345 @@
+{
+  "schema_version": "1.0.0",
+  "jurisdiction": "England & Wales",
+  "territorial_forces_count": 43,
+  "cps_areas_count": 14,
+  "source_verification": "Observatory geographic crosswalk using the force and area labels in CPS Q1 2026-27 Table 1.1. It cannot allocate individual referrals to CPS Areas.",
+  "unit_boundary_warning": "Metropolitan Police spans BOTH CPS London North and CPS London South. CPS Area totals include cross-boundary and specialist casework and can be higher or lower than the sum of territorial force referrals. Keep Area and force statistics separate.",
+  "pfa_to_cps_area": {
+    "Avon and Somerset": {
+      "cps_area": "South West",
+      "cps_areas": [
+        "South West"
+      ]
+    },
+    "Bedfordshire": {
+      "cps_area": "Thames and Chiltern",
+      "cps_areas": [
+        "Thames and Chiltern"
+      ]
+    },
+    "Cambridgeshire": {
+      "cps_area": "East of England",
+      "cps_areas": [
+        "East of England"
+      ]
+    },
+    "Cheshire": {
+      "cps_area": "Merseyside & Cheshire",
+      "cps_areas": [
+        "Merseyside & Cheshire"
+      ]
+    },
+    "Cleveland": {
+      "cps_area": "North East",
+      "cps_areas": [
+        "North East"
+      ]
+    },
+    "Cumbria": {
+      "cps_area": "North West",
+      "cps_areas": [
+        "North West"
+      ]
+    },
+    "Derbyshire": {
+      "cps_area": "East Midlands",
+      "cps_areas": [
+        "East Midlands"
+      ]
+    },
+    "Devon and Cornwall": {
+      "cps_area": "South West",
+      "cps_areas": [
+        "South West"
+      ]
+    },
+    "Dorset": {
+      "cps_area": "Wessex",
+      "cps_areas": [
+        "Wessex"
+      ]
+    },
+    "Durham": {
+      "cps_area": "North East",
+      "cps_areas": [
+        "North East"
+      ]
+    },
+    "Dyfed-Powys": {
+      "cps_area": "Cymru Wales",
+      "cps_areas": [
+        "Cymru Wales"
+      ]
+    },
+    "Essex": {
+      "cps_area": "East of England",
+      "cps_areas": [
+        "East of England"
+      ]
+    },
+    "Gloucestershire": {
+      "cps_area": "South West",
+      "cps_areas": [
+        "South West"
+      ]
+    },
+    "Greater Manchester": {
+      "cps_area": "North West",
+      "cps_areas": [
+        "North West"
+      ]
+    },
+    "Gwent": {
+      "cps_area": "Cymru Wales",
+      "cps_areas": [
+        "Cymru Wales"
+      ]
+    },
+    "Hampshire": {
+      "cps_area": "Wessex",
+      "cps_areas": [
+        "Wessex"
+      ]
+    },
+    "Hertfordshire": {
+      "cps_area": "Thames and Chiltern",
+      "cps_areas": [
+        "Thames and Chiltern"
+      ]
+    },
+    "Humberside": {
+      "cps_area": "Yorkshire & Humberside",
+      "cps_areas": [
+        "Yorkshire & Humberside"
+      ]
+    },
+    "Kent": {
+      "cps_area": "South East",
+      "cps_areas": [
+        "South East"
+      ]
+    },
+    "Lancashire": {
+      "cps_area": "North West",
+      "cps_areas": [
+        "North West"
+      ]
+    },
+    "Leicestershire": {
+      "cps_area": "East Midlands",
+      "cps_areas": [
+        "East Midlands"
+      ]
+    },
+    "Lincolnshire": {
+      "cps_area": "East Midlands",
+      "cps_areas": [
+        "East Midlands"
+      ]
+    },
+    "London, City of": {
+      "cps_area": "London North",
+      "cps_areas": [
+        "London North"
+      ],
+      "note": "City of London Police cases are prosecuted primarily within CPS London North (and Central Casework Divisions for specialist fraud)."
+    },
+    "Merseyside": {
+      "cps_area": "Merseyside & Cheshire",
+      "cps_areas": [
+        "Merseyside & Cheshire"
+      ]
+    },
+    "Metropolitan Police": {
+      "cps_area": "London North / London South",
+      "cps_areas": [
+        "London North",
+        "London South"
+      ],
+      "note": "Metropolitan Police spans BOTH CPS London North and CPS London South; do not assign 100% of Met caseload to a single London CPS Area."
+    },
+    "Norfolk": {
+      "cps_area": "East of England",
+      "cps_areas": [
+        "East of England"
+      ]
+    },
+    "North Wales": {
+      "cps_area": "Cymru Wales",
+      "cps_areas": [
+        "Cymru Wales"
+      ]
+    },
+    "North Yorkshire": {
+      "cps_area": "Yorkshire & Humberside",
+      "cps_areas": [
+        "Yorkshire & Humberside"
+      ]
+    },
+    "Northamptonshire": {
+      "cps_area": "East Midlands",
+      "cps_areas": [
+        "East Midlands"
+      ]
+    },
+    "Northumbria": {
+      "cps_area": "North East",
+      "cps_areas": [
+        "North East"
+      ]
+    },
+    "Nottinghamshire": {
+      "cps_area": "East Midlands",
+      "cps_areas": [
+        "East Midlands"
+      ]
+    },
+    "South Wales": {
+      "cps_area": "Cymru Wales",
+      "cps_areas": [
+        "Cymru Wales"
+      ]
+    },
+    "South Yorkshire": {
+      "cps_area": "Yorkshire & Humberside",
+      "cps_areas": [
+        "Yorkshire & Humberside"
+      ]
+    },
+    "Staffordshire": {
+      "cps_area": "West Midlands",
+      "cps_areas": [
+        "West Midlands"
+      ]
+    },
+    "Suffolk": {
+      "cps_area": "East of England",
+      "cps_areas": [
+        "East of England"
+      ]
+    },
+    "Surrey": {
+      "cps_area": "South East",
+      "cps_areas": [
+        "South East"
+      ]
+    },
+    "Sussex": {
+      "cps_area": "South East",
+      "cps_areas": [
+        "South East"
+      ]
+    },
+    "Thames Valley": {
+      "cps_area": "Thames and Chiltern",
+      "cps_areas": [
+        "Thames and Chiltern"
+      ]
+    },
+    "Warwickshire": {
+      "cps_area": "West Midlands",
+      "cps_areas": [
+        "West Midlands"
+      ]
+    },
+    "West Mercia": {
+      "cps_area": "West Midlands",
+      "cps_areas": [
+        "West Midlands"
+      ]
+    },
+    "West Midlands": {
+      "cps_area": "West Midlands",
+      "cps_areas": [
+        "West Midlands"
+      ]
+    },
+    "West Yorkshire": {
+      "cps_area": "Yorkshire & Humberside",
+      "cps_areas": [
+        "Yorkshire & Humberside"
+      ]
+    },
+    "Wiltshire": {
+      "cps_area": "Wessex",
+      "cps_areas": [
+        "Wessex"
+      ]
+    }
+  },
+  "cps_area_to_pfas": {
+    "Cymru Wales": [
+      "Dyfed-Powys",
+      "Gwent",
+      "North Wales",
+      "South Wales"
+    ],
+    "East Midlands": [
+      "Derbyshire",
+      "Leicestershire",
+      "Lincolnshire",
+      "Northamptonshire",
+      "Nottinghamshire"
+    ],
+    "East of England": [
+      "Cambridgeshire",
+      "Essex",
+      "Norfolk",
+      "Suffolk"
+    ],
+    "London North": [
+      "London, City of",
+      "Metropolitan Police"
+    ],
+    "London South": [
+      "Metropolitan Police"
+    ],
+    "Merseyside & Cheshire": [
+      "Cheshire",
+      "Merseyside"
+    ],
+    "North East": [
+      "Cleveland",
+      "Durham",
+      "Northumbria"
+    ],
+    "North West": [
+      "Cumbria",
+      "Greater Manchester",
+      "Lancashire"
+    ],
+    "South East": [
+      "Kent",
+      "Surrey",
+      "Sussex"
+    ],
+    "South West": [
+      "Avon and Somerset",
+      "Devon and Cornwall",
+      "Gloucestershire"
+    ],
+    "Thames and Chiltern": [
+      "Bedfordshire",
+      "Hertfordshire",
+      "Thames Valley"
+    ],
+    "Wessex": [
+      "Dorset",
+      "Hampshire",
+      "Wiltshire"
+    ],
+    "West Midlands": [
+      "Staffordshire",
+      "Warwickshire",
+      "West Mercia",
+      "West Midlands"
+    ],
+    "Yorkshire & Humberside": [
+      "Humberside",
+      "North Yorkshire",
+      "South Yorkshire",
+      "West Yorkshire"
+    ]
+  }
+}

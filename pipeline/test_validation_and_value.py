@@ -420,5 +420,52 @@ class TestRetrospectiveValidationBenchmark(unittest.TestCase):
             self.assertIn(bname, bc["overall"]["budgets"])
 
 
+class TestJusticeBriefCli(unittest.TestCase):
+    def test_justice_brief_cli_offline_modes(self):
+        script = ROOT / "stats/justice_brief_cli.py"
+        if not (ROOT / "site/data/dossiers_bundle.json").exists():
+            return
+        with tempfile.TemporaryDirectory() as tmp:
+            def run_cli(*args):
+                return subprocess.run(
+                    [sys.executable, str(script), *args],
+                    cwd=tmp,
+                    capture_output=True,
+                    text=True,
+                )
+
+            p_list = run_cli("--list", "--json")
+            self.assertEqual(p_list.returncode, 0, p_list.stderr)
+            d_list = json.loads(p_list.stdout)
+            self.assertEqual(d_list["count"], 46)
+            self.assertEqual(len(d_list["forces"]), 46)
+
+            p_dorset = run_cli("--force", "dorset", "--corridors", "--json")
+            self.assertEqual(p_dorset.returncode, 0, p_dorset.stderr)
+            d_dorset = json.loads(p_dorset.stdout)
+            self.assertEqual(d_dorset["slug"], "dorset")
+            self.assertGreaterEqual(d_dorset["corridors"]["coarse_towns_count"], 10)
+            self.assertIn("A35", [c["code"] for c in d_dorset["corridors"]["arterial_corridors"]])
+            for force in ("west-yorkshire", "scotland", "metropolitan", "northern-ireland"):
+                result = run_cli("--force", force, "--corridors", "--json")
+                self.assertGreater(json.loads(result.stdout)["corridors"]["coarse_towns_count"], 0, force)
+            rail = run_cli("--force", "btp", "--corridors", "--json")
+            self.assertIsNone(json.loads(rail.stdout)["corridors"]["bounding_diameter_km"])
+
+            p_scot = run_cli("--force", "Police Scotland", "--json")
+            self.assertEqual(p_scot.returncode, 0, p_scot.stderr)
+            self.assertEqual(json.loads(p_scot.stdout)["slug"], "scotland")
+
+            p_bot = run_cli("--bottlenecks", "--json")
+            self.assertEqual(p_bot.returncode, 0, p_bot.stderr)
+            d_bot = json.loads(p_bot.stdout)
+            self.assertEqual(len(d_bot["tests"]), 5)
+
+            p_bad = run_cli("--force", "NonExistentForce_DO_NOT_ECHO")
+            self.assertEqual(p_bad.returncode, 2)
+            self.assertNotIn("NonExistentForce_DO_NOT_ECHO", p_bad.stderr)
+            self.assertEqual(list(Path(tmp).iterdir()), [])
+
+
 if __name__ == "__main__":
     unittest.main()

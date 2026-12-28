@@ -1,4 +1,4 @@
-/* UK Crime & Justice Open Observatory (v0.8.0) — Zero-Build Static Civic Web App
+/* UK Crime & Justice Open Observatory (v0.9.0) — Zero-Build Static Civic Web App
  * Self-hosted Leaflet 1.9.4 + Universal Arbitrary-Crime Interrogation Engine
  * Runs offline via local HTTP server or on Cloudflare Workers Static Assets (<£100/mo).
  * The national map is local. Street searches use third-party services.
@@ -166,7 +166,7 @@
   }
 
   function setActiveTab(tabId, updateHash = true) {
-    const valid = ["map", "outcomes", "nations", "research", "health", "foi", "accountability", "evaluation", "experiments", "interventions", "architecture"];
+    const valid = ["map", "outcomes", "justice", "nations", "research", "health", "foi", "accountability", "evaluation", "experiments", "interventions", "architecture"];
     const target = valid.includes(tabId) ? tabId : "map";
     STATE.activeTab = target;
     $$(".nav-tab").forEach((btn) => {
@@ -192,6 +192,7 @@
     }
     if (target === "health" && STATE.data.health) refreshHealth();
     if (target === "foi" && STATE.data.foi) refreshClaims();
+    if (target === "justice") window.JusticeUI?.render({ onJumpFoi: (camp) => jumpToFoi("", camp) });
     if (target === "experiments") window.ObservatoryExperiments.render();
     if (target === "evaluation") window.ObservatoryEvaluation.render();
     if (target === "interventions") window.CausalValidationUI?.render(STATE.data.historical);
@@ -472,7 +473,8 @@
         }
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap">
-        <button type="button" class="btn btn-primary" id="btn-drawer-foi-devolved">Draft Local FOI (${esc(props.wdtk_slug)}) →</button>
+        <a class="btn btn-primary" href="/dossier/?force=${encodeURIComponent(isScot ? "scotland" : "northern-ireland")}">Open 360° Force Dossier →</a>
+        <button type="button" class="btn btn-outline" id="btn-drawer-foi-devolved">Draft Local FOI (${esc(props.wdtk_slug)}) →</button>
         ${!isScot ? `<button type="button" class="btn btn-outline" id="btn-drawer-int-ni">Local search →</button>` : ""}
       </div>
     `;
@@ -558,6 +560,7 @@
       ${!code && STATE.data.historical && window.CausalValidationUI ? window.CausalValidationUI.buildForceHistoricalDetailsHtml(fname, tax?.name || "", STATE.data.historical) : ""}
       <div class="drawer-actions"><button type="button" class="btn btn-primary" id="btn-drawer-open-outcomes">${code?"Compare parent group":"Compare forces"} <span>→</span></button>
         <button type="button" class="btn btn-outline" id="btn-drawer-interrogate">Local search</button>
+        <a class="btn btn-outline" href="${isNat ? "/dossier/" : `/dossier/?force=${encodeURIComponent(window.UKCrimeInterrogator?.normalizeForceRecord(fname)?.police_uk_id || fname.toLowerCase().replace(/[^a-z0-9]+/g, "-"))}`}">${isNat ? "360° Dossiers →" : "Open 360° Force Dossier →"}</a>
       </div>`;
     $("#map-force-drawer").scrollTop=0;
     $("#btn-drawer-interrogate").onclick=()=>{
@@ -2588,7 +2591,7 @@
     $("#int-month").value = months[0];
 
     $("#badge-vintage").textContent = ac?.meta?.release_label || "Home Office 22 Oct 2026";
-    $("#footer-build-meta").textContent = `v0.8.0 · Compiled ${ac?.meta?.built_at || "2026-12-27"} · ${ac.meta.n_models} models`;
+    $("#footer-build-meta").textContent = `v0.9.0 · Outcomes compiled ${ac?.meta?.built_at || "2026-12-27"} · ${ac.meta.n_models} models`;
   }
 
   function bindEvents() {
@@ -2761,6 +2764,7 @@
       STATE.data = { ...STATE.data, allCrime, boundaries, health, foi, accountability, cost,allCrimeRaw };
 
       bindEvents();
+      window.CommandPalette?.init({ onNavigateTab: (t) => setActiveTab(t) });
       populateSelectors();
       const q = new URLSearchParams(window.location.search);
       applyControls(hash==="outcomes"?"outcomes":"map",q);
@@ -2785,7 +2789,9 @@
       // URL parameters & hash routing
       const startTab = hash || "map";
       setActiveTab(startTab, false);
-
+      if (startTab === "foi" && foi.campaigns.some(c => c.id === q.get("campaign"))) {
+        jumpToFoi("", q.get("campaign"));
+      }
       if (q.get("mode") === "interrogate") {
         setActiveTab("map", false);
         setMapMode("interrogate");

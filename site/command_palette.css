@@ -1,0 +1,188 @@
+/* Global ⌘K Quick-Jump Command Palette (v0.9.0) */
+.cmd-trigger-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 10px;
+  border-radius: 7px;
+  border: 1px solid rgba(255, 255, 255, 0.24);
+  background: rgba(255, 255, 255, 0.08);
+  color: #e6f2f5;
+  font: 580 12.5px/1.2 -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+  cursor: pointer;
+  white-space: nowrap;
+}
+.cmd-trigger-btn:hover {
+  background: rgba(255, 255, 255, 0.16);
+  border-color: #75e2c6;
+  color: #ffffff;
+}
+.cmd-trigger-btn kbd {
+  font: 650 11px/1 ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  padding: 2px 5px;
+  border-radius: 4px;
+  background: rgba(16, 45, 60, 0.65);
+  border: 1px solid rgba(255, 255, 255, 0.22);
+  color: #85e6ce;
+}
+
+.cmd-backdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 9999;
+  background: rgba(10, 28, 40, 0.56);
+  backdrop-filter: blur(2px);
+  display: flex;
+  align-items: flex-start;
+  justify-content: center;
+  padding: min(10vh, 84px) 16px 24px;
+}
+.cmd-backdrop[hidden] { display: none !important; }
+
+.cmd-dialog {
+  width: min(640px, 100%);
+  max-height: min(76vh, 620px);
+  background: #ffffff;
+  color: #142e3c;
+  border-radius: 14px;
+  border: 1px solid #cbd5e1;
+  box-shadow: 0 22px 54px rgba(10, 28, 40, 0.34);
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", sans-serif;
+}
+
+.cmd-input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 13px 16px;
+  border-bottom: 1px solid #dce4ea;
+  background: #f8fbfc;
+}
+.cmd-input-row svg {
+  width: 18px;
+  height: 18px;
+  color: #4d6270;
+  flex-shrink: 0;
+}
+#cmd-palette-input {
+  flex: 1 1 auto;
+  min-width: 0;
+  border: 0;
+  background: transparent;
+  color: #102d3c;
+  font-size: 15px;
+  outline: none;
+  padding: 2px 0;
+}
+.cmd-esc-btn {
+  appearance: none;
+  border: 1px solid #cbd5e1;
+  background: #ffffff;
+  color: #475569;
+  border-radius: 5px;
+  padding: 3px 8px;
+  font: 600 11.5px/1.2 ui-monospace, SFMono-Regular, Menlo, monospace;
+  cursor: pointer;
+}
+.cmd-esc-btn:hover { background: #eef5f7; }
+
+.cmd-results {
+  overflow-y: auto;
+  padding: 8px;
+  flex: 1 1 auto;
+}
+.cmd-group-label {
+  font-size: 10.5px;
+  font-weight: 750;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  color: #006b65;
+  padding: 8px 10px 4px;
+}
+.cmd-item {
+  width: 100%;
+  appearance: none;
+  border: 0;
+  background: transparent;
+  color: #142e3c;
+  border-radius: 8px;
+  padding: 9px 11px;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  font: inherit;
+}
+.cmd-item:hover,
+.cmd-item.is-active {
+  background: #e7f4f2;
+  color: #0d2238;
+}
+.cmd-item-main {
+  min-width: 0;
+  flex: 1 1 auto;
+}
+.cmd-item-title {
+  display: block;
+  font-size: 13.5px;
+  font-weight: 620;
+  color: #102d3c;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cmd-item-sub {
+  display: block;
+  font-size: 12px;
+  color: #4d6270;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.cmd-item-tag {
+  font-size: 11px;
+  font-weight: 650;
+  padding: 2px 7px;
+  border-radius: 999px;
+  background: #eef3f6;
+  color: #334155;
+  white-space: nowrap;
+  flex-shrink: 0;
+}
+.cmd-item.is-active .cmd-item-tag {
+  background: #102d3c;
+  color: #ffffff;
+}
+
+.cmd-empty {
+  padding: 20px 14px;
+  text-align: center;
+  color: #4d6270;
+  font-size: 13.5px;
+}
+
+.cmd-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 8px 14px;
+  border-top: 1px solid #dce4ea;
+  background: #f8fbfc;
+  font-size: 11.5px;
+  color: #4d6270;
+  flex-wrap: wrap;
+}
+.cmd-footer kbd {
+  font: 600 10.5px/1 ui-monospace, SFMono-Regular, Menlo, monospace;
+  padding: 2px 5px;
+  border: 1px solid #cbd5e1;
+  border-radius: 4px;
+  background: #ffffff;
+  color: #142e3c;
+}

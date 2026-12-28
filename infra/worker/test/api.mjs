@@ -568,7 +568,7 @@ test("v0.6 evaluation routes expose aggregate results, exact source digests and 
     const {lineage,...values}=await reply.json();
     const raw=readFileSync(new URL("../../../site/data/"+name+".json",import.meta.url));
     assert.deepEqual(values,JSON.parse(raw));
-    assert.equal(lineage.release,"v0.8.0");
+    assert.equal(lineage.release,"v0.9.0");
     assert.equal(lineage.sha256_digest,Buffer.from(await crypto.subtle.digest("SHA-256",raw)).toString("hex"));
     verify(values);
     const etag=reply.headers.get("etag");
@@ -577,4 +577,160 @@ test("v0.6 evaluation routes expose aggregate results, exact source digests and 
     assert.equal((await api(path+"?area=invalid")).status,400);
     assert.equal((await api(path,"POST",{})).status,405);
   }
+});
+
+test("v0.9.0 /v1/justice serves unit-separated whole-system econometrics, sections & ETag", async (t) => {
+  const { api } = setup(t);
+  const res = await api("justice");
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.observatory_version, "v0.9.0");
+  assert.equal(body.section, "all");
+  assert.ok(body.unit_separation_charter.includes("STRICT UNIT-SEPARATION CHARTER"));
+  assert.equal(body.harm_vs_volume.force_scorecards.length, 43);
+  assert.equal(body.system_timeseries_preview.periods_count, 43);
+  assert.equal(body.lineage.object_key, "/data/justice_bundle.json");
+  assert.equal(body.lineage.sha256_digest.length, 64);
+  assert.equal(
+    (await api("justice", "GET", null, null, { "If-None-Match": res.headers.get("etag") })).status,
+    304,
+  );
+
+  for (const sec of ["harm", "econometrics", "timeseries", "poca", "fno", "courts", "prisons"]) {
+    const sRes = await api("justice?section=" + sec);
+    assert.equal(sRes.status, 200, sec);
+    const sBody = await sRes.json();
+    assert.equal(sBody.section, sec);
+    assert.ok(sBody.unit_separation_charter);
+    assert.ok(sBody.data);
+  }
+  assert.equal((await api("justice?section=invalid")).status, 400);
+  assert.equal((await api("justice?unknown=1")).status, 400);
+  assert.equal((await api("justice", "POST", {})).status, 405);
+});
+
+test("v0.9.0 /v1/severity serves 43-force ONS CSS & harm-weighted scorecards with filters", async (t) => {
+  const { api } = setup(t);
+  const res = await api("severity");
+  assert.equal(res.status, 200);
+  const body = await res.json();
+  assert.equal(body.count, 43);
+  assert.equal(body.code_weight_coverage_pct, 100);
+  assert.equal(
+    (await api("severity", "GET", null, null, { "If-None-Match": res.headers.get("etag") })).status,
+    304,
+  );
+
+  const mer = await (await api("severity?force=merseyside")).json();
+  assert.equal(mer.count, 1);
+  assert.equal(mer.scorecards[0].force, "Merseyside");
+  assert.ok(mer.scorecards[0].harm_weighted_charge_pct > 10);
+
+  const hiLo = await (await api("severity?quadrant=High-Volume / Low-Harm")).json();
+  assert.equal(hiLo.count, 2);
+  assert.ok(hiLo.scorecards.every((s) => s.quadrant === "High-Volume / Low-Harm"));
+
+  assert.equal((await api("severity?force=nonexistent_force")).status, 404);
+  assert.equal((await api("severity?force=")).status, 400);
+  assert.equal((await api("severity?quadrant=---")).status, 400);
+  assert.equal((await api("severity?bad=1")).status, 400);
+});
+
+test("v0.9.0 /v1/dossier serves 46-force directory and Force 360 accountability dossiers", async (t) => {
+  const { api } = setup(t);
+  const dirRes = await api("dossier");
+  assert.equal(dirRes.status, 200);
+  const dir = await dirRes.json();
+  assert.equal(dir.count, 46);
+  assert.ok(dir.forces.some((f) => f.slug === "dorset" && f.transparency_grade === "A"));
+  assert.ok(dir.forces.some((f) => f.slug === "scotland"));
+  assert.ok(dir.forces.some((f) => f.slug === "btp"));
+  assert.equal(
+    (await api("dossier", "GET", null, null, { "If-None-Match": dirRes.headers.get("etag") })).status,
+    304,
+  );
+
+  const dorsetRes = await api("dossier?force=dorset");
+  assert.equal(dorsetRes.status, 200);
+  const dorset = await dorsetRes.json();
+  assert.equal(dorset.slug, "dorset");
+  assert.equal(dorset.force_name, "Dorset");
+  assert.equal(dorset.transparency.grade, "A");
+  assert.ok(dorset.cps_prosecution.cps_area === "Wessex");
+  assert.ok(dorset.crown_court_2026q3.open_cases > 0);
+  assert.ok(Array.isArray(dorset.recommended_foi_campaigns) && dorset.recommended_foi_campaigns.includes("CAMP-01"));
+  assert.equal(dorsetRes.headers.get("cache-control"), "no-store");
+  assert.equal(dorset.active_appeals.source, "unavailable");
+  assert.equal(dorset.active_appeals.count, null);
+  assert.equal(
+    (await api("dossier?force=dorset", "GET", null, null, { "If-None-Match": dorsetRes.headers.get("etag") })).status,
+    304,
+  );
+
+  const scot = await (await api("dossier?force=Police%20Scotland")).json();
+  assert.equal(scot.slug, "scotland");
+  assert.equal(scot.ons_crime_severity, null);
+
+  assert.equal((await api("dossier?force=unknown-force")).status, 404);
+  assert.equal((await api("dossier?force=<script>")).status, 400);
+  assert.equal((await api("dossier?extra=1")).status, 400);
+});
+
+test("v0.9.0 /v1/corridors serves coarse 2dp UK town centroids and arterial corridors (zero PII)", async (t) => {
+  const { api } = setup(t);
+  const allRes = await api("corridors");
+  assert.equal(allRes.status, 200);
+  const all = await allRes.json();
+  assert.equal(all.towns_count, 391);
+  assert.equal(all.lineage.object_key, "/data/uk_town_centroids.json");
+  assert.equal(
+    (await api("corridors", "GET", null, null, { "If-None-Match": allRes.headers.get("etag") })).status,
+    304,
+  );
+
+  const wareham = await (await api("corridors?town=Wareham")).json();
+  assert.equal(wareham.count, 1);
+  assert.equal(wareham.matches[0].force, "Dorset");
+  // Verify coarse 2dp precision (no address-level coordinates)
+  assert.equal(Number(wareham.matches[0].lat.toFixed(2)), wareham.matches[0].lat);
+
+  const m1 = await (await api("corridors?corridor=M1")).json();
+  assert.ok(m1.count >= 5);
+  assert.ok(m1.matches.every((m) => m.corridors.includes("M1")));
+
+  assert.equal((await api("corridors?town=AtlantisNowhere")).status, 404);
+  assert.equal((await api("corridors?corridor=Z999")).status, 404);
+  assert.equal((await api("corridors?town=a")).status, 400);
+});
+
+test("v0.9.0 /v1/openapi.json serves valid OpenAPI 3.1.0 spec with ETag covering all live endpoints", async (t) => {
+  const { api } = setup(t);
+  const res = await api("openapi.json");
+  assert.equal(res.status, 200);
+  assert.ok((res.headers.get("Content-Type") || "").startsWith("application/openapi+json"));
+  const spec = await res.json();
+  assert.equal(spec.openapi, "3.1.0");
+  assert.equal(spec.info.version, "0.9.0");
+  assert.ok(Object.keys(spec.paths).length >= 30);
+  for (const route of [
+    "/v1/health",
+    "/v1/outcomes",
+    "/v1/codes",
+    "/v1/foi/claims",
+    "/v1/interventions",
+    "/v1/historical",
+    "/v1/validation",
+    "/v1/justice",
+    "/v1/severity",
+    "/v1/dossier",
+    "/v1/corridors",
+    "/v1/openapi.json",
+  ]) {
+    assert.ok(Object.hasOwn(spec.paths, route), `OpenAPI missing ${route}`);
+  }
+  assert.equal(
+    (await api("openapi.json", "GET", null, null, { "If-None-Match": res.headers.get("etag") })).status,
+    304,
+  );
+  assert.equal((await api("openapi.json?foo=bar")).status, 400);
 });

@@ -1155,6 +1155,8 @@
     try {
       await ensureLoaded(sharedHistorical);
       if (status) status.hidden = true;
+      const initial = new URLSearchParams(location.search).get("intervention");
+      if (!UI.bound && initial && getRegisterEntry(initial)) UI.selectedId = initial;
       bindEventsOnce();
       populateInterventionControls();
       renderCausalStage();

@@ -49,6 +49,8 @@ jobs:
           python -m unittest discover -s pipeline -p 'test_*.py'
           python data/all_crime_outcomes/verify_all_crime.py
           python data/historical/verify_historical.py
+          python data/justice/verify_justice.py
+          python pipeline/build_openapi.py --check
           python foi/wdtk_engine.py self-test
       - name: Verify pinned release and reproduce all scorecards in isolation
         run: python pipeline/release.py --model
@@ -78,6 +80,7 @@ jobs:
           node --check site/event_study.js
           node --check site/recurrence.js
           node --check site/area_coverage.js
+          bash -c 'shopt -s nullglob; for f in site/*.js site/find/*.js site/recover/*.js site/evidence/*.js site/dossier/*.js; do node --check "$f"; done'
           node --test site/test/*.test.mjs
           node --check infra/worker/src/index.js
           node --test infra/worker/test/*.mjs

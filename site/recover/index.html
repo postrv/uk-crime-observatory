@@ -1,0 +1,163 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="referrer" content="no-referrer">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'none'; object-src 'none'; base-uri 'none'; form-action 'none'">
+<title>Stolen property recovery &amp; watch kit | UK Crime Observatory</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="/recover/recover.css">
+<script src="/recover/recovery_engine.js" defer></script>
+<script src="/recover/recover.js" defer></script>
+</head>
+<body>
+<header>
+  <div class="shell">
+    <a href="/" class="brand">
+      <svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true"><path d="M3 8 13 4v24L3 32Z" fill="#85e6ce"/><path d="M15 4 24 8v24l-9-4Z" fill="#42b3b2"/><path d="M26 8 34 4v24l-8 4Z" fill="#d4f7eb"/><path d="M2 24 12 14l9 5L35 9" fill="none" stroke="#102d3c" stroke-width="2.4"/></svg>
+      UK Crime Observatory
+    </a>
+    <nav class="topnav" aria-label="Observatory navigation">
+      <a href="/">← Map</a>
+      <a href="/find/">Compare appeals</a>
+      <a href="/sources/">Force coverage</a>
+    </nav>
+  </div>
+</header>
+
+<main class="shell">
+  <div class="intro">
+    <div>
+      <span class="k">Property recovery · Local search builder · v0.9.0</span>
+      <h1>Search for stolen property</h1>
+      <p>Record what was taken, build marketplace searches and prepare a sheet for the police or your insurer. You run the searches yourself. This page does not monitor listings or send alerts.</p>
+    </div>
+    <aside>
+      <b>Before opening a link</b>
+      <p>The kit builds links locally without saving your entries. Opening a search sends its keywords to that site and may save them in your browser history. <a href="https://www.police.uk/pu/contact-us/" rel="noopener noreferrer" target="_blank">Report or update a crime with police ↗</a> directly.</p>
+    </aside>
+  </div>
+
+  <noscript><p class="warning">JavaScript is required to generate local marketplace watch links and your printable evidence sheet.</p></noscript>
+
+  <div class="grid" id="recover-app">
+    <section class="paper" aria-labelledby="profile-heading">
+      <div class="line">
+        <h2 id="profile-heading">1. Choose property profile</h2>
+        <button class="link" id="btn-clear" type="button">Clear all</button>
+      </div>
+      <p class="muted">Select the UK property profile that best matches what was taken. Leave out personal home addresses, phone numbers and allegations.</p>
+
+      <div id="profile-pills" class="pills" role="group" aria-label="UK forensic property profiles"></div>
+      <p id="profile-summary" class="info"></p>
+
+      <hr>
+
+      <h2>2. Public search terms</h2>
+      <p class="muted">Use general item details only. Keep names, addresses, service numbers, serials and crime references out of these three fields. The automatic check can miss sensitive details.</p>
+
+      <label for="inp-brand">Brand or maker</label>
+      <input id="inp-brand" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="e.g. Omega, Rolex, Seiko">
+
+      <label for="inp-model">Model, reference or item type</label>
+      <input id="inp-model" type="text" maxlength="70" autocomplete="off" spellcheck="false" placeholder="e.g. Seamaster 300M">
+
+      <label for="inp-keywords">Distinctive features <small>· optional</small></label>
+      <input id="inp-keywords" type="text" maxlength="90" autocomplete="off" spellcheck="false" placeholder="e.g. blue wave dial, steel bracelet">
+
+      <div id="privacy-warn" class="warning" role="alert" hidden></div>
+
+      <details id="sheet-meta">
+        <summary>Optional details for your printable evidence sheet</summary>
+        <div class="pair">
+          <div>
+            <label for="inp-date">Incident date or range</label>
+            <input id="inp-date" type="text" maxlength="40" autocomplete="off" spellcheck="false" placeholder="e.g. 14–16 Oct 2026">
+          </div>
+          <div>
+            <label for="inp-force">Police force</label>
+            <input id="inp-force" type="text" maxlength="80" autocomplete="off" spellcheck="false" placeholder="e.g. Dorset Police">
+          </div>
+        </div>
+        <label for="inp-ref">Crime reference <small>· optional, included in your export</small></label>
+        <input id="inp-ref" type="text" maxlength="60" autocomplete="off" spellcheck="false" placeholder="For your private sheet only">
+        <label for="inp-notes">Additional notes <small>· optional</small></label>
+        <textarea id="inp-notes" rows="2" maxlength="400" autocomplete="off" spellcheck="false" placeholder="e.g. Spare links and warranty card still in possession"></textarea>
+      </details>
+
+      <div class="actions">
+        <button id="btn-example" class="secondary" type="button">Try profile example</button>
+      </div>
+
+      <hr>
+
+      <h3>Forensic identifiers to record</h3>
+      <p class="muted">Your ticks appear on the sheet. Switching profile resets them.</p>
+      <ul id="identifiers-list" class="checklist"></ul>
+
+      <h3>Preservation steps</h3>
+      <ul id="preservation-list" class="checklist"></ul>
+    </section>
+
+    <div class="output-col">
+      <section class="paper" aria-labelledby="watch-heading">
+        <div class="line">
+          <div>
+            <span class="k">Client-side query builder</span>
+            <h2 id="watch-heading">Marketplace &amp; auction searches</h2>
+          </div>
+          <span class="badge" id="query-badge">Enter keywords</span>
+        </div>
+
+        <p>Opening a link shares the displayed search terms with that website. Check the search box and filters on arrival. Some sites may require sign-in or a manual search.</p>
+        <p id="query-preview" class="muted"></p>
+        <div id="marketplace-list" class="channel-grid"></div>
+
+        <div class="safety-box" role="note">
+          <strong>Safety first:</strong> <span id="safety-notice"></span>
+        </div>
+
+        <hr>
+
+        <h3>Property registers &amp; reporting</h3>
+        <p class="muted">Some services are independent businesses and may charge fees. Registration does not report the theft to police.</p>
+        <div id="registries-list" class="registry-list"></div>
+      </section>
+
+      <section class="paper" aria-labelledby="horizons-heading">
+        <span class="k">Suggested routine</span>
+        <h2 id="horizons-heading">Ways to follow up</h2>
+        <div id="horizons-list" class="horizons-grid"></div>
+        <p id="epistemic-caveat" class="caveat"></p>
+      </section>
+
+      <section class="paper" aria-labelledby="sheet-heading">
+        <div class="line">
+          <div>
+            <span class="k">Offline handoff · Zero upload</span>
+            <h2 id="sheet-heading">Forensic property evidence sheet</h2>
+          </div>
+        </div>
+        <p class="muted">Exports and clipboard copies include the optional details above. Keep them private and add full serial numbers separately when contacting police or your insurer.</p>
+        <textarea id="sheet-preview" rows="12" readonly spellcheck="false" autocomplete="off" aria-label="Forensic property evidence sheet preview"></textarea>
+        <div class="actions">
+          <button id="btn-download" type="button">Download .txt sheet</button>
+          <button id="btn-print" class="secondary" type="button">Print / Save PDF</button>
+          <button id="btn-copy" class="secondary" type="button">Copy text</button>
+        </div>
+        <p id="sheet-status" class="muted" role="status"></p>
+      </section>
+    </div>
+  </div>
+
+  <footer>
+    <a href="/find/">Compare public appeals</a> ·
+    <a href="/sources/">Force coverage</a> ·
+    <a href="/">National map &amp; outcomes</a> ·
+    <span>Independent public-interest tool · Zero network tracking · <a href="https://www.police.uk/pu/contact-us/" rel="noopener noreferrer" target="_blank">Police.uk ↗</a></span>
+  </footer>
+</main>
+<pre id="printed"></pre>
+</body>
+</html>

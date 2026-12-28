@@ -1,0 +1,787 @@
+{
+  "schema_version": "1.0.0",
+  "generated_at_utc": "2026-12-28T10:49:11Z",
+  "provenance": "All raw input links and hashes were checked against publisher downloads when this release was assembled. Historical HTTP statuses and the release timestamp remain fixed on replay. The sample_bulletins field lists all 47 bulletins in source order.",
+  "pipeline_script": "pipeline/ingest_justice_observatory.py",
+  "observatory": "UK Crime & Justice Open Observatory (v0.9.0)",
+  "licence": "Open Government Licence v3.0 (OGL v3.0)",
+  "global_unit_boundary_warning": "CRITICAL STATISTICAL BOUNDARY: Police-recorded offences (Home Office / ONS CSS), CPS suspect pre-charge decisions & defendant prosecutions (CPS MI), Crown Court cases & completed defendants (MoJ CCSQ), point-in-time prison stock (HMPPS/OMSQ), completed immigration returns (Home Office), and sequential POCA stages (assets denied vs orders imposed vs cash recovered) use DIFFERENT statistical units, timeframes, and denominators. NEVER divide court convictions by police-recorded offences, NEVER divide annual FNO returns by prison stock, and NEVER add POCA freezes/restraints to POCA cash recovered.",
+  "datasets": {
+    "ons_crime_severity_score": {
+      "jurisdiction": "England & Wales (43 territorial PFAs + Regions + CSPs)",
+      "comparability_tag": "exact_within_ew",
+      "statistical_unit": "Sentence-weighted police-recorded offences per resident population (ONS CSS experimental statistics)",
+      "denominator": "ONS mid-year resident population estimates (NOTE: distorts City of London due to tiny ~10k resident base vs high daytime workforce)",
+      "unit_boundary_warning": "ONS CSS weights offences by mean custodial sentence length/fine equivalents. Exclude City of London from raw per-capita rankings; note GMP iOPS recording disruption in 2019-20/2020-21 and Humberside outcomes QA caveat.",
+      "outputs": {
+        "ons_css_pfa": {
+          "path": "data/justice/ons_css_pfa.csv",
+          "rows": 8855,
+          "bytes": 709606,
+          "sha256": "e0ba37f823ca7a578a1533caa53cc5071acdad6fceadefdd420d11cd1eec35e7",
+          "columns": [
+            "financial_year",
+            "year_ending",
+            "geography_type",
+            "geography_code",
+            "force",
+            "offence_group",
+            "css_score",
+            "offence_rate_per_1000",
+            "caveat_flag"
+          ]
+        },
+        "ons_css_csp": {
+          "path": "data/justice/ons_css_csp.csv",
+          "rows": 21000,
+          "bytes": 1812085,
+          "sha256": "bf6e67359a1b8ed3eef47e5bb985548fc5818ee14e81ee58b806b384d87dc8c1",
+          "columns": [
+            "financial_year",
+            "year_ending",
+            "csp_code",
+            "csp_name",
+            "force",
+            "offence_group",
+            "css_score",
+            "offence_rate_per_1000",
+            "caveat_flag"
+          ]
+        },
+        "ons_css_weights": {
+          "path": "data/justice/ons_css_weights.csv",
+          "rows": 1677,
+          "bytes": 325639,
+          "sha256": "cef5a3159bc19a0bf39a1e602aa14a0edc099c24cfa4718488543444e4332bbd",
+          "columns": [
+            "weight_table",
+            "broad_group",
+            "offence_code",
+            "offence_name",
+            "offence_category",
+            "css_weight"
+          ]
+        }
+      }
+    },
+    "moj_crown_court_ccsq": {
+      "jurisdiction": "England & Wales",
+      "comparability_tag": "incompatible_with_recorded_offences",
+      "statistical_unit": "Crown Court cases (receipts/disposals/open stock in C1/O1/RDOS), scheduled trials (C2), and completed defendants (T4)",
+      "denominator": "Open Crown Court caseload stock (cases); scheduled trials excluding vacated (trial effectiveness %); valid completed defendants (timeliness median/mean days)",
+      "unit_boundary_warning": "Crown Court open cases are a point-in-time stock; receipts/disposals are quarterly flows; timeliness counts completed defendants (not offences). Never divide court disposals by Home Office recorded crime.",
+      "outputs": {
+        "moj_crown_court_quarterly": {
+          "path": "data/justice/moj_crown_court_quarterly.csv",
+          "rows": 43,
+          "bytes": 9466,
+          "sha256": "c6113d05f1d32c87e6b277a889db3e4892e19e4671d323b8032c4772e7811224",
+          "columns": [
+            "year",
+            "quarter",
+            "period",
+            "receipts_all",
+            "disposals_all",
+            "open_cases_all",
+            "receipts_trials",
+            "disposals_trials",
+            "open_cases_trials",
+            "open_cases_tew_trials",
+            "open_cases_indictable_trials",
+            "open_cases_sentence",
+            "open_cases_appeals",
+            "trials_total",
+            "trials_effective",
+            "trials_effective_pct",
+            "trials_cracked",
+            "trials_cracked_pct",
+            "trials_ineffective",
+            "trials_ineffective_pct",
+            "trials_vacated",
+            "timeliness_completed_defendants",
+            "timeliness_valid_defendants",
+            "median_days_offence_to_charge",
+            "median_days_charge_to_first_listing",
+            "median_days_sending_to_main_hearing",
+            "median_days_main_hearing_to_completion",
+            "median_days_offence_to_completion",
+            "mean_days_offence_to_completion",
+            "median_days_pre_court",
+            "median_days_at_court",
+            "open_caseload_valid_cases",
+            "open_caseload_median_days",
+            "open_caseload_mean_days",
+            "open_trials_median_days",
+            "open_trials_mean_days"
+          ]
+        },
+        "moj_court_areas": {
+          "path": "data/justice/moj_court_areas.csv",
+          "rows": 742,
+          "bytes": 68578,
+          "sha256": "9a28edfe79d1df678b7275ff7c3ca0fd2be7dc297d10fe0085a699e278f4466a",
+          "columns": [
+            "year",
+            "quarter",
+            "period",
+            "breakdown_type",
+            "region",
+            "lcjb_area",
+            "offence_group",
+            "receipts",
+            "disposals",
+            "open_cases",
+            "included_in_offence_group"
+          ]
+        }
+      }
+    },
+    "cps_quarterly_data_summary": {
+      "jurisdiction": "England & Wales (14 CPS Areas + Central Casework Divisions; 43 territorial PFAs + BTP)",
+      "comparability_tag": "incompatible_with_recorded_offences",
+      "statistical_unit": "CPS suspect pre-charge decisions & finalised defendant prosecutions (CPS management information)",
+      "denominator": "CPS legal charging decisions (charge rate %); completed CPS prosecutions (conviction rate % and victim-related stops as a share of completions)",
+      "unit_boundary_warning": "CPS conviction rate (~81.2%) applies ONLY to completed CPS prosecutions, NOT all police-recorded offences. Metropolitan Police spans BOTH CPS London North and London South.",
+      "outputs": {
+        "cps_area_quarterly": {
+          "path": "data/justice/cps_area_quarterly.csv",
+          "rows": 468,
+          "bytes": 45429,
+          "sha256": "4fffec2bb8bccd54c47d5d286517fa67f967ee110a102fead887ea90906eb850",
+          "columns": [
+            "cps_quarter",
+            "quarter_end_month",
+            "metric_window",
+            "cps_area",
+            "referrals",
+            "pre_charge_decisions",
+            "legal_decisions",
+            "charged",
+            "charge_rate_pct",
+            "avg_days_referral_to_charge",
+            "total_prosecutions",
+            "convictions",
+            "conviction_rate_pct",
+            "non_convictions",
+            "non_conviction_rate_pct",
+            "victim_attrition_stops",
+            "victim_attrition_pct",
+            "avg_days_charge_to_finalisation",
+            "live_crown_court_caseload"
+          ]
+        },
+        "cps_pfa_latest": {
+          "path": "data/justice/cps_pfa_latest.csv",
+          "rows": 44,
+          "bytes": 6075,
+          "sha256": "3eb57dd2b6dce93a8ab60a5db0a6bdb6a8e4e8d214db13a9ba970dd43fed466f",
+          "columns": [
+            "rolling_period",
+            "force",
+            "cps_source_force_name",
+            "is_territorial_ew43",
+            "cps_area",
+            "referrals",
+            "pre_charge_decisions",
+            "legal_decisions",
+            "charged",
+            "charge_rate_pct",
+            "avg_days_referral_to_charge",
+            "total_prosecutions",
+            "convictions",
+            "conviction_rate_pct",
+            "non_convictions",
+            "non_conviction_rate_pct",
+            "avg_days_charge_to_finalisation"
+          ]
+        },
+        "pfa_to_cps_area_map": {
+          "path": "data/justice/pfa_to_cps_area_map.json",
+          "bytes": 7341,
+          "sha256": "90083cbe983a4748a54e7f77ca9f96ea4c6d1a79e79c0a95a9832a6e1886da56",
+          "territorial_forces_count": 43,
+          "cps_areas_count": 14
+        }
+      }
+    },
+    "home_office_poca_asset_recovery": {
+      "jurisdiction": "England, Wales and Northern Ireland (excludes Scotland)",
+      "comparability_tag": "exact_within_ew_ni_non_additive_stages",
+      "statistical_unit": "GBP millions (nominal & real) and order counts across sequential POCA 2002 stages (JARD & NCA)",
+      "denominator": "England, Wales & Northern Ireland agency returns; ARIS allocations reflect statutory revenue-sharing formula",
+      "unit_boundary_warning": "NEVER add Assets Denied/Frozen (\u00a31,053.4m in FY25-26) to Cash Recovered (\u00a3345.3m) or Confiscation Orders Imposed (\u00a3367.3m). Receipts include multi-year collections on prior orders. Table 1 note 3 identifies 2025-26 prices, yet the published 2025-26 real and nominal amounts differ. Both source amounts are preserved. Use nominal amounts for reconciliation.",
+      "outputs": {
+        "poca_asset_recovery": {
+          "path": "data/justice/poca_asset_recovery.csv",
+          "rows": 621,
+          "bytes": 180723,
+          "sha256": "558eedfe35eb8d6773a1e090b565935c83d7a5742f6cb488c22464c2523552e3",
+          "columns": [
+            "record_type",
+            "financial_year",
+            "jurisdiction",
+            "agency",
+            "sector",
+            "pipeline_stage",
+            "metric",
+            "value_gbp_millions",
+            "volume_orders",
+            "source_table",
+            "non_additive_warning"
+          ]
+        }
+      }
+    },
+    "home_office_fno_returns": {
+      "jurisdiction": "UK-wide",
+      "comparability_tag": "incompatible_missing_eligible_denominator",
+      "statistical_unit": "Completed immigration returns events (aggregate counts ONLY; zero PII, zero nationality profiling)",
+      "denominator": "The source tables do not provide a legally eligible deportation cohort denominator",
+      "unit_boundary_warning": "Deportations are a subset of FNO returns (which include enforced, voluntary/ERS/FRS, and port returns). Home Office does NOT publish an enforced/voluntary split inside Ret_D03; UK-wide enforced/voluntary/port totals come from Ret_D01. Never divide annual returns by prison stock or infer demographic criminality.",
+      "outputs": {
+        "fno_returns_quarterly": {
+          "path": "data/justice/fno_returns_quarterly.csv",
+          "rows": 220,
+          "bytes": 86490,
+          "sha256": "68ace5e73c37b29ec31c8cce96363c1939fe44f51ec534d700e8de728a9f8a0c",
+          "columns": [
+            "table_section",
+            "period",
+            "year",
+            "quarter",
+            "offence_group",
+            "sentence_length_band",
+            "fno_returns_count",
+            "uk_all_enforced_returns",
+            "uk_all_voluntary_returns",
+            "uk_all_port_returns",
+            "source_table",
+            "missing_denominator_note"
+          ]
+        }
+      }
+    },
+    "hmpps_prison_capacity_and_omsq": {
+      "jurisdiction": "England & Wales custody estate (excludes Scotland & Northern Ireland)",
+      "comparability_tag": "exact_within_ew_stock",
+      "statistical_unit": "Point-in-time prisoners held & usable operational capacity places (stock)",
+      "denominator": "Usable Operational Capacity = sum of establishment operational capacities minus HMPPS Operating Margin (1,490 overall / 1,310 adult male as of Dec 2026)",
+      "unit_boundary_warning": "Prison population is a point-in-time stock, not an annual flow. Weekly HMPPS operational capacity rows and monthly MoJ OMSQ custody-type rows (remand/sentenced/non-criminal) are separated via `series_granularity`.",
+      "outputs": {
+        "hmpps_prison_capacity": {
+          "path": "data/justice/hmpps_prison_capacity.csv",
+          "rows": 229,
+          "bytes": 32253,
+          "sha256": "83204af620c3805ca1c433b2b26afabcd2012da360098b444569c087d9d2fb13",
+          "columns": [
+            "series_granularity",
+            "snapshot_date",
+            "total_population",
+            "usable_operational_capacity",
+            "headroom_places",
+            "occupancy_pct",
+            "adult_male_population",
+            "adult_male_capacity",
+            "female_population",
+            "female_capacity",
+            "ycs_population",
+            "ycs_capacity",
+            "hdc_caseload",
+            "remand_population",
+            "remand_share_pct",
+            "sentenced_population",
+            "non_criminal_population",
+            "source_series"
+          ],
+          "weekly_bulletins_ingested": 47,
+          "weekly_snapshots_total": 93,
+          "monthly_omsq_snapshots_total": 136
+        }
+      }
+    }
+  },
+  "raw_sources": {
+    "ons_css_datatool": {
+      "landing_url": "https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/datasets/crimeseverityscoreexperimentalstatistics/current",
+      "download_url": "https://www.ons.gov.uk/file?uri=/peoplepopulationandcommunity/crimeandjustice/datasets/crimeseverityscoreexperimentalstatistics/current/datatool.xls",
+      "http_verified_status": 200,
+      "release_date": "2025-12-09",
+      "period": "Financial years 2002-03 to 2024-25 (Year ending March 2025)",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cache_filename": "ons_css_datatool_mar2025.xls",
+      "bytes": 13923328,
+      "sha256": "3b8de2f6d9e3df6278643ec0e108e81c7fc47034d774c47a367646d66d70b1db"
+    },
+    "moj_ccsq_tables": {
+      "landing_url": "https://www.gov.uk/government/statistics/criminal-court-statistics-quarterly-july-to-september-2026",
+      "download_url": "https://assets.publishing.service.gov.uk/media/6b1939909155be4b7811ec2e/ccsq_publication_tables_2026_Q3.ods",
+      "http_verified_status": 200,
+      "release_date": "2026-12-10",
+      "period": "Q1 2016 to Q3 2026 (July to September 2026)",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cache_filename": "ccsq_publication_tables_2026_Q3.ods",
+      "bytes": 383691,
+      "sha256": "035c5d05d3760b8afed2fed4a008c56df4c72e0ffa1666b607649fbff5d65f6a"
+    },
+    "moj_cc_rdos_tool": {
+      "landing_url": "https://www.gov.uk/government/statistics/criminal-court-statistics-quarterly-july-to-september-2026",
+      "download_url": "https://assets.publishing.service.gov.uk/media/6b1a7b4a984d0a9fa8f8b312/cc_rdos_tool.xlsx",
+      "http_verified_status": 200,
+      "release_date": "2026-12-10",
+      "period": "Q1 2016 to Q3 2026 (Crown Court Receipts, Disposals, Open Cases by Region/LCJB/Offence)",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cache_filename": "cc_rdos_tool.xlsx",
+      "bytes": 2300377,
+      "sha256": "b3c56133494c7d3aee17e267551349b1cb9f7ee8c1406076c66433eea023f84a"
+    },
+    "cps_area_q1_26_27": {
+      "landing_url": "https://www.cps.gov.uk/publication/cps-data-summary-quarter-1-2026-2027",
+      "download_url": "https://www.cps.gov.uk/sites/default/files/documents/publications/CPS-Area-Level-Data-Tables-Q1-26-27.xlsx",
+      "http_verified_status": 200,
+      "release_date": "2026-10-22",
+      "period": "Rolling year Q2 25-26 to Q1 26-27",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cache_filename": "CPS-Area-Level-Data-Tables-Q1-26-27.xlsx",
+      "bytes": 255520,
+      "sha256": "9eb0e5887747356704e96e44e267864ce6815f3d44e97bd7cc20cf0925cf7971"
+    },
+    "cps_precharge_q1_26_27": {
+      "landing_url": "https://www.cps.gov.uk/publication/cps-data-summary-quarter-1-2026-2027",
+      "download_url": "https://www.cps.gov.uk/sites/default/files/documents/publications/Pre-Charge-Data-Tables-Q1-26-27.xlsx",
+      "http_verified_status": 200,
+      "release_date": "2026-10-22",
+      "period": "Q2 25-26 to Q1 26-27",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cache_filename": "Pre-Charge-Data-Tables-Q1-26-27.xlsx",
+      "bytes": 425034,
+      "sha256": "48215bfe0be3c21b11330a4b2e2614eee6f8e236124300d7e6953b6aa0d1f933"
+    },
+    "cps_prosecution_q1_26_27": {
+      "landing_url": "https://www.cps.gov.uk/publication/cps-data-summary-quarter-1-2026-2027",
+      "download_url": "https://www.cps.gov.uk/sites/default/files/documents/publications/Prosecution-Data-Tables-Q1-26-27.xlsx",
+      "http_verified_status": 200,
+      "release_date": "2026-10-22",
+      "period": "Q2 25-26 to Q1 26-27",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cache_filename": "Prosecution-Data-Tables-Q1-26-27.xlsx",
+      "bytes": 96151,
+      "sha256": "5dab94b3ea73dd183c5614a4ee48fa10f75181af92e039555c2c02ef8c353eb7"
+    },
+    "cps_caseload_q1_26_27": {
+      "landing_url": "https://www.cps.gov.uk/publication/cps-data-summary-quarter-1-2026-2027",
+      "download_url": "https://www.cps.gov.uk/sites/default/files/documents/publications/CPS-Court-Caseload-Tables-Q1-26-27.xlsx",
+      "http_verified_status": 200,
+      "release_date": "2026-10-22",
+      "period": "Monthly April 2019 to June 2026",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cache_filename": "CPS-Court-Caseload-Tables-Q1-26-27.xlsx",
+      "bytes": 145375,
+      "sha256": "c40af5612c7639550d75ca42cfeb1310310febaa6934ac11b638bbbc15d2702d"
+    },
+    "cps_area_q4_25_26": {
+      "landing_url": "https://www.cps.gov.uk/publication/cps-data-summary-quarter-4-2025-2026",
+      "download_url": "https://www.cps.gov.uk/sites/default/files/documents/publications/CPS-Area-Level-Data-Tables-Q4-25-26.xlsx",
+      "http_verified_status": 200,
+      "release_date": "2026-07-23",
+      "period": "Rolling year Q1 25-26 to Q4 25-26",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cache_filename": "CPS-Area-Level-Data-Tables-Q4-25-26.xlsx",
+      "bytes": 255390,
+      "sha256": "e7e988f51c786baf39f1d52d0737016feb674dfb22bd1f35d806a33df46dcb07"
+    },
+    "cps_area_q3_25_26": {
+      "landing_url": "https://www.cps.gov.uk/publication/cps-data-summary-quarter-3-2025-2026",
+      "download_url": "https://www.cps.gov.uk/sites/default/files/documents/publications/CPS-Area-Level-Data-Tables-Q3-25-26.xlsx",
+      "http_verified_status": 200,
+      "release_date": "2026-04-23",
+      "period": "Rolling year Q4 24-25 to Q3 25-26",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cache_filename": "CPS-Area-Level-Data-Tables-Q3-25-26.xlsx",
+      "bytes": 248432,
+      "sha256": "368984e69c7bc430f57f1cc78c1d4113e34f7d1dfa60345b501ced06508430af"
+    },
+    "cps_area_q2_25_26": {
+      "landing_url": "https://www.cps.gov.uk/publication/cps-data-summary-quarter-2-2025-2026",
+      "download_url": "https://www.cps.gov.uk/sites/default/files/documents/publications/CPS-Area-Level-Data-Tables-Q2-25-26.xlsx",
+      "http_verified_status": 200,
+      "release_date": "2026-01-15",
+      "period": "Rolling year Q3 24-25 to Q2 25-26",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cache_filename": "CPS-Area-Level-Data-Tables-Q2-25-26.xlsx",
+      "bytes": 253935,
+      "sha256": "5f9ed0a8832e3bacceba1c7d9b73b1ae557cbe540a23803b3002d36cb202d78b"
+    },
+    "cps_area_q1_25_26": {
+      "landing_url": "https://www.cps.gov.uk/publication/cps-data-summary-quarter-1-2025-2026",
+      "download_url": "https://www.cps.gov.uk/sites/default/files/documents/publications/CPS-Area-Level-Data-Tables-Q1-25-26-updated.xlsx",
+      "http_verified_status": 200,
+      "release_date": "2025-10-16",
+      "period": "Rolling year Q2 24-25 to Q1 25-26",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cache_filename": "CPS-Area-Level-Data-Tables-Q1-25-26-updated.xlsx",
+      "bytes": 251273,
+      "sha256": "15d76e28e263a88287364270029cf2b5efa7c0bb7430b04250602081cc65c6a7"
+    },
+    "cps_area_q4_24_25": {
+      "landing_url": "https://www.cps.gov.uk/publication/cps-data-summary-quarter-4-2024-2025",
+      "download_url": "https://www.cps.gov.uk/sites/default/files/documents/publications/CPS-Area-Level-Data-Tables-Q4-24-25-updated.xlsx",
+      "http_verified_status": 200,
+      "release_date": "2025-07-17",
+      "period": "Rolling year Q1 24-25 to Q4 24-25",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cache_filename": "CPS-Area-Level-Data-Tables-Q4-24-25-updated.xlsx",
+      "bytes": 251257,
+      "sha256": "1f4595913975efe87c860e7c5f1b56e353ecc41a4d50917b51e2fdbbe810dfbf"
+    },
+    "ho_poca_tables": {
+      "landing_url": "https://www.gov.uk/government/statistics/asset-recovery-statistics-financial-years-ending-2021-to-2026",
+      "download_url": "https://assets.publishing.service.gov.uk/media/6aa7d2006d3764db169045a9/asset-recovery-financial-years-2021-to-2026-tables.ods",
+      "http_verified_status": 200,
+      "release_date": "2026-09-10",
+      "updated_date": "2026-09-15",
+      "period": "Financial years 2020-21 to 2025-26",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cache_filename": "asset-recovery-financial-years-2021-to-2026-tables.ods",
+      "bytes": 241563,
+      "sha256": "b8d64c9856e79638eb48ca449ab74c06ffca6f0b5380fd0b74ac731aaa4123d1"
+    },
+    "ho_returns_summary": {
+      "landing_url": "https://www.gov.uk/government/statistics/immigration-system-statistics-year-ending-september-2026",
+      "download_url": "https://assets.publishing.service.gov.uk/media/6b0473d3992d28898996bcb3/returns-summary-sep-2026-tables.ods",
+      "http_verified_status": 200,
+      "release_date": "2026-11-26",
+      "period": "2004 to Year ending September 2026",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cache_filename": "returns-summary-sep-2026-tables.ods",
+      "bytes": 66031,
+      "sha256": "8226a7bea262dbd2d806cc94f6d52aff076f51d901592f154f6fc089f7fe8eb8"
+    },
+    "ho_returns_datasets": {
+      "landing_url": "https://www.gov.uk/government/statistics/immigration-system-statistics-year-ending-september-2026",
+      "download_url": "https://assets.publishing.service.gov.uk/media/6afd7f5160771543f4a44e5f/returns-datasets-sep-2026.xlsx",
+      "http_verified_status": 200,
+      "release_date": "2026-11-26",
+      "period": "Quarterly 2004 Q1 to 2026 Q3",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cache_filename": "returns-datasets-sep-2026.xlsx",
+      "bytes": 16072821,
+      "sha256": "e27e7e50f1873164e099fee1696a7b6a42d00453ac0cb09e17fc447791b489a3"
+    },
+    "moj_omsq_prison_sep2026": {
+      "landing_url": "https://www.gov.uk/government/statistics/offender-management-statistics-quarterly-april-to-june-2026",
+      "download_url": "https://assets.publishing.service.gov.uk/media/6ae1403fee0b648ce360628c/prison-population-30-Sept-2026.ods",
+      "http_verified_status": 200,
+      "release_date": "2026-10-29",
+      "period": "Monthly 30 September 2025 to 30 September 2026",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cache_filename": "prison-population-30-Sept-2026.ods",
+      "bytes": 115765,
+      "sha256": "4165c321e88619c7257892c8a814d0578a3384da6f62f0676ad2a3672147db2a"
+    },
+    "moj_omsq_prison_annual_2026": {
+      "landing_url": "https://www.gov.uk/government/statistics/offender-management-statistics-quarterly-january-to-march-2026",
+      "download_url": "https://assets.publishing.service.gov.uk/media/6a69e0e116bc92f51e1a4310/prison-population-2026.ods",
+      "http_verified_status": 200,
+      "release_date": "2026-07-30",
+      "period": "Monthly 30 June 2015 to 30 June 2026",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "cache_filename": "prison-population-2026.ods",
+      "bytes": 643479,
+      "sha256": "6a3903869a9d3b5ad672cefa20f4f36572ab1de63b10be21a57818501ea15269"
+    },
+    "hmpps_weekly_estate_2026": {
+      "landing_url": "https://www.gov.uk/government/publications/prison-population-weekly-estate-figures-2026",
+      "api_index_url": "https://www.gov.uk/api/content/government/publications/prison-population-weekly-estate-figures-2026",
+      "http_verified_status": 200,
+      "release_date": "2026-01-05",
+      "period": "Weekly bulletins from 5 January to 21 December 2026, plus available prior-year comparisons. Some weeks are absent.",
+      "licence": "Open Government Licence v3.0 (OGL v3.0)",
+      "bulletins_ingested": 47,
+      "sample_bulletins": [
+        {
+          "title": "Population bulletin: weekly 21 December 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6b29088ee5a4867a05ed29e3/PSWEBREPORT_21_12.ods",
+          "sha256": "f8fb165ce109ab341e331b0f12ecd876c365de2415f9931f12967aeea102fa3a",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 14 December 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6b1fc6f7b13e8be19e32d13b/prison-pop-14-december-2026.ods",
+          "sha256": "48842d10b844631e9a5c19857b96131448b29dddcd18c17722baf1089ad1058c",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 7 December 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6b1689f2b9dd7b9767123fee/prison-pop-7-dec-2026.ods",
+          "sha256": "14ca7dbcc1eb6e098f729f15df40272518fc594e54b55b1061f5e4d477c00fae",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 30 November 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6b0d41c71467fac8f01bd8aa/PSWEBREPORT_30_November.ods",
+          "sha256": "2497d2f18e06b019dec0ff26202fea7c29c93c25b8c87fa1788092357cae642f",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 23 November 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6b040bd67851d12bf3b2465d/prison-pop-23-nov-2026.ods",
+          "sha256": "21dee16dca8b2bf2f48046f5179b41951cdfecaf5b6ba4e0a408586ed7ac087e",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 16 November 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6afad764947e76cbe4c5c07d/PSWEBREPORT_16_nov.ods",
+          "sha256": "2792cfa9e68bc86458c793b0439b2f4fa04051830b9244c54b7acb721f345f35",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 9 November 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6af1bc76d6bb0a40c4a5c815/prison-pop-9-nov-2026.ods",
+          "sha256": "78ad05dc256849e6fcebe8aa22a988313829afa5db146a0396f837aec0cafb52",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 2 November 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6ae8806f6861d7adfda2721c/prison-pop-2-nov-2026.ods",
+          "sha256": "f27790d7aa6564a895949f781f78f59ba8979239d48ed8a2188a7a3ae2eaae32",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 26 October 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6adf1db1d798ae11e9bc5cb8/PSWEBREPORT_26_Oct.ods",
+          "sha256": "e4b0b7017068d803abefbe53e43a3b5a3cc5deb909348b3640310afac3ba4f3f",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 19 October 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6ad5f05d67af5c09d04797ac/prison-pop-19-oct-2026.ods",
+          "sha256": "5fd5190376b4b474424bb5063ee2c5773d3a804f73a04b0a0a53d4a6d9e571ed",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 12 October 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6accaf1eb016250bca013bbd/PSWEBREPORT_12_October.ods",
+          "sha256": "373dce9d318d96fb29d1a6369422c3f87715bf43b29666a00bf59999a4626d27",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 5 October 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6ac381ea11ed58342ad8e476/prison-pop-5-oct-2026.ods",
+          "sha256": "dfaf8a0740619b5578376710adc606670b298899ac659ef0a9e60e0c4b0b3bb2",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 28 September 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6aba2acafceb6fb3a6501267/PSWEBREPORT_28_9_26.ods",
+          "sha256": "11a58120232ae95b0ce0fee3d8178604e40a1ef72a368115fff4c7382a027d91",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 21 September 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6ab1027544ec1aa417346d22/prison-pop-21-sept-2026.ods",
+          "sha256": "d7bdaa3923018ae4e2fc6456495741d1e1fa6004592a045b09a512352b2940ed",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 14 September 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6aa7c5d26d3764db1690457e/prison-pop-14-sept-2026.ods",
+          "sha256": "23a2d295b0fd07ac7454a4260b53c6d34a1a16da369aff1e418f16087e096363",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 7 September 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6a9e95b85a0c25165ae469c2/prison-pop-7-sept-2026.ods",
+          "sha256": "4426920e8e46b1f00a9c4f38e5de9a16d11ae22712864eaa2e6c9c4e28000559",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 24 August 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6a8c3338a8f84a582b84282f/PSWEBREPORT.ods",
+          "sha256": "54ebb2865d8e1853bcd70a16b7f0ad62c17b043881b65c90b6574608a78957c3",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 17 August 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6a82bfaf03b4fe14b1e7ded5/prison-pop-17-aug-2026.ods",
+          "sha256": "d885ed7e24519bc8bda69cfc543184f6788b5b8a8090cf4112627e07f9c15717",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 10 August 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6a79a4809fad0e27bebabe5a/prison-pop-10-august-2026.ods",
+          "sha256": "1951f9618ce68a33a4009327009cdad380f2a9b2d48a83e25c34543f4d567b62",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 3 August 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6a708129895ee729c0e5b42d/PSWEBREPORT_3_August.ods",
+          "sha256": "fa165df741537a4137c4834a859dcda7293692fab793dab47ef1d7a38b57debc",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 27 July 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6a67396bf02dfa8e780938fa/prison-pop-27-july-2026.ods",
+          "sha256": "f0e36f116b70dee9f20264e06258682822b7f3505edf920bf2ac48747a92d9f6",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 20 July 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6a5de5727eb057103bd946d7/prison-pop-20-july-2026.ods",
+          "sha256": "7b3853d2a66cb16427b1ed84163204a7c55c1ace836153cedfdb2032d022133d",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 13 July 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6a54b7879e9c95844ae64d73/prison-pop-13-july-2026.ods",
+          "sha256": "30dc6e0e5c311b078693b7ba0df10afd1b7c08a362514060f5f555bd9bb5e692",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 6 July 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6a4b8609045e1108aaa5ebb3/PSWEBREPORT_6_July_2026.ods",
+          "sha256": "89700341760a2d538555b09a9ddc0920c7c86585dfefed09639251fdb08df310",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 29 June 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6a424c037ac6fd9c6a94ab06/PSWEBREPORT_29_6_26.ods",
+          "sha256": "790acec81c9098920217dc4e5fd88feb0a001c8b5404c546937024b3086e7b3e",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 22 June 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6a38f1c46422bec01b1178ab/PSWEBREPORT_22_June_26.ods",
+          "sha256": "4a40e8afe24e762dc76da72fa6d6b8a52f650a47ed95d9129ba2826eeba973c0",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 15 June 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6a2fcdb1a3674dfd3eb50896/PSWEBREPORT_15_June_26.ods",
+          "sha256": "03ed6971abf04352fccfd5e57eca70c32dd11b3032062543dc22dd3af219578b",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 8 June 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6a267ecf56960b0542c0b133/PSWEBREPORT_8_June_26.ods",
+          "sha256": "4d8b4e9a4df254e1a2b0f2eb64ce8a21991b7333b3810215e46436ce69ebe794",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 1 June 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6a1d44fd65bc5f798327f566/PSWEBREPORT_1_June_2026.ods",
+          "sha256": "c8216386206255da95ae3eb9392bee1e1585548af3bfe6709a43bf940b941fe4",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 18 May 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6a0aea2cc75cc34a8ff8f3d8/PSWEBREPORT_Mon_18_May.ods",
+          "sha256": "a6c36257cf4a0e8929c36646866c0faedb82a69960b46f45b2a0099f02d0beeb",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 11 May 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6a01b1e3e71c4cdf4026b99c/prison-pop-11-may-2026.ods",
+          "sha256": "882d05f468334c186bd175797b5de2c700aa14ff0dcc76616533049732a7ebad",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 27 April 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/69ef257a9ca985145673b9c7/prison-pop-27-apr-2026.ods",
+          "sha256": "d36bc30e99a5a0b88f6b4cd85c1d8920176ff352402d1b3ade75f4d2f9b338bc",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 20 April 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/69e5e4df2570f65c2716d9c3/prison-pop-20-april-2026.ods",
+          "sha256": "8ba10db328a68b41d5847b407d20823113c577f6b0c86c30518258f591a30b42",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 13 April 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/69dccbc86b695d635c34dca2/PSWEBREPORT_13_april_2026.ods",
+          "sha256": "416c58b807f3094c97a3201deebf394d4dea749a3c0851aa59026471954f931a",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 30 March 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/69ca54dd94c191d28596ec8f/prison-pop-30-march-2026.ods",
+          "sha256": "f7081cae7dfa182e33e7ae54e5ff94f038885471ff1ed7e14b40f6bc67426dbf",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 23 March 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/69c121cbb920af63be1c7634/prison-pop-23-mar-2026.ods",
+          "sha256": "d70032d039ab414a7c6e009d7ba89865515be39684e4a2dd2422c540de5b82f8",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 16 March 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/69b7e4f3ba47c264e6c8cfa2/prison-pop-16-march-2026.ods",
+          "sha256": "a38dc4b9bd30a06fcac23a140e6461cd7783412371accc0667d01c646f9f8b94",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 9 March 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/69aeab1abde9c3f213c899bd/prison-pop-9-march-2026.ods",
+          "sha256": "b7022562beea620b9738a6b8178a414ff94fd17615ca7594e33cdee5924e9290",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 2 March 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/69a55fc446e50eda5c46b554/prison-pop-2-march-2026.ods",
+          "sha256": "0db8d37813e0d519c495c90c6311ca453b7c3cff2af09d70af9ae56a787edcb7",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 23 February 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/699c39d2882eb23165f12714/prison-pop-23-feb-2026.ods",
+          "sha256": "0860ad69f9fa28235619ea349e7301ff34f0d90516bc868f09d4223940811258",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 16 February 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6992e473492ea446ea7f4439/PSWEBREPORT_16_February.ods",
+          "sha256": "0033bb0a8adae6614eb8797531f23e5f6466deab10fc0e24229ad404097d0f9b",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 9 February 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6989b940cfe7ccf77efbc7b9/prison-pop-9-feb-2026.ods",
+          "sha256": "ae992c49a4a2044b96979226423b328f30704fd66d23cbe31d50c6799bb63bbe",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 2 February 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6980864dec71a16669612dce/prison-pop-2-february-2026.ods",
+          "sha256": "f1313e8c8cacd5a6abf6216d68271ca393c56102adc1f56ff063e76bb00ae432",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 26 January 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/69773d4d276692606c0137e4/PSWEBREPORT_26_Jan.ods",
+          "sha256": "0f8ebb7c980cd05c87c11587b82b83d1a9d5bd171f51de661469f21eeedb2a64",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 19 January 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/696e1180719d837d69afc7e9/PSWEBREPORT_19_Jan.ods",
+          "sha256": "e4a08eb98d3ed930d53c618fd70672a23b4f7d21475c04d1ff9f568221dcc940",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 12 January 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/6964d5a599fbdc498faeccca/prison-pop-12-january-2026.ods",
+          "sha256": "ce2a7c60df623bd998837b7d251e971ce89ac64a7a83dbc61c17f1a9251c2b59",
+          "http_status": 200
+        },
+        {
+          "title": "Population bulletin: weekly 5 January 2026",
+          "url": "https://assets.publishing.service.gov.uk/media/695badc4295a95414df21afd/PSWEBREPORT_5_Jan.ods",
+          "sha256": "c5a9b198203c2531aec7b56c7f4a0f0d0f5b3169fc3777c7f28aa8ff31a871ee",
+          "http_status": 200
+        }
+      ],
+      "updated_date": "2026-12-21"
+    }
+  }
+}

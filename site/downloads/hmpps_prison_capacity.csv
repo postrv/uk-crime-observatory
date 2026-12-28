@@ -1,0 +1,230 @@
+series_granularity,snapshot_date,total_population,usable_operational_capacity,headroom_places,occupancy_pct,adult_male_population,adult_male_capacity,female_population,female_capacity,ycs_population,ycs_capacity,hdc_caseload,remand_population,remand_share_pct,sentenced_population,non_criminal_population,source_series
+monthly_omsq_custody_split,2015-06-30,86193,,,,,,,,,,,11785,13.67,72659,1749,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2015-07-31,86179,,,,,,,,,,,11522,13.37,72993,1664,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2015-08-31,85679,,,,,,,,,,,11571,13.51,72604,1504,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2015-09-30,85886,,,,,,,,,,,11390,13.26,72795,1701,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2015-10-31,85534,,,,,,,,,,,11229,13.13,72794,1511,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2015-11-30,85920,,,,,,,,,,,11275,13.12,73177,1468,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2015-12-31,84968,,,,,,,,,,,10779,12.69,72892,1297,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2016-01-31,85495,,,,,,,,,,,10932,12.79,73177,1386,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2016-02-29,85766,,,,,,,,,,,10608,12.37,73644,1514,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2016-03-31,85441,,,,,,,,,,,10066,11.78,73925,1450,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2016-04-30,85052,,,,,,,,,,,9667,11.37,73900,1485,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2016-05-31,85558,,,,,,,,,,,9909,11.58,74202,1447,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2016-06-30,85134,,,,,,,,,,,9288,10.91,74316,1530,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2016-07-31,84984,,,,,,,,,,,9246,10.88,74226,1512,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2016-08-31,84997,,,,,,,,,,,9505,11.18,73957,1535,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2016-09-30,85639,,,,,,,,,,,9551,11.15,74442,1646,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2016-10-31,85926,,,,,,,,,,,9568,11.14,74774,1584,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2016-11-30,85873,,,,,,,,,,,9443,11.00,74861,1569,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2016-12-31,84307,,,,,,,,,,,9251,10.97,73588,1468,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2017-01-31,85226,,,,,,,,,,,9545,11.20,74085,1596,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2017-02-28,85433,,,,,,,,,,,9573,11.21,74389,1471,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2017-03-31,85513,,,,,,,,,,,9419,11.01,74623,1471,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2017-04-30,84897,,,,,,,,,,,9586,11.29,73823,1488,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2017-05-31,85376,,,,,,,,,,,9759,11.43,74217,1400,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2017-06-30,85863,,,,,,,,,,,9638,11.22,74803,1422,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2017-07-31,86191,,,,,,,,,,,9975,11.57,74801,1415,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2017-08-31,86320,,,,,,,,,,,10093,11.69,74732,1495,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2017-09-30,85997,,,,,,,,,,,9902,11.51,74635,1460,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2017-10-31,86265,,,,,,,,,,,10114,11.72,74705,1446,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2017-11-30,86124,,,,,,,,,,,9983,11.59,75027,1114,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2017-12-31,84373,,,,,,,,,,,9639,11.42,73789,945,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2018-01-31,84511,,,,,,,,,,,9900,11.71,73630,981,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2018-02-28,84282,,,,,,,,,,,9683,11.49,73609,990,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2018-03-31,83263,,,,,,,,,,,9263,11.12,73035,965,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2018-04-30,83733,,,,,,,,,,,9464,11.30,73341,928,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2018-05-31,83300,,,,,,,,,,,9431,11.32,72976,893,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2018-06-30,82773,,,,,,,,,,,9285,11.22,72619,869,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2018-07-31,82988,,,,,,,,,,,9663,11.64,72565,760,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2018-08-31,83052,,,,,,,,,,,9611,11.57,72728,713,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2018-09-30,83005,,,,,,,,,,,9571,11.53,72668,766,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2018-10-31,83268,,,,,,,,,,,9289,11.16,73206,773,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2018-11-30,83146,,,,,,,,,,,8975,10.79,73333,838,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2018-12-31,82236,,,,,,,,,,,8788,10.69,72628,820,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2019-01-31,82515,,,,,,,,,,,8950,10.85,72715,850,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2019-02-28,82537,,,,,,,,,,,8897,10.78,72839,801,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2019-03-31,82634,,,,,,,,,,,8957,10.84,72860,817,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2019-04-30,82593,,,,,,,,,,,9083,11.00,72674,836,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2019-05-31,82617,,,,,,,,,,,9052,10.96,72764,801,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2019-06-30,82710,,,,,,,,,,,9145,11.06,72798,767,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2019-07-31,83059,,,,,,,,,,,9210,11.09,72997,852,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2019-08-31,82956,,,,,,,,,,,9424,11.36,72673,859,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2019-09-30,83810,,,,,,,,,,,9602,11.46,73366,842,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2019-10-31,83664,,,,,,,,,,,9775,11.68,73061,828,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2019-11-30,83256,,,,,,,,,,,9603,11.53,72812,841,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2019-12-31,82868,,,,,,,,,,,9708,11.72,72353,807,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2020-01-31,83329,,,,,,,,,,,9969,11.96,72491,869,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2020-02-29,83708,,,,,,,,,,,10134,12.11,72765,809,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2020-03-31,82990,,,,,,,,,,,10043,12.10,72187,760,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2020-04-30,80873,,,,,,,,,,,10156,12.56,69991,726,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2020-05-31,79964,,,,,,,,,,,10873,13.60,68294,797,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2020-06-30,79514,,,,,,,,,,,11388,14.32,67352,774,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2020-07-31,79643,,,,,,,,,,,11768,14.78,67141,734,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2020-08-31,79228,,,,,,,,,,,12017,15.17,66503,708,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2020-09-30,79235,,,,,,,,,,,12274,15.49,66100,861,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2020-10-31,78874,,,,,,,,,,,12244,15.52,65764,866,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2020-11-30,78854,,,,,,,,,,,12300,15.60,65651,903,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2020-12-31,78180,,,,,,,,,,,12066,15.43,65171,943,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2021-01-31,78104,,,,,,,,,,,12307,15.76,64808,989,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2021-02-28,77987,,,,,,,,,,,12302,15.77,64690,995,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2021-03-31,78058,,,,,,,,,,,12262,15.71,64783,1013,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2021-04-30,77859,,,,,,,,,,,12458,16.00,64404,997,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2021-05-31,77972,,,,,,,,,,,12588,16.14,64440,944,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2021-06-30,78324,,,,,,,,,,,12727,16.25,64637,960,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2021-07-31,78318,,,,,,,,,,,12753,16.28,64632,933,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2021-08-31,78888,,,,,,,,,,,13199,16.73,64681,1008,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2021-09-30,78756,,,,,,,,,,,12990,16.49,64746,1020,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2021-10-31,79340,,,,,,,,,,,13348,16.82,65118,874,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2021-11-30,79737,,,,,,,,,,,13326,16.71,65478,933,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2021-12-31,79092,,,,,,,,,,,12780,16.16,65411,901,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2022-01-31,79484,,,,,,,,,,,13125,16.51,65400,959,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2022-02-28,79698,,,,,,,,,,,13037,16.36,65708,953,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2022-03-31,79773,,,,,,,,,,,12747,15.98,66167,859,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2022-04-30,79404,,,,,,,,,,,12869,16.21,65799,736,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2022-05-31,80157,,,,,,,,,,,13138,16.39,66378,641,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2022-06-30,80659,,,,,,,,,,,13409,16.62,66480,770,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2022-07-31,80990,,,,,,,,,,,13806,17.05,66448,736,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2022-08-31,81334,,,,,,,,,,,14297,17.58,66336,701,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2022-09-30,81309,,,,,,,,,,,14507,17.84,66102,700,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2022-10-31,82059,,,,,,,,,,,14817,18.06,66559,683,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2022-11-30,82905,,,,,,,,,,,14733,17.77,67404,768,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2022-12-31,81806,,,,,,,,,,,14143,17.29,67031,632,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2023-01-31,82951,,,,,,,,,,,14531,17.52,67778,642,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2023-02-28,83918,,,,,,,,,,,14688,17.50,68582,648,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2023-03-31,84372,,,,,,,,,,,14591,17.29,69119,662,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2023-04-30,84517,,,,,,,,,,,14851,17.57,68981,685,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2023-05-31,85521,,,,,,,,,,,15291,17.88,69500,730,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2023-06-30,85851,,,,,,,,,,,15523,18.08,69771,557,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2023-07-31,86594,,,,,,,,,,,15951,18.42,70231,412,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2023-08-31,87092,,,,,,,,,,,16129,18.52,70573,390,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2023-09-30,87576,,,,,,,,,,,16196,18.49,70999,381,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2023-10-31,87803,,,,,,,,,,,16418,18.70,70965,420,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2023-11-30,87935,,,,,,,,,,,16186,18.41,71284,465,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2023-12-31,87489,,,,,,,,,,,16005,18.29,71042,442,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2024-01-31,87988,,,,,,,,,,,16182,18.39,71330,476,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2024-02-29,88336,,,,,,,,,,,16340,18.50,71527,469,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2024-03-31,87869,,,,,,,,,,,16458,18.73,70999,412,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2024-04-30,87864,,,,,,,,,,,16765,19.08,70652,447,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2024-05-31,87177,,,,,,,,,,,17050,19.56,69702,425,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2024-06-30,87726,,,,,,,,,,,17070,19.46,70245,411,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2024-07-31,87739,,,,,,,,,,,17169,19.57,70149,421,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2024-08-31,88439,,,,,,,,,,,17711,20.03,70335,393,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2024-09-30,86966,,,,,,,,,,,17662,20.31,68919,385,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2024-10-31,85801,,,,,,,,,,,17571,20.48,67816,414,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2024-11-30,85789,,,,,,,,,,,17458,20.35,67917,414,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2024-12-31,85372,,,,,,,,,,,17023,19.94,67947,402,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2025-01-31,86358,,,,,,,,,,,17328,20.07,68611,419,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2025-02-28,86961,,,,,,,,,,,17409,20.02,69160,392,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2025-03-31,87919,,,,,,,,,,,17582,20.00,69946,391,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2025-04-30,88142,,,,,,,,,,,17782,20.17,69945,415,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2025-05-31,87603,,,,,,,,,,,17471,19.94,69729,403,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2025-06-30,87334,,,,,,,,,,,17701,20.27,69251,382,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2025-07-31,88040,,,,,,,,,,,17570,19.96,70100,370,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2025-08-31,88423,,,,,,,,,,,17947,20.30,70100,376,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2025-09-30,87465,,,,,,,,,,,17700,20.24,69398,367,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2025-10-31,86430,,,,,,,,,,,17346,20.07,68703,381,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2025-11-30,87064,,,,,,,,,,,17254,19.82,69441,369,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2025-12-31,85613,,,,,,,,,,,16628,19.42,68599,386,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2026-01-31,86913,,,,,,,,,,,16711,19.23,69799,403,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2026-02-28,87031,,,,,,,,,,,16507,18.97,70095,429,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2026-03-31,87342,,,,,,,,,,,16025,18.35,70829,488,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2026-04-30,85711,,,,,,,,,,,15362,17.92,69894,455,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2026-05-31,85921,,,,,,,,,,,15300,17.81,70130,491,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2026-06-30,85858,,,,,,,,,,,15386,17.92,70003,469,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2026-07-31,86006,,,,,,,,,,,15365,17.87,70126,515,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2026-08-31,86585,,,,,,,,,,,15836,18.29,70280,469,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+monthly_omsq_custody_split,2026-09-30,87712,,,,,,,,,,,15921,18.15,71341,450,MoJ OMSQ Prison Population Tables (Table 1.A.1 & 1.Q.1)
+weekly_hmpps_estate,2025-01-06,85689,88677,2988,96.63,81897,84402,3442,3823,350,452,3879,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-01-13,85853,88630,2777,96.87,82062,84355,3443,3823,348,452,3758,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-01-20,86068,88651,2583,97.09,82265,84376,3450,3823,353,452,3684,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-01-27,86463,88662,2199,97.52,82634,84387,3480,3823,349,452,3623,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-02-03,86802,88687,1885,97.87,82958,84412,3497,3823,347,452,3549,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-02-10,86941,88662,1721,98.06,83114,84387,3488,3823,339,452,3504,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-02-17,87094,88618,1524,98.28,83277,84343,3470,3823,347,452,3454,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-02-24,87199,88635,1436,98.38,83386,84360,3474,3823,339,452,3424,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-03-03,87316,88610,1294,98.54,83475,84335,3499,3823,342,452,3339,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-03-10,87416,88700,1284,98.55,83577,84425,3502,3823,337,452,3321,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-03-17,87556,88771,1215,98.63,83672,84496,3546,3823,338,452,3340,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-03-24,87684,88861,1177,98.68,83806,84589,3545,3823,333,449,3340,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-03-31,87919,88925,1006,98.87,84021,84644,3568,3823,330,458,3339,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-04-14,88081,89042,961,98.92,84210,84761,3554,3823,317,458,3290,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-04-28,88084,89228,1144,98.72,84215,84947,3556,3823,313,458,3249,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-05-12,88087,89442,1355,98.49,84212,85183,3568,3801,307,458,3211,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-05-19,88103,89551,1448,98.38,84225,85292,3567,3801,311,458,3209,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-06-02,87864,89599,1735,98.06,84047,85340,3506,3801,311,458,3251,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-06-09,87441,89694,2253,97.49,83655,85375,3474,3801,312,518,3676,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-06-16,87032,89688,2656,97.04,83223,85389,3490,3781,319,518,4170,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-06-23,87041,89608,2567,97.14,83210,85309,3517,3781,314,518,4236,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-06-30,87334,89573,2239,97.50,83449,85274,3566,3781,319,518,4246,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-07-07,87488,89576,2088,97.67,83606,85255,3558,3803,324,518,4276,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-07-14,87618,89563,1945,97.83,83737,85254,3557,3803,324,506,4264,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-07-21,87835,89582,1747,98.05,83939,85273,3570,3803,326,506,4213,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-07-28,87966,89373,1407,98.43,84066,85064,3569,3803,331,506,4211,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-08-04,88007,89452,1445,98.38,84098,85133,3579,3813,330,506,4251,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-08-11,88238,89529,1291,98.56,84285,85210,3619,3813,334,506,4280,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-08-18,88273,89627,1354,98.49,84349,85308,3591,3813,333,506,4292,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-09-08,88045,89720,1675,98.13,84126,85401,3585,3813,334,506,4281,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-09-15,87578,89664,2086,97.67,83696,85345,3556,3813,326,506,4255,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-09-22,87459,89688,2229,97.51,83578,85369,3552,3813,329,506,4262,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-09-29,87336,89437,2101,97.65,83517,85122,3504,3809,315,506,4231,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-10-06,87294,89380,2086,97.67,83486,85053,3500,3809,308,518,4223,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-10-13,87432,89256,1824,97.96,83611,84929,3516,3809,305,518,4236,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-10-20,87427,89286,1859,97.92,83615,84959,3502,3809,310,518,4258,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-10-27,87413,89311,1898,97.87,83640,85004,3457,3789,316,518,4259,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-11-03,86888,89291,2403,97.31,83154,84984,3414,3789,320,518,4254,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-11-10,86958,89288,2330,97.39,83206,84981,3434,3789,318,518,4297,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-11-17,87179,89309,2130,97.62,83407,85002,3456,3789,316,518,4291,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-11-24,87332,89334,2002,97.76,83534,85037,3477,3779,321,518,4279,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-12-01,87063,89350,2287,97.44,83262,85053,3485,3779,316,518,4295,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-12-08,87056,89388,2332,97.39,83282,85091,3466,3779,308,518,4322,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-12-15,86962,89454,2492,97.21,83213,85157,3449,3779,300,518,4342,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-12-22,86838,89464,2626,97.06,83073,85157,3450,3789,315,518,4356,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2025-12-29,86596,89464,2868,96.79,82880,85157,3404,3789,312,518,4319,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-01-05,86568,89464,2896,96.76,82866,85157,3393,3789,309,518,4289,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-01-12,86692,89562,2870,96.80,82972,85255,3411,3789,309,518,4246,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-01-19,86936,89617,2681,97.01,83184,85306,3441,3793,311,518,4254,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-01-26,87212,89671,2459,97.26,83413,85360,3484,3793,315,518,4244,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-02-02,87249,89703,2454,97.26,83447,85392,3495,3793,307,518,4264,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-02-09,87312,89762,2450,97.27,83536,85451,3481,3793,295,518,4295,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-02-16,87433,89781,2348,97.38,83639,85470,3506,3793,288,518,4303,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-02-23,87367,89792,2425,97.30,83592,85481,3488,3793,287,518,4304,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-03-02,87352,89809,2457,97.26,83583,85498,3477,3793,292,518,4289,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-03-09,87616,89884,2268,97.48,83821,85573,3502,3793,293,518,4261,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-03-16,87751,89922,2171,97.59,83965,85611,3494,3793,292,518,4255,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-03-23,87710,89825,2115,97.65,83919,85648,3498,3793,293,384,4272,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-03-30,87292,89795,2503,97.21,83547,85618,3459,3793,286,384,4303,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-04-13,86191,89763,3572,96.02,82568,85586,3332,3793,291,384,4250,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-04-20,86073,89794,3721,95.86,82467,85617,3319,3793,287,384,4261,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-04-27,85704,89765,4061,95.48,82155,85588,3270,3793,279,384,4300,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-05-11,85911,89654,3743,95.83,82258,85477,3370,3793,283,384,4321,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-05-18,85992,89662,3670,95.91,82315,85485,3395,3793,282,384,4317,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-06-01,85920,89460,3540,96.04,82253,85293,3389,3783,278,384,4261,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-06-08,85936,89369,3433,96.16,82316,85212,3344,3773,276,384,4250,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-06-15,85848,89340,3492,96.09,82221,85202,3353,3754,274,384,4278,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-06-22,85808,89230,3422,96.16,82164,85112,3362,3734,282,384,4263,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-06-29,85761,89120,3359,96.23,82138,85002,3349,3734,274,384,4276,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-07-06,85840,89090,3250,96.35,82223,84972,3334,3734,283,384,4318,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-07-13,86037,89074,3037,96.59,82422,84956,3338,3734,277,384,4309,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-07-20,86098,89036,2938,96.70,82461,84908,3348,3744,289,384,4297,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-07-27,86267,88895,2628,97.04,82624,84767,3355,3744,288,384,4269,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-08-03,86495,88890,2395,97.31,82822,84762,3380,3744,293,384,4258,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-08-10,86536,88862,2326,97.38,82864,84758,3378,3720,294,384,4205,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-08-17,86722,88921,2199,97.53,83036,84819,3397,3718,289,384,4148,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-08-24,86843,88937,2094,97.65,83170,84835,3388,3718,285,384,4096,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-09-07,86868,88943,2075,97.67,83228,84841,3349,3718,291,384,3970,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-09-14,87111,88986,1875,97.89,83452,84884,3373,3718,286,384,3807,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-09-21,87245,89020,1775,98.01,83550,84918,3411,3718,284,384,3653,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-09-28,87499,89055,1556,98.25,83819,84953,3407,3718,273,384,3501,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-10-05,86779,89012,2233,97.49,83149,84910,3367,3718,263,384,3342,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-10-12,87033,88984,1951,97.81,83373,84882,3397,3718,263,384,3206,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-10-19,86557,88972,2415,97.29,82908,84892,3376,3696,273,384,3068,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-10-26,86834,88947,2113,97.62,83175,84887,3402,3676,257,384,2930,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-11-02,86883,88901,2018,97.73,83186,84841,3435,3676,262,384,2794,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-11-09,86982,89058,2076,97.67,83273,84976,3452,3698,257,384,2684,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-11-16,86564,89020,2456,97.24,82869,84936,3439,3700,256,384,2541,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-11-23,86592,89026,2434,97.27,82896,84915,3440,3727,256,384,2413,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-11-30,86753,89030,2277,97.44,83026,84917,3468,3729,259,384,2298,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-12-07,86796,89083,2287,97.43,83059,84968,3484,3731,253,384,2172,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-12-14,86143,89057,2914,96.73,82428,84970,3467,3703,248,384,2070,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026
+weekly_hmpps_estate,2026-12-21,86160,89086,2926,96.72,82462,84999,3452,3703,246,384,1979,,,,,HMPPS Weekly Prison Population & Capacity Figures 2026

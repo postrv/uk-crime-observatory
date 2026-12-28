@@ -2,15 +2,15 @@
 :root{--navy-deep:#102d3c;--navy:#16465b;--bg:#f4f7f8;--ink:#142e3c;--ink-muted:#4d6270;--border:#d7e1e6;--shadow:0 2px 4px #102d3c06;--font-serif:var(--font-sans)}
 [hidden]{display:none!important}
 .masthead{background:var(--navy-deep)}
-.masthead-inner{display:flex;align-items:center;justify-content:space-between;gap:24px;padding-block:0}
+.masthead-inner{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 18px;padding-block:12px 0}
 .brand{display:flex;gap:11px;align-items:center;text-decoration:none;flex-shrink:0;color:white}
 .masthead h1{font:650 20px/1.12 var(--font-sans);letter-spacing:-.038em;color:white}
-.primary-nav,.nav-tabs{border:0;background:none}
-.nav-tabs{padding:0;display:flex;gap:clamp(10px,1.25vw,19px);flex-wrap:nowrap}
-.nav-tab,.nav-tab.is-active{font-size:13.5px;font-weight:550;padding:23px 2px 20px;color:#d0e0e6}
+.primary-nav{order:3;flex:0 0 100%;min-width:0;border:0;border-top:1px solid rgba(255,255,255,.12);background:none;margin-top:11px}
+.nav-tabs{border:0;background:none;padding:0;display:flex;gap:clamp(12px,1.5vw,24px);flex-wrap:nowrap;overflow-x:auto;scrollbar-width:thin}
+.nav-tab,.nav-tab.is-active{font-size:13.5px;font-weight:550;padding:12px 2px 11px;color:#d0e0e6;flex-shrink:0;white-space:nowrap}
 .nav-tab.is-active{color:#fff;border-bottom:3px solid #75e2c6}
-.header-links{flex-wrap:nowrap;gap:16px;white-space:nowrap}
-.header-links a{color:#c7dae2}
+.header-links{display:flex;align-items:center;flex-wrap:wrap;gap:8px 15px;white-space:nowrap}
+.header-links a{color:#c7dae2;font-size:13px}
 .header-links a span{color:#75e2c6}
 .main-shell{padding-top:26px}
 .section-header h2{font:670 clamp(26px,2.5vw,34px)/1.22 var(--font-sans);letter-spacing:-.043em}
@@ -97,8 +97,11 @@
   #map-key{bottom:22px}
 }
 @media(max-width:740px){
-  .header-links a:last-child{display:none}.brand svg{width:27px;height:27px}.brand{gap:8px}.masthead h1{font-size:18px}
-  .header-links a{font-size:12px}.nav-tabs{gap:17px;padding:0;scrollbar-width:thin}
+  .masthead-inner{gap:9px 12px;padding-top:11px}
+  .primary-nav{margin-top:2px}
+  .header-links a:not(.find-link):not([href="/dossier/"]):not([href="/about/"]){display:none}.brand svg{width:27px;height:27px;flex-shrink:0}.brand{gap:8px}.masthead h1{font-size:17px}
+  .header-links{gap:6px 10px}.header-links a{font-size:12px}.cmd-trigger-btn{padding:4px 8px;font-size:11.5px}.cmd-trigger-btn kbd{display:none}
+  .nav-tabs{gap:16px;padding:0;scrollbar-width:thin}
   .nav-tab,.nav-tab.is-active{font-size:13px;flex-shrink:0}
   .container:not(.nav-tabs){padding-inline:14px}.main-shell{padding-top:18px}
   .atlas-heading{gap:13px;margin-bottom:12px}

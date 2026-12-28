@@ -214,6 +214,7 @@ async function verify(browser,width){
   const csv=await download("review-csv");
   assert.match(csv,/2026-04,1,0,1/);
   assert.match(csv,/2026-10,,,0/);
+  p.once("dialog",d=>d.accept());
   const payload=JSON.parse(await download("btn-dos-json"));
   assert.equal(payload.query.months.length,6);
   assert.equal(payload.pattern_review.series.length,24);

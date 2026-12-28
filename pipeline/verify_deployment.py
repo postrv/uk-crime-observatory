@@ -18,10 +18,11 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
-VERSION = "0.8.0"
-DOWNLOAD_COUNT = 38
+VERSION = "0.9.0"
+DOWNLOAD_COUNT = 54
 MANIFEST = "/downloads/manifest.json"
 ENDPOINTS = {
+    "/v1/corridors": "/data/uk_town_centroids.json",
     "/v1/nations": "/data/nations.json",
     "/v1/research": "/data/research6.json",
     "/v1/matching": "/data/evaluation7.json",
@@ -31,6 +32,14 @@ ENDPOINTS = {
     "/v1/evaluation": "/data/seasonal_benchmark.json",
     "/v1/prospective": "/data/prospective_events_v4.json",
     "/v1/coverage-audit": "/data/coverage_audit.json",
+}
+
+
+JUSTICE_ASSETS = {
+    "/v1/justice": "/data/justice_bundle.json",
+    "/v1/severity": "/data/justice_bundle.json",
+    "/v1/dossier": "/data/dossiers_bundle.json",
+    "/v1/openapi.json": "/data/openapi.json",
 }
 
 
@@ -73,10 +82,10 @@ def snapshot(files):
         require(route not in assets, f"Duplicate asset route {route}")
         body = source.read_bytes()
         assets[route] = (len(body), sha(body))
-        if route == MANIFEST or route in ENDPOINTS.values():
+        if route == MANIFEST or route in ENDPOINTS.values() or route in JUSTICE_ASSETS.values():
             data[route] = json.loads(body)
 
-    for route in ("/", "/about/", MANIFEST, *ENDPOINTS.values()):
+    for route in ("/", "/about/", MANIFEST, *ENDPOINTS.values(), *JUSTICE_ASSETS.values(), "/dossier/", "/recover/"):
         require(route in assets, f"Missing release asset {route}")
     manifest = data[MANIFEST]
     require(manifest["observatory_version"] == VERSION, f"Expected release v{VERSION}")
@@ -100,7 +109,7 @@ def fetch(origin, route, limit, etag=None):
     headers = {"Accept-Encoding": "identity", "User-Agent": "Observatory-release-check/" + VERSION}
     if etag:
         headers["If-None-Match"] = etag
-    request = urllib.request.Request(origin + urllib.parse.quote(route), headers=headers)
+    request = urllib.request.Request(origin + urllib.parse.quote(route, safe="/?=&"), headers=headers)
     try:
         try:
             response = urllib.request.build_opener(NoRedirect).open(request, timeout=15)
@@ -114,7 +123,8 @@ def fetch(origin, route, limit, etag=None):
             if etag:
                 require(response.headers.get("ETag") == etag, f"{route} changed ETag on revalidation")
             elif route.startswith("/v1/"):
-                require(response.headers.get_content_type() == "application/json", f"{route} did not return JSON")
+                mime = "application/openapi+json" if route == "/v1/openapi.json" else "application/json"
+                require(response.headers.get_content_type() == mime, f"{route} did not return JSON")
             return body, response.headers.get("ETag")
     except (OSError, http.client.HTTPException) as exc:
         raise ValueError(f"{route} request failed ({exc})") from exc
@@ -196,6 +206,49 @@ def check_appeals(origin):
             "queue":sum(f["queue"] for f in forces),"discovery":enabled,"due_pages":due}
 
 
+def check_justice(origin, assets, data):
+    justice = data[JUSTICE_ASSETS["/v1/justice"]]
+    dossiers = data[JUSTICE_ASSETS["/v1/dossier"]]
+    require(justice["observatory_version"] == dossiers["observatory_version"] == "v" + VERSION,
+            "Stale justice release")
+    charter = justice["metadata"]["unit_separation_charter"]
+    directory = {k: v for k, v in dossiers.items() if k not in ("directory", "dossiers")}
+    directory["forces"] = dossiers["directory"]
+    require(len(directory["forces"]) == directory["count"] == 46, "Dossier directory incomplete")
+    out = {}
+    for route, asset in JUSTICE_ASSETS.items():
+        digest = assets[asset][1]
+        if route == "/v1/justice":
+            expected = {**justice, "section": "all", "unit_separation_charter": charter}
+            out[route] = check_api(origin, route, asset, expected, digest)
+        elif route == "/v1/dossier":
+            out[route] = check_api(origin, route, asset, directory, digest)
+        else:
+            doc, etag = api_json(origin, route)
+            if route == "/v1/severity":
+                lineage = doc.get("lineage", {})
+                require(lineage.get("sha256_digest") == digest and lineage.get("release") == "v" + VERSION
+                        and doc["count"] == 43 and doc["scorecards"] == justice["harm_vs_volume"]["force_scorecards"],
+                        "Severity scorecards differ from the published model")
+            else:
+                require(doc == data[asset] and doc["info"]["version"] == VERSION and len(doc["paths"]) == 31,
+                        "OpenAPI specification differs from the release")
+            require(etag, f"No ETag for {route}")
+            fetch(origin, route, 0, etag)
+            out[route] = {"sha256": digest, "conditional_get": 304}
+    counts = {f["slug"]: f["active"] for f in api_json(origin, "/v1/appeal-sources")[0]["forces"]}
+    for slug in ("dorset", "scotland", "northern-ireland", "btp", "humberside"):
+        detail, _ = api_json(origin, "/v1/dossier?force=" + slug)
+        active = detail.pop("active_appeals")
+        require(active["source"] == "d1_active_register" and active["count"] == counts[slug],
+                f"Dossier review count differs from live register for {slug}")
+        require(detail.pop("lineage")["sha256_digest"] == assets[JUSTICE_ASSETS["/v1/dossier"]][1]
+                and detail == dossiers["dossiers"][slug], f"Dossier mismatch for {slug}")
+    harm, _ = api_json(origin, "/v1/justice?section=harm")
+    require(harm["data"] == justice["harm_vs_volume"], "Justice section mismatch")
+    return out
+
+
 def check_once(origin, assets, data):
     def verify_file(route):
         size, digest = assets[route]
@@ -208,6 +261,7 @@ def check_once(origin, assets, data):
     api = {}
     for route, asset in ENDPOINTS.items():
         api[route] = check_api(origin, route, asset, data[asset], assets[asset][1])
+    api.update(check_justice(origin, assets, data))
     with concurrent.futures.ThreadPoolExecutor(max_workers=6) as pool:
         list(pool.map(verify_file, sorted(assets.keys() - {MANIFEST})))
     return {

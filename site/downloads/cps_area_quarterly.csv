@@ -1,0 +1,469 @@
+cps_quarter,quarter_end_month,metric_window,cps_area,referrals,pre_charge_decisions,legal_decisions,charged,charge_rate_pct,avg_days_referral_to_charge,total_prosecutions,convictions,conviction_rate_pct,non_convictions,non_conviction_rate_pct,victim_attrition_stops,victim_attrition_pct,avg_days_charge_to_finalisation,live_crown_court_caseload
+2019/20-Q1,2019-06,quarter_end_caseload_snapshot,Central Casework Divisions,,,,,,,,,,,,,,,1056
+2019/20-Q1,2019-06,quarter_end_caseload_snapshot,Cymru Wales,,,,,,,,,,,,,,,1721
+2019/20-Q1,2019-06,quarter_end_caseload_snapshot,East Midlands,,,,,,,,,,,,,,,3170
+2019/20-Q1,2019-06,quarter_end_caseload_snapshot,East of England,,,,,,,,,,,,,,,2188
+2019/20-Q1,2019-06,quarter_end_caseload_snapshot,London North,,,,,,,,,,,,,,,3760
+2019/20-Q1,2019-06,quarter_end_caseload_snapshot,London South,,,,,,,,,,,,,,,2934
+2019/20-Q1,2019-06,quarter_end_caseload_snapshot,Merseyside & Cheshire,,,,,,,,,,,,,,,1794
+2019/20-Q1,2019-06,quarter_end_caseload_snapshot,North East,,,,,,,,,,,,,,,2163
+2019/20-Q1,2019-06,quarter_end_caseload_snapshot,North West,,,,,,,,,,,,,,,3706
+2019/20-Q1,2019-06,quarter_end_caseload_snapshot,South East,,,,,,,,,,,,,,,2085
+2019/20-Q1,2019-06,quarter_end_caseload_snapshot,South West,,,,,,,,,,,,,,,1695
+2019/20-Q1,2019-06,quarter_end_caseload_snapshot,TOTAL,,,,,,,,,,,,,,,38089
+2019/20-Q1,2019-06,quarter_end_caseload_snapshot,Thames and Chiltern,,,,,,,,,,,,,,,2218
+2019/20-Q1,2019-06,quarter_end_caseload_snapshot,Wessex,,,,,,,,,,,,,,,1706
+2019/20-Q1,2019-06,quarter_end_caseload_snapshot,West Midlands,,,,,,,,,,,,,,,4343
+2019/20-Q1,2019-06,quarter_end_caseload_snapshot,Yorkshire & Humberside,,,,,,,,,,,,,,,3550
+2019/20-Q2,2019-09,quarter_end_caseload_snapshot,Central Casework Divisions,,,,,,,,,,,,,,,1006
+2019/20-Q2,2019-09,quarter_end_caseload_snapshot,Cymru Wales,,,,,,,,,,,,,,,1657
+2019/20-Q2,2019-09,quarter_end_caseload_snapshot,East Midlands,,,,,,,,,,,,,,,3275
+2019/20-Q2,2019-09,quarter_end_caseload_snapshot,East of England,,,,,,,,,,,,,,,2404
+2019/20-Q2,2019-09,quarter_end_caseload_snapshot,London North,,,,,,,,,,,,,,,3945
+2019/20-Q2,2019-09,quarter_end_caseload_snapshot,London South,,,,,,,,,,,,,,,3228
+2019/20-Q2,2019-09,quarter_end_caseload_snapshot,Merseyside & Cheshire,,,,,,,,,,,,,,,1826
+2019/20-Q2,2019-09,quarter_end_caseload_snapshot,North East,,,,,,,,,,,,,,,2329
+2019/20-Q2,2019-09,quarter_end_caseload_snapshot,North West,,,,,,,,,,,,,,,3612
+2019/20-Q2,2019-09,quarter_end_caseload_snapshot,South East,,,,,,,,,,,,,,,2178
+2019/20-Q2,2019-09,quarter_end_caseload_snapshot,South West,,,,,,,,,,,,,,,1838
+2019/20-Q2,2019-09,quarter_end_caseload_snapshot,TOTAL,,,,,,,,,,,,,,,39729
+2019/20-Q2,2019-09,quarter_end_caseload_snapshot,Thames and Chiltern,,,,,,,,,,,,,,,2440
+2019/20-Q2,2019-09,quarter_end_caseload_snapshot,Wessex,,,,,,,,,,,,,,,1770
+2019/20-Q2,2019-09,quarter_end_caseload_snapshot,West Midlands,,,,,,,,,,,,,,,4479
+2019/20-Q2,2019-09,quarter_end_caseload_snapshot,Yorkshire & Humberside,,,,,,,,,,,,,,,3742
+2019/20-Q3,2019-12,quarter_end_caseload_snapshot,Central Casework Divisions,,,,,,,,,,,,,,,973
+2019/20-Q3,2019-12,quarter_end_caseload_snapshot,Cymru Wales,,,,,,,,,,,,,,,1699
+2019/20-Q3,2019-12,quarter_end_caseload_snapshot,East Midlands,,,,,,,,,,,,,,,3446
+2019/20-Q3,2019-12,quarter_end_caseload_snapshot,East of England,,,,,,,,,,,,,,,2753
+2019/20-Q3,2019-12,quarter_end_caseload_snapshot,London North,,,,,,,,,,,,,,,4437
+2019/20-Q3,2019-12,quarter_end_caseload_snapshot,London South,,,,,,,,,,,,,,,3416
+2019/20-Q3,2019-12,quarter_end_caseload_snapshot,Merseyside & Cheshire,,,,,,,,,,,,,,,1917
+2019/20-Q3,2019-12,quarter_end_caseload_snapshot,North East,,,,,,,,,,,,,,,2370
+2019/20-Q3,2019-12,quarter_end_caseload_snapshot,North West,,,,,,,,,,,,,,,3626
+2019/20-Q3,2019-12,quarter_end_caseload_snapshot,South East,,,,,,,,,,,,,,,2274
+2019/20-Q3,2019-12,quarter_end_caseload_snapshot,South West,,,,,,,,,,,,,,,1992
+2019/20-Q3,2019-12,quarter_end_caseload_snapshot,TOTAL,,,,,,,,,,,,,,,42019
+2019/20-Q3,2019-12,quarter_end_caseload_snapshot,Thames and Chiltern,,,,,,,,,,,,,,,2671
+2019/20-Q3,2019-12,quarter_end_caseload_snapshot,Wessex,,,,,,,,,,,,,,,1950
+2019/20-Q3,2019-12,quarter_end_caseload_snapshot,West Midlands,,,,,,,,,,,,,,,4587
+2019/20-Q3,2019-12,quarter_end_caseload_snapshot,Yorkshire & Humberside,,,,,,,,,,,,,,,3908
+2019/20-Q4,2020-03,quarter_end_caseload_snapshot,Central Casework Divisions,,,,,,,,,,,,,,,951
+2019/20-Q4,2020-03,quarter_end_caseload_snapshot,Cymru Wales,,,,,,,,,,,,,,,1827
+2019/20-Q4,2020-03,quarter_end_caseload_snapshot,East Midlands,,,,,,,,,,,,,,,3831
+2019/20-Q4,2020-03,quarter_end_caseload_snapshot,East of England,,,,,,,,,,,,,,,2979
+2019/20-Q4,2020-03,quarter_end_caseload_snapshot,London North,,,,,,,,,,,,,,,4939
+2019/20-Q4,2020-03,quarter_end_caseload_snapshot,London South,,,,,,,,,,,,,,,3787
+2019/20-Q4,2020-03,quarter_end_caseload_snapshot,Merseyside & Cheshire,,,,,,,,,,,,,,,1887
+2019/20-Q4,2020-03,quarter_end_caseload_snapshot,North East,,,,,,,,,,,,,,,2452
+2019/20-Q4,2020-03,quarter_end_caseload_snapshot,North West,,,,,,,,,,,,,,,3955
+2019/20-Q4,2020-03,quarter_end_caseload_snapshot,South East,,,,,,,,,,,,,,,2601
+2019/20-Q4,2020-03,quarter_end_caseload_snapshot,South West,,,,,,,,,,,,,,,1986
+2019/20-Q4,2020-03,quarter_end_caseload_snapshot,TOTAL,,,,,,,,,,,,,,,45268
+2019/20-Q4,2020-03,quarter_end_caseload_snapshot,Thames and Chiltern,,,,,,,,,,,,,,,2977
+2019/20-Q4,2020-03,quarter_end_caseload_snapshot,Wessex,,,,,,,,,,,,,,,1946
+2019/20-Q4,2020-03,quarter_end_caseload_snapshot,West Midlands,,,,,,,,,,,,,,,4975
+2019/20-Q4,2020-03,quarter_end_caseload_snapshot,Yorkshire & Humberside,,,,,,,,,,,,,,,4175
+2020/21-Q1,2020-06,quarter_end_caseload_snapshot,Central Casework Divisions,,,,,,,,,,,,,,,1047
+2020/21-Q1,2020-06,quarter_end_caseload_snapshot,Cymru Wales,,,,,,,,,,,,,,,1939
+2020/21-Q1,2020-06,quarter_end_caseload_snapshot,East Midlands,,,,,,,,,,,,,,,3906
+2020/21-Q1,2020-06,quarter_end_caseload_snapshot,East of England,,,,,,,,,,,,,,,3238
+2020/21-Q1,2020-06,quarter_end_caseload_snapshot,London North,,,,,,,,,,,,,,,5474
+2020/21-Q1,2020-06,quarter_end_caseload_snapshot,London South,,,,,,,,,,,,,,,4305
+2020/21-Q1,2020-06,quarter_end_caseload_snapshot,Merseyside & Cheshire,,,,,,,,,,,,,,,1864
+2020/21-Q1,2020-06,quarter_end_caseload_snapshot,North East,,,,,,,,,,,,,,,2557
+2020/21-Q1,2020-06,quarter_end_caseload_snapshot,North West,,,,,,,,,,,,,,,4099
+2020/21-Q1,2020-06,quarter_end_caseload_snapshot,South East,,,,,,,,,,,,,,,2791
+2020/21-Q1,2020-06,quarter_end_caseload_snapshot,South West,,,,,,,,,,,,,,,1895
+2020/21-Q1,2020-06,quarter_end_caseload_snapshot,TOTAL,,,,,,,,,,,,,,,47566
+2020/21-Q1,2020-06,quarter_end_caseload_snapshot,Thames and Chiltern,,,,,,,,,,,,,,,3094
+2020/21-Q1,2020-06,quarter_end_caseload_snapshot,Wessex,,,,,,,,,,,,,,,1923
+2020/21-Q1,2020-06,quarter_end_caseload_snapshot,West Midlands,,,,,,,,,,,,,,,5062
+2020/21-Q1,2020-06,quarter_end_caseload_snapshot,Yorkshire & Humberside,,,,,,,,,,,,,,,4372
+2020/21-Q2,2020-09,quarter_end_caseload_snapshot,Central Casework Divisions,,,,,,,,,,,,,,,1191
+2020/21-Q2,2020-09,quarter_end_caseload_snapshot,Cymru Wales,,,,,,,,,,,,,,,2338
+2020/21-Q2,2020-09,quarter_end_caseload_snapshot,East Midlands,,,,,,,,,,,,,,,4383
+2020/21-Q2,2020-09,quarter_end_caseload_snapshot,East of England,,,,,,,,,,,,,,,4030
+2020/21-Q2,2020-09,quarter_end_caseload_snapshot,London North,,,,,,,,,,,,,,,7056
+2020/21-Q2,2020-09,quarter_end_caseload_snapshot,London South,,,,,,,,,,,,,,,5328
+2020/21-Q2,2020-09,quarter_end_caseload_snapshot,Merseyside & Cheshire,,,,,,,,,,,,,,,2359
+2020/21-Q2,2020-09,quarter_end_caseload_snapshot,North East,,,,,,,,,,,,,,,3021
+2020/21-Q2,2020-09,quarter_end_caseload_snapshot,North West,,,,,,,,,,,,,,,5137
+2020/21-Q2,2020-09,quarter_end_caseload_snapshot,South East,,,,,,,,,,,,,,,3434
+2020/21-Q2,2020-09,quarter_end_caseload_snapshot,South West,,,,,,,,,,,,,,,2333
+2020/21-Q2,2020-09,quarter_end_caseload_snapshot,TOTAL,,,,,,,,,,,,,,,57868
+2020/21-Q2,2020-09,quarter_end_caseload_snapshot,Thames and Chiltern,,,,,,,,,,,,,,,3473
+2020/21-Q2,2020-09,quarter_end_caseload_snapshot,Wessex,,,,,,,,,,,,,,,2356
+2020/21-Q2,2020-09,quarter_end_caseload_snapshot,West Midlands,,,,,,,,,,,,,,,6372
+2020/21-Q2,2020-09,quarter_end_caseload_snapshot,Yorkshire & Humberside,,,,,,,,,,,,,,,5057
+2020/21-Q3,2020-12,quarter_end_caseload_snapshot,Central Casework Divisions,,,,,,,,,,,,,,,1278
+2020/21-Q3,2020-12,quarter_end_caseload_snapshot,Cymru Wales,,,,,,,,,,,,,,,2581
+2020/21-Q3,2020-12,quarter_end_caseload_snapshot,East Midlands,,,,,,,,,,,,,,,4902
+2020/21-Q3,2020-12,quarter_end_caseload_snapshot,East of England,,,,,,,,,,,,,,,4625
+2020/21-Q3,2020-12,quarter_end_caseload_snapshot,London North,,,,,,,,,,,,,,,8074
+2020/21-Q3,2020-12,quarter_end_caseload_snapshot,London South,,,,,,,,,,,,,,,5898
+2020/21-Q3,2020-12,quarter_end_caseload_snapshot,Merseyside & Cheshire,,,,,,,,,,,,,,,2627
+2020/21-Q3,2020-12,quarter_end_caseload_snapshot,North East,,,,,,,,,,,,,,,3140
+2020/21-Q3,2020-12,quarter_end_caseload_snapshot,North West,,,,,,,,,,,,,,,5827
+2020/21-Q3,2020-12,quarter_end_caseload_snapshot,South East,,,,,,,,,,,,,,,3988
+2020/21-Q3,2020-12,quarter_end_caseload_snapshot,South West,,,,,,,,,,,,,,,2331
+2020/21-Q3,2020-12,quarter_end_caseload_snapshot,TOTAL,,,,,,,,,,,,,,,64538
+2020/21-Q3,2020-12,quarter_end_caseload_snapshot,Thames and Chiltern,,,,,,,,,,,,,,,3837
+2020/21-Q3,2020-12,quarter_end_caseload_snapshot,Wessex,,,,,,,,,,,,,,,2482
+2020/21-Q3,2020-12,quarter_end_caseload_snapshot,West Midlands,,,,,,,,,,,,,,,7336
+2020/21-Q3,2020-12,quarter_end_caseload_snapshot,Yorkshire & Humberside,,,,,,,,,,,,,,,5612
+2020/21-Q4,2021-03,quarter_end_caseload_snapshot,Central Casework Divisions,,,,,,,,,,,,,,,1333
+2020/21-Q4,2021-03,quarter_end_caseload_snapshot,Cymru Wales,,,,,,,,,,,,,,,2635
+2020/21-Q4,2021-03,quarter_end_caseload_snapshot,East Midlands,,,,,,,,,,,,,,,5448
+2020/21-Q4,2021-03,quarter_end_caseload_snapshot,East of England,,,,,,,,,,,,,,,4880
+2020/21-Q4,2021-03,quarter_end_caseload_snapshot,London North,,,,,,,,,,,,,,,8888
+2020/21-Q4,2021-03,quarter_end_caseload_snapshot,London South,,,,,,,,,,,,,,,6355
+2020/21-Q4,2021-03,quarter_end_caseload_snapshot,Merseyside & Cheshire,,,,,,,,,,,,,,,2771
+2020/21-Q4,2021-03,quarter_end_caseload_snapshot,North East,,,,,,,,,,,,,,,3277
+2020/21-Q4,2021-03,quarter_end_caseload_snapshot,North West,,,,,,,,,,,,,,,6068
+2020/21-Q4,2021-03,quarter_end_caseload_snapshot,South East,,,,,,,,,,,,,,,4427
+2020/21-Q4,2021-03,quarter_end_caseload_snapshot,South West,,,,,,,,,,,,,,,2290
+2020/21-Q4,2021-03,quarter_end_caseload_snapshot,TOTAL,,,,,,,,,,,,,,,68552
+2020/21-Q4,2021-03,quarter_end_caseload_snapshot,Thames and Chiltern,,,,,,,,,,,,,,,4080
+2020/21-Q4,2021-03,quarter_end_caseload_snapshot,Wessex,,,,,,,,,,,,,,,2563
+2020/21-Q4,2021-03,quarter_end_caseload_snapshot,West Midlands,,,,,,,,,,,,,,,7688
+2020/21-Q4,2021-03,quarter_end_caseload_snapshot,Yorkshire & Humberside,,,,,,,,,,,,,,,5849
+2021/22-Q1,2021-06,quarter_end_caseload_snapshot,Central Casework Divisions,,,,,,,,,,,,,,,1439
+2021/22-Q1,2021-06,quarter_end_caseload_snapshot,Cymru Wales,,,,,,,,,,,,,,,2540
+2021/22-Q1,2021-06,quarter_end_caseload_snapshot,East Midlands,,,,,,,,,,,,,,,5622
+2021/22-Q1,2021-06,quarter_end_caseload_snapshot,East of England,,,,,,,,,,,,,,,5015
+2021/22-Q1,2021-06,quarter_end_caseload_snapshot,London North,,,,,,,,,,,,,,,9268
+2021/22-Q1,2021-06,quarter_end_caseload_snapshot,London South,,,,,,,,,,,,,,,6695
+2021/22-Q1,2021-06,quarter_end_caseload_snapshot,Merseyside & Cheshire,,,,,,,,,,,,,,,2792
+2021/22-Q1,2021-06,quarter_end_caseload_snapshot,North East,,,,,,,,,,,,,,,3112
+2021/22-Q1,2021-06,quarter_end_caseload_snapshot,North West,,,,,,,,,,,,,,,6163
+2021/22-Q1,2021-06,quarter_end_caseload_snapshot,South East,,,,,,,,,,,,,,,4719
+2021/22-Q1,2021-06,quarter_end_caseload_snapshot,South West,,,,,,,,,,,,,,,2198
+2021/22-Q1,2021-06,quarter_end_caseload_snapshot,TOTAL,,,,,,,,,,,,,,,70011
+2021/22-Q1,2021-06,quarter_end_caseload_snapshot,Thames and Chiltern,,,,,,,,,,,,,,,4258
+2021/22-Q1,2021-06,quarter_end_caseload_snapshot,Wessex,,,,,,,,,,,,,,,2489
+2021/22-Q1,2021-06,quarter_end_caseload_snapshot,West Midlands,,,,,,,,,,,,,,,7767
+2021/22-Q1,2021-06,quarter_end_caseload_snapshot,Yorkshire & Humberside,,,,,,,,,,,,,,,5934
+2021/22-Q2,2021-09,quarter_end_caseload_snapshot,Central Casework Divisions,,,,,,,,,,,,,,,1456
+2021/22-Q2,2021-09,quarter_end_caseload_snapshot,Cymru Wales,,,,,,,,,,,,,,,2514
+2021/22-Q2,2021-09,quarter_end_caseload_snapshot,East Midlands,,,,,,,,,,,,,,,5745
+2021/22-Q2,2021-09,quarter_end_caseload_snapshot,East of England,,,,,,,,,,,,,,,5121
+2021/22-Q2,2021-09,quarter_end_caseload_snapshot,London North,,,,,,,,,,,,,,,9422
+2021/22-Q2,2021-09,quarter_end_caseload_snapshot,London South,,,,,,,,,,,,,,,6705
+2021/22-Q2,2021-09,quarter_end_caseload_snapshot,Merseyside & Cheshire,,,,,,,,,,,,,,,2662
+2021/22-Q2,2021-09,quarter_end_caseload_snapshot,North East,,,,,,,,,,,,,,,3052
+2021/22-Q2,2021-09,quarter_end_caseload_snapshot,North West,,,,,,,,,,,,,,,6091
+2021/22-Q2,2021-09,quarter_end_caseload_snapshot,South East,,,,,,,,,,,,,,,4711
+2021/22-Q2,2021-09,quarter_end_caseload_snapshot,South West,,,,,,,,,,,,,,,2174
+2021/22-Q2,2021-09,quarter_end_caseload_snapshot,TOTAL,,,,,,,,,,,,,,,69843
+2021/22-Q2,2021-09,quarter_end_caseload_snapshot,Thames and Chiltern,,,,,,,,,,,,,,,4226
+2021/22-Q2,2021-09,quarter_end_caseload_snapshot,Wessex,,,,,,,,,,,,,,,2378
+2021/22-Q2,2021-09,quarter_end_caseload_snapshot,West Midlands,,,,,,,,,,,,,,,7537
+2021/22-Q2,2021-09,quarter_end_caseload_snapshot,Yorkshire & Humberside,,,,,,,,,,,,,,,6049
+2021/22-Q3,2021-12,quarter_end_caseload_snapshot,Central Casework Divisions,,,,,,,,,,,,,,,1456
+2021/22-Q3,2021-12,quarter_end_caseload_snapshot,Cymru Wales,,,,,,,,,,,,,,,2317
+2021/22-Q3,2021-12,quarter_end_caseload_snapshot,East Midlands,,,,,,,,,,,,,,,5414
+2021/22-Q3,2021-12,quarter_end_caseload_snapshot,East of England,,,,,,,,,,,,,,,5108
+2021/22-Q3,2021-12,quarter_end_caseload_snapshot,London North,,,,,,,,,,,,,,,9233
+2021/22-Q3,2021-12,quarter_end_caseload_snapshot,London South,,,,,,,,,,,,,,,6601
+2021/22-Q3,2021-12,quarter_end_caseload_snapshot,Merseyside & Cheshire,,,,,,,,,,,,,,,2609
+2021/22-Q3,2021-12,quarter_end_caseload_snapshot,North East,,,,,,,,,,,,,,,3009
+2021/22-Q3,2021-12,quarter_end_caseload_snapshot,North West,,,,,,,,,,,,,,,5826
+2021/22-Q3,2021-12,quarter_end_caseload_snapshot,South East,,,,,,,,,,,,,,,4679
+2021/22-Q3,2021-12,quarter_end_caseload_snapshot,South West,,,,,,,,,,,,,,,2228
+2021/22-Q3,2021-12,quarter_end_caseload_snapshot,TOTAL,,,,,,,,,,,,,,,68046
+2021/22-Q3,2021-12,quarter_end_caseload_snapshot,Thames and Chiltern,,,,,,,,,,,,,,,4099
+2021/22-Q3,2021-12,quarter_end_caseload_snapshot,Wessex,,,,,,,,,,,,,,,2100
+2021/22-Q3,2021-12,quarter_end_caseload_snapshot,West Midlands,,,,,,,,,,,,,,,7381
+2021/22-Q3,2021-12,quarter_end_caseload_snapshot,Yorkshire & Humberside,,,,,,,,,,,,,,,5986
+2021/22-Q4,2022-03,quarter_end_caseload_snapshot,Central Casework Divisions,,,,,,,,,,,,,,,1516
+2021/22-Q4,2022-03,quarter_end_caseload_snapshot,Cymru Wales,,,,,,,,,,,,,,,2441
+2021/22-Q4,2022-03,quarter_end_caseload_snapshot,East Midlands,,,,,,,,,,,,,,,5455
+2021/22-Q4,2022-03,quarter_end_caseload_snapshot,East of England,,,,,,,,,,,,,,,5190
+2021/22-Q4,2022-03,quarter_end_caseload_snapshot,London North,,,,,,,,,,,,,,,9304
+2021/22-Q4,2022-03,quarter_end_caseload_snapshot,London South,,,,,,,,,,,,,,,6765
+2021/22-Q4,2022-03,quarter_end_caseload_snapshot,Merseyside & Cheshire,,,,,,,,,,,,,,,2618
+2021/22-Q4,2022-03,quarter_end_caseload_snapshot,North East,,,,,,,,,,,,,,,2890
+2021/22-Q4,2022-03,quarter_end_caseload_snapshot,North West,,,,,,,,,,,,,,,5636
+2021/22-Q4,2022-03,quarter_end_caseload_snapshot,South East,,,,,,,,,,,,,,,4571
+2021/22-Q4,2022-03,quarter_end_caseload_snapshot,South West,,,,,,,,,,,,,,,2254
+2021/22-Q4,2022-03,quarter_end_caseload_snapshot,TOTAL,,,,,,,,,,,,,,,67716
+2021/22-Q4,2022-03,quarter_end_caseload_snapshot,Thames and Chiltern,,,,,,,,,,,,,,,4016
+2021/22-Q4,2022-03,quarter_end_caseload_snapshot,Wessex,,,,,,,,,,,,,,,2029
+2021/22-Q4,2022-03,quarter_end_caseload_snapshot,West Midlands,,,,,,,,,,,,,,,7257
+2021/22-Q4,2022-03,quarter_end_caseload_snapshot,Yorkshire & Humberside,,,,,,,,,,,,,,,5774
+2022/23-Q1,2022-06,quarter_end_caseload_snapshot,Central Casework Divisions,,,,,,,,,,,,,,,1732
+2022/23-Q1,2022-06,quarter_end_caseload_snapshot,Cymru Wales,,,,,,,,,,,,,,,2477
+2022/23-Q1,2022-06,quarter_end_caseload_snapshot,East Midlands,,,,,,,,,,,,,,,5679
+2022/23-Q1,2022-06,quarter_end_caseload_snapshot,East of England,,,,,,,,,,,,,,,5420
+2022/23-Q1,2022-06,quarter_end_caseload_snapshot,London North,,,,,,,,,,,,,,,9681
+2022/23-Q1,2022-06,quarter_end_caseload_snapshot,London South,,,,,,,,,,,,,,,6856
+2022/23-Q1,2022-06,quarter_end_caseload_snapshot,Merseyside & Cheshire,,,,,,,,,,,,,,,2484
+2022/23-Q1,2022-06,quarter_end_caseload_snapshot,North East,,,,,,,,,,,,,,,2949
+2022/23-Q1,2022-06,quarter_end_caseload_snapshot,North West,,,,,,,,,,,,,,,6038
+2022/23-Q1,2022-06,quarter_end_caseload_snapshot,South East,,,,,,,,,,,,,,,4713
+2022/23-Q1,2022-06,quarter_end_caseload_snapshot,South West,,,,,,,,,,,,,,,2277
+2022/23-Q1,2022-06,quarter_end_caseload_snapshot,TOTAL,,,,,,,,,,,,,,,69786
+2022/23-Q1,2022-06,quarter_end_caseload_snapshot,Thames and Chiltern,,,,,,,,,,,,,,,4088
+2022/23-Q1,2022-06,quarter_end_caseload_snapshot,Wessex,,,,,,,,,,,,,,,2081
+2022/23-Q1,2022-06,quarter_end_caseload_snapshot,West Midlands,,,,,,,,,,,,,,,7500
+2022/23-Q1,2022-06,quarter_end_caseload_snapshot,Yorkshire & Humberside,,,,,,,,,,,,,,,5811
+2022/23-Q2,2022-09,quarter_end_caseload_snapshot,Central Casework Divisions,,,,,,,,,,,,,,,1840
+2022/23-Q2,2022-09,quarter_end_caseload_snapshot,Cymru Wales,,,,,,,,,,,,,,,2631
+2022/23-Q2,2022-09,quarter_end_caseload_snapshot,East Midlands,,,,,,,,,,,,,,,5989
+2022/23-Q2,2022-09,quarter_end_caseload_snapshot,East of England,,,,,,,,,,,,,,,5894
+2022/23-Q2,2022-09,quarter_end_caseload_snapshot,London North,,,,,,,,,,,,,,,10210
+2022/23-Q2,2022-09,quarter_end_caseload_snapshot,London South,,,,,,,,,,,,,,,7214
+2022/23-Q2,2022-09,quarter_end_caseload_snapshot,Merseyside & Cheshire,,,,,,,,,,,,,,,2756
+2022/23-Q2,2022-09,quarter_end_caseload_snapshot,North East,,,,,,,,,,,,,,,3032
+2022/23-Q2,2022-09,quarter_end_caseload_snapshot,North West,,,,,,,,,,,,,,,6851
+2022/23-Q2,2022-09,quarter_end_caseload_snapshot,South East,,,,,,,,,,,,,,,4997
+2022/23-Q2,2022-09,quarter_end_caseload_snapshot,South West,,,,,,,,,,,,,,,2560
+2022/23-Q2,2022-09,quarter_end_caseload_snapshot,TOTAL,,,,,,,,,,,,,,,74587
+2022/23-Q2,2022-09,quarter_end_caseload_snapshot,Thames and Chiltern,,,,,,,,,,,,,,,4533
+2022/23-Q2,2022-09,quarter_end_caseload_snapshot,Wessex,,,,,,,,,,,,,,,2235
+2022/23-Q2,2022-09,quarter_end_caseload_snapshot,West Midlands,,,,,,,,,,,,,,,7862
+2022/23-Q2,2022-09,quarter_end_caseload_snapshot,Yorkshire & Humberside,,,,,,,,,,,,,,,5983
+2022/23-Q3,2022-12,quarter_end_caseload_snapshot,Central Casework Divisions,,,,,,,,,,,,,,,1840
+2022/23-Q3,2022-12,quarter_end_caseload_snapshot,Cymru Wales,,,,,,,,,,,,,,,2573
+2022/23-Q3,2022-12,quarter_end_caseload_snapshot,East Midlands,,,,,,,,,,,,,,,6120
+2022/23-Q3,2022-12,quarter_end_caseload_snapshot,East of England,,,,,,,,,,,,,,,5981
+2022/23-Q3,2022-12,quarter_end_caseload_snapshot,London North,,,,,,,,,,,,,,,10088
+2022/23-Q3,2022-12,quarter_end_caseload_snapshot,London South,,,,,,,,,,,,,,,7090
+2022/23-Q3,2022-12,quarter_end_caseload_snapshot,Merseyside & Cheshire,,,,,,,,,,,,,,,2748
+2022/23-Q3,2022-12,quarter_end_caseload_snapshot,North East,,,,,,,,,,,,,,,2954
+2022/23-Q3,2022-12,quarter_end_caseload_snapshot,North West,,,,,,,,,,,,,,,6847
+2022/23-Q3,2022-12,quarter_end_caseload_snapshot,South East,,,,,,,,,,,,,,,4973
+2022/23-Q3,2022-12,quarter_end_caseload_snapshot,South West,,,,,,,,,,,,,,,2650
+2022/23-Q3,2022-12,quarter_end_caseload_snapshot,TOTAL,,,,,,,,,,,,,,,74539
+2022/23-Q3,2022-12,quarter_end_caseload_snapshot,Thames and Chiltern,,,,,,,,,,,,,,,4619
+2022/23-Q3,2022-12,quarter_end_caseload_snapshot,Wessex,,,,,,,,,,,,,,,2329
+2022/23-Q3,2022-12,quarter_end_caseload_snapshot,West Midlands,,,,,,,,,,,,,,,7796
+2022/23-Q3,2022-12,quarter_end_caseload_snapshot,Yorkshire & Humberside,,,,,,,,,,,,,,,5931
+2022/23-Q4,2023-03,quarter_end_caseload_snapshot,Central Casework Divisions,,,,,,,,,,,,,,,1908
+2022/23-Q4,2023-03,quarter_end_caseload_snapshot,Cymru Wales,,,,,,,,,,,,,,,2588
+2022/23-Q4,2023-03,quarter_end_caseload_snapshot,East Midlands,,,,,,,,,,,,,,,6326
+2022/23-Q4,2023-03,quarter_end_caseload_snapshot,East of England,,,,,,,,,,,,,,,5973
+2022/23-Q4,2023-03,quarter_end_caseload_snapshot,London North,,,,,,,,,,,,,,,9635
+2022/23-Q4,2023-03,quarter_end_caseload_snapshot,London South,,,,,,,,,,,,,,,6652
+2022/23-Q4,2023-03,quarter_end_caseload_snapshot,Merseyside & Cheshire,,,,,,,,,,,,,,,2664
+2022/23-Q4,2023-03,quarter_end_caseload_snapshot,North East,,,,,,,,,,,,,,,2956
+2022/23-Q4,2023-03,quarter_end_caseload_snapshot,North West,,,,,,,,,,,,,,,6863
+2022/23-Q4,2023-03,quarter_end_caseload_snapshot,South East,,,,,,,,,,,,,,,5023
+2022/23-Q4,2023-03,quarter_end_caseload_snapshot,South West,,,,,,,,,,,,,,,2604
+2022/23-Q4,2023-03,quarter_end_caseload_snapshot,TOTAL,,,,,,,,,,,,,,,74344
+2022/23-Q4,2023-03,quarter_end_caseload_snapshot,Thames and Chiltern,,,,,,,,,,,,,,,4679
+2022/23-Q4,2023-03,quarter_end_caseload_snapshot,Wessex,,,,,,,,,,,,,,,2434
+2022/23-Q4,2023-03,quarter_end_caseload_snapshot,West Midlands,,,,,,,,,,,,,,,7944
+2022/23-Q4,2023-03,quarter_end_caseload_snapshot,Yorkshire & Humberside,,,,,,,,,,,,,,,6095
+2023/24-Q1,2023-06,quarter_end_caseload_snapshot,Central Casework Divisions,,,,,,,,,,,,,,,1959
+2023/24-Q1,2023-06,quarter_end_caseload_snapshot,Cymru Wales,,,,,,,,,,,,,,,2740
+2023/24-Q1,2023-06,quarter_end_caseload_snapshot,East Midlands,,,,,,,,,,,,,,,6587
+2023/24-Q1,2023-06,quarter_end_caseload_snapshot,East of England,,,,,,,,,,,,,,,6229
+2023/24-Q1,2023-06,quarter_end_caseload_snapshot,London North,,,,,,,,,,,,,,,9507
+2023/24-Q1,2023-06,quarter_end_caseload_snapshot,London South,,,,,,,,,,,,,,,6467
+2023/24-Q1,2023-06,quarter_end_caseload_snapshot,Merseyside & Cheshire,,,,,,,,,,,,,,,2608
+2023/24-Q1,2023-06,quarter_end_caseload_snapshot,North East,,,,,,,,,,,,,,,3183
+2023/24-Q1,2023-06,quarter_end_caseload_snapshot,North West,,,,,,,,,,,,,,,7385
+2023/24-Q1,2023-06,quarter_end_caseload_snapshot,South East,,,,,,,,,,,,,,,5287
+2023/24-Q1,2023-06,quarter_end_caseload_snapshot,South West,,,,,,,,,,,,,,,2770
+2023/24-Q1,2023-06,quarter_end_caseload_snapshot,TOTAL,,,,,,,,,,,,,,,77272
+2023/24-Q1,2023-06,quarter_end_caseload_snapshot,Thames and Chiltern,,,,,,,,,,,,,,,5015
+2023/24-Q1,2023-06,quarter_end_caseload_snapshot,Wessex,,,,,,,,,,,,,,,2659
+2023/24-Q1,2023-06,quarter_end_caseload_snapshot,West Midlands,,,,,,,,,,,,,,,8463
+2023/24-Q1,2023-06,quarter_end_caseload_snapshot,Yorkshire & Humberside,,,,,,,,,,,,,,,6413
+2023/24-Q2,2023-09,quarter_end_caseload_snapshot,Central Casework Divisions,,,,,,,,,,,,,,,2037
+2023/24-Q2,2023-09,quarter_end_caseload_snapshot,Cymru Wales,,,,,,,,,,,,,,,2753
+2023/24-Q2,2023-09,quarter_end_caseload_snapshot,East Midlands,,,,,,,,,,,,,,,6470
+2023/24-Q2,2023-09,quarter_end_caseload_snapshot,East of England,,,,,,,,,,,,,,,6424
+2023/24-Q2,2023-09,quarter_end_caseload_snapshot,London North,,,,,,,,,,,,,,,9548
+2023/24-Q2,2023-09,quarter_end_caseload_snapshot,London South,,,,,,,,,,,,,,,6383
+2023/24-Q2,2023-09,quarter_end_caseload_snapshot,Merseyside & Cheshire,,,,,,,,,,,,,,,2659
+2023/24-Q2,2023-09,quarter_end_caseload_snapshot,North East,,,,,,,,,,,,,,,3355
+2023/24-Q2,2023-09,quarter_end_caseload_snapshot,North West,,,,,,,,,,,,,,,7713
+2023/24-Q2,2023-09,quarter_end_caseload_snapshot,South East,,,,,,,,,,,,,,,5580
+2023/24-Q2,2023-09,quarter_end_caseload_snapshot,South West,,,,,,,,,,,,,,,2971
+2023/24-Q2,2023-09,quarter_end_caseload_snapshot,TOTAL,,,,,,,,,,,,,,,79268
+2023/24-Q2,2023-09,quarter_end_caseload_snapshot,Thames and Chiltern,,,,,,,,,,,,,,,5107
+2023/24-Q2,2023-09,quarter_end_caseload_snapshot,Wessex,,,,,,,,,,,,,,,2802
+2023/24-Q2,2023-09,quarter_end_caseload_snapshot,West Midlands,,,,,,,,,,,,,,,8631
+2023/24-Q2,2023-09,quarter_end_caseload_snapshot,Yorkshire & Humberside,,,,,,,,,,,,,,,6835
+2023/24-Q3,2023-12,quarter_end_caseload_snapshot,Central Casework Divisions,,,,,,,,,,,,,,,2060
+2023/24-Q3,2023-12,quarter_end_caseload_snapshot,Cymru Wales,,,,,,,,,,,,,,,2702
+2023/24-Q3,2023-12,quarter_end_caseload_snapshot,East Midlands,,,,,,,,,,,,,,,6334
+2023/24-Q3,2023-12,quarter_end_caseload_snapshot,East of England,,,,,,,,,,,,,,,6297
+2023/24-Q3,2023-12,quarter_end_caseload_snapshot,London North,,,,,,,,,,,,,,,8884
+2023/24-Q3,2023-12,quarter_end_caseload_snapshot,London South,,,,,,,,,,,,,,,6279
+2023/24-Q3,2023-12,quarter_end_caseload_snapshot,Merseyside & Cheshire,,,,,,,,,,,,,,,2355
+2023/24-Q3,2023-12,quarter_end_caseload_snapshot,North East,,,,,,,,,,,,,,,3428
+2023/24-Q3,2023-12,quarter_end_caseload_snapshot,North West,,,,,,,,,,,,,,,7901
+2023/24-Q3,2023-12,quarter_end_caseload_snapshot,South East,,,,,,,,,,,,,,,5777
+2023/24-Q3,2023-12,quarter_end_caseload_snapshot,South West,,,,,,,,,,,,,,,2968
+2023/24-Q3,2023-12,quarter_end_caseload_snapshot,TOTAL,,,,,,,,,,,,,,,78203
+2023/24-Q3,2023-12,quarter_end_caseload_snapshot,Thames and Chiltern,,,,,,,,,,,,,,,5138
+2023/24-Q3,2023-12,quarter_end_caseload_snapshot,Wessex,,,,,,,,,,,,,,,2782
+2023/24-Q3,2023-12,quarter_end_caseload_snapshot,West Midlands,,,,,,,,,,,,,,,8500
+2023/24-Q3,2023-12,quarter_end_caseload_snapshot,Yorkshire & Humberside,,,,,,,,,,,,,,,6798
+2023/24-Q4,2024-03,quarter_end_caseload_snapshot,Central Casework Divisions,,,,,,,,,,,,,,,2097
+2023/24-Q4,2024-03,quarter_end_caseload_snapshot,Cymru Wales,,,,,,,,,,,,,,,2694
+2023/24-Q4,2024-03,quarter_end_caseload_snapshot,East Midlands,,,,,,,,,,,,,,,6388
+2023/24-Q4,2024-03,quarter_end_caseload_snapshot,East of England,,,,,,,,,,,,,,,6431
+2023/24-Q4,2024-03,quarter_end_caseload_snapshot,London North,,,,,,,,,,,,,,,8649
+2023/24-Q4,2024-03,quarter_end_caseload_snapshot,London South,,,,,,,,,,,,,,,6412
+2023/24-Q4,2024-03,quarter_end_caseload_snapshot,Merseyside & Cheshire,,,,,,,,,,,,,,,2519
+2023/24-Q4,2024-03,quarter_end_caseload_snapshot,North East,,,,,,,,,,,,,,,3662
+2023/24-Q4,2024-03,quarter_end_caseload_snapshot,North West,,,,,,,,,,,,,,,8334
+2023/24-Q4,2024-03,quarter_end_caseload_snapshot,South East,,,,,,,,,,,,,,,6071
+2023/24-Q4,2024-03,quarter_end_caseload_snapshot,South West,,,,,,,,,,,,,,,2932
+2023/24-Q4,2024-03,quarter_end_caseload_snapshot,TOTAL,,,,,,,,,,,,,,,79839
+2023/24-Q4,2024-03,quarter_end_caseload_snapshot,Thames and Chiltern,,,,,,,,,,,,,,,5364
+2023/24-Q4,2024-03,quarter_end_caseload_snapshot,Wessex,,,,,,,,,,,,,,,2991
+2023/24-Q4,2024-03,quarter_end_caseload_snapshot,West Midlands,,,,,,,,,,,,,,,8531
+2023/24-Q4,2024-03,quarter_end_caseload_snapshot,Yorkshire & Humberside,,,,,,,,,,,,,,,6764
+2024/25-Q1,2024-06,quarter_end_caseload_snapshot,Central Casework Divisions,,,,,,,,,,,,,,,2011
+2024/25-Q1,2024-06,quarter_end_caseload_snapshot,Cymru Wales,,,,,,,,,,,,,,,2782
+2024/25-Q1,2024-06,quarter_end_caseload_snapshot,East Midlands,,,,,,,,,,,,,,,6449
+2024/25-Q1,2024-06,quarter_end_caseload_snapshot,East of England,,,,,,,,,,,,,,,6797
+2024/25-Q1,2024-06,quarter_end_caseload_snapshot,London North,,,,,,,,,,,,,,,8658
+2024/25-Q1,2024-06,quarter_end_caseload_snapshot,London South,,,,,,,,,,,,,,,6561
+2024/25-Q1,2024-06,quarter_end_caseload_snapshot,Merseyside & Cheshire,,,,,,,,,,,,,,,2770
+2024/25-Q1,2024-06,quarter_end_caseload_snapshot,North East,,,,,,,,,,,,,,,3803
+2024/25-Q1,2024-06,quarter_end_caseload_snapshot,North West,,,,,,,,,,,,,,,8614
+2024/25-Q1,2024-06,quarter_end_caseload_snapshot,South East,,,,,,,,,,,,,,,6363
+2024/25-Q1,2024-06,quarter_end_caseload_snapshot,South West,,,,,,,,,,,,,,,2968
+2024/25-Q1,2024-06,quarter_end_caseload_snapshot,TOTAL,,,,,,,,,,,,,,,81923
+2024/25-Q1,2024-06,quarter_end_caseload_snapshot,Thames and Chiltern,,,,,,,,,,,,,,,5232
+2024/25-Q1,2024-06,quarter_end_caseload_snapshot,Wessex,,,,,,,,,,,,,,,2963
+2024/25-Q1,2024-06,quarter_end_caseload_snapshot,West Midlands,,,,,,,,,,,,,,,8890
+2024/25-Q1,2024-06,quarter_end_caseload_snapshot,Yorkshire & Humberside,,,,,,,,,,,,,,,7062
+2024/25-Q2,2024-09,quarter_end_caseload_snapshot,Central Casework Divisions,,,,,,,,,,,,,,,2086
+2024/25-Q2,2024-09,quarter_end_caseload_snapshot,Cymru Wales,,,,,,,,,,,,,,,3062
+2024/25-Q2,2024-09,quarter_end_caseload_snapshot,East Midlands,,,,,,,,,,,,,,,6453
+2024/25-Q2,2024-09,quarter_end_caseload_snapshot,East of England,,,,,,,,,,,,,,,6634
+2024/25-Q2,2024-09,quarter_end_caseload_snapshot,London North,,,,,,,,,,,,,,,9129
+2024/25-Q2,2024-09,quarter_end_caseload_snapshot,London South,,,,,,,,,,,,,,,6952
+2024/25-Q2,2024-09,quarter_end_caseload_snapshot,Merseyside & Cheshire,,,,,,,,,,,,,,,2915
+2024/25-Q2,2024-09,quarter_end_caseload_snapshot,North East,,,,,,,,,,,,,,,4103
+2024/25-Q2,2024-09,quarter_end_caseload_snapshot,North West,,,,,,,,,,,,,,,8882
+2024/25-Q2,2024-09,quarter_end_caseload_snapshot,South East,,,,,,,,,,,,,,,6705
+2024/25-Q2,2024-09,quarter_end_caseload_snapshot,South West,,,,,,,,,,,,,,,3161
+2024/25-Q2,2024-09,quarter_end_caseload_snapshot,TOTAL,,,,,,,,,,,,,,,84874
+2024/25-Q2,2024-09,quarter_end_caseload_snapshot,Thames and Chiltern,,,,,,,,,,,,,,,5351
+2024/25-Q2,2024-09,quarter_end_caseload_snapshot,Wessex,,,,,,,,,,,,,,,3083
+2024/25-Q2,2024-09,quarter_end_caseload_snapshot,West Midlands,,,,,,,,,,,,,,,9075
+2024/25-Q2,2024-09,quarter_end_caseload_snapshot,Yorkshire & Humberside,,,,,,,,,,,,,,,7283
+2024/25-Q3,2024-12,quarter_end_caseload_snapshot,Central Casework Divisions,,,,,,,,,,,,,,,2166
+2024/25-Q3,2024-12,quarter_end_caseload_snapshot,Cymru Wales,,,,,,,,,,,,,,,2930
+2024/25-Q3,2024-12,quarter_end_caseload_snapshot,East Midlands,,,,,,,,,,,,,,,6230
+2024/25-Q3,2024-12,quarter_end_caseload_snapshot,East of England,,,,,,,,,,,,,,,6658
+2024/25-Q3,2024-12,quarter_end_caseload_snapshot,London North,,,,,,,,,,,,,,,8899
+2024/25-Q3,2024-12,quarter_end_caseload_snapshot,London South,,,,,,,,,,,,,,,8031
+2024/25-Q3,2024-12,quarter_end_caseload_snapshot,Merseyside & Cheshire,,,,,,,,,,,,,,,2983
+2024/25-Q3,2024-12,quarter_end_caseload_snapshot,North East,,,,,,,,,,,,,,,4011
+2024/25-Q3,2024-12,quarter_end_caseload_snapshot,North West,,,,,,,,,,,,,,,8665
+2024/25-Q3,2024-12,quarter_end_caseload_snapshot,South East,,,,,,,,,,,,,,,6744
+2024/25-Q3,2024-12,quarter_end_caseload_snapshot,South West,,,,,,,,,,,,,,,3307
+2024/25-Q3,2024-12,quarter_end_caseload_snapshot,TOTAL,,,,,,,,,,,,,,,85609
+2024/25-Q3,2024-12,quarter_end_caseload_snapshot,Thames and Chiltern,,,,,,,,,,,,,,,5362
+2024/25-Q3,2024-12,quarter_end_caseload_snapshot,Wessex,,,,,,,,,,,,,,,3093
+2024/25-Q3,2024-12,quarter_end_caseload_snapshot,West Midlands,,,,,,,,,,,,,,,9393
+2024/25-Q3,2024-12,quarter_end_caseload_snapshot,Yorkshire & Humberside,,,,,,,,,,,,,,,7137
+2024/25-Q4,2025-03,rolling_4q (Q1 24-25 to Q4 24-25),Central Casework Divisions,1483,2119,1508,878,58.22,552.8,1023,792,77.42,231,22.58,,,898.6,2144
+2024/25-Q4,2025-03,rolling_4q (Q1 24-25 to Q4 24-25),Cymru Wales,14464,15102,12674,9549,75.34,47.8,27317,23031,84.31,4286,15.69,,,167.3,3105
+2024/25-Q4,2025-03,rolling_4q (Q1 24-25 to Q4 24-25),East Midlands,16087,15591,13742,11191,81.44,41.8,39009,32827,84.15,6182,15.85,,,255.2,6416
+2024/25-Q4,2025-03,rolling_4q (Q1 24-25 to Q4 24-25),East of England,15001,14502,12353,9962,80.64,42.2,30890,26059,84.36,4831,15.64,,,297.0,6631
+2024/25-Q4,2025-03,rolling_4q (Q1 24-25 to Q4 24-25),London North,20072,19853,14255,11803,82.80,32.0,34007,25987,76.42,8020,23.58,,,317.9,9342
+2024/25-Q4,2025-03,rolling_4q (Q1 24-25 to Q4 24-25),London South,16320,15147,10021,8508,84.90,39.5,29755,22202,74.62,7553,25.38,,,318.9,8691
+2024/25-Q4,2025-03,rolling_4q (Q1 24-25 to Q4 24-25),Merseyside & Cheshire,13053,13334,12169,10577,86.92,43.1,27706,23969,86.51,3737,13.49,,,175.9,2957
+2024/25-Q4,2025-03,rolling_4q (Q1 24-25 to Q4 24-25),North East,12258,11618,9953,8035,80.73,40.6,25480,22012,86.39,3468,13.61,,,204.5,4080
+2024/25-Q4,2025-03,rolling_4q (Q1 24-25 to Q4 24-25),North West,23575,22866,19294,15109,78.31,35.2,44855,37959,84.63,6896,15.37,,,273.4,8310
+2024/25-Q4,2025-03,rolling_4q (Q1 24-25 to Q4 24-25),South East,13516,12412,10960,9052,82.59,44.9,29062,24533,84.42,4529,15.58,,,303.1,6858
+2024/25-Q4,2025-03,rolling_4q (Q1 24-25 to Q4 24-25),South West,10310,11507,8830,6966,78.89,63.6,23788,20149,84.70,3639,15.30,,,239.8,3445
+2024/25-Q4,2025-03,rolling_4q (Q1 24-25 to Q4 24-25),TOTAL,225979,226394,186432,149411,80.14,46.3,449573,373436,83.06,76137,16.94,,,265.1,87469
+2024/25-Q4,2025-03,rolling_4q (Q1 24-25 to Q4 24-25),Thames and Chiltern,11326,12326,10113,8372,82.78,49.7,24363,20181,82.83,4182,17.17,,,319.9,5443
+2024/25-Q4,2025-03,rolling_4q (Q1 24-25 to Q4 24-25),Wessex,10446,11221,9227,6834,74.07,48.3,20893,17878,85.57,3015,14.43,,,237.2,3067
+2024/25-Q4,2025-03,rolling_4q (Q1 24-25 to Q4 24-25),West Midlands,24428,24537,20479,16042,78.33,51.4,43072,35455,82.32,7617,17.68,,,301.4,9747
+2024/25-Q4,2025-03,rolling_4q (Q1 24-25 to Q4 24-25),Yorkshire & Humberside,23640,24259,20854,16533,79.28,41.2,48353,40402,83.56,7951,16.44,,,230.2,7233
+2025/26-Q1,2025-06,rolling_4q (Q2 24-25 to Q1 25-26),Central Casework Divisions,1382,2582,1591,983,61.79,553.5,892,697,78.14,195,21.86,,,799.3,2230
+2025/26-Q1,2025-06,rolling_4q (Q2 24-25 to Q1 25-26),Cymru Wales,14646,15157,12739,9775,76.73,47.1,27980,23504,84.00,4476,16.00,,,166.6,3174
+2025/26-Q1,2025-06,rolling_4q (Q2 24-25 to Q1 25-26),East Midlands,16236,15891,13960,11420,81.81,41.6,39281,33056,84.15,6225,15.85,,,260.8,6508
+2025/26-Q1,2025-06,rolling_4q (Q2 24-25 to Q1 25-26),East of England,14730,14174,12132,9675,79.75,43.4,30922,25873,83.67,5049,16.33,,,311.1,6534
+2025/26-Q1,2025-06,rolling_4q (Q2 24-25 to Q1 25-26),London North,19429,19684,14706,12272,83.45,30.6,34659,26689,77.00,7970,23.00,,,306.8,9489
+2025/26-Q1,2025-06,rolling_4q (Q2 24-25 to Q1 25-26),London South,15682,15914,11043,9341,84.59,48.4,31432,23499,74.76,7933,25.24,,,307.9,9413
+2025/26-Q1,2025-06,rolling_4q (Q2 24-25 to Q1 25-26),Merseyside & Cheshire,13500,13962,12696,10918,86.00,42.8,28091,24355,86.70,3736,13.30,,,175.9,3110
+2025/26-Q1,2025-06,rolling_4q (Q2 24-25 to Q1 25-26),North East,12415,11606,9875,7909,80.09,39.0,26187,22583,86.24,3604,13.76,,,203.6,4222
+2025/26-Q1,2025-06,rolling_4q (Q2 24-25 to Q1 25-26),North West,24089,24039,19915,15764,79.16,32.3,45666,38358,84.00,7308,16.00,,,271.1,8572
+2025/26-Q1,2025-06,rolling_4q (Q2 24-25 to Q1 25-26),South East,13778,12377,10928,9153,83.76,39.7,29731,25156,84.61,4575,15.39,,,298.1,7070
+2025/26-Q1,2025-06,rolling_4q (Q2 24-25 to Q1 25-26),South West,10034,11295,8668,6956,80.25,62.9,23386,19872,84.97,3514,15.03,,,228.1,3596
+2025/26-Q1,2025-06,rolling_4q (Q2 24-25 to Q1 25-26),TOTAL,226571,231026,190776,153208,80.31,46.1,457704,379305,82.87,78399,17.13,,,261.9,89907
+2025/26-Q1,2025-06,rolling_4q (Q2 24-25 to Q1 25-26),Thames and Chiltern,11233,12457,10321,8513,82.48,49.5,24749,20486,82.78,4263,17.22,,,310.7,5525
+2025/26-Q1,2025-06,rolling_4q (Q2 24-25 to Q1 25-26),Wessex,10259,11220,9195,6751,73.42,49.2,21393,18381,85.92,3012,14.08,,,237.6,3017
+2025/26-Q1,2025-06,rolling_4q (Q2 24-25 to Q1 25-26),West Midlands,25464,26453,22130,17265,78.02,49.9,44822,36410,81.23,8412,18.77,,,297.6,10216
+2025/26-Q1,2025-06,rolling_4q (Q2 24-25 to Q1 25-26),Yorkshire & Humberside,23694,24215,20877,16513,79.10,41.1,48513,40386,83.25,8127,16.75,,,228.1,7231
+2025/26-Q2,2025-09,rolling_4q (Q3 25-25 to Q2 25-26),Central Casework Divisions,1754,2745,1578,1036,65.65,575.1,931,721,77.44,210,22.56,,,909.9,2281
+2025/26-Q2,2025-09,rolling_4q (Q3 25-25 to Q2 25-26),Cymru Wales,14515,14760,12471,9631,77.23,46.3,28655,24008,83.78,4647,16.22,,,170.0,3231
+2025/26-Q2,2025-09,rolling_4q (Q3 25-25 to Q2 25-26),East Midlands,16409,16299,14114,11561,81.91,41.4,39723,33529,84.41,6194,15.59,,,270.1,6579
+2025/26-Q2,2025-09,rolling_4q (Q3 25-25 to Q2 25-26),East of England,15119,14127,12243,9687,79.12,43.8,31431,26375,83.91,5056,16.09,,,315.9,6465
+2025/26-Q2,2025-09,rolling_4q (Q3 25-25 to Q2 25-26),London North,19307,19346,14586,12185,83.54,29.8,35269,27366,77.59,7903,22.41,,,282.7,9712
+2025/26-Q2,2025-09,rolling_4q (Q3 25-25 to Q2 25-26),London South,16185,16448,11834,10052,84.94,54.5,32504,24384,75.02,8120,24.98,,,296.5,9993
+2025/26-Q2,2025-09,rolling_4q (Q3 25-25 to Q2 25-26),Merseyside & Cheshire,13536,14326,12904,10966,84.98,39.5,28223,24484,86.75,3739,13.25,,,173.3,3114
+2025/26-Q2,2025-09,rolling_4q (Q3 25-25 to Q2 25-26),North East,12528,11608,9872,7839,79.41,40.3,27134,23104,85.15,4030,14.85,,,211.0,4346
+2025/26-Q2,2025-09,rolling_4q (Q3 25-25 to Q2 25-26),North West,24324,24399,19569,15714,80.30,30.5,46363,38787,83.66,7576,16.34,,,272.8,8552
+2025/26-Q2,2025-09,rolling_4q (Q3 25-25 to Q2 25-26),South East,14196,12480,11014,9213,83.65,35.1,30346,25813,85.06,4533,14.94,,,309.9,7109
+2025/26-Q2,2025-09,rolling_4q (Q3 25-25 to Q2 25-26),South West,10317,10876,8598,6948,80.81,56.8,23451,20019,85.37,3432,14.63,,,227.5,3715
+2025/26-Q2,2025-09,rolling_4q (Q3 25-25 to Q2 25-26),TOTAL,229886,233084,192257,154929,80.58,45.6,466808,386247,82.74,80561,17.26,,,262.1,91755
+2025/26-Q2,2025-09,rolling_4q (Q3 25-25 to Q2 25-26),Thames and Chiltern,11178,12360,10269,8473,82.51,50.8,25301,20844,82.38,4457,17.62,,,295.2,5604
+2025/26-Q2,2025-09,rolling_4q (Q3 25-25 to Q2 25-26),Wessex,10052,10878,8895,6557,73.72,46.6,21609,18570,85.94,3039,14.06,,,243.0,2989
+2025/26-Q2,2025-09,rolling_4q (Q3 25-25 to Q2 25-26),West Midlands,26523,28006,23221,18256,78.62,46.3,46980,37761,80.38,9219,19.62,,,294.4,10513
+2025/26-Q2,2025-09,rolling_4q (Q3 25-25 to Q2 25-26),Yorkshire & Humberside,23943,24426,21089,16811,79.71,43.4,48888,40482,82.81,8406,17.19,,,231.2,7552
+2025/26-Q3,2025-12,rolling_4q (Q4 24-25 to Q3 25-26),Central Casework Divisions,2547,2879,1560,1067,68.40,508.1,1062,811,76.40,251,23.60,,,1006.4,2234
+2025/26-Q3,2025-12,rolling_4q (Q4 24-25 to Q3 25-26),Cymru Wales,14577,14509,12405,9552,77.00,46.3,29513,24773,83.90,4740,16.10,,,174.6,3211
+2025/26-Q3,2025-12,rolling_4q (Q4 24-25 to Q3 25-26),East Midlands,16247,16432,14209,11670,82.10,41.9,39905,33784,84.70,6121,15.30,,,268.3,6511
+2025/26-Q3,2025-12,rolling_4q (Q4 24-25 to Q3 25-26),East of England,15358,14473,12506,9836,78.70,43.5,31848,26693,83.80,5155,16.20,,,318.9,6279
+2025/26-Q3,2025-12,rolling_4q (Q4 24-25 to Q3 25-26),London North,19118,19359,14448,11995,83.00,29.6,36515,28334,77.60,8181,22.40,,,291.2,9825
+2025/26-Q3,2025-12,rolling_4q (Q4 24-25 to Q3 25-26),London South,16709,17484,12612,10767,85.40,58.7,33309,25071,75.30,8238,24.70,,,297.5,10344
+2025/26-Q3,2025-12,rolling_4q (Q4 24-25 to Q3 25-26),Merseyside & Cheshire,13641,14333,12866,10872,84.50,40.6,28529,24532,86.00,3997,14.00,,,181.0,3094
+2025/26-Q3,2025-12,rolling_4q (Q4 24-25 to Q3 25-26),North East,12456,11824,10052,7996,79.50,42.7,27887,23557,84.50,4330,15.50,,,218.5,4340
+2025/26-Q3,2025-12,rolling_4q (Q4 24-25 to Q3 25-26),North West,24898,24905,19506,15871,81.40,29.6,47525,39661,83.50,7864,16.50,,,270.7,8439
+2025/26-Q3,2025-12,rolling_4q (Q4 24-25 to Q3 25-26),South East,14681,12642,11142,9353,83.90,32.1,31719,26422,83.30,5297,16.70,,,365.9,6995
+2025/26-Q3,2025-12,rolling_4q (Q4 24-25 to Q3 25-26),South West,10499,10790,8564,7060,82.40,52.3,23598,20187,85.50,3411,14.50,,,234.9,3711
+2025/26-Q3,2025-12,rolling_4q (Q4 24-25 to Q3 25-26),TOTAL,232940,235801,193861,156654,80.80,45.1,478077,393885,82.40,84192,17.60,,,268.6,91944
+2025/26-Q3,2025-12,rolling_4q (Q4 24-25 to Q3 25-26),Thames and Chiltern,11105,12094,10054,8305,82.60,48.5,25625,21093,82.30,4532,17.70,,,298.2,5563
+2025/26-Q3,2025-12,rolling_4q (Q4 24-25 to Q3 25-26),Wessex,10059,10767,8759,6522,74.50,46.4,21900,18776,85.70,3124,14.30,,,257.0,2999
+2025/26-Q3,2025-12,rolling_4q (Q4 24-25 to Q3 25-26),West Midlands,27096,28718,23746,18663,78.60,43.8,49414,39160,79.20,10254,20.80,,,288.1,10707
+2025/26-Q3,2025-12,rolling_4q (Q4 24-25 to Q3 25-26),Yorkshire & Humberside,23949,24592,21432,17125,79.90,44.6,49728,41031,82.50,8697,17.50,,,226.9,7692
+2025/26-Q4,2026-03,rolling_4q (Q1 25-26 to Q4 25-26),Central Casework Divisions,3540,2951,1661,1212,72.97,384.0,1059,802,75.73,257,24.27,,,1084.0,2228
+2025/26-Q4,2026-03,rolling_4q (Q1 25-26 to Q4 25-26),Cymru Wales,14563,14502,12282,9535,77.63,47.4,29991,25269,84.26,4722,15.74,,,167.3,3217
+2025/26-Q4,2026-03,rolling_4q (Q1 25-26 to Q4 25-26),East Midlands,16187,16653,14115,11588,82.10,40.3,39524,33432,84.59,6092,15.41,,,268.1,6549
+2025/26-Q4,2026-03,rolling_4q (Q1 25-26 to Q4 25-26),East of England,15695,14646,12652,9920,78.41,43.0,31822,26753,84.07,5069,15.93,,,319.9,6311
+2025/26-Q4,2026-03,rolling_4q (Q1 25-26 to Q4 25-26),London North,18844,18907,14270,11855,83.08,29.8,37768,28994,76.77,8774,23.23,,,295.1,10164
+2025/26-Q4,2026-03,rolling_4q (Q1 25-26 to Q4 25-26),London South,16946,18099,13213,11312,85.61,62.8,33704,25424,75.43,8280,24.57,,,298.4,10919
+2025/26-Q4,2026-03,rolling_4q (Q1 25-26 to Q4 25-26),Merseyside & Cheshire,13990,14506,12964,10950,84.46,40.9,29196,25041,85.77,4155,14.23,,,189.2,3054
+2025/26-Q4,2026-03,rolling_4q (Q1 25-26 to Q4 25-26),North East,12213,11664,9801,7717,78.74,39.7,28239,23648,83.74,4591,16.26,,,222.1,4306
+2025/26-Q4,2026-03,rolling_4q (Q1 25-26 to Q4 25-26),North West,25073,24859,19391,15835,81.66,28.8,49059,40784,83.13,8275,16.87,,,269.5,8120
+2025/26-Q4,2026-03,rolling_4q (Q1 25-26 to Q4 25-26),South East,15206,12590,11005,9185,83.46,29.8,32359,26907,83.15,5452,16.85,,,381.0,6709
+2025/26-Q4,2026-03,rolling_4q (Q1 25-26 to Q4 25-26),South West,10473,10728,8392,6975,83.11,47.1,23807,20367,85.55,3440,14.45,,,246.5,3643
+2025/26-Q4,2026-03,rolling_4q (Q1 25-26 to Q4 25-26),TOTAL,235540,235917,192780,156318,81.09,44.1,486590,399452,82.09,87138,17.91,,,272.6,92262
+2025/26-Q4,2026-03,rolling_4q (Q1 25-26 to Q4 25-26),Thames and Chiltern,11106,11763,9672,8114,83.89,46.5,26068,21432,82.22,4636,17.78,,,303.3,5433
+2025/26-Q4,2026-03,rolling_4q (Q1 25-26 to Q4 25-26),Wessex,10272,10872,8752,6628,75.73,46.3,22649,19340,85.39,3309,14.61,,,259.9,3071
+2025/26-Q4,2026-03,rolling_4q (Q1 25-26 to Q4 25-26),West Midlands,27807,28642,23412,18386,78.53,41.4,50694,39508,77.93,11186,22.07,,,293.2,10861
+2025/26-Q4,2026-03,rolling_4q (Q1 25-26 to Q4 25-26),Yorkshire & Humberside,23625,24535,21198,17106,80.70,46.6,50651,41751,82.43,8900,17.57,,,229.0,7677
+2026/27-Q1,2026-06,rolling_4q (Q2 25-26 to Q1 26-27),Central Casework Divisions,3967,2797,1648,1158,70.27,346.0,1124,864,76.87,260,23.13,,,1046.2,2599
+2026/27-Q1,2026-06,rolling_4q (Q2 25-26 to Q1 26-27),Cymru Wales,14013,14211,11945,9222,77.20,47.7,29928,25300,84.54,4628,15.46,,,172.7,3010
+2026/27-Q1,2026-06,rolling_4q (Q2 25-26 to Q1 26-27),East Midlands,15980,16420,13608,11157,81.99,42.8,38983,32941,84.50,6042,15.50,,,267.9,6581
+2026/27-Q1,2026-06,rolling_4q (Q2 25-26 to Q1 26-27),East of England,15837,14765,12551,9813,78.19,42.6,32466,27293,84.07,5173,15.93,,,321.2,6128
+2026/27-Q1,2026-06,rolling_4q (Q2 25-26 to Q1 26-27),London North,18766,18377,13639,11291,82.78,29.5,38080,29089,76.39,8991,23.61,,,294.5,10549
+2026/27-Q1,2026-06,rolling_4q (Q2 25-26 to Q1 26-27),London South,17175,18314,13242,11303,85.36,63.4,33206,25019,75.34,8187,24.66,,,306.5,11108
+2026/27-Q1,2026-06,rolling_4q (Q2 25-26 to Q1 26-27),Merseyside & Cheshire,13625,14349,12721,10729,84.34,43.9,30215,25732,85.16,4483,14.84,,,192.0,2970
+2026/27-Q1,2026-06,rolling_4q (Q2 25-26 to Q1 26-27),North East,11714,11618,9541,7544,79.07,40.6,27585,22803,82.66,4782,17.34,,,225.6,4167
+2026/27-Q1,2026-06,rolling_4q (Q2 25-26 to Q1 26-27),North West,24713,24696,19022,15345,80.67,30.5,49716,41244,82.96,8472,17.04,,,271.4,8084
+2026/27-Q1,2026-06,rolling_4q (Q2 25-26 to Q1 26-27),South East,15155,12534,10636,8773,82.48,28.3,32562,26931,82.71,5631,17.29,,,393.4,6490
+2026/27-Q1,2026-06,rolling_4q (Q2 25-26 to Q1 26-27),South West,10674,10668,8165,6824,83.58,44.1,24159,20566,85.13,3593,14.87,,,253.9,3738
+2026/27-Q1,2026-06,rolling_4q (Q2 25-26 to Q1 26-27),TOTAL,233990,234113,188532,152643,80.96,44.5,489450,400274,81.78,89176,18.22,,,278.3,92571
+2026/27-Q1,2026-06,rolling_4q (Q2 25-26 to Q1 26-27),Thames and Chiltern,10931,11577,9450,7928,83.89,46.4,25908,21248,82.01,4660,17.99,,,310.9,5369
+2026/27-Q1,2026-06,rolling_4q (Q2 25-26 to Q1 26-27),Wessex,10781,10919,8637,6675,77.28,44.5,22589,19169,84.86,3420,15.14,,,266.3,3072
+2026/27-Q1,2026-06,rolling_4q (Q2 25-26 to Q1 26-27),West Midlands,27284,28118,22620,17700,78.25,41.7,51942,40135,77.27,11807,22.73,,,302.9,10824
+2026/27-Q1,2026-06,rolling_4q (Q2 25-26 to Q1 26-27),Yorkshire & Humberside,23375,24750,21107,17181,81.40,48.9,50987,41940,82.26,9047,17.74,,,235.6,7882
+2025/26-Q2,2025-09,single_quarter_national,TOTAL,58870,,,,,,120774,99444,82.34,21330,17.66,3423,2.83,,91755
+2025/26-Q3,2025-12,single_quarter_national,TOTAL,59356,,,,,,123894,101124,81.62,22770,18.38,3276,2.64,,91944
+2025/26-Q4,2026-03,single_quarter_national,TOTAL,60299,,,,,,125171,102536,81.92,22635,18.08,3321,2.65,,92262
+2026/27-Q1,2026-06,single_quarter_national,TOTAL,55465,,,,,,119611,97170,81.24,22441,18.76,3323,2.78,,92571
