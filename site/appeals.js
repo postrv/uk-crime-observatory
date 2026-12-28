@@ -75,7 +75,7 @@
   const allowed=new Set(tags);
   const unique=list=>Array.from(new Set(Array.isArray(list)?list.filter(x=>allowed.has(x)):[]));
 
-  function suggest(description){
+  function vocabulary(description,literal){
     const out=new Set();
     const negated=/\b(no|nobody|no one|not|without|never|neither|nor|nothing|wasn t|weren t|didn t|dim|heb|ni chafodd|ni ddwynwyd|ni wnaeth|doedd|ddim)\b/;
     for(const clause of String(description??"").slice(0,2000).split(/[.!?,;:\n]|\b(?:but|however|ond|serch hynny)\b/i)){
@@ -92,12 +92,14 @@
           (tag==="home"&&/flat$/.test(terms.slice(i,i+n).join(" "))&&/^(?:tyre|tire|battery|screen)\b/.test(after))||
           (tag==="watches"&&/\b(?:to|please|kept|neighbourhood|neighborhood)$/.test(prefix))||
           (tag==="jewellery"&&terms[i]==="ring"&&/^(?:doorbell|the|me|us|back)\b/.test(after));
-        if(!negated.test(prefix)&&!spared&&!idiom)out.add(tag);
+        if((literal||(!negated.test(prefix)&&!spared))&&!idiom)out.add(tag);
         i+=n;
       }
     }
     return [...out];
   }
+
+  const suggest=s=>vocabulary(s,false),mentions=s=>vocabulary(s,true);
 
   function iso(s) {
     return typeof s === "string" && /^\d{4}-\d{2}-\d{2}$/.test(s)
@@ -131,7 +133,11 @@
       return root;
     };
     for(const r of rows){
-      const k=JSON.stringify([r.force,r.start.slice(0,4),r.refType.replace(/^Shared /i,"").toLowerCase(),r.ref.trim().replace(/\s+/g," ").toLowerCase()]);
+      const ref=r.ref.trim().replace(/\s+/g," ").toLowerCase();
+      const type=r.refType.replace(/^Shared /i,"").toLowerCase();
+      // Full occurrence numbers can span New Year. Retain year for shorter logs.
+      const year=type==="occurrence number"&&/^\d{9,}$/.test(ref)?"":r.start.slice(0,4);
+      const k=JSON.stringify([r.force,year,type,ref]);
       if(refs.has(k)){
         const a=find(refs.get(k)),b=find(r.url);
         if(a!==b)parent.set(b,a);
@@ -152,12 +158,12 @@
     for(const set of docs.values())for(const t of set)counts.set(t,(counts.get(t)||0)+1);
     return t=>Math.log((docs.size+8)/((counts.get(t)||0)+4));
   }
-  function search(data,query,asOf=new Date().toISOString().slice(0,10)){
+  function search(data,query,asOf=new Date().toISOString().slice(0,10),observe){
     const out={matches:[],near:[],held:0,expired:0,eligible:0,covered:0,inWindow:0};
     const q=query||{},days=Number(q.days??90),margin=Number(q.margin??1);
     const wanted=unique(q.tags),absent=unique(q.absent).filter(t=>!wanted.includes(t));
     if(!iso(asOf)||!iso(q.start)||!iso(q.end)||q.start>q.end||q.end>asOf||
-       !q.force||!q.category||!Number.isInteger(days)||days<1||days>365||![0,1,3,7].includes(margin)||
+       !q.force||!q.category||!Number.isInteger(days)||days<1||(days>365&&days!==400)||![0,1,3,7].includes(margin)||
        !Array.isArray(data?.items))return out;
     const valid=data.items.filter(r=>r&&r.category===q.category&&iso(r.start)&&iso(r.end)&&
       r.start<=r.end&&iso(r.checked)&&r.end<=r.checked&&r.checked<=asOf&&iso(r.expires)&&
@@ -171,6 +177,10 @@
     const key=groups(current);
     const ambiguous=new Set(current.filter(r=>gap(q,r)<=margin).map(key));
     const rarity=weights(current.filter(r=>!ambiguous.has(key(r))),key);
+    // v0.8. Count user-reviewed evidence before unconfirmed suggestions.
+    // Preserve the released policy for reproducible v0.7 comparisons.
+    const preview=q.ranking==="reviewed";
+    const confirmed=new Set(unique(q.confirmed).filter(t=>wanted.includes(t)&&kind(t)!=="setting"));
     const ranked=[];
     for(const r of current.filter(scope)){
       out.covered++;
@@ -178,6 +188,7 @@
       if(apart>days)continue;
       out.inWindow++;
       if(held)out.held++;else out.eligible++;
+      if(typeof observe==="function")observe(r,group,held);
       const shared=wanted.filter(t=>r.tags.includes(t)).sort();
       const specifics=shared.filter(t=>kind(t)!=="setting");
       if(!specifics.length)continue;
@@ -192,11 +203,19 @@
         extra:r.tags.filter(t=>!shared.includes(t)&&!conflicts.includes(t)),conflicts,
         weak:specifics.every(t=>common.has(t))&&families.size===1,dimensions:families.size,
         outside:r.force!==q.force,placeMatch:place};
-      if(q.strict&&(item.weak||item.dimensions<2))continue;
+      if(preview){
+        item.weak=specifics.every(t=>common.has(t));
+        item.reviewedKinds=new Set(specifics.filter(t=>confirmed.has(t)).map(kind)).size;
+        item.specifics=specifics.length;
+        item.draft=shared.filter(t=>!confirmed.has(t)&&kind(t)!=="setting");
+        item.priority=!item.conflicts.length&&!item.weak&&item.dimensions>=2&&(!confirmed.size||item.reviewedKinds>0);
+        if(q.strict&&!item.priority)continue;
+      }else if(q.strict&&(item.weak||item.dimensions<2))continue;
       const score=Math.round(1e6*[...families.values()].reduce((a,b)=>a+b,0));
       ranked.push({item,group,held,score});
     }
     const order=(a,b)=>a.item.conflicts.length-b.item.conflicts.length||
+      (preview&&(Number(b.item.priority)-Number(a.item.priority)||b.item.reviewedKinds-a.item.reviewedKinds||b.item.dimensions-a.item.dimensions||Number(a.item.weak)-Number(b.item.weak)||b.item.specifics-a.item.specifics))||
       Number(a.item.weak)-Number(b.item.weak)||b.score-a.score||
       Number(b.item.placeMatch)-Number(a.item.placeMatch)||Number(a.item.outside)-Number(b.item.outside)||a.item.days-b.item.days;
     ranked.sort(order);
@@ -210,5 +229,5 @@
     }
     return out;
   }
-  return Object.freeze({tags,suggest,search});
+  return Object.freeze({tags,suggest,mentions,search,kind,commonTag:t=>common.has(t)});
 });

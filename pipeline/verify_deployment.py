@@ -18,13 +18,15 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
-VERSION = "0.7.0"
+VERSION = "0.8.0"
 DOWNLOAD_COUNT = 38
 MANIFEST = "/downloads/manifest.json"
 ENDPOINTS = {
     "/v1/nations": "/data/nations.json",
     "/v1/research": "/data/research6.json",
     "/v1/matching": "/data/evaluation7.json",
+    "/v1/matching/v8": "/data/evaluation8.json",
+    "/v1/discovery": "/data/discovery8.json",
     "/v1/experiments": "/data/experiments.json",
     "/v1/evaluation": "/data/seasonal_benchmark.json",
     "/v1/prospective": "/data/prospective_events_v4.json",

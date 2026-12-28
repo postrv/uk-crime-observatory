@@ -552,6 +552,8 @@ test("v0.6 evaluation routes expose aggregate results, exact source digests and 
     ["nations","nations",body=>assert.equal(body.panels.length,7)],
     ["research","research6",body=>assert.equal(body.fields.providers,41)],
     ["matching","evaluation7",body=>assert.ok(Object.keys(body).length>0)],
+    ["matching/v8","evaluation8",body=>assert.ok(body.synthetic)],
+    ["discovery","discovery8",body=>assert.ok(Object.keys(body).length>0)],
     ["experiments","experiments",body=>assert.equal(body.experiments.monthly.planted.series,1920)],
     ["evaluation", "seasonal_benchmark", body=>assert.equal(body.by_split.held_out.n_trials,1440)],
     ["prospective","prospective_events_v4", body=>{
@@ -566,7 +568,7 @@ test("v0.6 evaluation routes expose aggregate results, exact source digests and 
     const {lineage,...values}=await reply.json();
     const raw=readFileSync(new URL("../../../site/data/"+name+".json",import.meta.url));
     assert.deepEqual(values,JSON.parse(raw));
-    assert.equal(lineage.release,"v0.7.0");
+    assert.equal(lineage.release,"v0.8.0");
     assert.equal(lineage.sha256_digest,Buffer.from(await crypto.subtle.digest("SHA-256",raw)).toString("hex"));
     verify(values);
     const etag=reply.headers.get("etag");

@@ -13,7 +13,7 @@
   const valid = k=>Object.hasOwn(pages,k);
   const names={point:"Single point",m150:"150 metres",m400:"400 metres",multi:"All radii",count:"Two-month count",recurrence:"Pair excess",current_count:"Current count",seasonal:"Seasonal",recent_tie:"Count, recent first",raw_pairs:"Raw pairs"};
   const palette=["#426388","#007969","#a85723","#71549a"];
-  const repo="https://github.com/postrv/uk-crime-observatory/blob/v0.7.0/";
+  const repo="https://github.com/postrv/uk-crime-observatory/blob/v0.8.0/";
   const local=Boolean($("experiment-offline"));
   let page, loading, data;
   const param=k=>new URL(location.href).searchParams.get(k);

@@ -217,9 +217,9 @@
       if (!response.ok) throw Error("Unavailable");
       data=await response.json();
       if(data.schema!=="research-6.0") throw Error("Unexpected version");
-      root.innerHTML=`<div class="r6-top"><div><span class="r6-tag">Public evidence · v0.7.0</span>
+      root.innerHTML=`<div class="r6-top"><div><span class="r6-tag">Public evidence · v0.8.0</span>
         <h2>How reliable are these signals?</h2></div>
-        <div class="r6-links"><a href="/evidence/">Case matching tests</a><a href="/sources/">Appeal coverage</a><a href="https://github.com/postrv/uk-crime-observatory/blob/v0.7.0/docs/RESEARCH6.md">Methods</a>
+        <div class="r6-links"><a href="/evidence/">Case matching tests</a><a href="/sources/">Appeal coverage</a><a href="https://github.com/postrv/uk-crime-observatory/blob/v0.8.0/docs/RESEARCH6.md">Methods</a>
         <a href="./data/research6.json" download>Results JSON ↓</a></div></div>
         <div class="r6-nav" role="group" aria-label="Choose a research question">${Object.entries(views).map(([key,view])=>
           `<button data-r6-view="${key}" type="button">${view.label}</button>`).join("")}</div>

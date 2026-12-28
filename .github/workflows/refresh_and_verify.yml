@@ -58,7 +58,11 @@ jobs:
           python pipeline/appeals.py --check
           node pipeline/appeals_benchmark.cjs --check
           node pipeline/evaluation7.cjs --check
-          node --test pipeline/test_evaluation7.cjs pipeline/test_assist7.cjs
+          node --test pipeline/test_evaluation7.cjs pipeline/test_assist7.cjs pipeline/test_prospective8.cjs
+          python pipeline/discovery8.py --check
+          node pipeline/evaluate_finder8.cjs --check
+          node --check site/evidence/finder.js
+          node --check site/find/related.js
           python pipeline/nations_v6.py --check
           node --check site/reading.js
           node --check site/find/workspace.js

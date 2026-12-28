@@ -1,0 +1,31 @@
+name: Check public source metadata
+
+'on':
+  workflow_dispatch:
+  schedule:
+    - cron: '41 4 * * 4'
+
+permissions:
+  contents: read
+
+concurrency:
+  group: source-metadata
+  cancel-in-progress: false
+
+jobs:
+  metadata:
+    runs-on: ubuntu-latest
+    timeout-minutes: 9
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v6
+        with:
+          python-version: '3.12'
+      - name: Verify reference register and read-only behaviour
+        run: |
+          python pipeline/discovery8.py --check
+          python -m unittest discover -s pipeline -p 'test_discovery8*.py'
+      - name: Compare Police.uk directory and GOV.UK collection metadata
+        run: python pipeline/discovery8_metadata.py

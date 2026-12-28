@@ -8,6 +8,7 @@
 <title>How well does appeal search work? | UK Crime Observatory</title>
 <link rel="icon" href="data:,">
 <link rel="stylesheet" href="/evidence/evidence.css">
+<script defer src="/evidence/finder.js"></script>
 <script defer src="/evidence/evidence.js"></script>
 </head>
 <body>
@@ -15,15 +16,39 @@
 <nav><a href="/sources/">Source coverage</a><a href="/find/">Find reports →</a></nav></div></header>
 <main class="shell">
 <div class="intro">
-  <div><span class="k">Search evaluation · v0.7.0</span>
+  <div><span class="k">Search evaluation · v0.8.0</span>
   <h1>How well does appeal search work?</h1>
   <p>See what a small date error can do, how often the search has anything to compare and how it ranks fictional reports.</p></div>
   <aside><b>Can the results tell me two crimes are linked?</b> No. Even a close match can occur by chance. Only police can check the underlying reports.</aside>
 </div>
+<div id="loading8" role="status">Opening the latest comparison…</div>
+<div class="pair" id="sim8" hidden>
+  <section class="panel feature">
+    <span class="k">Recognising details · Synthetic text</span>
+    <h2>Did every tick match the description?</h2>
+    <div class="readout"><div>v0.7 suggestions<b id="extractOld"></b></div><strong aria-hidden="true">→</strong><div>v0.8 draft<b id="extractNew"></b></div></div>
+    <p id="extractResults"></p>
+    <p class="muted">The older finder left suggestions unticked. We scored every suggestion against the expected details and froze the new detector before opening this test set.</p>
+    <p id="extractPost" class="muted"></p>
+  </section>
+  <section class="panel">
+    <span class="k">Ranking · 2,048 trials per scenario</span>
+    <h2>What if the finder misreads a detail?</h2>
+    <label>Test scenario<select id="check8">
+      <option value="wrongAccess">I confirm the item. Access is wrong.</option>
+      <option value="wrongItem">I confirm access. The item is wrong.</option>
+      <option value="normal">Both details are correct.</option>
+      <option value="absent">There is no related report.</option>
+    </select></label>
+    <div aria-live="polite"><p id="question8" class="muted"></p><div id="bars8"></div><p id="reading8"></p></div>
+    <p class="muted">Each trial uses 24 fictional background reports. The target, when present, is a planted comparison. These tests cannot measure real crime linkage.</p>
+    <a href="/data/evaluation8.json">v0.8 results ↗</a> · <a href="https://github.com/postrv/uk-crime-observatory/blob/v0.8.0/docs/MATCHING8.md">Methods ↗</a>
+  </section>
+</div>
 <noscript>Use the <a href="/data/evaluation7.json">aggregate results</a> or turn on JavaScript for interactive comparisons.</noscript>
 <div id="loading" role="status">Opening the evaluation…</div>
 <div id="panels" hidden>
-<div class="section"><h2>Replaying the public collection</h2><span class="meta" id="stamp"></span></div>
+<div class="section"><h2>v0.7 archive · Replaying the public collection</h2><span class="meta" id="stamp"></span></div>
 <div class="pair">
 <section class="panel feature">
   <span class="k">Possible duplicates</span>
@@ -73,7 +98,7 @@
 </div>
 </main>
 <footer class="shell"><a href="/data/evaluation7.json">Aggregate results ↗</a>
-<a href="https://github.com/postrv/uk-crime-observatory/blob/v0.7.0/docs/EVALUATION7.md" rel="noreferrer">Methods and reproducible tests ↗</a>
+<a href="https://github.com/postrv/uk-crime-observatory/blob/v0.8.0/docs/EVALUATION7.md" rel="noreferrer">Methods and reproducible tests ↗</a>
 <a href="/#research">Wider statistical research →</a></footer>
 </body>
 </html>

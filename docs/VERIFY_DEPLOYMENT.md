@@ -15,12 +15,14 @@ python3 -B pipeline/verify_deployment.py --url http://localhost:8794/ --attempts
 
 ## What a pass means
 
-- The local `/downloads/manifest.json` declares Observatory version `0.7.0`. Its 38 unique download paths, byte lengths and SHA-256 digests agree with the checkout. The deployed manifest and every download match those same bytes.
+- The local `/downloads/manifest.json` declares Observatory version `0.8.0`. Its 38 unique download paths, byte lengths and SHA-256 digests agree with the checkout. The deployed manifest and every download match those same bytes.
 - All other tracked public assets except the frozen offline appeal fixture match in length and SHA-256, including the main, methods and private-comparison pages, scripts, styles, vendored assets and data files. Directory indexes are fetched at `/` and `/about/`. Hidden files, tests, Python source and bytecode, dependency directories and Worker routing or header configuration are excluded.
-- Each endpoint below returns JSON equal to its local dataset plus a `lineage` object. Its `object_key` names the matching asset, `release` equals `v0.7.0` and `sha256_digest` matches the asset's bytes. The verifier replays each GET with `If-None-Match` and requires HTTP 304, the same ETag and an empty body.
+- Each endpoint below returns JSON equal to its local dataset plus a `lineage` object. Its `object_key` names the matching asset, `release` equals `v0.8.0` and `sha256_digest` matches the asset's bytes. The verifier replays each GET with `If-None-Match` and requires HTTP 304, the same ETag and an empty body.
 
 | Endpoint | Public dataset |
 | --- | --- |
+| `/v1/matching/v8` | `/data/evaluation8.json` |
+| `/v1/discovery` | `/data/discovery8.json` |
 | `/v1/matching` | `/data/evaluation7.json` |
 | `/v1/nations` | `/data/nations.json` |
 | `/v1/research` | `/data/research6.json` |

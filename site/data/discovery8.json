@@ -1,0 +1,461 @@
+{
+  "schema": 1,
+  "checked": "2026-12-27",
+  "oldest": "2026-12-23",
+  "newest": "2026-12-27",
+  "feed": "https://v4-api.neighbourhoodalert.co.uk/RSS?IP=20",
+  "guide": "https://visavltd.zendesk.com/hc/en-gb/articles/115004864294-RSS-Feeds",
+  "terms": "https://v4.neighbourhoodalert.co.uk/CoreAttachments/TNC/Terms_and_conditions.pdf",
+  "messages": 499,
+  "appeal_in_title": 5,
+  "unit": "General local police messages in one public syndication sample. Distribution hosts give provisional routing only. No feed contents or individual links retained.",
+  "scheduled": false,
+  "forces": [
+    {
+      "slug": "avon-and-somerset",
+      "force": "Avon and Somerset",
+      "route": "manual",
+      "service": "Community Alerts",
+      "url": "https://www.avonandsomerset.police.uk/apply/community-alerts/",
+      "note": "Registration via specific Watch schemes. Check the website terms before considering any indexing. The RSS reader remains disabled."
+    },
+    {
+      "slug": "bedfordshire",
+      "force": "Bedfordshire",
+      "route": "observed",
+      "service": "Beds Connected",
+      "url": "https://www.beds.police.uk/news/bedfordshire/news/2024/05-may/tool-to-receive-free-alerts-from-police-now-live/",
+      "host": "www.bedsconnected.co.uk",
+      "messages": 2,
+      "note": "Beds Connected brand differs from the vendor example. Verify before using the documented site filter."
+    },
+    {
+      "slug": "cambridgeshire",
+      "force": "Cambridgeshire",
+      "route": "observed",
+      "service": "eCops",
+      "url": "https://www.cambs.police.uk/police-forces/cambridgeshire-constabulary/areas/campaigns/campaigns/ecops/",
+      "host": "www.ecops.org.uk",
+      "messages": 2,
+      "note": "Generic eCops brand. Verify issuer."
+    },
+    {
+      "slug": "cheshire",
+      "force": "Cheshire",
+      "route": "observed",
+      "service": "Cheshire Police Alert",
+      "url": "https://www.cheshire.police.uk/local-policing",
+      "host": "www.cheshirepolicealert.co.uk",
+      "messages": 1
+    },
+    {
+      "slug": "cleveland",
+      "force": "Cleveland",
+      "route": "shared",
+      "service": "Cleveland Neighbourhood Alert",
+      "url": "https://www.cleveland.police.uk/advice/advice-and-information/wsi/watch-schemes-initiatives/as/cleveland/neighbourhood-alert/",
+      "note": "Force confirms local appeals and links to a shared portal. No distinct local police feed host verified."
+    },
+    {
+      "slug": "cumbria",
+      "force": "Cumbria",
+      "route": "existing",
+      "service": "Official publications",
+      "url": "https://www.news.cumbria.police.uk/news"
+    },
+    {
+      "slug": "derbyshire",
+      "force": "Derbyshire",
+      "route": "observed",
+      "service": "Derbyshire Alert",
+      "url": "https://www.derbyshire.police.uk/advice/advice-and-information/wsi/watch-schemes-initiatives/as/derb/derbyshire-alert/",
+      "host": "www.derbyshirealert.co.uk",
+      "messages": 23
+    },
+    {
+      "slug": "devon-and-cornwall",
+      "force": "Devon and Cornwall",
+      "route": "observed",
+      "service": "Devon and Cornwall Community Messaging",
+      "url": "https://www.devon-cornwall.police.uk/foi-ai/devon--cornwall-police/disclosure-logs/2026-disclosures/neighbourhood-alert/",
+      "host": "community-messaging.dc.police.uk",
+      "messages": 6,
+      "note": "Shared force. A portal link cannot distinguish the two counties or the Isles of Scilly."
+    },
+    {
+      "slug": "dorset",
+      "force": "Dorset",
+      "route": "observed",
+      "service": "Dorset Alert",
+      "url": "https://www.dorset.police.uk/advice/advice-and-information/wsi/watch-schemes-initiatives/as/dorset/dorset-alert/",
+      "host": "www.dorsetalert.co.uk",
+      "messages": 8
+    },
+    {
+      "slug": "durham",
+      "force": "Durham",
+      "route": "observed",
+      "service": "Keep in the Know",
+      "url": "https://www.durham.police.uk/advice/advice-and-information/wsi/watch-schemes-initiatives/as/durham/keep-in-the-know/",
+      "host": "www.keepintheknow.co.uk",
+      "messages": 1,
+      "note": "Keep In The Know Durham is distinct from the similarly named Surrey and Lancashire services."
+    },
+    {
+      "slug": "dyfed-powys",
+      "force": "Dyfed-Powys",
+      "route": "observed",
+      "service": "Dyfed-Powys Connects",
+      "url": "https://www.dyfed-powys.police.uk/news/dyfed-powys/news/2025/september-2025/new-community-messaging-app-released-across-mid-and-west-wales/",
+      "host": "www.dyfed-powysconnects.co.uk",
+      "messages": 3,
+      "note": "Confirm issuing force across county boundaries. Check English and Welsh duplicates."
+    },
+    {
+      "slug": "essex",
+      "force": "Essex",
+      "route": "manual",
+      "service": "Essex Police Dispatch",
+      "url": "https://www.essex.police.uk/police-forces/essex-police/areas/essex-police/au/about-us/dispatch/",
+      "note": "Weekly general bulletin and 14 monthly district editions. Unsuitable for rapid coverage."
+    },
+    {
+      "slug": "gloucestershire",
+      "force": "Gloucestershire",
+      "route": "observed",
+      "service": "Your Community Alerts",
+      "url": "https://www.gloucestershire.police.uk/advice/advice-and-information/wsi/watch-schemes-initiatives/as/gloucs/your-community-alerts/",
+      "host": "www.yourcommunityalerts.co.uk",
+      "messages": 5,
+      "note": "Your Community Alerts is distinct from My Community Alert."
+    },
+    {
+      "slug": "greater-manchester",
+      "force": "Greater Manchester",
+      "route": "observed",
+      "service": "Bee in the Loop",
+      "url": "https://www.beeintheloop.co.uk/",
+      "host": "www.beeintheloop.co.uk",
+      "messages": 34,
+      "note": "Bee in the Loop is a portal brand. Confirm origin."
+    },
+    {
+      "slug": "gwent",
+      "force": "Gwent",
+      "route": "observed",
+      "service": "Neighbourhood Matters",
+      "url": "https://www.gwent.police.uk/news/gwent/news/news/2025/october/gwent-police-launch-new-community-messaging-and-engagement-service/",
+      "host": "www.gwentneighbourhoodmatters.co.uk",
+      "messages": 2,
+      "note": "Gwent-branded portal. Distinguish West Mercia. Support English and Welsh."
+    },
+    {
+      "slug": "hampshire",
+      "force": "Hampshire",
+      "route": "observed",
+      "service": "Hampshire Alert and Isle of Wight Alert",
+      "url": "https://www.hampshire.police.uk/police-forces/hampshire-constabulary/areas/campaigns/2018/sign-up-to-community-alert-today/",
+      "host": "www.hampshirealert.co.uk",
+      "messages": 2,
+      "note": "Hampshire and Isle of Wight have separate documented sites. The observed hostname is Hampshire Alert only."
+    },
+    {
+      "slug": "hertfordshire",
+      "force": "Hertfordshire",
+      "route": "observed",
+      "service": "Herts Connected",
+      "url": "https://www.herts.police.uk/advice/advice-and-information/wsi/watch-schemes-initiatives/as/hc/herts-connected/",
+      "host": "www.hertsconnected.co.uk",
+      "messages": 19
+    },
+    {
+      "slug": "humberside",
+      "force": "Humberside",
+      "route": "observed",
+      "service": "My Community Alert",
+      "url": "https://mycommunityalert.co.uk/",
+      "host": "www.mycommunityalert.co.uk",
+      "messages": 5,
+      "note": "My Community Alert is distinct from Your Community Alerts and Kent My Community Voice."
+    },
+    {
+      "slug": "kent",
+      "force": "Kent",
+      "route": "observed",
+      "service": "My Community Voice",
+      "url": "https://www.mycommunityvoicekent.co.uk/Content/Pages/About",
+      "host": "www.mycommunityvoicekent.co.uk",
+      "messages": 20,
+      "note": "My Community Voice Kent is distinct from My Community Alert."
+    },
+    {
+      "slug": "lancashire",
+      "force": "Lancashire",
+      "route": "observed",
+      "service": "Stay In The Know",
+      "url": "https://www.lancashire.police.uk/police-forces/lancashire-constabulary/areas/campaigns/campaigns/in-the-know/",
+      "host": "www.stayintheknow.co.uk",
+      "messages": 27,
+      "note": "Stay In The Know Lancashire is distinct from the similarly named Surrey and Durham services."
+    },
+    {
+      "slug": "leicestershire",
+      "force": "Leicestershire",
+      "route": "observed",
+      "service": "Neighbourhood Link",
+      "url": "https://www.leics.police.uk/advice/advice-and-information/wsi/watch-schemes-initiatives/as/leics/neighbourhood-link-community-messaging-service/",
+      "host": "www.neighbourhoodlink.co.uk",
+      "messages": 19,
+      "note": "Generic brand. Leicestershire and Rutland share the force."
+    },
+    {
+      "slug": "lincolnshire",
+      "force": "Lincolnshire",
+      "route": "observed",
+      "service": "Lincolnshire Alert",
+      "url": "https://www.lincs.police.uk/advice/advice-and-information/wsi/watch-schemes-initiatives/as/lincolnshire/lincolnshire-alert/",
+      "host": "www.lincolnshirealert.co.uk",
+      "messages": 9
+    },
+    {
+      "slug": "city-of-london",
+      "force": "City of London",
+      "route": "manual",
+      "service": "City Alert",
+      "url": "https://www.cityoflondon.police.uk/advice/advice-and-information/wsi/watch-schemes-initiatives/as/city/city-alert/",
+      "note": "Incident warnings for eligible Square Mile residents and businesses. No dedicated public appeal feed confirmed."
+    },
+    {
+      "slug": "merseyside",
+      "force": "Merseyside",
+      "route": "manual",
+      "service": "Liverpool local policing newsletter",
+      "url": "https://www.merseyside.police.uk/police-forces/merseyside-police/areas/campaigns/campaigns/2024/may/liverpool-local-policing-newsletter/",
+      "note": "Quarterly Liverpool material. Geographically limited and too infrequent for rapid coverage."
+    },
+    {
+      "slug": "metropolitan",
+      "force": "Metropolitan Police",
+      "route": "observed",
+      "service": "Met Engage",
+      "url": "https://www.met.police.uk/police-forces/metropolitan-police/areas/campaigns/2025/stay-informed-with-met-engage",
+      "host": "www.metengage.co.uk",
+      "messages": 84,
+      "note": "Met Engage. Exclude City of London and BTP unless independently identified."
+    },
+    {
+      "slug": "norfolk",
+      "force": "Norfolk",
+      "route": "shared",
+      "service": "My Neighbourhood Updates",
+      "url": "https://www.norfolk.police.uk/advice/advice-and-information/wsi/watch-schemes-initiatives/as/norfolk/my-neighbourhood-updates/",
+      "note": "The service links to Neighbourhood Alert. The sample had no distinct Norfolk host."
+    },
+    {
+      "slug": "north-wales",
+      "force": "North Wales",
+      "route": "observed",
+      "service": "North Wales Community Alerts",
+      "url": "https://www.northwales.police.uk/police-forces/north-wales-police/areas/campaigns/campaigns/2021/north-wales-community-alerts/",
+      "host": "www.northwalescommunityalert.co.uk",
+      "messages": 1,
+      "note": "Verify issuing force and check Welsh and English duplicates."
+    },
+    {
+      "slug": "north-yorkshire",
+      "force": "North Yorkshire",
+      "route": "observed",
+      "service": "North Yorkshire Community Messaging",
+      "url": "https://www.northyorkshire.police.uk/advice/advice-and-information/wsi/watch-schemes-initiatives/as/ny/north-yorkshire-community-messaging/",
+      "host": "www.northyorkshirecommunitymessaging.co.uk",
+      "messages": 8,
+      "note": "Portal name differs from documentation. Verify force and check border areas."
+    },
+    {
+      "slug": "northamptonshire",
+      "force": "Northamptonshire",
+      "route": "observed",
+      "service": "Northamptonshire Talking",
+      "url": "https://www.northants.police.uk/advice/advice-and-information/wsi/watch-schemes-initiatives/as/northants/northamptonshire-talking/",
+      "host": "www.northamptonshiretalking.co.uk",
+      "messages": 27,
+      "note": "Northamptonshire Talking brand differs from the vendor example. Verify before using the documented site filter."
+    },
+    {
+      "slug": "northumbria",
+      "force": "Northumbria",
+      "route": "documented",
+      "service": "Northumbria Police social media",
+      "url": "https://www.northumbria.police.uk/police-forces/northumbria-police/areas/about-us/about-us/social-media/",
+      "example_site_id": 216,
+      "note": "Current force social account directory. No current dedicated bulletin confirmed."
+    },
+    {
+      "slug": "nottinghamshire",
+      "force": "Nottinghamshire",
+      "route": "observed",
+      "service": "Notts Alerts",
+      "url": "https://www.nottinghamshire.police.uk/advice/advice-and-information/wsi/watch-schemes-initiatives/as/notts/notts-alerts/",
+      "host": "www.nottsalerts.co.uk",
+      "messages": 7
+    },
+    {
+      "slug": "south-wales",
+      "force": "South Wales",
+      "route": "observed",
+      "service": "South Wales Listens",
+      "url": "https://www.southwaleslistens.co.uk/",
+      "host": "www.southwaleslistens.co.uk",
+      "messages": 15,
+      "note": "Check English and Welsh versions. Do not assign all southern Welsh notices to one force."
+    },
+    {
+      "slug": "south-yorkshire",
+      "force": "South Yorkshire",
+      "route": "documented",
+      "service": "SYP Alerts",
+      "url": "https://sypalerts.co.uk/",
+      "example_site_id": 187,
+      "note": "Local updates selected by area or preference."
+    },
+    {
+      "slug": "staffordshire",
+      "force": "Staffordshire",
+      "route": "observed",
+      "service": "Staffordshire Smart Alert",
+      "url": "https://www.staffordshire.police.uk/advice/advice-and-information/wsi/watch-schemes-initiatives/as/staffs/staffordshire-smart-alert/",
+      "host": "www.staffordshiresmartalert.co.uk",
+      "messages": 36
+    },
+    {
+      "slug": "suffolk",
+      "force": "Suffolk",
+      "route": "observed",
+      "service": "Suffolk Connected",
+      "url": "https://www.suffolk.police.uk/advice/advice-and-information/wsi/watch-schemes-initiatives/as/suffolk/suffolk-connected/",
+      "host": "www.suffolkconnected.org.uk",
+      "messages": 2
+    },
+    {
+      "slug": "surrey",
+      "force": "Surrey",
+      "route": "observed",
+      "service": "In the Know",
+      "url": "https://www.surrey.police.uk/police-forces/surrey-police/areas/campaigns/campaigns/2018/in-the-know/",
+      "host": "www.intheknow.community",
+      "messages": 1,
+      "note": "In The Know Surrey is distinct from the similarly named Lancashire and Durham services."
+    },
+    {
+      "slug": "sussex",
+      "force": "Sussex",
+      "route": "observed",
+      "service": "Sussex Alerts",
+      "url": "https://www.sussex.police.uk/advice/advice-and-information/wsi/watch-schemes-initiatives/sus/sussex-alerts/",
+      "host": "www.sussexalerts.co.uk",
+      "messages": 4,
+      "note": "Shared portal across East and West Sussex. Do not infer locality."
+    },
+    {
+      "slug": "thames-valley",
+      "force": "Thames Valley",
+      "route": "observed",
+      "service": "Thames Valley Alert",
+      "url": "https://www.thamesvalley.police.uk/police-forces/thames-valley-police/areas/c/2018/thames-valley-alert/",
+      "host": "www.thamesvalleyalert.co.uk",
+      "messages": 13,
+      "note": "Multiple counties. Verify the authority and locality independently."
+    },
+    {
+      "slug": "warwickshire",
+      "force": "Warwickshire",
+      "route": "observed",
+      "service": "Warwickshire Connected",
+      "url": "https://www.warwickshireconnected.com/",
+      "host": "www.warwickshireconnected.com",
+      "messages": 4
+    },
+    {
+      "slug": "west-mercia",
+      "force": "West Mercia",
+      "route": "observed",
+      "service": "Neighbourhood Matters",
+      "url": "https://www.westmercia.police.uk/police-forces/west-mercia-police/areas/west-mercia/campaigns/campaigns/neighbourhood-matters/",
+      "host": "www.neighbourhoodmatters.co.uk",
+      "messages": 40,
+      "note": "Generic brand. Distinguish Gwent. Multiple counties and cross-border audiences."
+    },
+    {
+      "slug": "west-midlands",
+      "force": "West Midlands",
+      "route": "observed",
+      "service": "WMnow",
+      "url": "https://wmnow.co.uk/",
+      "host": "www.wmnow.co.uk",
+      "messages": 47,
+      "note": "WMNow is a portal brand. Do not infer all forces in the West Midlands region."
+    },
+    {
+      "slug": "west-yorkshire",
+      "force": "West Yorkshire",
+      "route": "existing",
+      "service": "Official publications",
+      "url": "https://www.westyorkshire.police.uk/news",
+      "host": "www.wypcommunityalert.co.uk",
+      "messages": 12,
+      "note": "This portal overlaps a separate working RSS reader. Its messages need independent review."
+    },
+    {
+      "slug": "wiltshire",
+      "force": "Wiltshire",
+      "route": "documented",
+      "service": "Wiltshire and Swindon Community Messaging",
+      "url": "https://www.wiltshire.police.uk/advice/advice-and-information/wsi/watch-schemes-initiatives/as/wilts/ws-community-messaging/",
+      "example_site_id": 135,
+      "note": "Local updates selected by area or preference."
+    },
+    {
+      "slug": "scotland",
+      "force": "Police Scotland",
+      "route": "observed",
+      "service": "Neighbourhood Watch Scotland",
+      "url": "https://consult.scotland.police.uk/strategy-insight-and-innovation/register-to-receive-local-alerts/",
+      "host": "schemelookup.neighbourhoodwatchscotland.co.uk",
+      "messages": 7,
+      "note": "Neighbourhood Watch Scotland covers multiple providers. Check the sender organisation. Scottish Borders has a separate documented site."
+    },
+    {
+      "slug": "northern-ireland",
+      "force": "Police Service of Northern Ireland",
+      "route": "observed",
+      "service": "PSNI Connect",
+      "url": "https://www.psni.police.uk/contact-us/psni-connect",
+      "host": "www.psniconnect.co.uk",
+      "messages": 3,
+      "note": "PSNI Connect. Check for cross-border notices and verify the originating service."
+    },
+    {
+      "slug": "btp",
+      "force": "British Transport Police",
+      "route": "manual",
+      "service": "BTP News search",
+      "url": "https://www.btp.police.uk/news/news-search/",
+      "note": "Check the appeals filter manually. No verified RSS channel for appeals."
+    },
+    {
+      "slug": "cnc",
+      "force": "Civil Nuclear Constabulary",
+      "route": "existing",
+      "service": "Official publications",
+      "url": "https://www.gov.uk/search/news-and-communications?organisations%5B%5D=civil-nuclear-constabulary&parent=civil-nuclear-constabulary"
+    },
+    {
+      "slug": "mdp",
+      "force": "Ministry of Defence Police",
+      "route": "general",
+      "service": "GOV.UK MDP collection",
+      "url": "https://www.gov.uk/government/collections/ministry-of-defence-police",
+      "note": "The GOV.UK collection covers general updates. Appeal capture is unknown."
+    }
+  ]
+}

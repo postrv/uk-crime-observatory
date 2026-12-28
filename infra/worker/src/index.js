@@ -1602,7 +1602,7 @@ async function api(request, env, url, path) {
     if (url.searchParams.size) return errorResponse(request,env,400,"invalid_parameter","No parameters accepted.");
     const {data,versions} = await activeRegister(env.DB);
     const payload = path === "/v1/appeals"
-      ? {...data,lineage:{object_key:"d1/appeals_public",release:"v0.7.0",
+      ? {...data,lineage:{object_key:"d1/appeals_public",release:"v0.8.0",
           sha256_digest:await sha256Hex(JSON.stringify(data)),version:await sha256Hex(JSON.stringify(versions))}}
       : publicCoverage(await intakeStatus(env),data);
     return jsonResponse(request,env,payload,{cacheControl:"no-store"});
@@ -1611,6 +1611,8 @@ async function api(request, env, url, path) {
     ["/v1/nations", "nations"],
     ["/v1/research", "research6"],
     ["/v1/matching", "evaluation7"],
+    ["/v1/matching/v8", "evaluation8"],
+    ["/v1/discovery", "discovery8"],
     ["/v1/evaluation", "seasonal_benchmark"],
     ["/v1/experiments", "experiments"],
     ["/v1/prospective", "prospective_events_v4"],
@@ -1622,7 +1624,7 @@ async function api(request, env, url, path) {
     const { data, raw } = await dataset(env, name);
     return jsonResponse(request, env, {
       ...data,
-      lineage: { object_key: "/data/" + name + ".json", sha256_digest: await sha256Hex(raw), release: "v0.7.0" },
+      lineage: { object_key: "/data/" + name + ".json", sha256_digest: await sha256Hex(raw), release: "v0.8.0" },
     }, { cacheControl: "public, max-age=300, must-revalidate" });
   }
   if (path === "/v1/taxonomy") {

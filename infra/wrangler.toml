@@ -36,7 +36,7 @@ head_sampling_rate = 0.001
 
 [vars]
 ENVIRONMENT = "production"
-OBSERVATORY_VERSION = "2026.12.27"
+OBSERVATORY_VERSION = "2026.12.28"
 DATA_PLANE = "open_public_aggregate_only"
 CLAIM_LOCK_TTL_HOURS = "72"
 CLAIM_CYCLE_DEFAULT = "2026-2027"

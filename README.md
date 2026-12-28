@@ -2,6 +2,13 @@
 
 [Public site](https://uk-crime-observatory.laurence-avent.workers.dev/) · [Coverage](docs/COVERAGE.md) · [Statistical methods](docs/STATISTICAL_METHODOLOGY.md) · [Source checks](https://github.com/postrv/uk-crime-observatory/tree/public-data)
 
+## [Version 0.8.0](https://github.com/postrv/uk-crime-observatory/releases/tag/v0.8.0)
+
+- [Find public reports](https://uk-crime-observatory.laurence-avent.workers.dev/find/). Confirm automatic suggestions individually and check earlier appeals up to 400 days away. Relevant regional files load automatically with opt-out. [Matching and privacy](docs/MATCHING8.md)
+- [Inspect all 48 source routes](https://uk-crime-observatory.laurence-avent.workers.dev/sources/). Three existing feeds support scheduled intake. Additional public syndication remains separate pending a permissions check. [Discovery and the weekly metadata monitor](docs/DISCOVERY8.md)
+- [Test extraction and ranking](https://uk-crime-observatory.laurence-avent.workers.dev/evidence/). Inspect synthetic descriptions, 8,192 simulations, background comparisons and an offline prospective evaluator. [Statistical design](docs/STATISTICS8.md) · [Source review tools](docs/ENRICH8.md)
+- On 28 December 2026 the release snapshot included 54 reviewed entries on 44 pages from 15 forces. The [current register](https://uk-crime-observatory.laurence-avent.workers.dev/v1/appeals) changes as checks expire or sources are corrected. Similar reports cannot establish a common offender.
+
 ## [Version 0.7.0](https://github.com/postrv/uk-crime-observatory/releases/tag/v0.7.0)
 
 - [Compare public reports](https://uk-crime-observatory.laurence-avent.workers.dev/find/) with confirmed property and method details. Check dates, source groups, conflicting evidence and nearby forces before selecting a short note for the investigating officer. [Matching rules](docs/MATCHING7.md) · [Privacy](docs/PUBLIC_REPORTS.md)
@@ -41,7 +48,7 @@ Open **Interventions** for 48 exploratory comparisons across nine public [regist
 
 The earlier [four-city simulation](docs/RETROSPECTIVE_VALIDATION.md) added synthetic series to backgrounds drawn from 37,311 Police.uk reports across four cities. It excluded the busiest 15% of locations when choosing anchors. That choice can favour recurrence ranking over the busy-location baseline. The [workload model](docs/INVESTIGATIVE_VALUE.md) uses assumed review times. The [benchmark](figures/fig8_validation_and_investigative_value.png) does not measure confirmed links or actual police time saved.
 
-For authorised analysts, the [standalone offline kit](https://github.com/postrv/uk-crime-observatory/releases/download/v0.7.0/observatory-analyst-kit.zip) bundles [aggregate feature review](docs/REVIEW_FEATURES.md), [synthetic-control area comparisons](docs/COMPARE_AREAS.md), partner-series validation (`stats/validate_partner_series.py`) and prospective review-ledger accounting (`stats/review_ledger.py`). Preserve identifiers and operational material within approved systems.
+For authorised analysts, the [standalone offline kit](https://github.com/postrv/uk-crime-observatory/releases/download/v0.8.0/observatory-analyst-kit.zip) bundles [aggregate feature review](docs/REVIEW_FEATURES.md), [synthetic-control area comparisons](docs/COMPARE_AREAS.md), partner-series validation (`stats/validate_partner_series.py`) and prospective review-ledger accounting (`stats/review_ledger.py`). Preserve identifiers and operational material within approved systems.
 
 ## Scope
 

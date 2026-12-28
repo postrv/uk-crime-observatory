@@ -37,5 +37,5 @@ export function publicCoverage(report,register, day = new Date().toISOString().s
       next_expiry:records.map(x=>x.expires).sort()[0]||null,
       due_pages:new Set(records.filter(r=>r.expires<=nextWeek).map(x=>x.url)).size};
   });
-  return {checked:report.checked,as_of:day,release:"v0.7.0",forces};
+  return {checked:report.checked,as_of:day,release:"v0.8.0",forces};
 }

@@ -41,7 +41,7 @@ function localModel(prompt) {
   if(run.status!==0)throw Error("Local model unavailable. Omit --model for rules only.");
   return JSON.parse(run.stdout);
 }
-module.exports={candidates,draft,fixture};
+module.exports={candidates,draft,fixture,localModel};
 if(require.main===module){
   const args=process.argv.slice(2);
   const demo=args.includes("--demo");

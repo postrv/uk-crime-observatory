@@ -8,7 +8,7 @@
     if(!/^\d{4}-\d{2}-\d{2}$/.test(start)||!/^\d{4}-\d{2}-\d{2}$/.test(end)||end<start||
        !Number.isFinite(Date.parse(start))||!Number.isFinite(Date.parse(end))||
        iso(new Date(start))!==start||iso(new Date(end))!==end||start<"2000-01-01"||end>"2099-12-31"||
-       ![31,90,180].includes(days))throw Error("Check both dates and the search window.");
+       ![31,90,180,400].includes(days))throw Error("Check both dates and the search window.");
     const min=addDays(start,-days).slice(0,7),max=addDays(end,days).slice(0,7),months=[];
     for(let d=new Date(min+"-01");iso(d).slice(0,7)<=max;d.setUTCMonth(d.getUTCMonth()+1))months.push(iso(d).slice(0,7));
     return months;

@@ -39,3 +39,38 @@ input[type=checkbox][disabled]{opacity:.4}
 #inputs>p.muted:not(:first-child){font-size:13px;line-height:1.45;margin-top:6px}
 @media(min-width:791px) and (max-width:1050px){.pair{grid-template-columns:100%;gap:0}}
 @media(max-width:470px){.counts span{flex-basis:38%}.counts b{font-size:23px}.check,summary,.tags label{padding-block:9px}}
+
+.prefetch{margin:18px 0;padding:12px 14px;background:#eff7f6;border:1px solid #cde6e2;border-radius:10px}
+.prefetch label{margin:0 0 5px;color:#065952}
+.prefetch p,#loadStatus,#selectedCount,#clarify p,.tags small,#fine,#support{font-size:13px}
+.prefetch p{color:#405967;padding-left:24px}
+#loadStatus:not(:empty){margin:8px 0;color:#354e5b}
+#selectionBar{font-size:14px;border-top:1px solid var(--line);padding:7px 0;margin-top:11px}
+#selectionBar button{font-size:13px}
+#clarify,.secondaryMatches{padding:12px 14px;border-radius:8px;background:#fff7e7;margin:10px 0}
+#clarify p,.secondaryMatches>summary{color:#77400b;font-weight:600;margin:0 0 6px}
+#review label{background:white}
+.tags small{color:#246860;margin-left:3px;font-weight:500}
+#support:not(:empty),#fine:not(:empty){margin:9px 0 0;border-left:2px solid #8ebdb6;padding-left:10px}
+#support:empty,#fine:empty{display:none}
+#story{min-height:95px}
+#output{min-width:0}
+#results .secondaryMatches .entry{margin-bottom:0}
+
+.chip{display:inline-flex;align-items:stretch;max-width:100%;flex-wrap:wrap}
+.chip:has(button) label{border-radius:6px 0 0 6px}
+.chip button{padding:5px 8px;background:#dcf4eb;font-size:12px;color:#00534c;text-decoration:underline;border-left:1px solid #b1dacf;border-radius:0 6px 6px 0}
+#timingLabel{font-weight:450}
+#fictionWarning button{padding:0}
+#review label{background:white}
+
+.prior{border-left:3px solid #adcac8;background:#f5f9f9;margin:12px 0;padding:12px 14px;border-radius:0 8px 8px 0;font-size:14px}
+.prior p{margin-bottom:7px}.prior p:last-child{margin-bottom:0}
+.related .line h3{margin:0}
+.related h2{font-size:21px;margin:8px 0 14px;max-width:49ch}
+.related button{margin-bottom:8px}
+.entry p.muted{font-size:14px}
+.backgroundList{margin-bottom:0}
+.options{padding:4px 12px 10px;border:1px solid var(--line);border-radius:9px}
+.options[open] p{margin-top:12px}
+#results .options summary{margin:8px 0 0}

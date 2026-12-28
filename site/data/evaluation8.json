@@ -1,0 +1,146 @@
+{
+  "version": "0.8.0",
+  "synthetic": true,
+  "postReviewRegression": {
+    "descriptions": 48,
+    "tp": 113,
+    "fp": 0,
+    "fn": 7,
+    "exact": 43,
+    "precision": 1,
+    "recall": 0.941667
+  },
+  "extraction": {
+    "v7Suggestions": {
+      "descriptions": 48,
+      "tp": 102,
+      "fp": 6,
+      "fn": 18,
+      "exact": 28,
+      "precision": 0.944444,
+      "recall": 0.85
+    },
+    "auto": {
+      "descriptions": 48,
+      "tp": 106,
+      "fp": 3,
+      "fn": 14,
+      "exact": 35,
+      "precision": 0.972477,
+      "recall": 0.883333
+    },
+    "differenceInExact": {
+      "delta": 0.145833,
+      "lower": 0.041667,
+      "upper": 0.25
+    }
+  },
+  "experiment": {
+    "start": 8000,
+    "draws": 2048,
+    "background": 24,
+    "normal": {
+      "baseline": {
+        "top3": 0.752197,
+        "any": 1,
+        "count": 8.282227
+      },
+      "strict": {
+        "top3": 0.524902,
+        "any": 0.724609,
+        "count": 1.176758
+      },
+      "all": {
+        "top3": 0.752197,
+        "any": 1,
+        "count": 8.282227
+      },
+      "primary": {
+        "top3": 0.437988,
+        "any": 0.587891,
+        "count": 0.880859
+      },
+      "fullMinusBaseline": {
+        "delta": 0,
+        "lower": 0,
+        "upper": 0
+      }
+    },
+    "wrongAccess": {
+      "baseline": {
+        "top3": 0.423828,
+        "any": 0.999023,
+        "count": 7.711914
+      },
+      "strict": {
+        "top3": 0.049805,
+        "any": 0.467773,
+        "count": 0.649902
+      },
+      "all": {
+        "top3": 0.673828,
+        "any": 0.999023,
+        "count": 7.711914
+      },
+      "primary": {
+        "top3": 0.042969,
+        "any": 0.40918,
+        "count": 0.543457
+      },
+      "fullMinusBaseline": {
+        "delta": 0.25,
+        "lower": 0.230957,
+        "upper": 0.269287
+      }
+    },
+    "wrongItem": {
+      "baseline": {
+        "top3": 0.422852,
+        "any": 1,
+        "count": 7.175781
+      },
+      "strict": {
+        "top3": 0.013672,
+        "any": 0.354492,
+        "count": 0.462402
+      },
+      "all": {
+        "top3": 0.569824,
+        "any": 1,
+        "count": 7.175781
+      },
+      "primary": {
+        "top3": 0.010254,
+        "any": 0.305176,
+        "count": 0.368652
+      },
+      "fullMinusBaseline": {
+        "delta": 0.146973,
+        "lower": 0.131592,
+        "upper": 0.162598
+      }
+    },
+    "absent": {
+      "baseline": {
+        "top3": null,
+        "any": 1,
+        "count": 7.350586
+      },
+      "strict": {
+        "top3": null,
+        "any": 0.436035,
+        "count": 0.650879
+      },
+      "all": {
+        "top3": null,
+        "any": 1,
+        "count": 7.350586
+      },
+      "primary": {
+        "top3": null,
+        "any": 0.325195,
+        "count": 0.442383
+      }
+    }
+  }
+}

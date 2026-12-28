@@ -59,3 +59,12 @@ footer.shell{padding:22px 0 46px;border-top:1px solid var(--line);margin-top:25p
 @media(max-width:840px){.pair,.future{grid-template-columns:1fr}.intro{padding:25px 0}}
 @media(max-width:580px){.metric{grid-template-columns:1fr 60px;gap:5px}.track{grid-column:1/-1;grid-row:2;height:10px}.options{grid-template-columns:100%;margin:14px 0}.chart{gap:12px}.section{gap:6px}.brand{font-size:18px}.meta{font-size:13px}th,td{padding:7px 3px}table{font-size:14px}}
 @media print{.feature{background:white;color:var(--ink)}.feature .muted,.feature .k,.readout div:last-child b{color:var(--ink)}header{display:none}.panel{break-inside:avoid}}
+
+#sim8{margin-bottom:28px}#sim8[hidden]{display:none}
+#sim8 h2{margin-top:10px;line-height:1.2}
+#bars8>div{display:grid;grid-template-columns:115px 1fr 57px;align-items:center;gap:6px;font-size:14px;margin:9px 0;font-variant-numeric:tabular-nums}
+#bars8 b{text-align:right}
+#bars8 progress{width:100%;height:16px;min-width:0;accent-color:#859eac}
+#bars8>div:nth-child(even) progress{accent-color:var(--teal)}
+#question8{margin:18px 0 10px}#reading8{font-size:15px;margin-top:19px}
+@media(max-width:390px){#bars8>div{grid-template-columns:90px 1fr 48px;font-size:12px}}

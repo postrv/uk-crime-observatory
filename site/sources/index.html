@@ -20,9 +20,16 @@
 <noscript>Enable JavaScript to see the current totals or use the national directory.</noscript>
 <section id="view" hidden>
 <div id="metrics"></div>
+<section class="panel routes" id="survey" aria-label="Public routes observed" hidden>
+ <div class="surveyhead"><div><span class="k" id="surveyDate"></span>
+ <h2>Other ways to find a local appeal</h2></div><a href="/data/discovery8.json" download>Download route register</a></div>
+ <p id="summary"></p>
+ <div id="routes" role="group" aria-label="Filter forces by public route"></div>
+ <p class="annotation">Select a route to filter the directory. Open a force to check its publications and local alerts. A portal can carry messages from several organisations.</p>
+</section>
 <section class="panel" aria-label="Force directory">
 <div class="filters">
-<label>Find a force<input id="term" type="search" placeholder="e.g. West Yorkshire" autocomplete="off"></label>
+<label>Force or local service<input id="term" type="search" placeholder="e.g. West Yorkshire" autocomplete="off"></label>
 <label>Nation or remit<select id="area"><option value="">All UK forces</option></select></label>
 <label>Show<select id="scope"><option value="">All sources</option><option value="active">Has reviewed entries</option><option value="empty">No current entries</option><option value="enabled">Automated checks</option><option value="issue">Check needs attention</option><option value="manual">Manual route</option><option value="soon">Due within seven days</option></select></label>
 <button id="reset" type="button">Reset</button>
@@ -37,5 +44,5 @@
 <div><h2>When to check again</h2><p>Reviews last up to 30 days. A blocked check or a missing story cannot confirm that an appeal was withdrawn. Read the official page before quoting a reference. <a href="https://www.police.uk/pu/contact-us/">Report or update a crime directly with police ↗</a></p></div>
 </section>
 </main>
-<footer class="wrap"><span>Independent research · v0.7.0</span><a href="/v1/appeal-sources">Source status JSON</a><a href="https://github.com/postrv/uk-crime-observatory/blob/v0.7.0/docs/INTAKE7.md">Collection methods ↗</a></footer>
+<footer class="wrap"><span>Independent research · v0.8.0</span><a href="/v1/appeal-sources">Source status JSON</a><a href="https://github.com/postrv/uk-crime-observatory/blob/v0.8.0/docs/INTAKE7.md">Live checks ↗</a><a href="https://github.com/postrv/uk-crime-observatory/blob/v0.8.0/docs/DISCOVERY8.md">Route study ↗</a></footer>
 </body></html>

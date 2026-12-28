@@ -43,7 +43,9 @@ const run=async(browser,width)=>{
     await p.selectOption("#force","dorset");
     await p.fill("#start","2026-12-05");
     await p.fill("#story","A pressure washer was taken after a window was smashed. PRIVATE-DEMO-777");
-    await p.locator('#suggestions input[value="pressure washer"]').check();
+    assert.ok(await p.isChecked('#suggestions input[value="pressure washer"]'));
+    assert.ok(await p.isChecked('#suggestions input[value="window damage"]'));
+    await p.uncheck('#suggestions input[value="window damage"]');
     await click("#search");await includes("#results","No independent comparison");
     await click(".aside summary");await includes(".aside","FICTITIOUS-001");
     assert.equal(await p.locator(".entry input").count(),0);
@@ -89,8 +91,9 @@ const run=async(browser,width)=>{
     await p.reload();await p.waitForSelector("#grid");
     assert.equal(await p.locator(".entry").count(),0);
     await click("#example");await p.waitForSelector(".entry");
+    await click("#exitDemo");await p.selectOption("#force","dorset");
     await p.fill("#start","2026-09-15");await p.fill("#end","2026-09-15");
-    await click("#monthly summary");await click("#load");await p.waitForSelector("#district");
+    await click("#monthly summary");await p.waitForSelector("#district");
     await p.selectOption("#district","Bournemouth, Christchurch and Poole");
     await click("#search");await includes("#results","withheld");await fit();
     await click("#clear");assert.equal(await p.inputValue("#story"),"");assert.equal(await p.inputValue("#note"),"");
@@ -100,7 +103,7 @@ const run=async(browser,width)=>{
     for(const [method,url] of requests){
       const parsed=new URL(url);assert.equal(method,"GET");
       assert.equal(parsed.origin,base.origin);assert.equal(parsed.search,"");
-      assert.ok(/^\/(find\/(index\.html|compare\.js|workspace\.(js|css))?|appeals\.js|v1\/appeals|data\/(uk_pfa_boundaries\.geojson|context\/(dorset\.bin|index\.json))|favicon.ico)$/.test(parsed.pathname),parsed.pathname);
+      assert.ok(/^\/(find\/(index\.html|detect\.js|background\.js|related\.js|compare\.js|workspace\.(js|css))?|appeals\.js|v1\/appeals|data\/(find-borders\.json|appeal-sources\.json|context\/(dorset\.bin|index\.json))|favicon.ico)$/.test(parsed.pathname),parsed.pathname);
     }
     if(process.argv.includes("--find-only")){assert.deepEqual(errors,[]);console.log(width,"find passed");return}
     await p.unroute("**/v1/appeals");
