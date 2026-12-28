@@ -148,6 +148,25 @@ async function verifyViewport(browser, width) {
     assert.ok(dorsetTxt.includes(`Active Public Appeals (${current.n})`));
     if (current.km) assert.ok(dorsetTxt.includes(`${current.km} km`));
 
+    // A4 with 12 mm margins gives a printable width of about 703 CSS pixels.
+    if (width === 1440) {
+      await page.setViewportSize({width: 703, height: 1032});
+      await page.emulateMedia({media: "print"});
+      const broken = await page.locator(".stage-list strong").evaluateAll(cells =>
+        cells.filter(cell => {
+          const single = cell.textContent.trim();
+          if (!/^[0-9,.]+$/.test(single)) return false;
+          const range = document.createRange();
+          range.selectNodeContents(cell);
+          return range.getClientRects().length !== 1 || cell.scrollWidth > cell.clientWidth + 1;
+        }).map(cell => cell.textContent)
+      );
+      assert.deepEqual(broken, [], "Printed dossier splits a number across lines");
+      await assertFit("dossier:print");
+      await page.emulateMedia({media: "screen"});
+      await page.setViewportSize({width, height});
+    }
+
     // Capture full-page visual verification screenshot at 1440px if requested
     if (width === 1440 && shotPath) {
       await page.screenshot({ path: shotPath, fullPage: true });
