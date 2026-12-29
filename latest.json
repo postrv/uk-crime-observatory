@@ -1,5 +1,5 @@
 {
-  "checked_at": "2026-12-28T11:09:41Z",
+  "checked_at": "2026-12-29T06:37:32Z",
   "home_office": {
     "newest_period": "2026-06",
     "pinned_release": "2026-10-22",
@@ -8,7 +8,7 @@
   },
   "police_uk": {
     "backfilled_provider_months": 29,
-    "lag_days": 58,
+    "lag_days": 59,
     "latest_gap_slugs": [
       "btp",
       "greater-manchester",
