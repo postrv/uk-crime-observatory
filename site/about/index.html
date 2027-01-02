@@ -3,68 +3,98 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Methods, data and privacy · UK Crime &amp; Justice Open Observatory</title>
-<link rel="stylesheet" href="/styles.css">
+<title>Methods, data and privacy · UK Crime Observatory</title>
+<meta name="description" content="How the UK Crime Observatory measures police outcomes, what local searches and appeal matching can show, and where to download the data.">
+<link rel="canonical" href="https://uk-crime-observatory.laurence-avent.workers.dev/about/">
+<meta name="theme-color" content="#102d3c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Methods, data and privacy · UK Crime Observatory">
+<meta property="og:description" content="How the UK Crime Observatory measures police outcomes, what local searches and appeal matching can show, and where to download the data.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%3E%3Crect%20width='40'%20height='40'%20rx='8'%20fill='%23102d3c'/%3E%3Cg%20transform='translate%284%204%29%20scale%28.89%29'%3E%3Cpath%20d='M3%208%2013%204v24L3%2032Z'%20fill='%2385e6ce'/%3E%3Cpath%20d='M15%204%2024%208v24l-9-4Z'%20fill='%2342b3b2'/%3E%3Cpath%20d='M26%208%2034%204v24l-8%204Z'%20fill='%23d4f7eb'/%3E%3Cpath%20d='M2%2024%2012%2014l9%205L35%209'%20fill='none'%20stroke='%23102d3c'%20stroke-width='2.4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="/nav.css">
+<link rel="stylesheet" href="/command_palette.css">
+<script src="/command_palette.js" defer></script>
 <style>
-.guide-head{background:#102e44;color:white;padding:20px 0}.guide-head a{color:#fff}
-.guide{max-width:780px;margin:auto;padding:0 22px}.guide-head .guide{display:flex;justify-content:space-between;flex-wrap:wrap;gap:16px}
-article.guide{font-size:1.07rem;line-height:1.7;padding-top:2.2rem;padding-bottom:5rem}
-.guide h1,.guide h2{font-family:Georgia,serif;color:#12344f;line-height:1.14;letter-spacing:-.025em}
-.guide h1{font-size:clamp(2.1rem,5vw,3.4rem);margin:.45em 0 .54em}.guide h2{border-top:1px solid #cbd5df;padding-top:1em;font-size:1.7rem;margin:1.6em 0 .7em}
-.guide p{margin:1em 0}.guide a{text-underline-offset:3px;text-decoration:underline;overflow-wrap:anywhere}
-.guide .sub{font-size:1.17em}.guide .kicker{font-size:.82rem;text-transform:uppercase;letter-spacing:.1em;color:#136357;font-weight:700}
-.guide .files{display:grid;grid-template-columns:1fr auto auto;gap:.45em 1em;align-items:baseline;font-variant-numeric:tabular-nums}.guide .files span{padding:.4em 0}
-.guide details{margin-top:1.5em;background:#f1f5f9;border:1px solid #cbd5df;border-radius:8px;padding:10px 14px}
-.guide summary{cursor:pointer;font-weight:700;color:#12344f}
+*{box-sizing:border-box}
+body{margin:0;background:#f4f7f8;color:#163143;font:16px/1.65 -apple-system,BlinkMacSystemFont,"Inter","Segoe UI",Roboto,sans-serif}
+a{color:#00615f;text-underline-offset:3px;overflow-wrap:anywhere}
+:focus-visible{outline:3px solid #ce720f;outline-offset:2px}
+.layout{width:min(94%,1200px);margin:0 auto;display:grid;grid-template-columns:230px minmax(0,760px);gap:56px;padding:8px 0 80px}
+.intro{width:min(94%,1200px);margin:0 auto;padding:40px 0 0}
+.intro>*{max-width:760px;margin-left:286px}
+main>h2:first-child{margin-top:1em}
+.toc{position:sticky;top:20px;align-self:start;max-height:calc(100vh - 40px);overflow:auto;font-size:13.5px;line-height:1.35}
+.toc b{display:block;margin-bottom:10px;color:#102d3c}
+.toc ol{list-style:none;margin:0;padding:0;border-left:2px solid #d6e2e7}
+.toc a{display:block;padding:6px 0 6px 14px;color:#486170;text-decoration:none}
+.toc a:hover{color:#00615f}
+.kicker{font-size:12px;text-transform:uppercase;letter-spacing:.1em;color:#006b65;font-weight:700}
+h1,h2,h3{color:#102d3c;line-height:1.18;letter-spacing:-.03em}
+h1{font-size:clamp(32px,4.4vw,46px);margin:.25em 0 .4em;letter-spacing:-.04em}
+h2{border-top:1px solid #d6e2e7;padding-top:1.1em;font-size:26px;margin:1.8em 0 .6em;scroll-margin-top:12px}
+h3{font-size:17px;margin:1.6em 0 .5em;letter-spacing:-.015em}
+p{margin:0 0 1em}
+.sub{font-size:19px;color:#3d5666}
+pre{background:#102d3c;color:#e2eef2;padding:14px 16px;border-radius:10px;overflow-x:auto;font-size:13px;line-height:1.55}
+.files,.api{list-style:none;margin:0 0 1.2em;padding:0;background:#fff;border:1px solid #d6e2e7;border-radius:10px}
+.files li,.api li{display:flex;justify-content:space-between;align-items:center;gap:6px 16px;flex-wrap:wrap;padding:10px 14px;font-size:14.5px;line-height:1.4}
+.files li+li,.api li+li{border-top:1px solid #e6eef1}
+.files li>span:first-child{flex:1 1 260px}
+.files li>span:first-child small{display:block;color:#5a7080}
+.fmt{display:flex;gap:8px}
+.fmt a{border:1px solid #c3d4db;border-radius:6px;padding:4px 10px;text-decoration:none;font-weight:600;font-size:13px;white-space:nowrap}
+.fmt a:hover{background:#e7f4f1}
+.fmt small{font-weight:400;color:#5a7080;margin-left:3px}
+.api li{justify-content:flex-start;gap:4px 14px}
+.api b{flex:0 0 84px;font-size:13px;color:#486170}
+details{margin-top:2em;background:#fff;border:1px solid #d6e2e7;border-radius:10px;padding:12px 16px}
+details[open] summary{margin-bottom:10px}
+summary{cursor:pointer;font-weight:650;color:#102d3c}
+@media(max-width:900px){.layout{grid-template-columns:minmax(0,1fr);gap:8px;padding-top:24px}.intro{padding-top:24px}.intro>*{margin-left:0}.toc{position:static;max-height:none}.toc ol{columns:2;column-gap:20px;border:0}.toc a{padding:5px 0;break-inside:avoid}}
+@media(max-width:480px){.toc ol{columns:auto;display:flex;flex-wrap:wrap;gap:6px}.toc a{padding:5px 9px;border:1px solid #d6e2e7;border-radius:6px;background:#fff;font-size:13px}.api b{flex-basis:100%}}
+@media print{.toc{display:none}.layout{display:block}.intro>*{margin-left:0}}
 </style>
 </head>
 <body>
-<header class="guide-head"><div class="guide"><a href="/">← Observatory</a><a href="https://github.com/postrv/uk-crime-observatory">Source code ↗</a></div></header>
-<article class="guide">
-<p><a href="/#justice">Justice &amp; harm</a> · <a href="/dossier/">360° Force dossiers</a> · <a href="/recover/">Recovery kit</a> · <a href="/find/">Compare public appeals</a> · <a href="/sources/">Sources by force</a> · <a href="/evidence/">Matching tests</a> · <a href="/#nations">UK trends</a> · <a href="/#research">Publication lag and calibration</a></p>
-<div class="kicker">Independent public research · v0.9.0 · December 2026</div>
+<a class="obs-skip" href="#main-content">Skip to main content</a>
+<header class="obs-header"><div class="obs-bar"><a class="obs-brand" href="/"><svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><path d="M3 8 13 4v24L3 32Z" fill="#85e6ce"/><path d="M15 4 24 8v24l-9-4Z" fill="#42b3b2"/><path d="M26 8 34 4v24l-8 4Z" fill="#d4f7eb"/><path d="M2 24 12 14l9 5L35 9" fill="none" stroke="#102d3c" stroke-width="2.4"/></svg>UK Crime Observatory</a><nav class="obs-nav" aria-label="Observatory"><a href="/">Map</a><a href="/dossier/">Force dossiers</a><a href="/find/">Find similar reports</a><a href="/recover/">Recovery kit</a><a href="/sources/">Appeals index</a><a href="/evidence/">Matching tests</a><a href="/about/" aria-current="page">Methods</a></nav><button type="button" class="cmd-trigger-btn" id="cmd-palette-trigger" aria-label="Search the observatory" aria-haspopup="dialog">Search <kbd>⌘K</kbd></button></div></header>
+<div class="intro">
+<div class="kicker">Independent public research · v0.10.0 · January 2027</div>
 <h1>Methods, data and privacy</h1>
 <p class="sub">How to read police outcomes, use local searches and check the source data.</p>
-<p>This volunteer project is maintained by <a href="https://github.com/postrv">postrv</a>. It receives no police reports or personal case files. For an incident, use <a href="https://www.police.uk/pu/contact-us/what-and-how-to-report/how-to-report/">official police reporting channels</a>.</p>
-
-<h2 id="justice">How severity changes the picture</h2>
-<p>The <a href="/#justice">Justice &amp; harm workspace</a> shows how often a recorded offence has a charge or summons. In the year to June 2026, that was 8.76% across 5,058,256 non-fraud offences in 42 England and Wales forces. Giving more weight to offences with higher ONS severity scores changes the figure to 7.71%. This is an Observatory calculation. Humberside is excluded from the pooled comparison because two source rows have inconsistent counts.</p>
-<p>The <a href="/dossier/">46 force dossiers</a> include court, prosecution and police data where available. These sources count different populations. The data coverage grade reflects the records we could obtain and reconcile. The <a href="/recover/">property recovery kit</a> prepares searches locally. Opening one shares your search terms with the chosen site.</p>
-<p>Distances use approximate place centres and schematic road lines. The <a href="/data/uk_town_centroids.json">place data and credits</a> include OS Open Names, ONS and <a href="https://www.geonames.org/">GeoNames</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> for the GeoNames records. Selected coordinates are rounded. A shared road label cannot establish a travel route.</p>
-<p><a href="/v1/justice">Justice API</a> · <a href="/v1/severity">Harm &amp; severity API</a> · <a href="/v1/dossier">46-force dossier API</a> · <a href="/v1/corridors">Coarse town corridors API</a> · <a href="/v1/openapi.json">OpenAPI 3.1.0 spec</a> · <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/JUSTICE_OBSERVATORY.md">Justice methodology ↗</a></p>
-
-<h2 id="developer-api">OpenAPI 3.1.0 developer reference</h2>
-<p>The 31 API paths include read endpoints and shared FOI reservations. See <a href="/v1/openapi.json">/v1/openapi.json</a>. Try the examples below.</p>
-<pre style="background:#0f172a;color:#e2e8f0;padding:12px 14px;border-radius:8px;overflow-x:auto;font-size:13px;line-height:1.5"><code># Fetch whole-system justice summary &amp; Force 360° dossier via curl
-curl -sS "https://uk-crime-observatory.laurence-avent.workers.dev/v1/justice?section=harm" | jq .data.national_ew_benchmark_clean42
-curl -sS "https://uk-crime-observatory.laurence-avent.workers.dev/v1/severity?quadrant=High-Volume%20%2F%20Low-Harm" | jq .
-curl -sS "https://uk-crime-observatory.laurence-avent.workers.dev/v1/dossier?force=dorset" | jq .police_outcomes_ye_jun2026
-
-# Query published ZSTD Parquet directly in Python with DuckDB
-python3 -c "import duckdb; print(duckdb.sql(\"SELECT force, volume_charge_pct, harm_weighted_charge_pct, transparency_grade FROM 'https://uk-crime-observatory.laurence-avent.workers.dev/downloads/force_harm_scorecards.parquet' ORDER BY harm_weighted_charge_pct DESC LIMIT 10\").df())"</code></pre>
-
-<h2>How much changes with the review budget?</h2>
-<p>The <a href="/#experiments">experiments workspace</a> replays monthly decisions and compares different search radii at the same limit on newly opened reports. A separate district study measures forecast errors, false alerts and missed changes under simulated shocks. Earlier archive snapshots show which reports were available in each release. These exercises measure statistical behaviour. They cannot identify who committed an offence or establish the cause of a change.</p>
-<p><a href="/v1/experiments">Aggregate API</a> · <a href="/downloads/experiment_metrics.csv">Metrics CSV</a> · <a href="https://github.com/postrv/uk-crime-observatory/blob/v0.8.0/docs/EXPERIMENTS.md">Methods and limitations</a></p>
-<h2>Can a ranking method improve case review?</h2>
-<p>The <a href="/#evaluation">evaluation workspace</a> compares five ways of prioritising reports across 2,080 simulations. It uses 24 earlier months for training, then 12 held-out months for testing. Six areas were outside the earlier four-city exercise. Three distinct reviews recovered 76.4% of injected series using recurrence and 76.1% using window counts there. Their paired interval includes zero. No real case links were verified.</p>
-<p>The <a href="/downloads/prospective_register.json">frozen register</a> covers January to December 2027. Earlier dates are contextual. The studies compare district-level reporting, with checks for changes nearby, unrelated offences and missing data. They cannot identify people responsible for crime. All three studies await a full year of observations.</p>
-<p><a href="https://github.com/postrv/uk-crime-observatory/blob/v0.8.0/docs/SEASONAL_BENCHMARK.md">Ranking methods</a> · <a href="https://github.com/postrv/uk-crime-observatory/blob/v0.8.0/docs/PROSPECTIVE_EVENTS.md">Follow-up design</a> · <a href="https://github.com/postrv/uk-crime-observatory/blob/v0.8.0/docs/BLIND_PILOT.md">Offline pilot protocol</a></p>
-<h2>What the map covers</h2>
+<p>This volunteer project is maintained by <a href="https://github.com/postrv">postrv</a> and its <a href="https://github.com/postrv/uk-crime-observatory">source code is public</a>. It receives no police reports or personal case files. For an incident, use <a href="https://www.police.uk/pu/contact-us/what-and-how-to-report/how-to-report/">official police reporting channels</a>.</p>
+</div>
+<div class="layout">
+<nav class="toc" aria-label="On this page"><b>On this page</b><ol><li><a href="#coverage">What the map covers</a></li><li><a href="#figures">Reading the figures</a></li><li><a href="#estimates">Why an estimate can change</a></li><li><a href="#justice">How severity changes the picture</a></li><li><a href="#trends">Comparing trends across the UK</a></li><li><a href="#local">Local search</a></li><li><a href="#patterns">Reading a local pattern review</a></li><li><a href="#matching">Finding similar reports</a></li><li><a href="#causal">Interventions and validation</a></li><li><a href="#accommodation">Accommodation and recorded crime</a></li><li><a href="#evaluation">Can a ranking method improve case review?</a></li><li><a href="#experiments">How much changes with the review budget?</a></li><li><a href="#research">Research and forecasts</a></li><li><a href="#downloads">Download the data</a></li><li><a href="#developer-api">Developer API</a></li><li><a href="#freshness">Freshness and corrections</a></li><li><a href="#privacy">Privacy and reservations</a></li></ol></nav>
+<main id="main-content" tabindex="-1">
+<h2 id="coverage">What the map covers</h2>
 <p>The <a href="https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables">22 October 2026 Home Office release</a> includes 5,152,584 recorded offences excluding fraud across the 43 territorial police forces in England and Wales for the year ending June 2026. British Transport Police recorded another 94,066. Together they reconcile to 5,246,650 in the <a href="https://www.ons.gov.uk/peoplepopulationandcommunity/crimeandjustice/datasets/policeforceareadatatables">ONS force tables</a>. Scotland and Northern Ireland have separate series. These sources measure recorded offences. They cannot establish unreported crime or conviction rates.</p>
 <p>The 28 groups overlap. Adding their totals would double count offences. “Selected serious offences” is a custom basket. The workbooks do not identify every indictable offence or the court that heard a case. Search 144 codes with numeric counts by title or code. Of these, 129 recorded at least one offence in the latest year. A further 32 expired codes have unavailable recorded counts in the <a href="/data/code_index.json">complete index</a>.</p>
-<h2>Reading the figures</h2>
+
+<h2 id="figures">Reading the figures</h2>
 <p>The map uses offences recorded during the selected year. Assigned rates omit pending cases. Closure rates include older investigations closed during that year. The March and June 2026 years share nine months. The two June years are disjoint, though the earlier reports have had longer to receive outcomes.</p>
 <p>Outcome 1 means charged or summonsed. Outcome 18 means the investigation ended without a suspect identified. Outcomes 14 and 16 group evidential difficulties where the victim does not support further action. Outcome 15 covers evidential difficulties with a suspect identified and victim support. Outcome 4, taken into consideration, is counted in other outcomes. See the <a href="https://www.gov.uk/government/statistics/police-recorded-crime-open-data-tables/police-recorded-crime-and-outcomes-open-data-tables-user-guide">Home Office definitions</a>.</p>
 <p>Rates per 100,000 use the same ONS mid-2025 resident estimates across periods. London, City of has an unsuitable resident denominator. The map withholds rates for fewer than 20 offences and for groups with negative source cells. Territorial counts retain signed values. The comparison panel excludes Humberside because of 25 negative pending cells.</p>
-<h2>Why an estimate can change</h2>
+
+<h2 id="estimates">Why an estimate can change</h2>
 <p>Forces record different mixes of offences. We match the offence code and quarter against other forces where possible, with a broader comparison for unmatched cells. The selected force panel identifies affected counts. The similar-force benchmark uses a separate peer list. Pending bounds show how the difference could change under extreme assignments of open cases.</p>
 <p>The hierarchical model smooths rates towards a shared pattern, with more adjustment for small samples. The 95% intervals treat the estimated benchmark as fixed. Six of 336 panels had too few events for a model. We compare observed counts with a distribution allowing for extra variation between forces, then use the Benjamini–Yekutieli adjustment across all eligible tests in each period. Five of 4,415 comparisons in June 2026 fell below 0.05. Flags also require robustness to pending assignments. These are prompts for review. They cannot identify causes.</p>
-<h2>Local search</h2>
-<p>Street data use the broader <a href="https://data.police.uk/docs/method/crime-street/">Police.uk categories and anonymised locations</a>. Only British Transport Police supplies Scottish street records. Missing months are excluded from analysis. Custom radii use an inscribed polygon. The six examples are saved snapshots. Live results can change as providers update records.</p>
+
+<h2 id="justice">How severity changes the picture</h2>
+<p>The <a href="/#justice">Justice &amp; harm workspace</a> shows how often a recorded offence has a charge or summons. In the year to June 2026, that was 8.76% across 5,058,256 non-fraud offences in 42 England and Wales forces. Giving more weight to offences with higher ONS severity scores changes the figure to 7.71%. This is an Observatory calculation. Humberside is excluded from the pooled comparison because two source rows have inconsistent counts.</p>
+<p>Labels such as “Both rates above median” compare a force’s unweighted and weighted charge rates with the median force. They describe charge rates and say nothing about how much crime occurred. The <a href="/dossier/">46 force dossiers</a> include court, prosecution and police data where available. These sources count different populations. The data coverage grade reflects the records we could obtain and reconcile. The <a href="/recover/">recovery kit</a> prepares searches locally. Opening one shares your search terms with the chosen site.</p>
+<p>Distances use approximate place centres and schematic road lines. The <a href="/data/uk_town_centroids.json">place data and credits</a> include OS Open Names, ONS and <a href="https://www.geonames.org/">GeoNames</a> under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a> for the GeoNames records. Selected coordinates are rounded. A shared road label cannot establish a travel route.</p>
+<p><a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/JUSTICE_OBSERVATORY.md">Justice methodology ↗</a></p>
+
+<h2 id="trends">Comparing trends across the UK</h2>
+<p><a href="/#nations">UK trends</a> shows seven source panels: Police.uk providers, districts in England and Wales, Greater Manchester, Northern Ireland, official Scottish annual figures and two Scottish ward series. Each panel keeps its own definitions, dates and geography. Compare movements within one series. A pooled UK crime rate and rankings across jurisdictions are unavailable.</p>
+<p>Changes compare the same month a year earlier, or the previous financial year. A missing upload, a partial upload or a disagreement between sources leaves a gap. <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/NATIONS.md">Coverage and quality checks ↗</a></p>
+
+<h2 id="local">Local search</h2>
+<p><a href="/?mode=interrogate#map">Local search</a> uses the broader <a href="https://data.police.uk/docs/method/crime-street/">Police.uk categories and anonymised locations</a>. Only British Transport Police supplies Scottish street records. Missing months are excluded from analysis. Custom radii use an inscribed polygon. The six examples are saved snapshots. Live results can change as providers update records.</p>
 <p>Open, unknown and resolved statuses are distinct. Different reporting months contain different cases, so their status shares cannot reveal time to closure. The force rate gives context only. For local comparisons we show other categories and, when available, the difference after weighting to the same monthly mix. The conditional Poisson calculation assumes independent counts. Alternative estimates allow for different month lengths and extra variation. Repeated searches, seasonality and reporting differences can produce apparent spikes.</p>
 <p>Locations on this map cannot establish an exact address or link crimes to a person. Shift overlap assumes the reported time window is equally likely throughout. Evidence scores are illustrative and unitless. They are based on assumed weights and have no validated predictive interpretation.</p>
-<p><a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/STATISTICAL_METHODOLOGY.md">Read the full methods</a> · <a href="/v1/predictions?version=v2">Inspect the v0.2.0 forecast register</a> · <a href="/v1/predictions">Inspect the frozen v0.1.0 register</a></p>
+<p><a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/STATISTICAL_METHODOLOGY.md">Read the full methods</a></p>
 
 <h2 id="patterns">Reading a local pattern review</h2>
 <p>Choose a location and one category on the map. Use <strong>Review patterns</strong> to see the original period. <strong>Load 24 months</strong> or <strong>Load 36 months</strong> asks Police.uk for a separate history of the same category and area. The map and other panels keep their original dates. The browser checks uploads from each territorial force intersecting the search area on the simplified boundary map (using the 9-year upload coverage record for months 25–36). Failed requests, missing uploads and flagged partial uploads in the historical extension leave gaps. The daily matrix takes priority where dates overlap. The review omits reports labelled as transport police. Some saved records lack that label.</p>
@@ -74,50 +104,111 @@ python3 -c "import duckdb; print(duckdb.sql(\"SELECT force, volume_charge_pct, h
 <p>The event month is omitted. Compare the following six months to the same calendar months a year earlier. The earlier check repeats this for the five months before the event. A separate comparison uses up to six pairs of months equally distant from the event and is sensitive to seasonality. Gaps remove both sides of a pair. Monthly pairs are combined with Mantel–Haenszel weighting. A ratio of 1 means no relative change. Look at the raw counts to see whether both areas rose or fell.</p>
 <p>Approximate intervals assume independent counts and a common ratio across months. Clustering can make them too narrow. The range after dropping each pair shows sensitivity to individual months. Sparse results have no interval. Check other comparable areas beyond possible spillover, coincident changes in reporting, and whether the areas were already diverging. An apparent increase or decrease alone cannot establish a cause.</p>
 <p><strong>Exporting results.</strong> The review brief and monthly CSV contain aggregate counts. Review their context and any small cells before sharing. The full dossier includes location information. The event month is only used locally and is omitted from map links. Do not upload personal case material.</p>
-<h2 id="causal">Causal interventions &amp; retrospective validation</h2>
-<p>The <strong>Causal &amp; validation</strong> tab shows 48 retrospective comparisons across nine public register entries. The tenth entry is an offline protocol. The hypotheses and results were first published together. Of the 48 comparisons, 38 are inconclusive and seven are withheld for poor baseline fit or data quality. Three pass their individual placebo checks. Testing multiple overlapping specifications increases the chance of finding a signal. These results do not establish a causal effect.</p>
+
+<h2 id="matching">Finding similar reports</h2>
+<p><a href="/find/">Find similar reports</a> compares details you confirm with a small, reviewed set of public police appeals about property crime. Reviews last up to 30 days. The <a href="/sources/">appeals index</a> shows which forces have current entries and where else to look.</p>
+<p>A result needs a shared item or method. The main list asks for two kinds of detail, including one less common detail. Appeals close to your dates stay separate in case they describe your own report. Shared details cannot show that two crimes are linked. <a href="/evidence/">Matching tests</a> measure behaviour on historical and simulated examples. Real-world accuracy is unknown.</p>
+<p><a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/MATCHING8.md">Matching rules ↗</a> · <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/PUBLIC_REPORTS.md">Public reports and privacy ↗</a></p>
+
+<h2 id="causal">Interventions and validation</h2>
+<p>The <a href="/#interventions">Interventions</a> tab shows 48 retrospective comparisons across nine public register entries. The tenth entry is an offline protocol. The hypotheses and results were first published together. Of the 48 comparisons, 38 are inconclusive and seven are withheld for poor baseline fit or data quality. Three pass their individual placebo checks. Testing multiple overlapping specifications increases the chance of finding a signal. These results do not establish a causal effect.</p>
 <p>We tested the recurrence screen on four city areas. It flagged 43 of 48 six-month windows and all 24 twelve-month windows without adding synthetic cases. Their actual case links are unknown, so these figures measure how often the screen flags, not false positives. Use it to organise review, not as an automatic alert.</p>
 <p>In 192 simulations using 37,311 underlying Police.uk reports, reviewing the top three windows recovered 55 simulated series. The injections excluded the busiest 15% of points as anchors, which can favour recurrence over a busy-location ranking. The workload simulator uses assumptions about review time and value. Police outcomes have not been measured.</p>
 <p><a href="/v1/interventions">Intervention register API</a> · <a href="/v1/historical">Historical panels API</a> · <a href="/v1/validation">Validation summary API</a></p>
 
-<h2 id="downloads">Download the tables</h2>
-<div class="files">
-<span>Force harm-weighted clearance &amp; multi-agency scorecards (43 forces)</span><a href="/downloads/force_harm_scorecards.csv">CSV</a><a href="/downloads/force_harm_scorecards.parquet">Parquet</a>
-<span>Whole-system justice quarterly panel (2016-Q1–2026-Q3)</span><a href="/downloads/justice_system_timeseries.csv">CSV</a><a href="/downloads/justice_system_timeseries.parquet">Parquet</a>
-<span>ONS Crime Severity Score by Police Force Area (23 FYs)</span><a href="/downloads/ons_css_pfa.csv">CSV</a><a href="/downloads/ons_css_pfa.parquet">Parquet</a>
-<span>MoJ Crown Court backlog, receipts, disposals &amp; timeliness (43q)</span><a href="/downloads/moj_crown_court_quarterly.csv">CSV</a><a href="/downloads/moj_crown_court_quarterly.parquet">Parquet</a>
-<span>CPS Area quarterly prosecutions, convictions &amp; caseload</span><a href="/downloads/cps_area_quarterly.csv">CSV</a><a href="/downloads/cps_area_quarterly.parquet">Parquet</a>
-<span>Home Office POCA asset recovery 6-year pipeline &amp; ARIS</span><a href="/downloads/poca_asset_recovery.csv">CSV</a><a href="/downloads/poca_asset_recovery.parquet">Parquet</a>
-<span>Home Office FNO quarterly returns &amp; Ret_02d composition (67q)</span><a href="/downloads/fno_returns_quarterly.csv">CSV</a><a href="/downloads/fno_returns_quarterly.parquet">Parquet</a>
-<span>HMPPS weekly prison capacity &amp; OMSQ remand stock</span><a href="/downloads/hmpps_prison_capacity.csv">CSV</a><a href="/downloads/hmpps_prison_capacity.parquet">Parquet</a>
-<span>PFA quarterly recorded crime, 14 years (2012–2026)</span><a href="/downloads/pfa_quarterly_2012_2026.csv">CSV</a><a href="/downloads/pfa_quarterly_2012_2026.parquet">Parquet</a>
-<span>CSP district quarterly crime, 11 years (2015–2026)</span><span>Parquet only</span><a href="/downloads/csp_quarterly_2015_2026.parquet">Parquet</a>
-<span>Knife &amp; sharp-instrument crime, 18 years (2008–2026)</span><a href="/downloads/knife_quarterly_2009_2026.csv">CSV</a><a href="/downloads/knife_quarterly_2009_2026.parquet">Parquet</a>
-<span>Police.uk force monthly counts, 9 years (2017–2026)</span><a href="/downloads/police_uk_monthly_2017_2026.csv">CSV</a><a href="/downloads/police_uk_monthly_2017_2026.parquet">Parquet</a>
-<span>Police.uk district monthly counts, 9 years (2017–2026)</span><span>Parquet only</span><a href="/downloads/police_uk_district_monthly_2017_2026.parquet">Parquet</a>
-<span>Causal intervention scorecards (48 specifications)</span><a href="/downloads/intervention_scorecards.csv">CSV</a><a href="/downloads/intervention_scorecards.parquet">Parquet</a>
-<span>All-crime outcomes (43 forces × 28 offences × 4 windows)</span><a href="/downloads/all_crime_outcomes.csv">CSV</a><a href="/downloads/all_crime_outcomes.parquet">Parquet</a>
-<span>All-crime modelled scorecards (YE Jun 2026)</span><a href="/downloads/all_crime_scorecards.csv">CSV</a><a href="/downloads/all_crime_scorecards.parquet">Parquet</a>
-<span>All-crime quarterly series (9 quarters)</span><a href="/downloads/all_crime_quarterly.csv">CSV</a><a href="/downloads/all_crime_quarterly.parquet">Parquet</a>
-<span>British Transport Police (non-territorial rail)</span><a href="/downloads/btp_outcomes.csv">CSV</a><a href="/downloads/btp_outcomes.parquet">Parquet</a>
-<span>v0.1.0 pilot outcomes (7 offences)</span><a href="/downloads/outcomes.csv">CSV</a><a href="/downloads/outcomes.parquet">Parquet</a>
-<span>v0.1.0 pilot modelled scorecards</span><a href="/downloads/scorecards.csv">CSV</a><a href="/downloads/scorecards.parquet">Parquet</a>
-<span>Quarterly offence codes (burglary/theft)</span><a href="/downloads/by_code.csv">CSV</a><a href="/downloads/by_code.parquet">Parquet</a>
-<span>Common burglary case mix</span><a href="/downloads/mix.csv">CSV</a><a href="/downloads/mix.parquet">Parquet</a>
-<span>Most Similar Forces peer checks</span><a href="/downloads/peers.csv">CSV</a><a href="/downloads/peers.parquet">Parquet</a>
-<span>Pending bounds</span><a href="/downloads/pending.csv">CSV</a><a href="/downloads/pending.parquet">Parquet</a>
-<span>Two-year checks</span><a href="/downloads/stability.csv">CSV</a><a href="/downloads/stability.parquet">Parquet</a>
-</div>
-<p>See <a href="/downloads/manifest.json">file hashes and row counts</a> and the <a href="/v1/taxonomy">offence taxonomy API</a>. Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Source organisations do not endorse this analysis.</p>
+<h2 id="accommodation">Accommodation and recorded crime</h2>
+<p>The <a href="/accommodation/">accommodation study</a> tests whether recorded crime is associated with the number of people in Home Office asylum accommodation or with the estimated number of houses in multiple occupation. It uses local-authority totals and publishes only results pooled across all areas. It holds no addresses and shows no map points.</p>
+<p>For asylum accommodation, each of 282 areas is compared with itself over 14 quarters from January 2023, removing changes shared across the same police force. None of 12 tests shows a clear association after a Holm adjustment. For shared housing, 258 English areas are compared with one another in a single year, adjusting for density, unemployment, students and region. That design is weaker because other differences between areas remain. Neither design can show who offended, who was harmed or what caused a pattern. <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/ACCOMMODATION_STUDY.md">Full write-up ↗</a></p>
 
-<h2>Freshness and corrections</h2>
-<p>Public-source checks run separately from the reviewed statistics. On the Data quality tab the browser retrieves the public daily matrix from GitHub. You can switch back to the reviewed release. The <a href="/v1/health">service status</a> records the latest checks. Missing uploads can make crime appear to fall. New releases require review before they replace these figures.</p>
+<h2 id="evaluation">Can a ranking method improve case review?</h2>
+<p>The <a href="/#evaluation">evaluation workspace</a> compares five ways of prioritising reports across 2,080 simulations. It uses 24 earlier months for training, then 12 held-out months for testing. Six areas were outside the earlier four-city exercise. Three distinct reviews recovered 76.4% of injected series using recurrence and 76.1% using window counts there. Their paired interval includes zero. No real case links were verified.</p>
+<p>The <a href="/?view=future#evaluation">frozen register</a> covers January to December 2027. Earlier dates are contextual. The studies compare district-level reporting, with checks for changes nearby, unrelated offences and missing data. They cannot identify people responsible for crime. All three studies await a full year of observations.</p>
+<p><a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/SEASONAL_BENCHMARK.md">Ranking methods</a> · <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/PROSPECTIVE_EVENTS.md">Follow-up design</a> · <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/BLIND_PILOT.md">Offline pilot protocol</a></p>
+
+<h2 id="experiments">How much changes with the review budget?</h2>
+<p>The <a href="/#experiments">experiments workspace</a> replays monthly decisions and compares different search radii at the same limit on newly opened reports. A separate district study measures forecast errors, false alerts and missed changes under simulated shocks. Earlier archive snapshots show which reports were available in each release. These exercises measure statistical behaviour. They cannot identify who committed an offence or establish the cause of a change.</p>
+<p><a href="/v1/experiments">Aggregate API</a> · <a href="/downloads/experiment_metrics.csv">Metrics CSV</a> · <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/EXPERIMENTS.md">Methods and limitations</a></p>
+
+<h2 id="research">Research and forecasts</h2>
+<p>The <a href="/#research">Research</a> tab tests how publication delays, isolated cases and correlated alerts affect searches and trend detection on public data. The <a href="/#accountability">research register</a> lists the national findings and the forecasts fixed in December 2026. <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/RESEARCH6.md">Design and results ↗</a> · <a href="/v1/predictions?version=v2">Inspect the v0.2.0 forecast register</a> · <a href="/v1/predictions">Inspect the frozen v0.1.0 register</a></p>
+
+<h2 id="downloads">Download the data</h2>
+<p>All 54 files in this release. Each is listed with its SHA-256 checksum in the <a href="/downloads/manifest.json">manifest</a>.</p>
+<h3>Police outcomes</h3>
+<ul class="files">
+<li><span>All-crime outcomes (43 forces × 28 offences × 4 windows)<small>4,816 rows</small></span><span class="fmt"><a href="/downloads/all_crime_outcomes.csv" download aria-label="All-crime outcomes (43 forces × 28 offences × 4 windows), CSV, 787 KB">CSV <small>787 KB</small></a> <a href="/downloads/all_crime_outcomes.parquet" download aria-label="All-crime outcomes (43 forces × 28 offences × 4 windows), Parquet, 251 KB">Parquet <small>251 KB</small></a></span></li>
+<li><span>All-crime modelled scorecards (YE Jun 2026)<small>1,204 rows</small></span><span class="fmt"><a href="/downloads/all_crime_scorecards.csv" download aria-label="All-crime modelled scorecards (YE Jun 2026), CSV, 1018 KB">CSV <small>1018 KB</small></a> <a href="/downloads/all_crime_scorecards.parquet" download aria-label="All-crime modelled scorecards (YE Jun 2026), Parquet, 366 KB">Parquet <small>366 KB</small></a></span></li>
+<li><span>All-crime quarterly series (9 quarters)<small>10,836 rows</small></span><span class="fmt"><a href="/downloads/all_crime_quarterly.csv" download aria-label="All-crime quarterly series (9 quarters), CSV, 1.2 MB">CSV <small>1.2 MB</small></a> <a href="/downloads/all_crime_quarterly.parquet" download aria-label="All-crime quarterly series (9 quarters), Parquet, 281 KB">Parquet <small>281 KB</small></a></span></li>
+<li><span>British Transport Police (non-territorial rail)<small>112 rows</small></span><span class="fmt"><a href="/downloads/btp_outcomes.csv" download aria-label="British Transport Police (non-territorial rail), CSV, 25 KB">CSV <small>25 KB</small></a> <a href="/downloads/btp_outcomes.parquet" download aria-label="British Transport Police (non-territorial rail), Parquet, 8 KB">Parquet <small>8 KB</small></a></span></li>
+</ul>
+<h3>Justice and severity</h3>
+<ul class="files">
+<li><span>Force harm-weighted clearance &amp; multi-agency scorecards (43 forces)<small>43 rows</small></span><span class="fmt"><a href="/downloads/force_harm_scorecards.csv" download aria-label="Force harm-weighted clearance &amp; multi-agency scorecards (43 forces), CSV, 25 KB">CSV <small>25 KB</small></a> <a href="/downloads/force_harm_scorecards.parquet" download aria-label="Force harm-weighted clearance &amp; multi-agency scorecards (43 forces), Parquet, 30 KB">Parquet <small>30 KB</small></a></span></li>
+<li><span>Whole-system justice quarterly panel (2016-Q1–2026-Q3)<small>43 rows</small></span><span class="fmt"><a href="/downloads/justice_system_timeseries.csv" download aria-label="Whole-system justice quarterly panel (2016-Q1–2026-Q3), CSV, 8 KB">CSV <small>8 KB</small></a> <a href="/downloads/justice_system_timeseries.parquet" download aria-label="Whole-system justice quarterly panel (2016-Q1–2026-Q3), Parquet, 11 KB">Parquet <small>11 KB</small></a></span></li>
+<li><span>ONS Crime Severity Score by Police Force Area (23 FYs)<small>8,855 rows</small></span><span class="fmt"><a href="/downloads/ons_css_pfa.csv" download aria-label="ONS Crime Severity Score by Police Force Area (23 FYs), CSV, 693 KB">CSV <small>693 KB</small></a> <a href="/downloads/ons_css_pfa.parquet" download aria-label="ONS Crime Severity Score by Police Force Area (23 FYs), Parquet, 58 KB">Parquet <small>58 KB</small></a></span></li>
+<li><span>MoJ Crown Court backlog, receipts, disposals &amp; timeliness (43q)<small>43 rows</small></span><span class="fmt"><a href="/downloads/moj_crown_court_quarterly.csv" download aria-label="MoJ Crown Court backlog, receipts, disposals &amp; timeliness (43q), CSV, 9 KB">CSV <small>9 KB</small></a> <a href="/downloads/moj_crown_court_quarterly.parquet" download aria-label="MoJ Crown Court backlog, receipts, disposals &amp; timeliness (43q), Parquet, 11 KB">Parquet <small>11 KB</small></a></span></li>
+<li><span>CPS Area quarterly prosecutions, convictions &amp; caseload<small>468 rows</small></span><span class="fmt"><a href="/downloads/cps_area_quarterly.csv" download aria-label="CPS Area quarterly prosecutions, convictions &amp; caseload, CSV, 44 KB">CSV <small>44 KB</small></a> <a href="/downloads/cps_area_quarterly.parquet" download aria-label="CPS Area quarterly prosecutions, convictions &amp; caseload, Parquet, 10 KB">Parquet <small>10 KB</small></a></span></li>
+<li><span>Home Office POCA asset recovery 6-year pipeline &amp; ARIS<small>621 rows</small></span><span class="fmt"><a href="/downloads/poca_asset_recovery.csv" download aria-label="Home Office POCA asset recovery 6-year pipeline &amp; ARIS, CSV, 176 KB">CSV <small>176 KB</small></a> <a href="/downloads/poca_asset_recovery.parquet" download aria-label="Home Office POCA asset recovery 6-year pipeline &amp; ARIS, Parquet, 9 KB">Parquet <small>9 KB</small></a></span></li>
+<li><span>Home Office FNO quarterly returns &amp; Ret_02d composition (67q)<small>220 rows</small></span><span class="fmt"><a href="/downloads/fno_returns_quarterly.csv" download aria-label="Home Office FNO quarterly returns &amp; Ret_02d composition (67q), CSV, 84 KB">CSV <small>84 KB</small></a> <a href="/downloads/fno_returns_quarterly.parquet" download aria-label="Home Office FNO quarterly returns &amp; Ret_02d composition (67q), Parquet, 5 KB">Parquet <small>5 KB</small></a></span></li>
+<li><span>HMPPS weekly prison capacity &amp; OMSQ remand stock<small>229 rows</small></span><span class="fmt"><a href="/downloads/hmpps_prison_capacity.csv" download aria-label="HMPPS weekly prison capacity &amp; OMSQ remand stock, CSV, 31 KB">CSV <small>31 KB</small></a> <a href="/downloads/hmpps_prison_capacity.parquet" download aria-label="HMPPS weekly prison capacity &amp; OMSQ remand stock, Parquet, 8 KB">Parquet <small>8 KB</small></a></span></li>
+</ul>
+<h3>History and interventions</h3>
+<ul class="files">
+<li><span>PFA quarterly recorded crime, 14 years (2012–2026)<small>72,380 rows</small></span><span class="fmt"><a href="/downloads/pfa_quarterly_2012_2026.csv" download aria-label="PFA quarterly recorded crime, 14 years (2012–2026), CSV, 5.1 MB">CSV <small>5.1 MB</small></a> <a href="/downloads/pfa_quarterly_2012_2026.parquet" download aria-label="PFA quarterly recorded crime, 14 years (2012–2026), Parquet, 161 KB">Parquet <small>161 KB</small></a></span></li>
+<li><span>CSP district quarterly crime, 11 years (2015–2026)<small>289,314 rows</small></span><span class="fmt"><a href="/downloads/csp_quarterly_2015_2026.parquet" download aria-label="CSP district quarterly crime, 11 years (2015–2026), Parquet, 496 KB">Parquet <small>496 KB</small></a></span></li>
+<li><span>Knife &amp; sharp-instrument crime, 18 years (2008–2026)<small>25,696 rows</small></span><span class="fmt"><a href="/downloads/knife_quarterly_2009_2026.csv" download aria-label="Knife &amp; sharp-instrument crime, 18 years (2008–2026), CSV, 2.2 MB">CSV <small>2.2 MB</small></a> <a href="/downloads/knife_quarterly_2009_2026.parquet" download aria-label="Knife &amp; sharp-instrument crime, 18 years (2008–2026), Parquet, 29 KB">Parquet <small>29 KB</small></a></span></li>
+<li><span>Police.uk force monthly counts, 9 years (2017–2026)<small>66,037 rows</small></span><span class="fmt"><a href="/downloads/police_uk_monthly_2017_2026.csv" download aria-label="Police.uk force monthly counts, 9 years (2017–2026), CSV, 3.3 MB">CSV <small>3.3 MB</small></a> <a href="/downloads/police_uk_monthly_2017_2026.parquet" download aria-label="Police.uk force monthly counts, 9 years (2017–2026), Parquet, 125 KB">Parquet <small>125 KB</small></a></span></li>
+<li><span>Police.uk district monthly counts, 9 years (2017–2026)<small>457,999 rows</small></span><span class="fmt"><a href="/downloads/police_uk_district_monthly_2017_2026.parquet" download aria-label="Police.uk district monthly counts, 9 years (2017–2026), Parquet, 657 KB">Parquet <small>657 KB</small></a></span></li>
+<li><span>Causal intervention scorecards (48 specifications)<small>48 rows</small></span><span class="fmt"><a href="/downloads/intervention_scorecards.csv" download aria-label="Causal intervention scorecards (48 specifications), CSV, 21 KB">CSV <small>21 KB</small></a> <a href="/downloads/intervention_scorecards.parquet" download aria-label="Causal intervention scorecards (48 specifications), Parquet, 10 KB">Parquet <small>10 KB</small></a></span></li>
+</ul>
+<h3>Evaluation and data checks</h3>
+<ul class="files">
+<li><span>Review benchmark results<small>1,065 rows</small></span><span class="fmt"><a href="/downloads/review_benchmark.csv" download aria-label="Review benchmark results, CSV, 109 KB">CSV <small>109 KB</small></a></span></li>
+<li><span>Police.uk provider coverage by month<small>4,860 rows</small></span><span class="fmt"><a href="/downloads/provider_coverage.csv" download aria-label="Police.uk provider coverage by month, CSV, 230 KB">CSV <small>230 KB</small></a></span></li>
+<li><span>District and force total differences<small>7 rows</small></span><span class="fmt"><a href="/downloads/district_reconciliation.csv" download aria-label="District and force total differences, CSV, 1 KB">CSV <small>1 KB</small></a></span></li>
+<li><span>Registered 2027 follow-up studies<small>3 entries</small></span><span class="fmt"><a href="/downloads/prospective_register.json" download aria-label="Registered 2027 follow-up studies, JSON, 10 KB">JSON <small>10 KB</small></a></span></li>
+<li><span>Experiment metrics<small>8,108 rows</small></span><span class="fmt"><a href="/downloads/experiment_metrics.csv" download aria-label="Experiment metrics, CSV, 530 KB">CSV <small>530 KB</small></a></span></li>
+<li><span>Experiment results<small>8 entries</small></span><span class="fmt"><a href="/downloads/experiments.json" download aria-label="Experiment results, JSON, 190 KB">JSON <small>190 KB</small></a></span></li>
+</ul>
+<h3>Original pilot</h3>
+<ul class="files">
+<li><span>v0.1.0 pilot outcomes (7 offences)<small>602 rows</small></span><span class="fmt"><a href="/downloads/outcomes.csv" download aria-label="v0.1.0 pilot outcomes (7 offences), CSV, 61 KB">CSV <small>61 KB</small></a> <a href="/downloads/outcomes.parquet" download aria-label="v0.1.0 pilot outcomes (7 offences), Parquet, 22 KB">Parquet <small>22 KB</small></a></span></li>
+<li><span>v0.1.0 pilot modelled scorecards<small>301 rows</small></span><span class="fmt"><a href="/downloads/scorecards.csv" download aria-label="v0.1.0 pilot modelled scorecards, CSV, 131 KB">CSV <small>131 KB</small></a> <a href="/downloads/scorecards.parquet" download aria-label="v0.1.0 pilot modelled scorecards, Parquet, 89 KB">Parquet <small>89 KB</small></a></span></li>
+<li><span>Quarterly offence codes (burglary/theft)<small>6,450 rows</small></span><span class="fmt"><a href="/downloads/by_code.csv" download aria-label="Quarterly offence codes (burglary/theft), CSV, 262 KB">CSV <small>262 KB</small></a> <a href="/downloads/by_code.parquet" download aria-label="Quarterly offence codes (burglary/theft), Parquet, 41 KB">Parquet <small>41 KB</small></a></span></li>
+<li><span>Common burglary case mix<small>252 rows</small></span><span class="fmt"><a href="/downloads/mix.csv" download aria-label="Common burglary case mix, CSV, 23 KB">CSV <small>23 KB</small></a> <a href="/downloads/mix.parquet" download aria-label="Common burglary case mix, Parquet, 7 KB">Parquet <small>7 KB</small></a></span></li>
+<li><span>Most Similar Forces peer checks<small>328 rows</small></span><span class="fmt"><a href="/downloads/peers.csv" download aria-label="Most Similar Forces peer checks, CSV, 60 KB">CSV <small>60 KB</small></a> <a href="/downloads/peers.parquet" download aria-label="Most Similar Forces peer checks, Parquet, 15 KB">Parquet <small>15 KB</small></a></span></li>
+<li><span>Pending bounds<small>672 rows</small></span><span class="fmt"><a href="/downloads/pending.csv" download aria-label="Pending bounds, CSV, 45 KB">CSV <small>45 KB</small></a> <a href="/downloads/pending.parquet" download aria-label="Pending bounds, Parquet, 15 KB">Parquet <small>15 KB</small></a></span></li>
+<li><span>Two-year checks<small>1,008 rows</small></span><span class="fmt"><a href="/downloads/stability.csv" download aria-label="Two-year checks, CSV, 79 KB">CSV <small>79 KB</small></a> <a href="/downloads/stability.parquet" download aria-label="Two-year checks, Parquet, 28 KB">Parquet <small>28 KB</small></a></span></li>
+</ul>
+<p>Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Source organisations do not endorse this analysis. An <a href="https://github.com/postrv/uk-crime-observatory/releases/latest/download/observatory-analyst-kit.zip">offline analyst kit</a> is also available.</p>
+
+<h2 id="developer-api">Developer API</h2>
+<p>The <a href="/v1/openapi.json">OpenAPI 3.1 description</a> covers 31 paths, including read endpoints and shared FOI reservations. Read endpoints accept cross-origin requests and support conditional requests with ETags. Most reject unknown query parameters.</p>
+<ul class="api">
+<li><b>Outcomes</b> <a href="/v1/outcomes?scope=all_crime&amp;area=dorset">/v1/outcomes</a> <a href="/v1/codes?q=burglary">/v1/codes</a> <a href="/v1/taxonomy">/v1/taxonomy</a> <a href="/v1/forces">/v1/forces</a> <a href="/v1/boundaries">/v1/boundaries</a></li>
+<li><b>Justice</b> <a href="/v1/justice?section=harm">/v1/justice</a> <a href="/v1/severity">/v1/severity</a> <a href="/v1/dossier">/v1/dossier</a> <a href="/v1/corridors?town=Wareham">/v1/corridors</a></li>
+<li><b>Trends</b> <a href="/v1/nations">/v1/nations</a> <a href="/v1/historical">/v1/historical</a> <a href="/v1/interventions">/v1/interventions</a></li>
+<li><b>Appeals</b> <a href="/v1/appeals">/v1/appeals</a> <a href="/v1/appeal-sources">/v1/appeal-sources</a> <a href="/v1/discovery">/v1/discovery</a> <a href="/v1/matching/v8">/v1/matching/v8</a></li>
+<li><b>Research</b> <a href="/v1/research">/v1/research</a> <a href="/v1/evaluation">/v1/evaluation</a> <a href="/v1/experiments">/v1/experiments</a> <a href="/v1/prospective">/v1/prospective</a> <a href="/v1/predictions?version=v2">/v1/predictions</a></li>
+<li><b>Status</b> <a href="/v1/health">/v1/health</a> <a href="/v1/gaps">/v1/gaps</a> <a href="/v1/coverage-audit">/v1/coverage-audit</a> <a href="/v1/foi/campaigns">/v1/foi/campaigns</a></li>
+</ul>
+<pre tabindex="0"><code># Fetch the national summary and one force dossier
+curl -sS "https://uk-crime-observatory.laurence-avent.workers.dev/v1/justice?section=harm" | jq .data.national_ew_benchmark_clean42
+curl -sS "https://uk-crime-observatory.laurence-avent.workers.dev/v1/severity?quadrant=High-Volume%20%2F%20Low-Harm" | jq .
+curl -sS "https://uk-crime-observatory.laurence-avent.workers.dev/v1/dossier?force=dorset" | jq .police_outcomes_ye_jun2026
+
+# Query published ZSTD Parquet directly in Python with DuckDB
+python3 -c "import duckdb; print(duckdb.sql(\"SELECT force, volume_charge_pct, harm_weighted_charge_pct, transparency_grade FROM 'https://uk-crime-observatory.laurence-avent.workers.dev/downloads/force_harm_scorecards.parquet' ORDER BY harm_weighted_charge_pct DESC LIMIT 10\").df())"</code></pre>
+
+<h2 id="freshness">Freshness and corrections</h2>
+<p>Public-source checks run separately from the reviewed statistics. On the <a href="/#health">Data quality</a> tab and in local search, the browser retrieves the public daily matrix from GitHub. You can switch back to the reviewed release. The <a href="/v1/health">service status</a> records the latest checks. Missing uploads can make crime appear to fall. New releases require review before they replace these figures.</p>
 <p>For public corrections or an institutional response use the <a href="https://github.com/postrv/uk-crime-observatory/issues/new">public issue tracker</a>. Include the metric, jurisdiction, release and a link to the official source. Leave out personal details, correspondence, account tokens and unrelated case information.</p>
 
 <h2 id="privacy">Privacy and reservations</h2>
-<p>The <a href="/find/">similar report finder</a> compares your description in this tab. Automatic monthly context requests the selected force’s whole file for a relevant window. The server sees the force. Disable this option before choosing an area to avoid the request. Dates, descriptions and street filters stay local. Saving filters is optional. <a href="https://github.com/postrv/uk-crime-observatory/blob/v0.8.0/docs/MATCHING8.md">Matching and privacy details</a></p>
+<p><a href="/find/">Find similar reports</a> compares your description in this tab. Automatic monthly context requests the selected force’s whole file for a relevant window. The server sees the force. Disable this option before choosing an area to avoid the request. Dates, descriptions and street filters stay local. Saving filters is optional. <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/MATCHING8.md">Matching and privacy details</a></p>
 <p>The national map uses locally served boundaries. Cloudflare delivers the site. GitHub hosts the daily upload matrix. Local search loads <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> tiles for the viewed area. A postcode search sends the postcode to Postcodes.io. The Police.uk queries include approximate coordinates and the selected period. Providers can see the request and IP address.</p>
-<p>Shared local links include coordinates and query settings. Opening a link can repeat a search. Reports can contain the postcode, coordinates and optional times. Check before sharing and avoid sensitive locations. No personal case files are accepted.</p>
+<p>Shared links from local search never include coordinates, postcodes or query settings. Older links that carried a location are cleared without running a search. Links to other views keep the force, offence group or section you chose. Full Markdown and JSON reports from local search can contain the postcode, coordinates and optional times, so check them before sharing. Searches in the quick-jump box and questions typed under <strong>Explain this view</strong> stay in your browser. No personal case files are accepted.</p>
+<p>The <a href="/recover/">recovery kit</a> makes no network requests and saves nothing. Opening one of its search links sends the displayed terms to that website.</p>
 <p>Boundaries include Office for National Statistics data under the Open Government Licence. Contains OS data © Crown copyright and database right. See <a href="/data/uk_pfa_boundaries.geojson">boundary metadata</a>.</p>
 <p>Reserving an FOI draft is optional. A browser token controls release of your reservation. The browser keeps it in local storage and the server keeps a hash. Reservations last 72 hours unless released or linked to a public WhatDoTheyKnow request URL. WhatDoTheyKnow publishes requests independently and may display your name. Read its <a href="https://www.whatdotheyknow.com/help/privacy">privacy information</a> first. This site never sends a request on your behalf.</p>
 
@@ -126,5 +217,8 @@ python3 -c "import duckdb; print(duckdb.sql(\"SELECT force, volume_charge_pct, h
 <p>The observatory's statistical framework originated in an exploratory December 2026 open-source burglary audit (<a href="https://github.com/postrv/carns-burglary-osint-analysis">Al Carns case study</a>) and a 7-offence Dorset benchmark, which empirically demonstrated the limits of press-appeal monitoring and the necessity of case-mix standardisation, hierarchical shrinkage, pending bounds, matched controls, and specification-curve sensitivity. Those methods are now generalised nationally across all 28 Home Office offence categories.</p>
 </details>
 
-<p style="margin-top:2rem"><a href="/">← Back to the observatory</a></p>
-</article></body></html>
+<p style="margin-top:2rem"><a href="/">← Back to the map</a></p>
+</main>
+</div>
+</body>
+</html>

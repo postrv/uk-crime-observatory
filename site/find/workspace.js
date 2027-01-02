@@ -7,7 +7,7 @@ const month=d=>new Date(d+"-01").toLocaleDateString("en-GB",{month:"short",year:
 const range=x=>date(x.start)+(x.start===x.end?"":" – "+date(x.end));
 const n=x=>x.toLocaleString("en-GB"), storage="observatory.public-filter.v6";
 let manifest,index,providers,classes,regional=null,request=0,current=null,example=false;
-let directory={},borders={},loadedDay="",loadedAt=0,refreshing=false;
+let directory={},borders={},loadedDay="",loadedAt=0,refreshing=false,offline=false;
 const choices=FinderDetails.selections(),cache=new Map();
 let confirmed=new Set(),negative=new Set(),manual=new Set(),pending=null,timer;
 function options(id,values){$(id).replaceChildren(...values.map(([x,label])=>new Option(label,x)))}
@@ -28,6 +28,8 @@ const name=k=>providers[k]?.name||k;
 const category=()=>$("category").value;
 const valid=x=>x.checked<=today()&&x.expires>=today()&&!x.withdrawn;
 const active=()=>index.items.filter(valid);
+const outage="The live appeal index is unavailable, so appeals cannot be checked just now.";
+function goOffline(){offline=true;index={items:[],checked:today()}}
 function intro(){
   const data=active();
   $("results").innerHTML=`<section class="paper prompt"><span class="k">Private comparison</span>
@@ -35,9 +37,9 @@ function intro(){
     <p>Describe how someone got in and what was taken. We’ll tick the details we recognise. Confirm them to give them priority. Nearby dates stay separate in case they refer to your own report.</p>
     <button type="button" class="secondary" id="demo">Try a fictional example →</button></section>
   <section class="paper"><div class="line"><span class="k">Reviewed sources</span><a href="/sources/">Check every force ↗</a></div>
-  <div class="counts">${metrics([[data.length,"Entries"],[new Set(data.map(x=>x.url)).size,"Pages"],[new Set(data.map(x=>x.force)).size,"Forces"]])}</div>
+  ${offline?`<p class="warning">${outage} You can still try the example or use monthly context. We will try again when you compare.</p>`:`<div class="counts">${metrics([[data.length,"Entries"],[new Set(data.map(x=>x.url)).size,"Pages"],[new Set(data.map(x=>x.force)).size,"Forces"]])}</div>
   <p>${data.length?"Latest review "+date(index.checked)+". This selected collection does not cover every appeal.":"No current appeal entries. You can still try the example or use monthly context."}</p>
-  <details><summary>See forces and counts</summary>${Object.keys(providers).filter(k=>data.some(x=>x.force===k)).map(k=>`<p>${e(name(k))} · ${data.filter(x=>x.force===k).length}</p>`).join("")||"No current coverage."}</details>
+  <details><summary>See forces and counts</summary>${Object.keys(providers).filter(k=>data.some(x=>x.force===k)).map(k=>`<p>${e(name(k))} · ${data.filter(x=>x.force===k).length}</p>`).join("")||"No current coverage."}</details>`}
   <hr><h3>Monthly context</h3>
   <p>Six months of property records through ${month(manifest.archive.month)}. These approximate locations have no description or exact day to compare. Coverage varies.</p>
   <hr><h3>Keep control of your information</h3><p class="muted">The full appeal index loads on this page. You can turn off automatic monthly downloads before choosing your force. Loading them requests the whole force file, so the server sees the force and ordinary connection details. Street, dates, search words and selections stay on your device. Following a source link opens the force’s website.</p></section>`;
@@ -47,16 +49,22 @@ function invalidate(){
   if(current)intro();
   current=null;$("handoff").hidden=true;$("note").value="";$("printed").textContent="";$("saved").textContent="";$("message").textContent="";
 }
-function setPlace(){
+function setPlace(keep=""){
   const places=Array.from(new Set(active().filter(x=>x.force===force()&&x.category===category()).map(x=>x.place))).sort();
-  options("place",[["",places.length?"Anywhere in this force":"No indexed places for this selection"],...places.map(x=>[x,x])]);
-  $("preferPlace").disabled=true;
+  // An outage says nothing about whether a chosen place still exists.
+  if(offline&&keep&&!places.includes(keep))places.push(keep);
+  options("place",[["",offline&&!places.length?"Places unavailable just now":places.length?"Anywhere in this force":"No indexed places for this selection"],...places.map(x=>[x,x])]);
+  if(keep&&places.includes(keep))$("place").value=keep;
+  $("preferPlace").disabled=!$("place").value;
   describeScope();
 }
 function describeScope(){
   support();
   const areas=[force(),...extras()],rows=active().filter(r=>areas.includes(r.force)&&r.category===category());
-  $("localCoverage").textContent=force()?`${rows.length} current ${rows.length===1?"entry":"entries"} before place and date filters.${rows.length?"":" A related crime is still possible."}`:"";
+  const fallback="You can still try the example or use monthly context.";
+  $("localCoverage").textContent=!example&&offline?outage+" "+fallback:
+    !example&&!active().length?"There are no current appeal entries for any force. "+(force()?"A related crime is still possible. ":"")+fallback:
+    force()?`${rows.length} current ${rows.length===1?"entry":"entries"} before place and date filters.${rows.length?"":" A related crime is still possible."}`:"";
   $("scopeCount").textContent=areas.length>1?`· ${areas.length} forces`:$("place").value?"· place selected":"";
 }
 function support(){
@@ -70,13 +78,15 @@ function support(){
 function tags(){
   const d=choices.resolve($("story").value);
   confirmed=d.chosen;negative=d.absent;manual=d.manual;
-  const offered=new Set([...d.auto,...manual,...d.review]);
+  // Terms dropped as negated stay on offer, unticked, in case the wording was misread.
+  const unsure=[...new Set([...d.review,...(d.veto||[])])];
+  const offered=new Set([...d.auto,...manual,...unsure]);
   const render=(a,set,block)=>a.map(x=>{
     const automatic=set===confirmed&&set.has(x)&&!manual.has(x);
     return `<span class="chip"><label><input type="checkbox" autocomplete="off" name="${set===confirmed?"yes":"no"}" value="${e(x)}" ${set.has(x)?"checked":""} ${block.has(x)?"disabled":""}>${e(x)}${automatic?' <small>auto</small>':""}</label>${automatic?`<button type="button" data-confirm="${e(x)}" aria-label="Confirm ${e(x)}">Confirm</button>`:""}</span>`;
   }).join("");
-  $("suggestions").innerHTML=render([...offered].filter(x=>!d.review.includes(x)||manual.has(x)),confirmed,negative);
-  const check=d.review.filter(x=>!manual.has(x));
+  $("suggestions").innerHTML=render([...offered].filter(x=>!unsure.includes(x)||manual.has(x)||confirmed.has(x)),confirmed,negative);
+  const check=unsure.filter(x=>!manual.has(x)&&!confirmed.has(x));
   $("review").innerHTML=render(check,confirmed,negative);
   $("clarify").hidden=!check.length;
   $("more").innerHTML=render(Appeals.tags.filter(x=>!offered.has(x)),confirmed,negative);
@@ -123,20 +133,34 @@ function loadButton(){
   $("load").textContent=regional?"✓ Area file checked":pending?"Checking download…":
     f?.size?`Load ${f.name} data · ${Math.ceil(f.size/1024)} KB`:"No regional download";
 }
+// Explains an empty window that falls after the end of this force's archive.
+function afterArchive(q,p){
+  const covered=Object.keys(p?.coverage||{}).filter(m=>p.coverage[m]?.total>0).sort();
+  const last=covered.at(-1);
+  if(!p?.size||!last||q.start.slice(0,7)<=last)return "";
+  const reaches=days=>MonthlyContext.bounds({...q,days}).some(m=>p.coverage[m]?.total>0);
+  if(reaches(q.days))return "";
+  const wider=[31,90,180,400].find(days=>days>q.days&&reaches(days));
+  return `Monthly records here end in ${month(last)}, before your search window. `+
+    (wider?`A window of ${wider} days either side would reach them. Change “Search either side” under Dates and own-report checks.`:
+      "Even the widest window does not reach them.");
+}
 function planLoad(){
   clearTimeout(timer);
   const p=provider(),status=$("loadStatus");
   if(!p?.size||example||regional)return;
-  let relevant=false;
+  let relevant=false,beyond="";
   const q=query();
   try{
-    relevant=q.end<=today()&&$("start").validity.valid&&$("end").validity.valid&&
+    const usable=q.end<=today()&&$("start").validity.valid&&$("end").validity.valid;
+    relevant=usable&&
       MonthlyContext.bounds(q).some(m=>p.coverage[m]?.total>0&&(m<q.start.slice(0,7)||m>q.end.slice(0,7)));
+    if(usable&&!relevant)beyond=afterArchive(q,p);
   }catch(_){/* Incomplete date while typing. */}
   if(!$("autoLoad").checked||!relevant){
     if(pending&&pending.auto)stopDownload();
     loadButton();
-    if(!pending)status.textContent=!$("autoLoad").checked?"Manual download available below.":
+    if(!pending)status.textContent=beyond?beyond:!$("autoLoad").checked?"Manual download available below.":
       q.start?"No other covered month in this window. Check your dates or try a wider window.":"Set an incident date to check available months.";
     return;
   }
@@ -211,16 +235,25 @@ function overview(q,p,requested){
     `<p class="muted">These are mapped rows, not linked cases. Locations are approximate and a window includes whole months. Choose a district to inspect groups and CSV rows.</p>`;
 }
 
+const trends={"greater-manchester":["gmp","Greater Manchester district figures"],scotland:["annual","official Scottish figures"],
+  "northern-ireland":["psni","official Northern Ireland figures"]};
+function trendLink(slug){
+  // The two specialist forces added here have no series in UK trends.
+  if(!Object.hasOwn(trends,slug)&&!Object.hasOwn(manifest.providers,slug))return "No monthly file to compare.";
+  const [source,label]=trends[slug]||["providers","provider figures"];
+  return `No monthly file to compare. <a href="/?source=${source}#nations">See ${label} in UK trends</a>.`;
+}
 function districtContext(q,dist){
   const p=provider(),street=$("street").value.trim();
   const data=MonthlyContext.compare(dist&&regional?regional:[],{...q,district:dist,street},p.coverage||{});
-  const requested=MonthlyContext.bounds(q),late=requested.filter(x=>x>manifest.archive.month);
+  const requested=MonthlyContext.bounds(q),late=p.size?requested.filter(x=>x>manifest.archive.month):[];
+  const beyond=afterArchive(q,p);
   let html=`<section class="paper"><span class="k">Monthly records · Separate source</span><h2>${e(dist||p.name)} · ${e(classes[q.category])}</h2>
   <p class="muted">${data.available.length} of ${requested.length} requested months in this archive. ${data.available.length?"Available here · "+data.available.map(month).join(", "):"No compatible month available."}</p>
-  ${data.missing.length?`<p class="warning">Outside coverage or unavailable · ${data.missing.map(month).join(", ")}. ${late.length?"Check again after a later release.":""}</p>`:""}`;
+  ${data.missing.length?`<p class="warning">Outside coverage or unavailable · ${data.missing.map(month).join(", ")}. ${late.length?"Check again after a later release.":""}</p>`:""}${beyond?`<p>${beyond}</p>`:""}`;
   const count=data.groups.reduce((s,r)=>s+r.lines.length,0);
   if(!Object.values(manifest.categories).includes(q.category))html+="<p>This offence has no comparable monthly series here.</p>";
-  else if(!regional)html+=`<p>${p.size?e($("loadStatus").textContent||"Load an area file under monthly context."):"No monthly file to compare. See the national series for aggregate trends."}</p>`;
+  else if(!regional)html+=beyond?"":`<p>${p.size?e($("loadStatus").textContent||"Load an area file under monthly context."):trendLink(q.force)}</p>`;
   else if(!dist)html+=overview(q,p,requested);
   else if(data.available.length){
     html+=`<p>${n(data.all)} rows across covered months in this district and category. ${street?"After your place filter, ":""}${n(data.held)} withheld in the incident month or months because your own report could be present.</p>
@@ -309,6 +342,7 @@ function run(){
     !$("start").validity.valid||!$("end").validity.valid){
     $("message").textContent="Choose a force, offence and a valid incident date or range from 2000 to today.";return;
   }
+  const down=offline&&!example;
   const r=Appeals.search(example?fiction():index,q);
   const list=r.matches,rows=list.flatMap(x=>[x,...x.others]);
   const primary=list.filter(x=>x.priority),limited=list.filter(x=>!x.priority);
@@ -326,7 +360,13 @@ function run(){
     return (title?`<h3 class="sectionTitle">${title}</h3>`:"")+items.slice(0,show).map(x=>card(x)).join("")+
       (show<items.length?`<details><summary>${items.length-show} more groups</summary>${items.slice(show).map(x=>card(x)).join("")}</details>`:"");
   };
-  $("results").innerHTML=`<section class="paper">
+  $("results").innerHTML=(down?`<section class="paper">
+    <div class="line"><span class="k">Police appeals · ${e(provider().name)}</span></div>
+    <h2>Appeal index unavailable</h2>
+    <p>${e(classes[q.category])} · ${range(q)} · ${q.days} days either side</p>
+    <p class="warning">${outage} This does not mean there are no appeals. Select Compare reports to try again. Monthly context is below.</p>
+    ${otherChecks(q,list)}
+  </section>`:`<section class="paper">
     <div class="line"><span class="k">Police appeals · ${e(provider().name)}</span>${example?'<span class="badge caution">Fictional example</span>':""}</div>
     <h2>${primary.length?primary.length+" appeal "+(primary.length===1?"group":"groups")+" with several shared details":limited.length?"Details to check · limited overlap":"No direct match in your dates"}</h2>
     <p>${e(classes[q.category])} · ${range(q)} · ${q.days} days either side${q.place?" · "+e(q.place)+(q.preferPlace?" preferred":" only"):""}</p>
@@ -345,7 +385,7 @@ function run(){
     <p>The dates overlap, fall within ${q.margin} ${q.margin===1?"day":"days"}, or share a source or reference with such an entry. These are excluded from your note.</p>
     ${r.near.map(x=>card(x,true)).join("")}</details>`:""}
     <details><summary>How did you compare these?</summary><p>We group repeated references and bulletins. The main list requires two kinds of detail, a term outside the common list and no explicit conflict. Cash, car, jewellery, forced entry, phone, tools and bicycle count as common. Within lists we favour fewer differences, then more confirmed kinds of detail, then more kinds overall. If you confirm any scored details, the main list also requires a shared confirmed detail. When the kinds of evidence tie, a less common term and then more shared details come first. We downweight common terms and count just the strongest term per kind. Rarer details in this collection get more weight. A preferred place, the selected force and then closer dates break ties. Results in additional forces are shown separately. <a href="/evidence/">See the tests.</a></p></details>
-  </section>`+moreContext(q)+(example?"":`<div id="areaResult">${context(q)}</div>`);
+  </section>`+moreContext(q))+(example?"":`<div id="areaResult">${context(q)}</div>`);
   $("results").focus({preventScroll:true});$("results").scrollIntoView({block:"nearest"});
 }
 function select(){
@@ -368,7 +408,7 @@ function select(){
 }
 async function exportNote(method){
   const state=current,content=$("note").value;
-  if(example||!state||!content||refreshing)return;
+  if(example||offline||!state||!content||refreshing)return;
   refreshing=true;$("saved").textContent="Checking for changes…";
   try{
     const fresh=await getIndex();
@@ -414,6 +454,7 @@ function forget(){
 }
 function remember(){
   if(!current||example){$("returning").textContent="Compare your own selections before saving.";return}
+  if(offline){$("returning").textContent="Filters cannot be saved while the live appeal index is unavailable.";return}
   try{
     localStorage.setItem(storage,JSON.stringify({until:Date.now()+30*86400000,q:current.q,
       autoLoad:$("autoLoad").checked,checked:index.checked,month:manifest.archive.month,ids:current.list.map(x=>x.id)}));
@@ -424,7 +465,11 @@ function remember(){
 function restore(q){
   $("force").value=q.force;$("category").value=q.category;setForce();
   if(!provider()||!classes[category()])throw Error("Selection unavailable");
+  if(offline&&q.place&&!example)setPlace(q.place);
   for(const key of ["start","end","days","place","secondForce","margin"])$(key).value=q[key]??(key==="margin"?1:"");
+  // A preferred place only breaks ties, so losing it need not discard the search.
+  const dropped=q.place&&$("place").value!==q.place&&q.preferPlace?q.place:"";
+  if(dropped)q={...q,place:""};
   $("strict").checked=!!q.strict;
   $("preferPlace").checked=!!q.preferPlace;$("preferPlace").disabled=!q.place;
   $("neighbours").checked=!!q.neighbours&&!$("neighbours").disabled;
@@ -437,15 +482,16 @@ function restore(q){
   choices.restoreDraft(q.tags.filter(t=>q.confirmed&&!q.confirmed.includes(t)));
   showWindow();describeScope();tags();run();
   if(!current)throw Error("Invalid stored filters");
+  return dropped;
 }
-function clear(removeSaved=true){
+function clear(removeSaved=true,focus=true){
   if(removeSaved)forget();
   example=false;$("fictionWarning").hidden=true;invalidate();
   for(const id of ["force","start","end","story","street"])$(id).value="";
   $("category").value="burglary";$("days").value="90";$("margin").value="1";
   $("strict").checked=false;$("preferPlace").checked=true;
   showWindow();for(const id of ["catalogue","scope","monthly","differences","timing"])$(id).open=false;
-  choices.reset();cache.clear();tags();setForce();intro();$("force").focus();
+  choices.reset();cache.clear();tags();setForce();intro();if(focus)$("force").focus();
 }
 function dateBack(days){
   return new Date(Date.parse(today())-86400000*days).toISOString().slice(0,10);
@@ -470,31 +516,41 @@ function demo(){
 function forceOptions(){
   return Object.entries(providers).map(([k,v])=>[k,v.name]).sort((a,b)=>a[1].localeCompare(b[1]));
 }
-async function refresh(){
+async function refresh(quiet=false){
   if(refreshing||example)return;
   refreshing=true;
   try{
     const fresh=await getIndex();
     if(example)return;
-    if(!same(index,fresh)||today()!==loadedDay){
+    const kept=$("place").value;
+    if(offline){
+      offline=false;index=fresh;$("start").max=$("end").max=today();
+      invalidate();setPlace(kept);intro();
+      if(kept&&!$("place").value)$("message").textContent="The live appeal index is available again, but your place is no longer listed. Check the place and compare again.";
+      else if(!quiet)$("message").textContent="The live appeal index is available again. Compare again to include appeals.";
+    }else if(!same(index,fresh)||today()!==loadedDay){
       $("start").max=$("end").max=today();
       index=fresh;invalidate();setPlace();intro();
       $("message").textContent="New index or date. Check the place and compare again.";
     }
     loadedDay=today();loadedAt=Date.now();
-    $("search").disabled=false;$("remember").disabled=false;
   }catch(_){
-    invalidate();
-    $("message").textContent="Index check failed. Reload to refresh before comparing.";
-    $("search").disabled=true;$("remember").disabled=true;
+    if(example)return;
+    const kept=$("place").value;
+    $("start").max=$("end").max=today();loadedDay=today();
+    if(offline)return;
+    // Never keep comparing against an index that could not be rechecked.
+    goOffline();invalidate();setPlace(kept);intro();
+    if(!quiet)$("message").textContent="Index check failed. Select Compare reports to try again.";
   }finally{refreshing=false}
 }
 async function boot(){
-  [manifest,index,borders,directory]=await Promise.all([readJson("/data/context/index.json"),getIndex(),
+  [manifest,index,borders,directory]=await Promise.all([readJson("/data/context/index.json"),getIndex().catch(()=>null),
     readJson("/data/find-borders.json").catch(()=>({})),
     readJson("/data/appeal-sources.json").then(reg=>Object.fromEntries(reg.forces
       .filter(x=>/^https:\/\/(?:[a-z0-9.-]+\.police\.uk|www\.gov\.uk)\//i.test(x.listing))
       .map(x=>[x.slug,x.listing]))).catch(()=>({}))]);
+  if(!index)goOffline();
   loadedDay=today();loadedAt=Date.now();
   providers={...manifest.providers,scotland:{name:"Police Scotland",coverage:{}},
     cnc:{name:"Civil Nuclear Constabulary",coverage:{}},mdp:{name:"Ministry of Defence Police",coverage:{}}};
@@ -542,10 +598,12 @@ async function boot(){
   $("clear").onclick=()=>clear();$("exitDemo").onclick=()=>clear(false);$("load").onclick=()=>load(false);
 
   $("search").onclick=async()=>{
-    if(!example&&(loadedDay!==today()||Date.now()-loadedAt>300000)){
-      const old=index,day=loadedDay;
-      await refresh();
-      if(old!==index||day!==loadedDay||$("search").disabled||refreshing)return;
+    if(!example&&(offline||loadedDay!==today()||Date.now()-loadedAt>300000)){
+      const old=index,day=loadedDay,was=offline,kept=$("place").value;
+      await refresh(true);
+      if(refreshing||example)return;
+      if(was){if(kept&&!$("place").value)return}
+      else if(!offline&&(old!==index||day!==loadedDay))return;
     }
     run();
   };
@@ -562,22 +620,33 @@ async function boot(){
   $("note").addEventListener("copy",ev=>{ev.preventDefault();exportNote("copy")});
   $("calendar").onclick=reminder;$("remember").onclick=remember;$("forget").onclick=forget;
   showWindow();setForce();tags();intro();$("boot").hidden=true;$("grid").hidden=false;
+  let stored=null;
+  try{stored=localStorage.getItem(storage)}catch(_){/* Storage is blocked, so nothing was saved. */}
   try{
-    const saved=JSON.parse(localStorage.getItem(storage));
+    const saved=JSON.parse(stored);
     if(saved&&saved.until>Date.now()){
       if(saved.autoLoad===false)$("autoLoad").checked=false;
-      restore(saved.q);
+      const dropped=restore(saved.q);
       const before=new Set(saved.ids),after=new Set(current.list.map(x=>x.id));
-      $("returning").textContent=`Saved appeal filters reapplied locally. ${[...after].filter(x=>!before.has(x)).length} new groups, ${[...before].filter(x=>!after.has(x)).length} no longer shown. Monthly archive ${saved.month===manifest.archive.month?"unchanged":"updated"}. Reload any area file separately.`;
+      const changes=offline?"Appeals could not be checked because the live index is unavailable.":
+        `${[...after].filter(x=>!before.has(x)).length} new groups, ${[...before].filter(x=>!after.has(x)).length} no longer shown.`;
+      const note=dropped?`Your preferred place, ${dropped}, has no current entries and was left out. `:"";
+      $("returning").textContent=`Saved appeal filters reapplied locally. ${note}${changes} Monthly archive ${saved.month===manifest.archive.month?"unchanged":"updated"}. Reload any area file separately.`;
       $("forget").hidden=false;
     }else if(saved)forget();
-  }catch(_){forget();$("message").textContent="Saved filters could not be restored. Check your selections before searching again."}
+  }catch(_){forget();clear(false,false);$("message").textContent="Saved filters could not be restored and have been cleared. Choose your selections again."}
+  // A dossier link may suggest a force in the fragment, which never reaches the server.
+  const linked=new URLSearchParams(location.hash.slice(1)).get("force");
+  if(linked){
+    history.replaceState(null,"",location.pathname);
+    if(!force()&&Object.hasOwn(providers,linked)){$("force").value=linked;setForce();planLoad()}
+  }
   window.addEventListener("pageshow",event=>{if(event.persisted)location.reload()});
   document.addEventListener("visibilitychange",()=>{
-    if(document.visibilityState==="visible"&&(loadedDay!==today()||Date.now()-loadedAt>300000))refresh();
+    if(document.visibilityState==="visible"&&(offline||loadedDay!==today()||Date.now()-loadedAt>300000))refresh();
   });
   setInterval(()=>{
-    if(!document.hidden&&(loadedDay!==today()||(current&&Date.now()-loadedAt>300000)))refresh();
+    if(!document.hidden&&(offline||loadedDay!==today()||(current&&Date.now()-loadedAt>300000)))refresh();
   },60000);
 }
 async function readJson(url){return (await read(url)).json()}

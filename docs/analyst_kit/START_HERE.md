@@ -1,4 +1,4 @@
-# Observatory Offline Police Analyst Kit (v0.9.0)
+# Observatory Offline Police Analyst Kit (v0.10.0)
 
 Open **experiments.html** in a browser to inspect the v0.5 aggregate experiments without a server or network connection. The underlying results are in `data/experiments.json` and `data/experiment_metrics.csv`. The study descriptions are in `docs/EXPERIMENTS.md`. Source links refer to the full repository.
 
@@ -78,3 +78,5 @@ python3 -m unittest discover -s pipeline -p 'test_*.py'
 This package contains offline analysis tools, statistical engine source code, verification tests, methodological protocols and aggregate examples. The interactive national map, Force 360° Dossiers and Justice & Harm workspace are part of the main UK Crime & Justice Open Observatory application. Do not infer individual case links, causal attribution or demographic differences from aggregate public summaries.
 
 Original code is licensed under the [MIT licence](LICENSE). Original documentation is licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Contains public sector information from [Police.uk](https://data.police.uk/), ONS, MoJ, CPS, HMPPS and the Home Office licensed under the [Open Government Licence v3.0](https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/).
+
+The place data in `site/data/uk_town_centroids.json` include Northern Ireland coordinates from [GeoNames](https://www.geonames.org/export/), rounded to 0.01° and licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Contains National Statistics data © Crown copyright and database right 2022. Contains OS data © Crown copyright and database right 2026.

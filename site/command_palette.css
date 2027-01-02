@@ -186,3 +186,9 @@
   background: #ffffff;
   color: #142e3c;
 }
+.cmd-backdrop,.cmd-backdrop *{box-sizing:border-box}
+.cmd-dialog .cmd-item{margin:0;height:auto;min-height:0;line-height:1.4;filter:none;font-weight:400}
+.cmd-dialog .cmd-esc-btn{margin:0;height:auto;width:auto}
+.cmd-dialog #cmd-palette-input{margin:0;height:auto;box-shadow:none;border-radius:0;font-family:inherit}
+@media(max-width:560px){.cmd-keys{display:none}.cmd-backdrop{padding:12px 10px}.cmd-dialog{max-height:calc(100dvh - 24px)}#cmd-palette-input{font-size:16px}.cmd-item-title{white-space:normal}}
+@media print{.cmd-backdrop,.cmd-trigger-btn{display:none!important}}

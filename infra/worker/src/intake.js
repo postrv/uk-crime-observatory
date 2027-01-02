@@ -132,7 +132,9 @@ async function inspect(DB,source,prior,now,get,sleep) {
     } catch { throw new CheckFailure('review'); }
   }
   const records=[...rows.values()].sort((a,b)=>(b.updated||b.published||'').localeCompare(a.updated||a.published||''));
-  const accepted=await DB.prepare("SELECT key FROM intake_candidates WHERE decision='accepted' AND slug=? LIMIT 501").bind(source.slug).all();
+  // Active pages approved before discovery have no candidate row yet. Track them too.
+  const accepted=await DB.prepare(`SELECT key FROM intake_candidates WHERE decision='accepted' AND slug=?
+    UNION SELECT source_key FROM appeals_public WHERE state='active' AND slug=? LIMIT 501`).bind(source.slug,source.slug).all();
   if (accepted.results.length>500) throw new CheckFailure('review');
   let candidates;
   try { candidates=await shortlist(records,now,source.slug,new Set(accepted.results.map(r=>r.key))); } catch { throw new CheckFailure('review'); }
@@ -169,13 +171,19 @@ async function poll(DB,source,prior,now,get,sleep) {
   const statements=[];
   // Keep D1 batches small even for a busy feed. Candidate routing and checkpoint
   // advance together. A title edit returns an accepted/dismissed item for review.
+  // A page already live when first discovered starts as accepted. Withdrawal
+  // notices stay pending so the hold trigger in appeals.sql still fires.
   if(group.length) statements.push(DB.prepare(`INSERT INTO intake_candidates
-    (key,slug,first_seen,last_seen,published,kind,fingerprint)
+    (key,slug,first_seen,last_seen,published,kind,fingerprint,decision)
     SELECT json_extract(value,'$.key'),?,?,?,json_extract(value,'$.published'),json_extract(value,'$.kind'),
-        json_extract(value,'$.fingerprint') FROM json_each(?) WHERE 1
+        json_extract(value,'$.fingerprint'),
+        CASE WHEN json_extract(value,'$.kind')<>'withdrawal' AND EXISTS(SELECT 1 FROM appeals_public
+          WHERE source_key=json_extract(value,'$.key') AND state='active') THEN 'accepted' ELSE 'pending' END
+        FROM json_each(?) WHERE 1
     ON CONFLICT(key) DO UPDATE SET
       last_seen=excluded.last_seen,published=excluded.published,kind=excluded.kind,
-      decision=CASE WHEN excluded.fingerprint=intake_candidates.fingerprint THEN intake_candidates.decision ELSE 'pending' END,
+      decision=CASE WHEN excluded.fingerprint<>intake_candidates.fingerprint THEN 'pending'
+        WHEN excluded.decision='accepted' THEN 'accepted' ELSE intake_candidates.decision END,
       fingerprint=excluded.fingerprint`)
     .bind(source.slug,stamp,stamp,JSON.stringify(group)));
   const carry=k=>replace?result[k]:prior?.[k]??null;

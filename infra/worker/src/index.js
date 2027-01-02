@@ -159,13 +159,100 @@ async function constantTimeEqualHex(hexA, hexB) {
 function buildCorsHeaders(env) {
   return {
     "Access-Control-Allow-Origin": env.ALLOWED_ORIGIN || "*",
-    "Access-Control-Allow-Methods": "GET, POST, PATCH, DELETE, OPTIONS",
+    "Access-Control-Allow-Methods": "GET, HEAD, POST, PATCH, DELETE, OPTIONS",
     "Access-Control-Allow-Headers": "Content-Type, If-None-Match, X-Claim-Token",
+    "Access-Control-Expose-Headers": "ETag",
     "Access-Control-Max-Age": "86400",
     "X-Content-Type-Options": "nosniff",
     "Referrer-Policy": "strict-origin-when-cross-origin",
     "X-Observatory-Data-Plane": env.DATA_PLANE || "open_public_aggregate_only",
   };
+}
+
+function etagMatches(request, etag) {
+  const header = request.headers.get("If-None-Match");
+  if (!header) return false;
+  return header.split(",").some((candidate) => candidate.trim() === etag);
+}
+
+// ---------------------------------------------------------------------------
+// Per-isolate caches for immutable static assets. Only settled values are
+// stored: Workers forbid awaiting one request's I/O from another request.
+// Cached datasets are shared between requests and must never be mutated.
+// ---------------------------------------------------------------------------
+const MAX_DATASET_CACHE_BYTES = 12 * 1024 * 1024;
+const MAX_DATASET_CACHE_ENTRIES = 48;
+const MAX_RESPONSE_CACHE_BYTES = 8 * 1024 * 1024;
+const MAX_RESPONSE_CACHE_ENTRIES = 256;
+const MAX_CACHED_RESPONSE_BYTES = 4 * 1024 * 1024;
+
+function boundedCache(maxBytes, maxEntries) {
+  const entries = new Map();
+  let bytes = 0;
+  return {
+    get(key) {
+      const hit = entries.get(key);
+      if (!hit) return undefined;
+      entries.delete(key);
+      entries.set(key, hit);
+      return hit.value;
+    },
+    set(key, value, size) {
+      if (size > maxBytes) return;
+      const prior = entries.get(key);
+      if (prior) {
+        bytes -= prior.size;
+        entries.delete(key);
+      }
+      entries.set(key, { value, size });
+      bytes += size;
+      while (bytes > maxBytes || entries.size > maxEntries) {
+        const [oldest, entry] = entries.entries().next().value;
+        entries.delete(oldest);
+        bytes -= entry.size;
+      }
+    },
+  };
+}
+
+const assetCaches = new WeakMap();
+function cachesFor(env) {
+  const binding = env.ASSETS;
+  if (!binding || (typeof binding !== "object" && typeof binding !== "function")) return null;
+  let caches = assetCaches.get(binding);
+  if (!caches) {
+    caches = {
+      datasets: boundedCache(MAX_DATASET_CACHE_BYTES, MAX_DATASET_CACHE_ENTRIES),
+      responses: boundedCache(MAX_RESPONSE_CACHE_BYTES, MAX_RESPONSE_CACHE_ENTRIES),
+    };
+    assetCaches.set(binding, caches);
+  }
+  return caches;
+}
+
+// Present only while a cacheable static route is being computed for this request.
+const pendingCaptures = new WeakMap();
+
+function staticResponse(request, env, entry) {
+  const headers = new Headers(buildCorsHeaders(env));
+  headers.set("Content-Type", entry.contentType);
+  headers.set("Cache-Control", entry.cacheControl);
+  headers.set("ETag", entry.etag);
+  if (etagMatches(request, entry.etag)) return new Response(null, { status: 304, headers });
+  return new Response(entry.body, { status: 200, headers });
+}
+
+async function validatedResponse(request, env, body, contentType, cacheControl) {
+  const bytes = new TextEncoder().encode(body);
+  const entry = {
+    body: bytes,
+    etag: `W/"${(await sha256Hex(bytes)).slice(0, 32)}"`,
+    contentType,
+    cacheControl,
+  };
+  const capture = pendingCaptures.get(request);
+  if (capture) capture.entry = entry;
+  return staticResponse(request, env, entry);
 }
 
 async function jsonResponse(request, env, payload, options = {}) {
@@ -175,6 +262,9 @@ async function jsonResponse(request, env, payload, options = {}) {
     (request.method === "GET" ? "public, max-age=300, stale-while-revalidate=3600" : "no-store");
 
   const body = JSON.stringify(payload);
+  if (request.method === "GET" && status === 200 && !options.extraHeaders) {
+    return validatedResponse(request, env, body, "application/json; charset=utf-8", cacheControl);
+  }
   const headers = new Headers(buildCorsHeaders(env));
   headers.set("Content-Type", "application/json; charset=utf-8");
   headers.set("Cache-Control", cacheControl);
@@ -189,8 +279,7 @@ async function jsonResponse(request, env, payload, options = {}) {
     const digest = await sha256Hex(body);
     const etag = `W/"${digest.slice(0, 32)}"`;
     headers.set("ETag", etag);
-    const ifNoneMatch = request.headers.get("If-None-Match");
-    if (ifNoneMatch && ifNoneMatch.trim() === etag) {
+    if (etagMatches(request, etag)) {
       return new Response(null, { status: 304, headers });
     }
   }
@@ -204,6 +293,30 @@ function errorResponse(request, env, status, code, message, details = undefined)
     data_plane: env.DATA_PLANE || "open_public_aggregate_only",
   };
   return jsonResponse(request, env, payload, { status, cacheControl: "no-store" });
+}
+
+async function methodNotAllowed(request, env, message, allow) {
+  const response = await errorResponse(request, env, 405, "method_not_allowed", message);
+  response.headers.set("Allow", allow);
+  return response;
+}
+
+// Returns an error response for unknown or repeated parameters, otherwise null.
+function rejectParams(request, env, query, allowed) {
+  for (const key of query.keys()) {
+    if (!allowed.includes(key) || query.getAll(key).length > 1) {
+      return errorResponse(
+        request,
+        env,
+        400,
+        "invalid_parameter",
+        allowed.length
+          ? `Supported parameters, once each: ${allowed.join(", ")}.`
+          : "No parameters accepted.",
+      );
+    }
+  }
+  return null;
 }
 
 async function readBoundedText(stream, maxBytes) {
@@ -252,10 +365,21 @@ async function rawAsset(env, assetPath, maxBytes = MAX_STATIC_ASSET_BYTES) {
   if (!response.ok) return null;
   return readBoundedText(response.body, maxBytes);
 }
-async function dataset(env, name, maxBytes = MAX_STATIC_ASSET_BYTES) {
+// Resolves to { data, sha256 } or null when the asset is absent. Treat data as read-only.
+async function optionalDataset(env, name, maxBytes = MAX_STATIC_ASSET_BYTES) {
+  const cache = cachesFor(env)?.datasets;
+  const hit = cache?.get(name);
+  if (hit) return hit;
   const raw = await rawAsset(env, "/data/" + name + ".json", maxBytes);
-  if (raw == null) throw new Error("asset unavailable");
-  return { data: JSON.parse(raw), raw };
+  if (raw == null) return null;
+  const loaded = Object.freeze({ data: JSON.parse(raw), sha256: await sha256Hex(raw) });
+  cache?.set(name, loaded, raw.length);
+  return loaded;
+}
+async function dataset(env, name, maxBytes = MAX_STATIC_ASSET_BYTES) {
+  const loaded = await optionalDataset(env, name, maxBytes);
+  if (!loaded) throw new Error("asset unavailable");
+  return loaded;
 }
 
 const signature = (name) =>
@@ -282,13 +406,46 @@ function resolveAllCrimeOffence(rawParam) {
   return Object.hasOwn(ALL_CRIME_SIG_MAP, sig) ? ALL_CRIME_SIG_MAP[sig] : lower;
 }
 
+// A supplied filter that normalises to nothing would otherwise match everything.
+const blankFilter = (value) => Boolean(value) && !signature(value);
+const blankFilterError = (request, env, name) =>
+  errorResponse(request, env, 400, "invalid_parameter", `Provide a ${name} containing letters or digits.`);
+
+// Optional directory enrichment. Callers still work without it.
+async function forceDirectory(env) {
+  try {
+    const forces = (await optionalDataset(env, "forces_directory"))?.data?.forces;
+    return Array.isArray(forces) ? forces : [];
+  } catch {
+    return [];
+  }
+}
+
+// Used only after a name lookup misses, so existing name queries are unaffected.
+function forceNameForSlug(forces, sig) {
+  if (!sig) return null;
+  const hit = forces.find(
+    (f) => (f.police_uk_id && signature(f.police_uk_id) === sig) || (f.wdtk_slug && signature(f.wdtk_slug) === sig),
+  );
+  return hit?.force_name || null;
+}
+
+async function resolveArea(env, area, categories, forces) {
+  if (!area || area === "all") return area;
+  const known = (sig) =>
+    Object.values(categories).some((byForce) => Object.keys(byForce).some((f) => signature(f) === sig));
+  if (known(area)) return area;
+  const name = signature(forceNameForSlug(forces || (await forceDirectory(env)), area));
+  return name && known(name) ? name : area;
+}
+
 async function allCrimeOutcomes(request, env, { area, offence, basis, yearParam, jurisdiction }) {
   const year = alias(ALL_CRIME_YEAR_END_ALIASES, yearParam);
-  const [loaded, dirRaw] = await Promise.all([
+  const [loaded, directory] = await Promise.all([
     dataset(env, "all_crime_outcomes"),
-    rawAsset(env, "/data/forces_directory.json"),
+    forceDirectory(env),
   ]);
-  const { data, raw } = loaded;
+  const { data, sha256 } = loaded;
   if (!Object.hasOwn(data.periods || {}, year)) {
     return errorResponse(
       request,
@@ -298,15 +455,10 @@ async function allCrimeOutcomes(request, env, { area, offence, basis, yearParam,
       "Choose 2025-03, 2025-06, 2026-03 or 2026-06.",
     );
   }
-  const forceMeta = new Map();
-  if (dirRaw) {
-    try {
-      const dir = JSON.parse(dirRaw);
-      for (const f of dir.forces || []) forceMeta.set(f.force_name, f);
-    } catch {
-      // Optional directory enrichment; outcomes still serve cleanly without per-100k metadata.
-    }
-  }
+  // Outcomes still serve cleanly without per-100k metadata.
+  const forceMeta = new Map(directory.map((f) => [f.force_name, f]));
+  if (!directory.length) pendingCaptures.delete(request);
+  area = await resolveArea(env, area, data.periods[year], directory);
   const records = [];
   for (const [category, forces] of Object.entries(data.periods[year])) {
     if (offence && offence !== "all" && signature(category) !== signature(offence)) continue;
@@ -462,7 +614,7 @@ async function allCrimeOutcomes(request, env, { area, offence, basis, yearParam,
       licence: "OGL-v3.0",
       release_date: RELEASE,
       object_key: "/data/all_crime_outcomes.json",
-      sha256_digest: await sha256Hex(raw),
+      sha256_digest: sha256,
       served_from: "static_assets",
     },
     count: records.length,
@@ -470,8 +622,18 @@ async function allCrimeOutcomes(request, env, { area, offence, basis, yearParam,
   });
 }
 
+const OUTCOME_PARAMS = ["area", "force", "offence", "basis", "scope", "year_end", "release", "jurisdiction", "compare_jurisdiction"];
+
 async function outcomes(request, env, url) {
   const q = url.searchParams;
+  const rejected = rejectParams(request, env, q, OUTCOME_PARAMS);
+  if (rejected) return rejected;
+  for (const name of ["area", "force", "offence"]) {
+    if (blankFilter(q.get(name))) return blankFilterError(request, env, name);
+  }
+  if (q.get("area") && q.get("force") && signature(q.get("area")) !== signature(q.get("force"))) {
+    return errorResponse(request, env, 400, "invalid_parameter", "force is an alias of area. Supply only one.");
+  }
   const basis = q.get("basis") || "recorded";
   const jurisdiction = q.get("jurisdiction") || "england_wales";
   const scope = (q.get("scope") || "").trim().toLowerCase();
@@ -501,7 +663,7 @@ async function outcomes(request, env, url) {
       "Only the release of 22 October 2026 is available.",
     );
   const yearParam = (q.get("year_end") || "2026-06").trim().toLowerCase();
-  const area = signature(q.get("area"));
+  let area = signature(q.get("area") || q.get("force"));
   const rawOffence = (q.get("offence") || "").trim();
   const offence = alias(OFFENCE_ALIASES, rawOffence.toLowerCase());
   const resolvedAllCrime = resolveAllCrimeOffence(rawOffence);
@@ -522,7 +684,7 @@ async function outcomes(request, env, url) {
     });
   }
   const year = alias(YEAR_END_ALIASES, yearParam);
-  const { data, raw } = await dataset(env, "outcomes");
+  const { data, sha256 } = await dataset(env, "outcomes");
   if (!Object.hasOwn(data, year))
     return errorResponse(
       request,
@@ -531,6 +693,7 @@ async function outcomes(request, env, url) {
       "period_unavailable",
       "Choose 2026-03 or 2026-06, or pass scope=all_crime for 2025-03 / 2025-06.",
     );
+  area = await resolveArea(env, area, data[year]);
   const records = [];
   for (const [category, forces] of Object.entries(data[year])) {
     if (offence && offence !== "all" && signature(category) !== signature(offence)) continue;
@@ -627,7 +790,7 @@ async function outcomes(request, env, url) {
       licence: "OGL-v3.0",
       release_date: RELEASE,
       object_key: "/data/outcomes.json",
-      sha256_digest: await sha256Hex(raw),
+      sha256_digest: sha256,
       served_from: "static_assets",
     },
     count: records.length,
@@ -679,6 +842,27 @@ async function campaigns(request, env) {
   );
 }
 
+// One IPv6 subscriber normally controls a whole /64, so limit by that prefix.
+function rateLimitSubject(ip) {
+  if (!ip.includes(":")) return ip;
+  let host;
+  try {
+    host = new URL(`http://[${ip.split("%")[0]}]/`).hostname.slice(1, -1);
+  } catch {
+    return ip;
+  }
+  const [head, tail] = host.split("::");
+  const left = head ? head.split(":") : [];
+  const right = tail ? tail.split(":") : [];
+  const groups = tail === undefined ? left : [...left, ...Array(8 - left.length - right.length).fill("0"), ...right];
+  if (groups.length !== 8) return ip;
+  if (groups.slice(0, 5).every((g) => g === "0") && groups[5] === "ffff") {
+    const [hi, lo] = groups.slice(6).map((g) => parseInt(g, 16));
+    return [hi >> 8, hi & 255, lo >> 8, lo & 255].join(".");
+  }
+  return groups.slice(0, 4).join(":") + "::/64";
+}
+
 async function takeRateLimit(request, env, scope, limit) {
   const hour = new Date().toISOString().slice(0, 13);
   const salt = env.CLAIM_HMAC_SALT;
@@ -691,7 +875,7 @@ async function takeRateLimit(request, env, scope, limit) {
     false,
     ["sign"],
   );
-  const ip = request.headers.get("CF-Connecting-IP") || "local";
+  const ip = rateLimitSubject(request.headers.get("CF-Connecting-IP") || "local");
   const mac = await crypto.subtle.sign("HMAC", key, encoder.encode([scope, ip, hour].join("|")));
   const hash = await sha256Hex(mac);
   const result = await env.DB.prepare(
@@ -784,6 +968,7 @@ async function reserve(request, env, body) {
           message: "This slot has already been reserved or submitted. Check existing requests.",
         },
         existing_claim: existing,
+        data_plane: env.DATA_PLANE || "open_public_aggregate_only",
       },
       { status: 409 },
     );
@@ -852,29 +1037,72 @@ function atomEntries(result) {
   if (!entries.length) result.state = "empty";
   return entries;
 }
-function titleKey(title) {
-  return signature(
-    String(title || "")
-      .replace(/&amp;|&#38;/gi, "&")
-      .replace(/&quot;/gi, '"'),
-  );
+const XML_ENTITIES = { amp: "&", apos: "'", quot: '"', gt: ">", lt: "<", nbsp: " " };
+function decodeEntities(text) {
+  return String(text || "").replace(/&(amp|apos|quot|gt|lt|nbsp|#\d{1,7}|#x[\da-f]{1,6});/gi, (_, name) => {
+    if (name[0] !== "#") return XML_ENTITIES[name.toLowerCase()];
+    const n = name[1].toLowerCase() === "x" ? parseInt(name.slice(2), 16) : Number(name.slice(1));
+    return n <= 0x10ffff ? String.fromCodePoint(n) : " ";
+  });
 }
+function titleKey(title) {
+  return signature(decodeEntities(title));
+}
+const plainText = (html) => decodeEntities(html.replace(/<[^>]*>/g, " ")).replace(/\s+/g, " ").trim();
+
+// Alaveteli serves one request's events at /request/<url_title>/feed. Entry links
+// point at /request_event/<id>, so the feed id is what ties entries to the request.
+const requestFeedUrl = (key) => `${WDTK}/request/${key}/feed`;
+
+// Each entry's content is escaped HTML: a requester line generated by Alaveteli,
+// the request's current status icon, then an excerpt of the message.
+function feedEvent(entry) {
+  const titleTag = entry.match(/<title\b([^>]*)>([\s\S]*?)<\/title>/i);
+  let title = decodeEntities(titleTag?.[2]);
+  if (/type=["']html["']/i.test(titleTag?.[1] || "")) title = plainText(title);
+  const html = decodeEntities(entry.match(/<content\b[^>]*>([\s\S]*?)<\/content>/i)?.[1]);
+  const line = html.match(/<div class="requester">([\s\S]*?)<\/div>/i);
+  if (!line) return { title, authority: null, action: "", status: "", excerpt: "" };
+  const rest = html.slice(line.index + line[0].length);
+  const descAt = rest.search(/<span class="desc"/i);
+  const statusHtml = descAt < 0 ? rest : rest.slice(0, descAt);
+  const descHtml = descAt < 0 ? "" : rest.slice(descAt).match(/^<span class="desc"[^>]*>([\s\S]*?)<\/span>/i)?.[1] || "";
+  // The generated line always links the authority before the requester.
+  const firstLink = line[1].match(/<a\b[^>]*\bhref="([^"]*)"/i)?.[1] || "";
+  return {
+    title,
+    authority: firstLink.match(/^https:\/\/www\.whatdotheyknow\.com\/body\/([a-z0-9_-]+)$/)?.[1] || null,
+    action: plainText(line[1]),
+    status: statusHtml.match(/class="(?:[^"]*\s)?icon_([a-z_]+)/i)?.[1].toLowerCase() || "",
+    excerpt: plainText(descHtml),
+  };
+}
+
+// Returns "verified", "mismatch" or "unavailable" (neither probe gave an answer).
 async function verifyPublished(link, url) {
   const key = url.split("/").pop();
+  const wanted = titleKey(link.subject);
   const meta = asJSON(await publicRead(url + ".json", 100 * 1024));
-  if (
-    meta?.public_body?.url_name === link.authority_slug &&
-    meta.url_title === key &&
-    titleKey(meta.title) === titleKey(link.subject)
-  )
-    return true;
+  const metaRead =
+    typeof meta?.public_body?.url_name === "string" &&
+    typeof meta.url_title === "string" &&
+    typeof meta.title === "string";
+  if (metaRead && meta.public_body.url_name === link.authority_slug && meta.url_title === key && titleKey(meta.title) === wanted)
+    return "verified";
   // Alaveteli can serve public Atom feeds while JSON is unavailable.
-  const result = await publicRead(WDTK + "/feed/body/" + link.authority_slug);
-  return atomEntries(result).some((entry) => {
-    const title = entry.match(/<title\b[^>]*>([\s\S]*?)<\/title>/i)?.[1];
-    const href = entry.match(/<link\b[^>]*href=["']([^"']+)["']/i)?.[1]?.split("#")[0];
-    return href === url && titleKey(title) === titleKey(link.subject);
-  });
+  const result = await publicRead(requestFeedUrl(key));
+  const entries = atomEntries(result);
+  if (result.state !== "ok" && result.state !== "empty") {
+    // 404 and 410 from the request's own feed are definite answers.
+    return metaRead || [404, 410].includes(result.status) ? "mismatch" : "unavailable";
+  }
+  const feedId = result.text.split(/<entry\b/i)[0].match(/<id>\s*tag:www\.whatdotheyknow\.com,2005:([^<\s]+)\s*<\/id>/)?.[1];
+  if (feedId !== `/request/${key}/feed`) return "mismatch";
+  const events = entries.map(feedEvent);
+  const verified =
+    events.some((e) => e.authority === link.authority_slug) &&
+    events.every((e) => (e.authority === null || e.authority === link.authority_slug) && titleKey(e.title) === wanted);
+  return verified ? "verified" : "mismatch";
 }
 
 async function changeClaim(request, env, body) {
@@ -929,7 +1157,16 @@ async function changeClaim(request, env, body) {
     const link = data.links.find(
       (l) => l.campaign_id === row.campaign_id && l.authority_slug === row.authority_slug,
     );
-    if (!link || !(await verifyPublished(link, url)))
+    const verdict = link ? await verifyPublished(link, url) : "mismatch";
+    if (verdict === "unavailable")
+      return errorResponse(
+        request,
+        env,
+        503,
+        "verification_unavailable",
+        "WhatDoTheyKnow is currently blocking automated checks, so this link can't be confirmed. Please try again later. Do not send a second request.",
+      );
+    if (verdict !== "verified")
       return errorResponse(
         request,
         env,
@@ -955,6 +1192,19 @@ async function changeClaim(request, env, body) {
   });
 }
 
+async function confirmationAvailable(env) {
+  try {
+    const row = await env.DB.prepare(
+      "SELECT state FROM source_health WHERE source_id=? ORDER BY check_id DESC LIMIT 1",
+    )
+      .bind("wdtk_public_feed")
+      .first();
+    return row?.state !== "blocked";
+  } catch {
+    return true;
+  }
+}
+
 async function claims(request, env, url) {
   if (!env.DB)
     return errorResponse(
@@ -966,6 +1216,8 @@ async function claims(request, env, url) {
     );
   if (request.method === "GET") {
     const q = url.searchParams;
+    const rejected = rejectParams(request, env, q, ["campaign_id", "authority_slug", "cycle_key"]);
+    if (rejected) return rejected;
     const filter = { campaign_id: q.get("campaign_id"), authority_slug: q.get("authority_slug") };
     if (
       (filter.campaign_id && !CAMPAIGN_ID_RE.test(filter.campaign_id)) ||
@@ -973,16 +1225,16 @@ async function claims(request, env, url) {
       (q.has("cycle_key") && q.get("cycle_key") !== cycle(env))
     )
       return errorResponse(request, env, 400, "invalid_filter", "Unsupported slot filter.");
-    const rows = await getClaims(env, filter);
+    const [rows, available] = await Promise.all([getClaims(env, filter), confirmationAvailable(env)]);
     return jsonResponse(
       request,
       env,
-      { cycle_key: cycle(env), active_claims_count: rows.length, claims: rows },
+      { cycle_key: cycle(env), active_claims_count: rows.length, claims: rows, confirmation_available: available },
       { cacheControl: "no-store" },
     );
   }
   if (!["POST", "PATCH", "DELETE"].includes(request.method))
-    return errorResponse(request, env, 405, "method_not_allowed", "Unsupported action.");
+    return methodNotAllowed(request, env, "Unsupported action.", "GET, HEAD, POST, PATCH, DELETE, OPTIONS");
   if (request.headers.has("Origin") && request.headers.get("Origin") !== url.origin)
     return errorResponse(
       request,
@@ -1071,8 +1323,35 @@ const probes = [
   ["wdtk_public_feed", "WhatDoTheyKnow authority sample", "foi_flywheel"],
   ["daily_release_check", "Daily public source audit", "crime_observatory"],
 ];
-const isReply = (entry) =>
-  /class=(?:"|&quot;)requester(?:"|&quot;)(?:>|&gt;)\s*Response by/i.test(entry);
+// Statuses in which WhatDoTheyKnow still regards the request as unanswered.
+const AWAITING_REPLY = new Set(["waiting_response", "waiting_response_overdue", "waiting_response_very_overdue", "overdue", "very_overdue"]);
+const FINAL_REPLY = new Set(["successful", "partially_successful", "rejected", "not_held", "gone_postal"]);
+const ACKNOWLEDGEMENT = new RegExp(
+  [
+    String.raw`\bauto(?:matic|mated)?[- ]?(?:reply|response|acknowledg)`,
+    String.raw`\bthis is an? (?:automatic|automated)\b`,
+    String.raw`\b(?:do not|don.t) reply to this\b`,
+    String.raw`\b(?:i am|i'm|currently) out of (?:the )?office\b`,
+    String.raw`\bthis mailbox is\b`,
+    String.raw`\bif your (?:e-?mail|message) (?:is|relates)\b`,
+    String.raw`\backnowledg\w* (?:the )?(?:safe )?receipt\b`,
+    String.raw`\b(?:we|i) (?:have|can confirm (?:that )?(?:we|i) have) (?:now )?(?:safely )?received your\b`,
+    String.raw`\byour (?:\w+ ){0,4}(?:request|e-?mail|enquiry|correspondence) has been (?:received|logged|registered|assigned|allocated|passed|forwarded)\b`,
+    String.raw`\b(?:has|have) been (?:assigned|allocated|passed|forwarded) to\b`,
+    String.raw`\bthank you for (?:your )?(?:e-?mail|contacting|getting in touch)\b`,
+  ].join("|"),
+  "i",
+);
+const SUBSTANTIVE = /\b(?:attach|enclos|please find|please see|in response to|our response|we (?:do not |don't )?hold|not held|is held|refus|exempt)/i;
+
+// Automatic acknowledgements arrive as "Response by" events too.
+function isReply(entry) {
+  const event = feedEvent(entry);
+  if (!/^response by\b/i.test(event.action)) return false;
+  if (AWAITING_REPLY.has(event.status)) return false;
+  if (FINAL_REPLY.has(event.status)) return true;
+  return SUBSTANTIVE.test(event.excerpt) || !ACKNOWLEDGEMENT.test(event.excerpt);
+}
 
 // Check one submitted campaign per run in oldest-checked order. Keep only the
 // confirmation status. No requester, reply text or attachments enter D1.
@@ -1084,7 +1363,7 @@ async function pollSubmission(db, env) {
     .bind(cycle(env))
     .first();
   if (!row || !WDTK_REQUEST_URL_RE.test(row.wdtk_request_url)) return null;
-  const result = await publicRead(WDTK + "/feed" + new URL(row.wdtk_request_url).pathname);
+  const result = await publicRead(requestFeedUrl(row.wdtk_request_url.split("/").pop()));
   const found = atomEntries(result).some(isReply);
   if (result.state === "withdrawn") {
     await db
@@ -1209,11 +1488,13 @@ async function health(env) {
   const daily = sources.find((s) => s.source_id === "daily_release_check")?.detail.summary;
   const counts = {};
   for (const source of sources) counts[source.state] = (counts[source.state] || 0) + 1;
+  // A fresh daily file can still report that its own checks failed.
+  const dailyGap = Boolean(daily) && [daily.police_uk, daily.home_office].some((c) => c?.status === "unavailable");
   return {
     service: "uk-crime-observatory-api",
     status: !sources.length
       ? "awaiting_probe"
-      : sources.length !== probes.length || sources.some((s) => s.state !== "ok")
+      : sources.length !== probes.length || sources.some((s) => s.state !== "ok") || dailyGap
         ? "degraded"
         : "ok",
     last_probe_at:
@@ -1246,7 +1527,7 @@ async function offenceCodes(request, env, query) {
   }
   // Codes include both decimal points and slashes. The punctuation-insensitive
   // comparison used for names would silently merge distinct code searches.
-  const { data, raw } = await dataset(env, "code_index");
+  const { data, sha256 } = await dataset(env, "code_index");
   const codes = data.codes.filter(entry =>
     (!exact || exact === entry.code) &&
     (!term || (entry.code + " " + entry.title).toLowerCase().includes(term))
@@ -1273,7 +1554,7 @@ async function offenceCodes(request, env, query) {
       object_key: "/data/code_index.json",
       source_url: "https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables",
       licence: "OGL-v3.0",
-      sha256_digest: await sha256Hex(raw),
+      sha256_digest: sha256,
       served_from: "static_assets",
     },
   }, { cacheControl: "public, max-age=3600, stale-while-revalidate=86400" });
@@ -1297,7 +1578,7 @@ async function interventions(request, env, query) {
   if (publicOnlyRaw && !["true", "false"].includes(publicOnlyRaw)) {
     return errorResponse(request, env, 400, "invalid_parameter", "public_only must be true or false.");
   }
-  const { data, raw } = await dataset(env, "intervention_register");
+  const { data, sha256 } = await dataset(env, "intervention_register");
   const items = (data.interventions || []).filter((item) => {
     if (idFilter && String(item.id || "").toUpperCase() !== idFilter) return false;
     if (domainFilter && signature(item.domain) !== domainFilter) return false;
@@ -1323,7 +1604,7 @@ async function interventions(request, env, query) {
       interventions: items,
       lineage: {
         object_key: "/data/intervention_register.json",
-        sha256_digest: await sha256Hex(raw),
+        sha256_digest: sha256,
         served_from: "static_assets",
       },
     },
@@ -1365,11 +1646,11 @@ async function historical(request, env, query) {
     return errorResponse(request, env, 400, "unsupported_cross_tabulation",
       "This summary supports a force total or a category total separately. Use the downloadable table for both filters.");
   }
-  const { data, raw } = await dataset(env, "historical_summary");
+  const { data, sha256 } = await dataset(env, "historical_summary");
   const lineage = {
     object_key: "/data/historical_summary.json",
     licence: "OGL-v3.0",
-    sha256_digest: await sha256Hex(raw),
+    sha256_digest: sha256,
     served_from: "static_assets",
   };
   if (series === "all" && !forceSig && !offenceSig) {
@@ -1409,11 +1690,17 @@ async function historical(request, env, query) {
   }
   const matchKey = (obj, sig) =>
     Object.keys(obj || {}).find((k) => signature(k) === sig) || null;
+  const matchForce = async (obj) => {
+    const direct = matchKey(obj, forceSig);
+    if (direct) return direct;
+    const name = forceNameForSlug(await forceDirectory(env), forceSig);
+    return name ? matchKey(obj, signature(name)) : null;
+  };
   if (series === "pfa" || (series === "all" && (forceSig || offenceSig))) {
     const pfa = data.pfa_quarterly;
     const out = { quarters: pfa.quarters, series: "pfa", downloads: data.downloads };
     if (forceSig) {
-      const fKey = matchKey(pfa.forces, forceSig);
+      const fKey = await matchForce(pfa.forces);
       if (!fKey) {
         return errorResponse(request, env, 404, "no_matching_series", "No matching force in PFA historical panel.");
       }
@@ -1457,7 +1744,7 @@ async function historical(request, env, query) {
       downloads: data.downloads,
     };
     if (forceSig) {
-      const fKey = matchKey(knife.forces, forceSig);
+      const fKey = await matchForce(knife.forces);
       if (!fKey) {
         return errorResponse(request, env, 404, "no_matching_series", "No matching force in knife historical panel.");
       }
@@ -1489,7 +1776,7 @@ async function historical(request, env, query) {
     const fKey =
       matchKey(puk.forces_all_crime, forceSig) ||
       (puk.coverage?.forces || []).find((f) => signature(f.id) === forceSig)?.name ||
-      null;
+      (await matchForce(puk.forces_all_crime));
     if (!fKey || !Object.hasOwn(puk.forces_all_crime, fKey)) {
       return errorResponse(request, env, 404, "no_matching_series", "No matching force in Police.uk 9-year panel.");
     }
@@ -1521,8 +1808,8 @@ async function validation(request, env, query) {
       );
     }
   }
-  const raw = await rawAsset(env, "/data/validation_summary.json");
-  if (raw == null) {
+  const loaded = await optionalDataset(env, "validation_summary");
+  if (!loaded) {
     return errorResponse(
       request,
       env,
@@ -1531,7 +1818,7 @@ async function validation(request, env, query) {
       "Retrospective validation summary has not yet been published.",
     );
   }
-  const data = JSON.parse(raw);
+  const { data, sha256 } = loaded;
   const section = (query.get("section") || "").trim();
   if (section && section !== "all") {
     if (!Object.hasOwn(data, section)) {
@@ -1547,7 +1834,7 @@ async function validation(request, env, query) {
         data: data[section],
         lineage: {
           object_key: "/data/validation_summary.json",
-          sha256_digest: await sha256Hex(raw),
+          sha256_digest: sha256,
           served_from: "static_assets",
         },
       },
@@ -1561,7 +1848,7 @@ async function validation(request, env, query) {
       ...data,
       lineage: {
         object_key: "/data/validation_summary.json",
-        sha256_digest: await sha256Hex(raw),
+        sha256_digest: sha256,
         served_from: "static_assets",
       },
     },
@@ -1580,8 +1867,10 @@ const JUSTICE_SECTIONS = Object.freeze({
 });
 
 const FORCE_QUERY_RE = /^[a-z0-9 ,.&_-]{2,80}$/i;
-const TOWN_QUERY_RE = /^[a-z0-9 '._-]{2,80}$/i;
-const CORRIDOR_QUERY_RE = /^[a-z0-9()-]{1,20}$/i;
+// Covers published forms such as "Cwmbrân", "Bangor (NI)", "derry/londonderry" and "M1 (NI)".
+const TOWN_QUERY_RE = /^[\p{L}\p{M}\p{N} '‘’._,()\/&-]{2,80}$/u;
+const CORRIDOR_QUERY_RE = /^[a-z0-9() -]{1,20}$/i;
+const corridorKey = (code) => String(code).toUpperCase().replace(/\s+/g, "");
 
 async function justicePipeline(request, env, query) {
   for (const key of query.keys()) {
@@ -1605,13 +1894,13 @@ async function justicePipeline(request, env, query) {
       "Choose section: all, harm, econometrics, timeseries, poca, fno, courts or prisons.",
     );
   }
-  const { data, raw } = await dataset(env, "justice_bundle");
+  const { data, sha256 } = await dataset(env, "justice_bundle");
   const charter = data.metadata?.unit_separation_charter || null;
   const lineage = {
     object_key: "/data/justice_bundle.json",
     release: SITE_RELEASE,
     licence: "OGL-v3.0",
-    sha256_digest: await sha256Hex(raw),
+    sha256_digest: sha256,
     served_from: "static_assets",
   };
   if (section === "all") {
@@ -1659,7 +1948,7 @@ async function severityScorecards(request, env, query) {
   if (quadRaw !== null && (!signature(quadRaw) || quadRaw.length < 2 || quadRaw.length > 60)) {
     return errorResponse(request, env, 400, "invalid_quadrant", "Supply a valid quadrant label.");
   }
-  const { data, raw } = await dataset(env, "justice_bundle");
+  const { data, sha256 } = await dataset(env, "justice_bundle");
   const hv = data.harm_vs_volume || {};
   const fSig = forceRaw ? signature(forceRaw) : "";
   const qSig = quadRaw ? signature(quadRaw) : "";
@@ -1702,7 +1991,7 @@ async function severityScorecards(request, env, query) {
         object_key: "/data/justice_bundle.json",
         release: SITE_RELEASE,
         licence: "OGL-v3.0",
-        sha256_digest: await sha256Hex(raw),
+        sha256_digest: sha256,
         served_from: "static_assets",
       },
     },
@@ -1732,12 +2021,12 @@ async function forceDossier(request, env, query) {
       return errorResponse(request, env, 400, "invalid_parameter", "Use optional force slug or name.");
     }
   }
-  const { data, raw } = await dataset(env, "dossiers_bundle");
+  const { data, sha256 } = await dataset(env, "dossiers_bundle");
   const lineage = {
     object_key: "/data/dossiers_bundle.json",
     release: SITE_RELEASE,
     licence: "OGL-v3.0",
-    sha256_digest: await sha256Hex(raw),
+    sha256_digest: sha256,
     served_from: "static_assets",
   };
   if (!query.has("force")) {
@@ -1802,12 +2091,12 @@ async function corridors(request, env, query) {
   if (corridorRaw !== null && !CORRIDOR_QUERY_RE.test(corridorRaw)) {
     return errorResponse(request, env, 400, "invalid_corridor", "Supply a valid corridor code (e.g. M1, A303).");
   }
-  const { data, raw } = await dataset(env, "uk_town_centroids");
+  const { data, sha256 } = await dataset(env, "uk_town_centroids");
   const lineage = {
     object_key: "/data/uk_town_centroids.json",
     release: SITE_RELEASE,
     licence: "Mixed open licences. See sources.",
-    sha256_digest: await sha256Hex(raw),
+    sha256_digest: sha256,
     served_from: "static_assets",
   };
   if (townRaw === null && corridorRaw === null) {
@@ -1822,8 +2111,14 @@ async function corridors(request, env, query) {
   const aliases = data.aliases || {};
   let matches = [];
   if (townRaw !== null) {
-    const low = townRaw.toLowerCase();
-    const aliased = Object.hasOwn(aliases, low) ? aliases[low] : low;
+    const low = townRaw.normalize("NFC").toLowerCase().replace(/[‘’]/g, "'").replace(/\s+/g, " ");
+    let aliased = Object.hasOwn(aliases, low) ? aliases[low] : low;
+    if (!Object.hasOwn(townsObj, aliased)) {
+      const wanted = signature(low);
+      const exactTown = Object.entries(townsObj).some(([k, v]) => signature(k) === wanted || signature(v.name) === wanted);
+      const loose = exactTown ? null : Object.keys(aliases).find((a) => signature(a) === wanted);
+      if (loose) aliased = aliases[loose];
+    }
     if (Object.hasOwn(townsObj, aliased)) {
       matches = [{ key: aliased, ...townsObj[aliased] }];
     } else {
@@ -1843,7 +2138,8 @@ async function corridors(request, env, query) {
   }
   if (corridorRaw !== null) {
     const cUp = corridorRaw.toUpperCase();
-    matches = matches.filter((m) => (m.corridors || []).some((c) => String(c).toUpperCase() === cUp));
+    const cKey = corridorKey(cUp);
+    matches = matches.filter((m) => (m.corridors || []).some((c) => corridorKey(c) === cKey));
   }
   if (!matches.length) {
     return errorResponse(
@@ -1879,21 +2175,63 @@ async function openApiSpec(request, env, query) {
   if (raw == null) {
     return errorResponse(request, env, 404, "openapi_unavailable", "OpenAPI specification not published.");
   }
-  const headers = new Headers(buildCorsHeaders(env));
-  headers.set("Content-Type", "application/openapi+json; charset=utf-8");
-  headers.set("Cache-Control", "public, max-age=3600, stale-while-revalidate=86400");
-  const etag = `W/"${(await sha256Hex(raw)).slice(0, 32)}"`;
-  headers.set("ETag", etag);
-  if ((request.headers.get("If-None-Match") || "").trim() === etag) {
-    return new Response(null, { status: 304, headers });
-  }
-  return new Response(raw, { status: 200, headers });
+  return validatedResponse(
+    request,
+    env,
+    raw,
+    "application/openapi+json; charset=utf-8",
+    "public, max-age=3600, stale-while-revalidate=86400",
+  );
+}
+
+const evaluationAssets = new Map([
+  ["/v1/nations", "nations"],
+  ["/v1/research", "research6"],
+  ["/v1/matching", "evaluation7"],
+  ["/v1/matching/v8", "evaluation8"],
+  ["/v1/discovery", "discovery8"],
+  ["/v1/evaluation", "seasonal_benchmark"],
+  ["/v1/experiments", "experiments"],
+  ["/v1/prospective", "prospective_events_v4"],
+  ["/v1/coverage-audit", "coverage_audit"],
+]);
+
+// Allow-list of routes whose output depends only on static assets and the URL.
+// Never add a route that reads D1 or the clock.
+const STATIC_ROUTES = new Set([
+  "/v1/outcomes", "/v1/codes", "/v1/interventions", "/v1/historical", "/v1/validation",
+  "/v1/justice", "/v1/severity", "/v1/corridors", "/v1/openapi.json", "/v1/taxonomy",
+  "/v1/boundaries", "/v1/forces", "/v1/predictions", "/v1/accountability",
+  ...evaluationAssets.keys(),
+]);
+const isStaticRoute = (path, url) =>
+  STATIC_ROUTES.has(path) || (path === "/v1/dossier" && !url.searchParams.has("force"));
+
+const UNFILTERED_ROUTES = new Set(["/v1/health", "/v1/gaps", "/v1/taxonomy", "/v1/boundaries", "/v1/foi/campaigns"]);
+
+async function cachedApi(request, env, url, path) {
+  const cache = request.method === "GET" && isStaticRoute(path, url) ? cachesFor(env)?.responses : null;
+  if (!cache) return api(request, env, url, path);
+  const key = path + url.search;
+  const hit = cache.get(key);
+  if (hit) return staticResponse(request, env, hit);
+  const capture = {};
+  pendingCaptures.set(request, capture);
+  const response = await api(request, env, url, path);
+  pendingCaptures.delete(request);
+  const size = (capture.entry?.body.byteLength || 0) + key.length;
+  if (capture.entry && size <= MAX_CACHED_RESPONSE_BYTES) cache.set(key, capture.entry, size);
+  return response;
 }
 
 async function api(request, env, url, path) {
   if (path === "/v1/foi/claims") return claims(request, env, url);
   if (request.method !== "GET")
-    return errorResponse(request, env, 405, "method_not_allowed", "Use GET.");
+    return methodNotAllowed(request, env, "Use GET.", "GET, HEAD, OPTIONS");
+  if (UNFILTERED_ROUTES.has(path)) {
+    const rejected = rejectParams(request, env, url.searchParams, []);
+    if (rejected) return rejected;
+  }
   if (path === "/v1/outcomes") return outcomes(request, env, url);
   if (path === "/v1/outcomes/diff") {
     return errorResponse(
@@ -1933,28 +2271,17 @@ async function api(request, env, url, path) {
       : publicCoverage(await intakeStatus(env),data);
     return jsonResponse(request,env,payload,{cacheControl:"no-store"});
   }
-  const evaluationAssets = new Map([
-    ["/v1/nations", "nations"],
-    ["/v1/research", "research6"],
-    ["/v1/matching", "evaluation7"],
-    ["/v1/matching/v8", "evaluation8"],
-    ["/v1/discovery", "discovery8"],
-    ["/v1/evaluation", "seasonal_benchmark"],
-    ["/v1/experiments", "experiments"],
-    ["/v1/prospective", "prospective_events_v4"],
-    ["/v1/coverage-audit", "coverage_audit"],
-  ]);
   if (evaluationAssets.has(path)) {
     if (url.searchParams.size) return errorResponse(request, env, 400, "invalid_parameter", "No parameters accepted.");
     const name = evaluationAssets.get(path);
-    const { data, raw } = await dataset(env, name);
+    const { data, sha256 } = await dataset(env, name);
     return jsonResponse(request, env, {
       ...data,
-      lineage: { object_key: "/data/" + name + ".json", sha256_digest: await sha256Hex(raw), release: SITE_RELEASE },
+      lineage: { object_key: "/data/" + name + ".json", sha256_digest: sha256, release: SITE_RELEASE },
     }, { cacheControl: "public, max-age=300, must-revalidate" });
   }
   if (path === "/v1/taxonomy") {
-    const { data, raw } = await dataset(env, "offence_taxonomy");
+    const { data, sha256 } = await dataset(env, "offence_taxonomy");
     return jsonResponse(
       request,
       env,
@@ -1962,7 +2289,7 @@ async function api(request, env, url, path) {
         ...data,
         lineage: {
           object_key: "/data/offence_taxonomy.json",
-          sha256_digest: await sha256Hex(raw),
+          sha256_digest: sha256,
           served_from: "static_assets",
         },
       },
@@ -1974,19 +2301,22 @@ async function api(request, env, url, path) {
     if (raw == null) {
       return errorResponse(request, env, 404, "boundaries_unavailable", "Boundaries GeoJSON not published.");
     }
-    const headers = new Headers(buildCorsHeaders(env));
-    headers.set("Content-Type", "application/geo+json; charset=utf-8");
-    headers.set("Cache-Control", "public, max-age=3600, stale-while-revalidate=86400");
-    const etag = `W/"${(await sha256Hex(raw)).slice(0, 32)}"`;
-    headers.set("ETag", etag);
-    if ((request.headers.get("If-None-Match") || "").trim() === etag) {
-      return new Response(null, { status: 304, headers });
-    }
-    return new Response(raw, { status: 200, headers });
+    return validatedResponse(
+      request,
+      env,
+      raw,
+      "application/geo+json; charset=utf-8",
+      "public, max-age=3600, stale-while-revalidate=86400",
+    );
   }
   if (path === "/v1/forces") {
-    const { data, raw } = await dataset(env, "forces_directory");
     const q = url.searchParams;
+    const rejected = rejectParams(request, env, q, ["jurisdiction", "force"]);
+    if (rejected) return rejected;
+    for (const name of ["jurisdiction", "force"]) {
+      if (blankFilter(q.get(name))) return blankFilterError(request, env, name);
+    }
+    const { data, sha256 } = await dataset(env, "forces_directory");
     const jFilter = signature(q.get("jurisdiction"));
     const fFilter = signature(q.get("force"));
     const forces = (data.forces || []).filter((f) => {
@@ -2013,7 +2343,7 @@ async function api(request, env, url, path) {
         forces,
         lineage: {
           object_key: "/data/forces_directory.json",
-          sha256_digest: await sha256Hex(raw),
+          sha256_digest: sha256,
           served_from: "static_assets",
         },
       },
@@ -2022,16 +2352,18 @@ async function api(request, env, url, path) {
   }
   if (path === "/v1/foi/campaigns") return campaigns(request, env);
   if (path === "/v1/predictions") {
+    const rejected = rejectParams(request, env, url.searchParams, ["version"]);
+    if (rejected) return rejected;
     const ver = (url.searchParams.get("version") || "v1").trim().toLowerCase();
     if (!["v1", "v2"].includes(ver)) {
       return errorResponse(request, env, 400, "invalid_version", "Choose version v1 or v2.");
     }
     const name = ver === "v2" ? "prospective_predictions_v2" : "prospective_predictions";
-    const raw = await rawAsset(env, "/data/" + name + ".json");
-    if (raw == null) {
+    const loaded = await optionalDataset(env, name);
+    if (!loaded) {
       return errorResponse(request, env, 404, "register_unavailable", `Prediction register '${ver}' not published.`);
     }
-    const data = JSON.parse(raw);
+    const { data } = loaded;
     return jsonResponse(request, env, {
       ...data,
       register_version: ver,
@@ -2041,9 +2373,15 @@ async function api(request, env, url, path) {
     });
   }
   if (path === "/v1/accountability") {
+    const fields = ["module", "status", "area"];
+    const rejected = rejectParams(request, env, url.searchParams, fields);
+    if (rejected) return rejected;
+    for (const name of fields) {
+      if (blankFilter(url.searchParams.get(name))) return blankFilterError(request, env, name);
+    }
     const { data } = await dataset(env, "accountability_bundle");
     const entries = data.register.filter((row) =>
-      ["module", "status", "area"].every(
+      fields.every(
         (field) =>
           !url.searchParams.has(field) ||
           signature(row[field]) === signature(url.searchParams.get(field)),
@@ -2066,20 +2404,26 @@ export default {
     if (!path.startsWith("/v1/")) return env.ASSETS.fetch(request);
     if (request.method === "OPTIONS")
       return new Response(null, { status: 204, headers: buildCorsHeaders(env) });
+    const head = request.method === "HEAD";
+    // HEAD runs the GET handler so status and headers are identical.
+    const inner = head ? new Request(request.url, { method: "GET", headers: request.headers }) : request;
+    let response;
     try {
-      if (url.search.length > 1024)
-        return errorResponse(request, env, 414, "query_too_long", "Shorten your query.");
-      return await api(request, env, url, path);
+      response =
+        url.search.length > 1024
+          ? await errorResponse(inner, env, 414, "query_too_long", "Shorten your query.")
+          : await cachedApi(inner, env, url, path);
     } catch {
       console.error(JSON.stringify({ event: "api_unavailable", method: request.method }));
-      return errorResponse(
-        request,
+      response = await errorResponse(
+        inner,
         env,
         503,
         "service_unavailable",
         "Temporary service failure. Please retry later.",
       );
     }
+    return head ? new Response(null, { status: response.status, headers: response.headers }) : response;
   },
   async scheduled(controller, env) {
     if (controller.cron === "*/5 * * * *") {

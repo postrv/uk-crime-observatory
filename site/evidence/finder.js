@@ -29,4 +29,8 @@
   }
   $("check8").onchange=show;show();
   $("sim8").hidden=false;$("loading8").hidden=true;
-})().catch(()=>{document.getElementById("loading8").textContent="The latest comparison is unavailable. Download the v0.8 results below."});
+})().catch(()=>{
+  const link=document.createElement("a");
+  link.href="/data/evaluation8.json";link.textContent="Download the v0.8 results";
+  document.getElementById("loading8").replaceChildren("The latest comparison is unavailable. ",link,".");
+});

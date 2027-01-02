@@ -13,7 +13,7 @@
   const valid = k=>Object.hasOwn(pages,k);
   const names={point:"Single point",m150:"150 metres",m400:"400 metres",multi:"All radii",count:"Two-month count",recurrence:"Pair excess",current_count:"Current count",seasonal:"Seasonal",recent_tie:"Count, recent first",raw_pairs:"Raw pairs"};
   const palette=["#426388","#007969","#a85723","#71549a"];
-  const repo="https://github.com/postrv/uk-crime-observatory/blob/v0.8.0/";
+  const repo="https://github.com/postrv/uk-crime-observatory/blob/main/";
   const local=Boolean($("experiment-offline"));
   let page, loading, data;
   const param=k=>new URL(location.href).searchParams.get(k);
@@ -176,7 +176,7 @@
     $("xp-title").textContent=pages[page];
   }
   function mount(){
-    $("panel-experiments").innerHTML=`<div class="xp-head"><div><span class="xp-kicker">Research methods · v0.5.0</span><h2>Experiments</h2></div>
+    $("panel-experiments").innerHTML=`<div class="xp-head"><div><span class="xp-kicker">Research methods · simulations</span><h2>Experiments</h2></div>
       <button type="button" id="xp-print">Print current view</button></div>
       <div class="xp-nav" role="group" aria-label="Experiment">${keys(pages).map(id=>`<button aria-controls="xp-page" id="xp-btn-${id}" type="button">${pages[id]}</button>`).join("")}</div>
       <div class="xp-warning">Public data and simulated patterns. Results do not measure crimes solved or identify suspects.</div>
@@ -185,16 +185,19 @@
       <a href="${repo}docs/EXPERIMENTS.md">Methods and sources ↗</a></div>`;
     for(const k of keys(pages))$("xp-btn-"+k).onclick=()=>select(k,true);
     $("xp-print").onclick=()=>window.print();
-    select(param("study"),false);
+    select(wanted||param("study"),false);
   }
-  async function render(){
-    if(data){if(valid(param("study"))&&param("study")!==page)select(param("study"),false);return;}
+  let wanted=null;
+  async function render(study){
+    wanted=valid(study)?study:valid(param("study"))?param("study"):null;
+    if(data){if(wanted&&wanted!==page)select(wanted,false);return;}
     if(loading)return loading;
     loading=(async()=>{
       try{
         let bundle;
         if(local)bundle=JSON.parse($("experiment-offline").textContent);
         else{
+          $("panel-experiments").innerHTML='<p class="panel-status muted-note" role="status">Loading experiments…</p>';
           const response=await fetch("/data/experiments.json");
           if(!response.ok)throw Error("Unavailable");
           bundle=await response.json();
@@ -209,5 +212,5 @@
     })();
     return loading;
   }
-  window.ObservatoryExperiments={render,valid};
+  window.ObservatoryExperiments={render,valid,params:()=>data?{study:page}:null};
 })();

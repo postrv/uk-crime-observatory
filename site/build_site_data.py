@@ -516,6 +516,12 @@ def build_health_bundle() -> dict[str, Any]:
                 "initial_gap_count": f.get("street_crime_initial_gap_count", 0),
                 "ss_missing_count": f.get("stop_and_search_missing_count", 0),
                 "has_caveat": bool(f.get("known_issues")),
+                # Stop and search notices do not affect street-level crime searches.
+                "known_issues": [
+                    "Police.uk notice: " + i["notice"].strip()
+                    for i in f.get("known_issues") or []
+                    if i.get("notice") and not str(i.get("issue_type", "")).startswith("stop_and_search")
+                ],
                 "by_month": m_map,
             }
         )
@@ -588,7 +594,7 @@ def build_health_bundle() -> dict[str, Any]:
             "cadence": s.get("cadence"),
             "typical_lag_days": s.get("typical_lag_days"),
             "known_blind_spots": (
-                "; ".join(s["known_blind_spots"][:2])
+                " ".join(x.strip().rstrip(".") + "." for x in s["known_blind_spots"][:2])
                 if isinstance(s.get("known_blind_spots"), list)
                 else str(s.get("known_blind_spots") or "")
             ),

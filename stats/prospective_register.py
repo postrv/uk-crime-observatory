@@ -59,6 +59,9 @@ def verify_hash_chain(register: dict[str, Any]) -> bool:
 
 
 def main() -> None:
+    # The published chain is a commitment. Never replace it.
+    if OUT_JSON.exists():
+        raise SystemExit(f"{OUT_JSON.name} already exists. The published register is frozen and cannot be regenerated.")
     results_bytes = RESULTS_JSON.read_bytes()
     results = json.loads(results_bytes.decode("utf-8"))
     results_sha = sha256_hex(results_bytes)
@@ -490,7 +493,8 @@ def main() -> None:
     assert verify_hash_chain(register), "Hash chain self-verification FAILED!"
     register["chain_integrity"]["self_verified"] = True
 
-    OUT_JSON.write_text(json.dumps(register, indent=2), encoding="utf-8")
+    with OUT_JSON.open("x", encoding="utf-8") as out:
+        out.write(json.dumps(register, indent=2))
     print(f"Prospective Prediction Register written: {OUT_JSON}")
     print(f"  Predictions:  {len(chained_entries)}")
     print(f"  Genesis hash: {genesis_hash}")

@@ -34,7 +34,7 @@ function graph(){
   el("simulation").textContent=`${scenario.draws} trials, with ${data.synthetic.neighbours} background bulletins per trial. ${saying}`;
   const bars=data.synthetic.methods.map(key=>{
     const v=scenario.table[key][metric];
-    return `<div class="metric ${["current","newScore","strict"].includes(key)?"now":""}"><span>${label[key]}</span><div class="track" aria-hidden="true"><span class="bar" style="width:${100*v/scale}%"></span></div><strong>${format(v)}</strong></div>`;
+    return `<div class="metric ${["current","newScore","strict"].includes(key)?"now":""}"><span>${label[key]}</span><div class="track" aria-hidden="true"><span class="bar" data-width="${100*v/scale}"></span></div><strong>${format(v)}</strong></div>`;
   });
   const t=scenario.table;
   let message=absent?
@@ -46,6 +46,8 @@ function graph(){
     message+=` Against v0.6, the town preference version changed recovery by ${points(interval.delta)} percentage points. The 95% paired resampling range was ${points(interval.lower)} to ${points(interval.upper)} points.`;
   }
   el("graph").innerHTML=`<div class="chart">${bars.join("")}</div><p class="note">${message}</p>`;
+  // The page's content security policy blocks inline style attributes.
+  for(const bar of el("graph").querySelectorAll(".bar"))bar.style.width=bar.dataset.width+"%";
   el("precision").textContent=cost?"Scale from zero to three pages per query.":metric==="none"?"Scale from 0% to 100%. A high rate can mean genuine restraint or missed results.":"Scale from 0% to 100%. Higher values mean better recovery under these test assumptions.";
 }
 async function init(){

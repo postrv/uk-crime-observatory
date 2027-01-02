@@ -68,7 +68,7 @@ function card(f){
  </summary>
  <div class="detail"><div><p><b>Comparison coverage</b><br>${esc(description)}</p>
  ${f.next_expiry?`<p>Earliest review valid through ${dates(f.next_expiry)}.</p>`:""}
- ${link(f.listing,"Official listing")}${link(f.feed,"Feed")}${link(f.terms,"Publisher terms")}</div>
+ ${link(f.listing,"Official listing")}${f.slug==="cnc"||f.slug==="mdp"?"":`<a href="/dossier/?force=${esc(f.slug)}">Force dossier</a>`}${link(f.feed,"Feed")}${link(f.terms,"Publisher terms")}</div>
  <div><p><b>Collection policy</b><br>${esc(f.reason)}</p>
  ${f.enabled?`<p>Latest attempt · ${dates(f.last_attempt,true)}<br>Latest success · ${dates(f.last_success,true)}<br>Items at last successful check · ${f.items??"Unknown"}</p>`:""}
  ${f.gap_since?`<p>Overlap missing since ${dates(f.gap_since,true)}.</p>`:""}
@@ -100,6 +100,15 @@ async function start(){
  for(const id of ["term","area","scope"])$(id).oninput=show;
  $("reset").onclick=()=>{selected="";$("area").value=$("scope").value=$("term").value="";show();$("term").focus()};
  show();$("view").hidden=false;$("loading").hidden=true;
+ // A fragment keeps the chosen force out of server logs.
+ const focusForce=()=>{
+   const slug=location.hash.slice(1);
+   if(!forces.some(f=>f.slug===slug))return;
+   selected="";$("area").value=$("scope").value=$("term").value="";show();
+   const row=[...$("rows").children].find(d=>d.dataset.slug===slug);
+   row.open=true;row.scrollIntoView({block:"center"});
+ };
+ focusForce();window.addEventListener("hashchange",focusForce);
  loadRoutes(forces,show).catch(()=>{});
 }
 start().catch(()=>{$("loading").textContent="Current source status is unavailable. Please try again or use the national directory above."});

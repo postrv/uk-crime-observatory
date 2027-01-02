@@ -82,7 +82,6 @@
       register: null,
       causal: null,
       validation: null,
-      historical: null,
     },
     selectedId: "INT-2023-WETHERSFIELD",
     selectedPanel: "",
@@ -91,25 +90,25 @@
     simThreshold: 0.10,
     simMinutes: 45,
     bound: false,
+    onChange: null,
   };
 
   async function fetchJson(path) {
-    const res = await fetch(path, { cache: "no-store" });
+    const res = await fetch(path, { cache: "no-cache" });
     if (!res.ok) throw new Error(`HTTP ${res.status} loading ${path}`);
     return res.json();
   }
 
-  async function ensureLoaded(sharedHistorical = null) {
+  async function ensureLoaded() {
     if (UI.loaded) return UI.data;
     if (UI.loading) return UI.loading;
     UI.loading = (async () => {
-      const [register, causal, validation, historical] = await Promise.all([
+      const [register, causal, validation] = await Promise.all([
         fetchJson("./data/intervention_register.json"),
         fetchJson("./data/causal_intervention_results.json"),
         fetchJson("./data/validation_summary.json"),
-        sharedHistorical ? Promise.resolve(sharedHistorical) : fetchJson("./data/historical_summary.json"),
       ]);
-      UI.data = { register, causal, validation, historical };
+      UI.data = { register, causal, validation };
       UI.loaded = true;
       return UI.data;
     })();
@@ -815,6 +814,7 @@
         UI.selectedOffence = "";
         populateInterventionControls();
         renderCausalStage();
+        UI.onChange?.();
         $("#causal-lab-stage")?.scrollIntoView({ behavior: "smooth", block: "start" });
       });
     });
@@ -1125,6 +1125,7 @@
       UI.selectedOffence = "";
       populateInterventionControls();
       renderCausalStage();
+      UI.onChange?.();
     });
     $("#int-causal-panel")?.addEventListener("change", (e) => {
       UI.selectedPanel = e.target.value;
@@ -1150,13 +1151,19 @@
     });
   }
 
-  async function render(sharedHistorical = null) {
+  async function render({ id, onChange } = {}) {
+    if (onChange) UI.onChange = onChange;
     const status = $("#causal-load-status");
+    const stage = $("#causal-lab-stage");
     try {
-      await ensureLoaded(sharedHistorical);
+      if (!UI.loaded && stage) stage.innerHTML = '<p class="muted-note" role="status">Loading intervention results…</p>';
       if (status) status.hidden = true;
-      const initial = new URLSearchParams(location.search).get("intervention");
-      if (!UI.bound && initial && getRegisterEntry(initial)) UI.selectedId = initial;
+      await ensureLoaded();
+      if (id && getRegisterEntry(id) && id !== UI.selectedId) {
+        UI.selectedId = id;
+        UI.selectedPanel = "";
+        UI.selectedOffence = "";
+      }
       bindEventsOnce();
       populateInterventionControls();
       renderCausalStage();
@@ -1164,86 +1171,19 @@
       renderValidationStaticCharts();
       renderDecisionSimulator();
     } catch (err) {
+      console.warn(err);
+      if (stage && !UI.loaded) stage.replaceChildren();
       if (status) {
         status.hidden = false;
-        status.textContent = `Could not load v0.3.0 causal/validation datasets: ${err.message}`;
+        status.innerHTML = 'The intervention results could not be loaded. <button type="button" class="btn btn-outline">Try again</button>';
+        status.querySelector("button").onclick = () => render({ id }).then(() => UI.onChange?.());
       }
     }
-  }
-
-  /* ===================================================================== */
-  /* HELPER FOR MODE A MAP DRAWER: 14-YEAR HISTORICAL SPARKLINE (2012-26)  */
-  /* ===================================================================== */
-  function buildForceHistoricalDetailsHtml(forceName, offenceName, historical) {
-    const pq = historical?.pfa_quarterly;
-    if (!pq || !Array.isArray(pq.quarters) || !pq.quarters.length) return "";
-
-    const isNat = forceName === "England and Wales";
-    const seriesMap = isNat ? pq.national_ew43 : pq.forces?.[forceName];
-    if (!seriesMap) return "";
-
-    // A long-run series must use the exact selected offence definition.
-    if (!Object.hasOwn(seriesMap, offenceName)) return "";
-    const vals = seriesMap[offenceName];
-    const quarters = pq.quarters;
-    if (!Array.isArray(vals) || vals.length !== quarters.length) return "";
-    const valid = vals.filter(Number.isFinite);
-    if (valid.length < 4) return "";
-
-    // The first four rows end in March 2013. Compare like-for-like June years
-    // only when all four required quarters in each window are observed.
-    const yearToJune = year => {
-      const dates = [`${year - 1}-09`, `${year - 1}-12`, `${year}-03`, `${year}-06`];
-      const counts = dates.map(date => vals[quarters.indexOf(date)]);
-      return counts.every(Number.isFinite) ? counts.reduce((a, b) => a + b, 0) : null;
-    };
-    const first4 = yearToJune(2013);
-    const last4 = yearToJune(2026);
-    const change = first4 > 0 && last4 !== null ? ((last4 - first4) / first4) * 100 : null;
-
-    const W = 320, H = 86, pad = { l: 6, r: 6, t: 10, b: 18 };
-    const pw = W - pad.l - pad.r;
-    const ph = H - pad.t - pad.b;
-    const minV = Math.min(...valid);
-    const maxV = Math.max(...valid);
-    const span = Math.max(1, maxV - minV);
-    const xOf = (i) => pad.l + (vals.length > 1 ? (i / (vals.length - 1)) * pw : pw / 2);
-    const yOf = (v) => pad.t + ph - ((v - minV) / span) * ph;
-
-    const path = vals
-      .map((v, i) => (!Number.isFinite(v) ? "" : `${Number.isFinite(vals[i - 1]) ? "L" : "M"}${xOf(i).toFixed(1)},${yOf(v).toFixed(1)}`))
-      .filter(Boolean)
-      .join(" ");
-
-    const cStart = quarters.findIndex((q) => q >= "2020-03");
-    const cEnd = quarters.findIndex((q) => q >= "2021-07");
-    const covidShade =
-      cStart >= 0 && cEnd > cStart
-        ? `<rect x="${xOf(cStart).toFixed(1)}" y="${pad.t}" width="${(xOf(cEnd) - xOf(cStart)).toFixed(1)}" height="${ph}" fill="#94a3b8" opacity="0.22"/>`
-        : "";
-    const latestShade = `<rect x="${xOf(Math.max(0, vals.length - 4)).toFixed(1)}" y="${pad.t}" width="${(xOf(vals.length - 1) - xOf(Math.max(0, vals.length - 4))).toFixed(1)}" height="${ph}" fill="#0f766e" opacity="0.16"/>`;
-
-    return `
-      <details class="hist-drawer-details" id="force-hist-details">
-        <summary>Quarterly trend · 2012–2026 ${change != null ? `<span class="hist-delta">YE Jun 2013–26 · ${fmtSignedPct(change, 0)}</span>` : ""}</summary>
-        <div class="hist-drawer-body">
-          <p class="card-sub" style="margin-bottom:6px">${esc(offenceName)} · ${valid.length} of ${quarters.length} quarters (${esc(quarters[0])} – ${esc(quarters[quarters.length - 1])})</p>
-          <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Quarterly ${esc(offenceName)} counts for ${esc(forceName)}">
-            ${covidShade}
-            ${latestShade}
-            <path d="${path}" fill="none" stroke="#0f4c81" stroke-width="1.9"/>
-            <text x="${pad.l}" y="${H - 4}" font-size="9" fill="#526b7a">2012</text>
-            <text x="${(pad.l + pw / 2).toFixed(1)}" y="${H - 4}" text-anchor="middle" font-size="9" fill="#526b7a">2020–21 (COVID)</text>
-            <text x="${W - pad.r}" y="${H - 4}" text-anchor="end" font-size="9" fill="#0f766e">2026</text>
-          </svg>
-          <p class="card-sub" style="margin-top:4px">YE Jun 2013: ${fmtInt(first4)} → YE Jun 2026: ${fmtInt(last4)}. Recording-rule changes affect long-run totals. <a href="/downloads/pfa_quarterly_2012_2026.parquet">Parquet ↓</a> · <a href="/downloads/pfa_quarterly_2012_2026.csv">CSV ↓</a></p>
-        </div>
-      </details>`;
   }
 
   root.CausalValidationUI = {
     render,
     ensureLoaded,
-    buildForceHistoricalDetailsHtml,
+    params: () => (UI.loaded ? { intervention: UI.selectedId } : null),
   };
 })(globalThis);

@@ -5,8 +5,14 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="referrer" content="no-referrer">
 <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
-<title>Find public reports | UK Crime Observatory</title>
-<link rel="icon" href="data:,">
+<title>Find public reports · UK Crime Observatory</title>
+<meta name="description" content="Compare a property crime with reviewed UK police appeals. Your description stays in this browser tab.">
+<link rel="canonical" href="https://uk-crime-observatory.laurence-avent.workers.dev/find/">
+<meta name="theme-color" content="#102d3c">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Find public reports · UK Crime Observatory">
+<meta property="og:description" content="Compare a property crime with reviewed UK police appeals. Your description stays in this browser tab.">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%3E%3Crect%20width='40'%20height='40'%20rx='8'%20fill='%23102d3c'/%3E%3Cg%20transform='translate%284%204%29%20scale%28.89%29'%3E%3Cpath%20d='M3%208%2013%204v24L3%2032Z'%20fill='%2385e6ce'/%3E%3Cpath%20d='M15%204%2024%208v24l-9-4Z'%20fill='%2342b3b2'/%3E%3Cpath%20d='M26%208%2034%204v24l-8%204Z'%20fill='%23d4f7eb'/%3E%3Cpath%20d='M2%2024%2012%2014l9%205L35%209'%20fill='none'%20stroke='%23102d3c'%20stroke-width='2.4'/%3E%3C/g%3E%3C/svg%3E">
 <link rel="stylesheet" href="/find/workspace.css">
 <script src="/appeals.js" defer></script>
 <script src="/find/compare.js" defer></script>
@@ -14,11 +20,13 @@
 <script src="/find/background.js" defer></script>
 <script src="/find/related.js" defer></script>
 <script src="/find/workspace.js" defer></script>
+<link rel="stylesheet" href="/nav.css">
 </head>
 <body>
-<header><div class="shell"><a href="/" class="brand"><svg viewBox="0 0 36 36" width="33" height="33" aria-hidden="true"><path d="M3 8 13 4v24L3 32Z" fill="#85e6ce"/><path d="M15 4 24 8v24l-9-4Z" fill="#42b3b2"/><path d="M26 8 34 4v24l-8 4Z" fill="#d4f7eb"/><path d="M2 24 12 14l9 5L35 9" fill="none" stroke="#102d3c" stroke-width="2.4"/></svg>UK Crime Observatory</a><a href="/">← Back to the map</a></div></header>
-<main class="shell">
-<div class="intro"><div><span class="k">Property crime · Public appeals · v0.9.0</span>
+<a class="obs-skip" href="#main-content">Skip to main content</a>
+<header class="obs-header"><div class="obs-bar"><a class="obs-brand" href="/"><svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><path d="M3 8 13 4v24L3 32Z" fill="#85e6ce"/><path d="M15 4 24 8v24l-9-4Z" fill="#42b3b2"/><path d="M26 8 34 4v24l-8 4Z" fill="#d4f7eb"/><path d="M2 24 12 14l9 5L35 9" fill="none" stroke="#102d3c" stroke-width="2.4"/></svg>UK Crime Observatory</a><nav class="obs-nav" aria-label="Observatory"><a href="/">Map</a><a href="/dossier/">Force dossiers</a><a href="/find/" aria-current="page">Find similar reports</a><a href="/recover/">Recovery kit</a><a href="/sources/">Appeals index</a><a href="/evidence/">Matching tests</a><a href="/about/">Methods</a></nav></div></header>
+<main id="main-content" tabindex="-1" class="shell">
+<div class="intro"><div><span class="k">Property crime · Public appeals</span>
 <h1>Find public reports like yours</h1>
 <p>Check for a police appeal with similar details, see what else was recorded locally and prepare a short note for the officer handling your report.</p></div>
 <aside><b>Already reported your crime?</b><p><a href="https://www.police.uk/pu/contact-us/" rel="noreferrer" target="_blank">Report or update a crime ↗</a> through the police. Don’t wait for a comparison. This independent service sends nothing to police. Need a checklist or marketplace watch links? Open the <a href="/recover/">local recovery kit</a>.</p></aside></div>
@@ -85,6 +93,6 @@
 <p class="muted">Saving keeps forces, offence, dates, place, ticked and excluded details, settings and result IDs on this browser. We discard them on the first visit after 30 days. Anyone using it could see them. Your description, street, monthly records and note are never saved.</p>
 <p id="returning" role="status"></p><button class="link" hidden id="forget">Forget saved search</button></section></div>
 </div>
-<footer><a href="/recover/">Recovery &amp; watch kit</a> · <a href="/sources/">Force coverage</a> · <a href="https://github.com/postrv/uk-crime-observatory/blob/v0.8.0/docs/MATCHING8.md">Comparison method</a> · <a href="/evidence/">Test the evidence</a> · <a href="https://data.police.uk/about/">Police.uk data</a> under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Police appeals remain the responsibility of the publishing force.</footer>
+<footer><a href="/recover/">Recovery kit</a> · <a href="/sources/">Appeals index</a> · <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/MATCHING8.md">Comparison method</a> · <a href="/evidence/">Matching tests</a> · <a href="/about/#privacy">Privacy</a> · <a href="https://data.police.uk/about/">Police.uk data</a> under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Police appeals remain the responsibility of the publishing force.</footer>
 </main><pre id="printed"></pre>
 </body></html>

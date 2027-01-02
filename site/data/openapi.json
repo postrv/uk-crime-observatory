@@ -2,9 +2,9 @@
   "openapi": "3.1.0",
   "info": {
     "title": "UK Crime & Justice Open Observatory API",
-    "version": "0.9.0",
+    "version": "0.10.0",
     "summary": "Zero-PII, read-heavy UK open crime, justice bottleneck, harm-weighted clearance, and coordinated FOI API.",
-    "description": "Public aggregate statistical API for the UK Crime & Justice Open Observatory. Serves reviewed official UK public sector statistics (Home Office, ONS, MoJ/HMCTS, CPS, HMPPS, Police.uk, Scottish Government, PSNI) from Cloudflare Workers Static Assets and anonymous Section-14 FOI slot reservations from Cloudflare D1 at £0/month incremental hosting cost.\n\n**Privacy & Legal Charter:** Strictly Open Public Aggregate Plane ONLY. Zero citizen PII, zero raw IP logs, and zero UK GDPR / DPA 2018 Article 10 criminal offence dossiers. Cross-jurisdiction pooling (E&W vs Scotland vs NI) and cross-unit divisions (court convictions / recorded offences, FNO returns / prison stock, POCA freezes + cash recovered) are explicitly prohibited.\n\n**Licences:** Public sector statistics licensed under Open Government Licence v3.0 (OGL v3.0); observatory software under MIT. Derived methodology, documentation and rounded GeoNames coordinates are licensed under CC BY 4.0. See sources in the corridors response.",
+    "description": "Public aggregate statistical API for the UK Crime & Justice Open Observatory. Serves reviewed official UK public sector statistics (Home Office, ONS, MoJ/HMCTS, CPS, HMPPS, Police.uk, Scottish Government, PSNI) from Cloudflare Workers Static Assets and anonymous Section-14 FOI slot reservations from Cloudflare D1 at £0/month incremental hosting cost.\n\n**Privacy & Legal Charter:** Strictly Open Public Aggregate Plane ONLY. Zero citizen PII, zero raw IP logs, and zero UK GDPR / DPA 2018 Article 10 criminal offence dossiers. Cross-jurisdiction pooling (E&W vs Scotland vs NI) and cross-unit divisions (court convictions / recorded offences, FNO returns / prison stock, POCA freezes + cash recovered) are explicitly prohibited.\n\n**HTTP conventions:** Every GET route also answers HEAD with the same status and headers and an empty body. Unsupported methods return 405 with an Allow header. Unknown or repeated query parameters return 400 invalid_parameter (except on the unavailable /v1/outcomes/diff). Successful GET responses carry a weak ETag, exposed to cross-origin clients, and If-None-Match accepts a comma-separated list.\n\n**Licences:** Public sector statistics licensed under Open Government Licence v3.0 (OGL v3.0); observatory software under MIT. Derived methodology, documentation and rounded GeoNames coordinates are licensed under CC BY 4.0. See sources in the corridors response.",
     "license": {
       "name": "OGL v3.0 (public statistics) / MIT (code) / CC BY 4.0 (docs and GeoNames)",
       "url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/"
@@ -61,7 +61,7 @@
           "System Health & Meta"
         ],
         "summary": "Observatory API and upstream source health",
-        "description": "Returns latest 6-hourly source probe states (Police.uk, WhatDoTheyKnow, daily release check), explicit failure-state counts, and daily snapshot summary.",
+        "description": "Returns latest 6-hourly source probe states (Police.uk, WhatDoTheyKnow, daily release check), explicit failure-state counts, and daily snapshot summary. Overall status is degraded when any probe is unhealthy or when the daily summary reports its police_uk or home_office check as unavailable.",
         "responses": {
           "200": {
             "description": "Observatory API and upstream source health",
@@ -82,7 +82,84 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "service",
+                    "last_probe_at",
+                    "failure_state_counts",
+                    "daily_summary",
+                    "release",
+                    "status",
+                    "sources"
+                  ],
+                  "properties": {
+                    "service": {
+                      "type": "string"
+                    },
+                    "last_probe_at": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "failure_state_counts": {
+                      "type": "object"
+                    },
+                    "daily_summary": {
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "release": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string",
+                      "enum": [
+                        "ok",
+                        "degraded",
+                        "awaiting_probe"
+                      ]
+                    },
+                    "sources": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "source_id",
+                          "source_name",
+                          "state",
+                          "checked_at",
+                          "detail",
+                          "missing_force_count"
+                        ],
+                        "properties": {
+                          "source_id": {
+                            "type": "string"
+                          },
+                          "source_name": {
+                            "type": "string"
+                          },
+                          "state": {
+                            "type": "string"
+                          },
+                          "checked_at": {
+                            "type": "string"
+                          },
+                          "detail": {
+                            "type": "object"
+                          },
+                          "missing_force_count": {
+                            "type": [
+                              "integer",
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    }
+                  }
                 },
                 "example": {
                   "service": "uk-crime-observatory-api",
@@ -101,6 +178,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         },
         "parameters": [
@@ -116,7 +196,7 @@
           "System Health & Meta"
         ],
         "summary": "Police.uk upload gap matrix and permanent blackouts",
-        "description": "Returns the 45-provider × 24-month Police.uk street-crime completeness matrix, live probe status, and permanent June 2019 court-outcomes blackout notice.",
+        "description": "Returns the reviewed 45-provider × 24-month Police.uk street-crime completeness matrix, live probe status, and permanent June 2019 court-outcomes blackout notice. The matrix is the pinned release snapshot; live_probe and daily_summary carry newer checks.",
         "responses": {
           "200": {
             "description": "Police.uk upload gap matrix and permanent blackouts",
@@ -137,7 +217,48 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "live_probe",
+                    "daily_summary",
+                    "matrix",
+                    "permanent_blackouts"
+                  ],
+                  "properties": {
+                    "live_probe": {
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "daily_summary": {
+                      "type": [
+                        "object",
+                        "null"
+                      ]
+                    },
+                    "matrix": {
+                      "type": "object"
+                    },
+                    "permanent_blackouts": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "stream",
+                          "unavailable_since"
+                        ],
+                        "properties": {
+                          "stream": {
+                            "type": "string"
+                          },
+                          "unavailable_since": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
                 },
                 "example": {
                   "permanent_blackouts": [
@@ -159,6 +280,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         },
         "parameters": [
@@ -174,7 +298,7 @@
           "Crime Outcomes & Taxonomy"
         ],
         "summary": "Home Office police-recorded crime and outcomes",
-        "description": "Serves England & Wales Home Office outcomes across the 7 v0.1.0 pilot burglary/theft series (default) or all 28 offence categories across 4 annual windows when scope=all_crime or a v0.2.0-only offence is requested. Rejects cross-jurisdiction pooling with HTTP 422 and withholds Humberside negative-pending comparisons.",
+        "description": "Serves England & Wales Home Office outcomes across the 7 v0.1.0 pilot burglary/theft series (default) or all 28 offence categories across 4 annual windows when scope=all_crime or a v0.2.0-only offence is requested. Rejects cross-jurisdiction pooling with HTTP 422 and withholds comparisons affected by negative source cells. Unknown or repeated parameters are rejected with HTTP 400.",
         "responses": {
           "200": {
             "description": "Home Office police-recorded crime and outcomes",
@@ -195,7 +319,84 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "query",
+                    "metric_contract",
+                    "count",
+                    "contract_version",
+                    "records",
+                    "lineage"
+                  ],
+                  "properties": {
+                    "query": {
+                      "type": "object"
+                    },
+                    "metric_contract": {
+                      "type": "object"
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "scope": {
+                      "type": "string"
+                    },
+                    "contract_version": {
+                      "type": "string",
+                      "enum": [
+                        "1.0",
+                        "2.0"
+                      ]
+                    },
+                    "records": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "year_ending",
+                          "offence",
+                          "force",
+                          "comparison_withheld",
+                          "qa_status",
+                          "counts",
+                          "rates_pct",
+                          "reference_sets"
+                        ],
+                        "properties": {
+                          "year_ending": {
+                            "type": "string"
+                          },
+                          "offence": {
+                            "type": "string"
+                          },
+                          "force": {
+                            "type": "string"
+                          },
+                          "comparison_withheld": {
+                            "type": "boolean"
+                          },
+                          "qa_status": {
+                            "type": "string"
+                          },
+                          "counts": {
+                            "type": "object"
+                          },
+                          "rates_pct": {
+                            "type": "object"
+                          },
+                          "reference_sets": {
+                            "type": [
+                              "object",
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "lineage": {
+                      "$ref": "#/components/schemas/Lineage"
+                    }
+                  }
                 },
                 "example": {
                   "contract_version": "2.0",
@@ -226,6 +427,9 @@
           },
           "422": {
             "$ref": "#/components/responses/IncompatibleComparison"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         },
         "parameters": [
@@ -233,7 +437,16 @@
             "name": "area",
             "in": "query",
             "required": false,
-            "description": "Force name or slug filter (e.g. dorset, metropolitan_police, all).",
+            "description": "Force name, Police.uk ID or WhatDoTheyKnow slug (e.g. dorset, metropolitan, the_met, metropolitan_police, all).",
+            "schema": {
+              "type": "string"
+            }
+          },
+          {
+            "name": "force",
+            "in": "query",
+            "required": false,
+            "description": "Alias of area. Supplying both with different values is rejected with HTTP 400.",
             "schema": {
               "type": "string"
             }
@@ -326,49 +539,14 @@
         "tags": [
           "Crime Outcomes & Taxonomy"
         ],
-        "summary": "Cohort revision differences between releases",
-        "description": "Compares two independent Home Office releases of the same recorded cohort. Returns 404 while only a single pinned release (2026-10-22) is published.",
-        "responses": {
-          "200": {
-            "description": "Cohort revision differences between releases",
-            "headers": {
-              "ETag": {
-                "$ref": "#/components/headers/ETag"
-              },
-              "Cache-Control": {
-                "$ref": "#/components/headers/CacheControl"
-              },
-              "Access-Control-Allow-Origin": {
-                "$ref": "#/components/headers/CorsOrigin"
-              },
-              "X-Observatory-Data-Plane": {
-                "$ref": "#/components/headers/DataPlane"
-              }
-            },
-            "content": {
-              "application/json": {
-                "schema": {
-                  "type": "object"
-                }
-              }
-            }
-          },
-          "304": {
-            "$ref": "#/components/responses/NotModified"
-          },
-          "400": {
-            "$ref": "#/components/responses/BadRequest"
-          },
-          "404": {
-            "$ref": "#/components/responses/NotFound"
-          }
-        },
+        "summary": "Cohort revision differences between releases (unavailable)",
+        "description": "Reserved for comparing two independent Home Office releases of the same recorded cohort. Only a single pinned release (2026-10-22) is published, so this route always returns 404 vintage_pair_not_found.",
         "parameters": [
           {
             "name": "from_release",
             "in": "query",
             "required": false,
-            "description": "Earlier Home Office release date (YYYY-MM-DD).",
+            "description": "Earlier Home Office release date (YYYY-MM-DD). Ignored while unavailable.",
             "schema": {
               "type": "string"
             }
@@ -377,15 +555,24 @@
             "name": "to_release",
             "in": "query",
             "required": false,
-            "description": "Later Home Office release date (YYYY-MM-DD).",
+            "description": "Later Home Office release date (YYYY-MM-DD). Ignored while unavailable.",
             "schema": {
               "type": "string"
             }
-          },
-          {
-            "$ref": "#/components/parameters/IfNoneMatch"
           }
-        ]
+        ],
+        "responses": {
+          "404": {
+            "description": "vintage_pair_not_found: no pair of releases is available.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        }
       }
     },
     "/v1/codes": {
@@ -415,7 +602,74 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "release",
+                    "periods",
+                    "forces",
+                    "fields",
+                    "count",
+                    "definitions",
+                    "codes",
+                    "lineage"
+                  ],
+                  "properties": {
+                    "release": {
+                      "type": "string"
+                    },
+                    "periods": {
+                      "type": "array"
+                    },
+                    "forces": {
+                      "type": "array"
+                    },
+                    "fields": {
+                      "type": "array"
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "definitions": {
+                      "type": "object"
+                    },
+                    "codes": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "code",
+                          "title",
+                          "expired",
+                          "rows",
+                          "totals",
+                          "qa"
+                        ],
+                        "properties": {
+                          "code": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "expired": {
+                            "type": "boolean"
+                          },
+                          "rows": {
+                            "type": "array"
+                          },
+                          "totals": {
+                            "type": "array"
+                          },
+                          "qa": {
+                            "type": "array"
+                          }
+                        }
+                      }
+                    },
+                    "lineage": {
+                      "$ref": "#/components/schemas/Lineage"
+                    }
+                  }
                 },
                 "example": {
                   "count": 1,
@@ -437,6 +691,9 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         },
         "parameters": [
@@ -479,7 +736,7 @@
           "Crime Outcomes & Taxonomy"
         ],
         "summary": "National 28-category offence taxonomy",
-        "description": "Returns all 28 Home Office offence categories (23 atomic + 5 composite) mapped to 176 active non-fraud codes, Police.uk slugs, indictable scope, and Outcome Type 0..24 definitions.",
+        "description": "Returns all 28 Home Office offence categories (23 atomic + 5 composite) mapped to 176 non-fraud codes (144 active + 32 expired), Police.uk slugs, indictable scope, and Outcome Type 0..24 definitions.",
         "responses": {
           "200": {
             "description": "National 28-category offence taxonomy",
@@ -500,7 +757,50 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "total_categories",
+                    "atomic_categories",
+                    "composite_categories",
+                    "categories",
+                    "lineage"
+                  ],
+                  "properties": {
+                    "total_categories": {
+                      "type": "integer"
+                    },
+                    "atomic_categories": {
+                      "type": "integer"
+                    },
+                    "composite_categories": {
+                      "type": "integer"
+                    },
+                    "categories": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "name",
+                          "is_composite"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "name": {
+                            "type": "string"
+                          },
+                          "is_composite": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    },
+                    "lineage": {
+                      "$ref": "#/components/schemas/Lineage"
+                    }
+                  }
                 },
                 "example": {
                   "total_categories": 28,
@@ -515,6 +815,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         },
         "parameters": [
@@ -551,7 +854,19 @@
             "content": {
               "application/geo+json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "type",
+                    "features"
+                  ],
+                  "properties": {
+                    "type": {
+                      "type": "string"
+                    },
+                    "features": {
+                      "type": "array"
+                    }
+                  }
                 },
                 "example": {
                   "type": "FeatureCollection",
@@ -568,6 +883,9 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         },
         "parameters": [
@@ -604,7 +922,56 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "count",
+                    "totals",
+                    "forces",
+                    "lineage"
+                  ],
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    },
+                    "totals": {
+                      "type": "object"
+                    },
+                    "forces": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "force_name",
+                          "police_uk_id",
+                          "wdtk_slug",
+                          "jurisdiction"
+                        ],
+                        "properties": {
+                          "force_name": {
+                            "type": "string"
+                          },
+                          "police_uk_id": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "wdtk_slug": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "jurisdiction": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "lineage": {
+                      "$ref": "#/components/schemas/Lineage"
+                    }
+                  }
                 },
                 "example": {
                   "count": 46,
@@ -623,6 +990,9 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         },
         "parameters": [
@@ -661,6 +1031,9 @@
           "200": {
             "description": "Active reviewed public police property appeals",
             "headers": {
+              "ETag": {
+                "$ref": "#/components/headers/ETag"
+              },
               "Cache-Control": {
                 "$ref": "#/components/headers/CacheControl"
               },
@@ -674,7 +1047,97 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "checked",
+                    "expires",
+                    "items",
+                    "lineage"
+                  ],
+                  "properties": {
+                    "checked": {
+                      "type": "string"
+                    },
+                    "expires": {
+                      "type": "string"
+                    },
+                    "items": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "force",
+                          "nation",
+                          "place",
+                          "category",
+                          "start",
+                          "end",
+                          "published",
+                          "ref",
+                          "refType",
+                          "url",
+                          "tags",
+                          "summary",
+                          "checked",
+                          "expires"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "force": {
+                            "type": "string"
+                          },
+                          "nation": {
+                            "type": "string"
+                          },
+                          "place": {
+                            "type": "string"
+                          },
+                          "category": {
+                            "type": "string"
+                          },
+                          "start": {
+                            "type": "string"
+                          },
+                          "end": {
+                            "type": "string"
+                          },
+                          "published": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "ref": {
+                            "type": "string"
+                          },
+                          "refType": {
+                            "type": "string"
+                          },
+                          "url": {
+                            "type": "string"
+                          },
+                          "tags": {
+                            "type": "array"
+                          },
+                          "summary": {
+                            "type": "string"
+                          },
+                          "checked": {
+                            "type": "string"
+                          },
+                          "expires": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "lineage": {
+                      "$ref": "#/components/schemas/Lineage"
+                    }
+                  }
                 },
                 "example": {
                   "checked": "2026-12-27",
@@ -684,10 +1147,21 @@
               }
             }
           },
+          "304": {
+            "$ref": "#/components/responses/NotModified"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
-        }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IfNoneMatch"
+          }
+        ]
       }
     },
     "/v1/appeal-sources": {
@@ -701,6 +1175,9 @@
           "200": {
             "description": "Public police appeal feed coverage and freshness",
             "headers": {
+              "ETag": {
+                "$ref": "#/components/headers/ETag"
+              },
               "Cache-Control": {
                 "$ref": "#/components/headers/CacheControl"
               },
@@ -714,20 +1191,115 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "checked",
+                    "as_of",
+                    "release",
+                    "forces"
+                  ],
+                  "properties": {
+                    "checked": {
+                      "type": "string"
+                    },
+                    "as_of": {
+                      "type": "string"
+                    },
+                    "release": {
+                      "type": "string"
+                    },
+                    "forces": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "slug",
+                          "force",
+                          "enabled",
+                          "state",
+                          "last_attempt",
+                          "last_success",
+                          "queue",
+                          "active",
+                          "pages",
+                          "categories",
+                          "next_expiry",
+                          "due_pages"
+                        ],
+                        "properties": {
+                          "slug": {
+                            "type": "string"
+                          },
+                          "force": {
+                            "type": "string"
+                          },
+                          "enabled": {
+                            "type": "boolean"
+                          },
+                          "state": {
+                            "type": "string"
+                          },
+                          "last_attempt": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "last_success": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "queue": {
+                            "type": "integer"
+                          },
+                          "active": {
+                            "type": "integer"
+                          },
+                          "pages": {
+                            "type": "integer"
+                          },
+                          "categories": {
+                            "type": "array"
+                          },
+                          "next_expiry": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "due_pages": {
+                            "type": "integer"
+                          }
+                        }
+                      }
+                    }
+                  }
                 },
                 "example": {
                   "as_of": "2026-12-27",
-                  "release": "v0.9.0",
+                  "release": "v0.10.0",
                   "forces": []
                 }
               }
             }
           },
+          "304": {
+            "$ref": "#/components/responses/NotModified"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
-        }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IfNoneMatch"
+          }
+        ]
       }
     },
     "/v1/matching": {
@@ -736,7 +1308,7 @@
           "Appeals & Recovery"
         ],
         "summary": "Property matching benchmark (v0.7 evaluation)",
-        "description": "Returns precomputed aggregate evaluation metrics for object-centric stolen-property retrieval benchmarks.",
+        "description": "Returns the frozen v0.7 replay of the public report search, synthetic retrieval controls and the discovery audit plan.",
         "responses": {
           "200": {
             "description": "Property matching benchmark (v0.7 evaluation)",
@@ -757,7 +1329,39 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "version",
+                    "snapshot",
+                    "register",
+                    "replay",
+                    "synthetic",
+                    "audit",
+                    "lineage"
+                  ],
+                  "properties": {
+                    "version": {
+                      "type": "string"
+                    },
+                    "snapshot": {
+                      "type": "string"
+                    },
+                    "register": {
+                      "type": "object"
+                    },
+                    "replay": {
+                      "type": "array"
+                    },
+                    "synthetic": {
+                      "type": "object"
+                    },
+                    "audit": {
+                      "type": "array"
+                    },
+                    "lineage": {
+                      "$ref": "#/components/schemas/Lineage"
+                    }
+                  }
                 }
               }
             }
@@ -767,6 +1371,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         },
         "parameters": [
@@ -782,7 +1389,7 @@
           "Appeals & Recovery"
         ],
         "summary": "Property matching benchmark (v0.8 evaluation)",
-        "description": "Returns v0.8 synthetic and cross-force retrieval benchmark metrics.",
+        "description": "Returns frozen v0.8 extraction and ranking results measured on synthetic descriptions and simulations.",
         "responses": {
           "200": {
             "description": "Property matching benchmark (v0.8 evaluation)",
@@ -803,7 +1410,31 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "version",
+                    "synthetic",
+                    "extraction",
+                    "experiment",
+                    "lineage"
+                  ],
+                  "properties": {
+                    "version": {
+                      "type": "string"
+                    },
+                    "synthetic": {
+                      "type": "boolean"
+                    },
+                    "extraction": {
+                      "type": "object"
+                    },
+                    "experiment": {
+                      "type": "object"
+                    },
+                    "lineage": {
+                      "$ref": "#/components/schemas/Lineage"
+                    }
+                  }
                 }
               }
             }
@@ -813,6 +1444,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         },
         "parameters": [
@@ -828,7 +1462,7 @@
           "Appeals & Recovery"
         ],
         "summary": "Police appeal feed discovery audit (v0.8)",
-        "description": "Returns live-verified public police press/appeal feed discoverability status across UK forces.",
+        "description": "Returns a dated, frozen snapshot of public police feed routes across 48 forces, checked in December 2026. Use /v1/appeal-sources for current status.",
         "responses": {
           "200": {
             "description": "Police appeal feed discovery audit (v0.8)",
@@ -849,7 +1483,27 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "checked",
+                    "scheduled",
+                    "forces",
+                    "lineage"
+                  ],
+                  "properties": {
+                    "checked": {
+                      "type": "string"
+                    },
+                    "scheduled": {
+                      "type": "boolean"
+                    },
+                    "forces": {
+                      "type": "array"
+                    },
+                    "lineage": {
+                      "$ref": "#/components/schemas/Lineage"
+                    }
+                  }
                 }
               }
             }
@@ -859,6 +1513,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         },
         "parameters": [
@@ -873,11 +1530,11 @@
         "tags": [
           "National & Historical Panels"
         ],
-        "summary": "Four-nation separate official crime panels",
-        "description": "Returns separate England & Wales, Scotland, and Northern Ireland official macro crime panels with explicit cross-border comparability warnings.",
+        "summary": "Register of separate UK crime panels",
+        "description": "Returns the register of seven separate UK crime panels with their scope, period, provenance, known conflicts and SHA-256 digests. The panel data itself is published as static files under /data/nations-<id>.json.",
         "responses": {
           "200": {
-            "description": "Four-nation separate official crime panels",
+            "description": "Register of separate UK crime panels",
             "headers": {
               "ETag": {
                 "$ref": "#/components/headers/ETag"
@@ -895,7 +1552,31 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "vintage",
+                    "panels",
+                    "provenance",
+                    "conflicts",
+                    "lineage"
+                  ],
+                  "properties": {
+                    "vintage": {
+                      "type": "string"
+                    },
+                    "panels": {
+                      "type": "array"
+                    },
+                    "provenance": {
+                      "type": "object"
+                    },
+                    "conflicts": {
+                      "type": "array"
+                    },
+                    "lineage": {
+                      "$ref": "#/components/schemas/Lineage"
+                    }
+                  }
                 }
               }
             }
@@ -905,6 +1586,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         },
         "parameters": [
@@ -919,11 +1603,11 @@
         "tags": [
           "National & Historical Panels"
         ],
-        "summary": "Cross-force longitudinal research benchmarks",
-        "description": "Returns precomputed aggregate cross-force research metrics and data-coverage summaries.",
+        "summary": "Publication delay, forecasting and alert research",
+        "description": "Returns precomputed research on Police.uk records: publication delays, isolated cases, rolling forecast evaluation and alert sensitivity.",
         "responses": {
           "200": {
-            "description": "Cross-force longitudinal research benchmarks",
+            "description": "Publication delay, forecasting and alert research",
             "headers": {
               "ETag": {
                 "$ref": "#/components/headers/ETag"
@@ -941,7 +1625,35 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "schema",
+                    "fields",
+                    "rolling",
+                    "sensitivity",
+                    "query",
+                    "lineage"
+                  ],
+                  "properties": {
+                    "schema": {
+                      "type": "string"
+                    },
+                    "fields": {
+                      "type": "object"
+                    },
+                    "rolling": {
+                      "type": "object"
+                    },
+                    "sensitivity": {
+                      "type": "object"
+                    },
+                    "query": {
+                      "type": "object"
+                    },
+                    "lineage": {
+                      "$ref": "#/components/schemas/Lineage"
+                    }
+                  }
                 }
               }
             }
@@ -951,6 +1663,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         },
         "parameters": [
@@ -965,11 +1680,11 @@
         "tags": [
           "Causal & Validation"
         ],
-        "summary": "Planted-series detection experiments",
-        "description": "Returns aggregate planted-series sensitivity, false-positive, and timing experiment metrics.",
+        "summary": "Aggregate review and detection experiments",
+        "description": "Returns eight aggregate studies covering monthly review, search radius, trend detection, source revisions and analyst workload.",
         "responses": {
           "200": {
-            "description": "Planted-series detection experiments",
+            "description": "Aggregate review and detection experiments",
             "headers": {
               "ETag": {
                 "$ref": "#/components/headers/ETag"
@@ -987,7 +1702,27 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "schema_version",
+                    "experiments",
+                    "sources",
+                    "lineage"
+                  ],
+                  "properties": {
+                    "schema_version": {
+                      "type": "string"
+                    },
+                    "experiments": {
+                      "type": "object"
+                    },
+                    "sources": {
+                      "type": "object"
+                    },
+                    "lineage": {
+                      "$ref": "#/components/schemas/Lineage"
+                    }
+                  }
                 }
               }
             }
@@ -997,6 +1732,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         },
         "parameters": [
@@ -1012,7 +1750,7 @@
           "Causal & Validation"
         ],
         "summary": "Seasonal baseline evaluation benchmark",
-        "description": "Returns held-out seasonal forecasting and anomaly-detection benchmark results.",
+        "description": "Returns a simulated benchmark comparing five ranking methods, with results by setting, offence and area and paired uncertainty.",
         "responses": {
           "200": {
             "description": "Seasonal baseline evaluation benchmark",
@@ -1033,7 +1771,35 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "schema_version",
+                    "design",
+                    "overall",
+                    "by_split",
+                    "held_out",
+                    "lineage"
+                  ],
+                  "properties": {
+                    "schema_version": {
+                      "type": "string"
+                    },
+                    "design": {
+                      "type": "object"
+                    },
+                    "overall": {
+                      "type": "object"
+                    },
+                    "by_split": {
+                      "type": "object"
+                    },
+                    "held_out": {
+                      "type": "object"
+                    },
+                    "lineage": {
+                      "$ref": "#/components/schemas/Lineage"
+                    }
+                  }
                 }
               }
             }
@@ -1043,6 +1809,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         },
         "parameters": [
@@ -1058,7 +1827,7 @@
           "Causal & Validation"
         ],
         "summary": "Prospective event evaluation ledger (v0.4)",
-        "description": "Returns pre-registered prospective event-study protocols awaiting post-release scoring.",
+        "description": "Returns pre-registered district comparisons for 2027, their decision rules and historical replays, awaiting scoring.",
         "responses": {
           "200": {
             "description": "Prospective event evaluation ledger (v0.4)",
@@ -1079,7 +1848,31 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "schema_version",
+                    "protocol_id",
+                    "status",
+                    "studies",
+                    "lineage"
+                  ],
+                  "properties": {
+                    "schema_version": {
+                      "type": "string"
+                    },
+                    "protocol_id": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "studies": {
+                      "type": "array"
+                    },
+                    "lineage": {
+                      "$ref": "#/components/schemas/Lineage"
+                    }
+                  }
                 }
               }
             }
@@ -1089,6 +1882,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         },
         "parameters": [
@@ -1104,7 +1900,7 @@
           "System Health & Meta"
         ],
         "summary": "Data coverage and reconciliation audit",
-        "description": "Returns documented source exceptions and reconciliation audit checks across national panels.",
+        "description": "Returns missing and partially reported Police.uk months, feed disagreements and district discrepancies.",
         "responses": {
           "200": {
             "description": "Data coverage and reconciliation audit",
@@ -1125,7 +1921,31 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "schema_version",
+                    "provider_months",
+                    "status_counts",
+                    "exceptions",
+                    "lineage"
+                  ],
+                  "properties": {
+                    "schema_version": {
+                      "type": "string"
+                    },
+                    "provider_months": {
+                      "type": "integer"
+                    },
+                    "status_counts": {
+                      "type": "object"
+                    },
+                    "exceptions": {
+                      "type": "array"
+                    },
+                    "lineage": {
+                      "$ref": "#/components/schemas/Lineage"
+                    }
+                  }
                 }
               }
             }
@@ -1135,6 +1955,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         },
         "parameters": [
@@ -1155,6 +1978,9 @@
           "200": {
             "description": "Coordinated UK FOIA 2000 / FOISA 2002 campaigns",
             "headers": {
+              "ETag": {
+                "$ref": "#/components/headers/ETag"
+              },
               "Cache-Control": {
                 "$ref": "#/components/headers/CacheControl"
               },
@@ -1168,7 +1994,66 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "contract_version",
+                    "legal_notice",
+                    "campaigns"
+                  ],
+                  "properties": {
+                    "contract_version": {
+                      "type": "string"
+                    },
+                    "legal_notice": {
+                      "type": "string"
+                    },
+                    "campaigns": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "campaign_id",
+                          "title",
+                          "cycle_key",
+                          "active_slot_counts"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "campaign_id": {
+                            "type": "string"
+                          },
+                          "title": {
+                            "type": "string"
+                          },
+                          "cycle_key": {
+                            "type": "string"
+                          },
+                          "active_slot_counts": {
+                            "type": "object",
+                            "required": [
+                              "locked",
+                              "submitted",
+                              "responded"
+                            ],
+                            "properties": {
+                              "locked": {
+                                "type": "integer"
+                              },
+                              "submitted": {
+                                "type": "integer"
+                              },
+                              "responded": {
+                                "type": "integer"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    }
+                  }
                 },
                 "example": {
                   "contract_version": "1.0",
@@ -1186,10 +2071,21 @@
               }
             }
           },
+          "304": {
+            "$ref": "#/components/responses/NotModified"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
-        }
+        },
+        "parameters": [
+          {
+            "$ref": "#/components/parameters/IfNoneMatch"
+          }
+        ]
       }
     },
     "/v1/foi/claims": {
@@ -1198,11 +2094,14 @@
           "Citizen FOI Coordination"
         ],
         "summary": "Active anonymous anti-Section-14 FOI slot reservations",
-        "description": "Lists active locked, submitted, and responded campaign-authority slots (up to 500) to prevent duplicate Section 14 filings. Zero citizen PII or token hashes are returned.",
+        "description": "Lists active locked, submitted, and responded campaign-authority slots (up to 500) to prevent duplicate Section 14 filings. Zero citizen PII or token hashes are returned. confirmation_available is false when the latest scheduled WhatDoTheyKnow probe was blocked, meaning PATCH confirmation is unlikely to succeed.",
         "responses": {
           "200": {
             "description": "Active anonymous anti-Section-14 FOI slot reservations",
             "headers": {
+              "ETag": {
+                "$ref": "#/components/headers/ETag"
+              },
               "Cache-Control": {
                 "$ref": "#/components/headers/CacheControl"
               },
@@ -1216,18 +2115,107 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "cycle_key",
+                    "active_claims_count",
+                    "claims",
+                    "confirmation_available"
+                  ],
+                  "properties": {
+                    "cycle_key": {
+                      "type": "string"
+                    },
+                    "active_claims_count": {
+                      "type": "integer"
+                    },
+                    "claims": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "claim_id",
+                          "campaign_id",
+                          "authority_slug",
+                          "authority_name",
+                          "jurisdiction",
+                          "statute",
+                          "cycle_key",
+                          "status",
+                          "wdtk_request_url",
+                          "locked_at",
+                          "expires_at",
+                          "submitted_at"
+                        ],
+                        "properties": {
+                          "claim_id": {
+                            "type": "string"
+                          },
+                          "campaign_id": {
+                            "type": "string"
+                          },
+                          "authority_slug": {
+                            "type": "string"
+                          },
+                          "authority_name": {
+                            "type": "string"
+                          },
+                          "jurisdiction": {
+                            "type": "string"
+                          },
+                          "statute": {
+                            "type": "string"
+                          },
+                          "cycle_key": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "wdtk_request_url": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          },
+                          "locked_at": {
+                            "type": "string"
+                          },
+                          "expires_at": {
+                            "type": "string"
+                          },
+                          "submitted_at": {
+                            "type": [
+                              "string",
+                              "null"
+                            ]
+                          }
+                        }
+                      }
+                    },
+                    "confirmation_available": {
+                      "type": "boolean",
+                      "description": "False only when the latest wdtk_public_feed probe state is blocked."
+                    }
+                  }
                 },
                 "example": {
                   "cycle_key": "2026-2027",
                   "active_claims_count": 0,
-                  "claims": []
+                  "claims": [],
+                  "confirmation_available": true
                 }
               }
             }
           },
+          "304": {
+            "$ref": "#/components/responses/NotModified"
+          },
           "400": {
             "$ref": "#/components/responses/BadRequest"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         },
         "parameters": [
@@ -1257,6 +2245,9 @@
             "schema": {
               "type": "string"
             }
+          },
+          {
+            "$ref": "#/components/parameters/IfNoneMatch"
           }
         ]
       },
@@ -1265,7 +2256,7 @@
           "Citizen FOI Coordination"
         ],
         "summary": "Lock an anonymous 72-hour FOI slot",
-        "description": "Atomically reserves one (campaign_id, authority_slug, cycle_key) slot in D1 for 72 hours using a single-use random bearer token (stored only as SHA-256). Rate-limited per hourly salted HMAC bucket with zero raw IPs or citizen PII stored.",
+        "description": "Atomically reserves one (campaign_id, authority_slug, cycle_key) slot in D1 for 72 hours using a single-use random bearer token (stored only as SHA-256). Rate-limited per hourly salted HMAC bucket (per IPv4 address or IPv6 /64 prefix) with zero raw IPs or citizen PII stored.",
         "requestBody": {
           "required": true,
           "content": {
@@ -1312,7 +2303,43 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "claim_id",
+                    "claim_token",
+                    "campaign_id",
+                    "authority_slug",
+                    "cycle_key",
+                    "expires_at",
+                    "status",
+                    "statute"
+                  ],
+                  "properties": {
+                    "claim_id": {
+                      "type": "string"
+                    },
+                    "claim_token": {
+                      "type": "string"
+                    },
+                    "campaign_id": {
+                      "type": "string"
+                    },
+                    "authority_slug": {
+                      "type": "string"
+                    },
+                    "cycle_key": {
+                      "type": "string"
+                    },
+                    "expires_at": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "statute": {
+                      "type": "string"
+                    }
+                  }
                 }
               }
             }
@@ -1338,13 +2365,19 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/ErrorResponse"
+                  "$ref": "#/components/schemas/SlotTakenResponse"
                 }
               }
             }
           },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
           "429": {
             "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         }
       },
@@ -1353,7 +2386,7 @@
           "Citizen FOI Coordination"
         ],
         "summary": "Confirm a public WhatDoTheyKnow request URL",
-        "description": "Transitions a locked slot to submitted after verifying the private X-Claim-Token and confirming the published WhatDoTheyKnow request authority and campaign subject.",
+        "description": "Transitions a locked slot to submitted after verifying the private X-Claim-Token and confirming the published WhatDoTheyKnow request authority and campaign subject. Verification reads the request's JSON record or its public Atom feed (/request/<url_title>/feed). Returns 422 when WhatDoTheyKnow answers and the request does not match, and 503 verification_unavailable when neither source can be read.",
         "parameters": [
           {
             "$ref": "#/components/parameters/ClaimToken"
@@ -1401,7 +2434,23 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "claim_id",
+                    "status",
+                    "wdtk_request_url"
+                  ],
+                  "properties": {
+                    "claim_id": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    },
+                    "wdtk_request_url": {
+                      "type": "string"
+                    }
+                  }
                 }
               }
             }
@@ -1410,19 +2459,60 @@
             "$ref": "#/components/responses/BadRequest"
           },
           "401": {
-            "description": "Missing X-Claim-Token"
+            "description": "Missing X-Claim-Token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "403": {
-            "description": "Invalid token or origin"
+            "description": "Invalid token or origin",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Reservation expired, released or already submitted"
+            "description": "Reservation expired, released or already submitted",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
           },
           "422": {
-            "description": "WhatDoTheyKnow request could not be verified"
+            "description": "unverified_request: the WhatDoTheyKnow request was not found or its authority or title does not match",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "429": {
             "$ref": "#/components/responses/RateLimited"
+          },
+          "503": {
+            "description": "verification_unavailable: WhatDoTheyKnow could not be checked automatically. service_unavailable: the reservation service failed.",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           }
         }
       },
@@ -1474,7 +2564,19 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "claim_id",
+                    "status"
+                  ],
+                  "properties": {
+                    "claim_id": {
+                      "type": "string"
+                    },
+                    "status": {
+                      "type": "string"
+                    }
+                  }
                 }
               }
             }
@@ -1483,13 +2585,40 @@
             "$ref": "#/components/responses/BadRequest"
           },
           "401": {
-            "description": "Missing X-Claim-Token"
+            "description": "Missing X-Claim-Token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "403": {
-            "description": "Invalid token or origin"
+            "description": "Invalid token or origin",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
           },
           "409": {
-            "description": "Reservation no longer active"
+            "description": "Reservation no longer active",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          },
+          "415": {
+            "$ref": "#/components/responses/UnsupportedMediaType"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         }
       }
@@ -1500,7 +2629,7 @@
           "Causal & Validation"
         ],
         "summary": "Public accountability register",
-        "description": "Returns national-first accountability entries with denominators, alternative explanations, agency right-of-reply status, retest windows, and null results.",
+        "description": "Returns open research questions with denominators, alternative explanations, related FOI drafts and retest windows. Filters match whole values, ignoring case and punctuation.",
         "responses": {
           "200": {
             "description": "Public accountability register",
@@ -1521,7 +2650,54 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "count",
+                    "served_from",
+                    "governance_charter",
+                    "entries"
+                  ],
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    },
+                    "served_from": {
+                      "type": "string"
+                    },
+                    "governance_charter": {
+                      "type": "object"
+                    },
+                    "entries": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "area",
+                          "module",
+                          "finding",
+                          "status"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "area": {
+                            "type": "string"
+                          },
+                          "module": {
+                            "type": "string"
+                          },
+                          "finding": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    }
+                  }
                 },
                 "example": {
                   "count": 6,
@@ -1539,6 +2715,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         },
         "parameters": [
@@ -1546,7 +2725,7 @@
             "name": "module",
             "in": "query",
             "required": false,
-            "description": "Filter by observatory module.",
+            "description": "Filter by topic (e.g. Rape, Shoplifting).",
             "schema": {
               "type": "string"
             }
@@ -1555,7 +2734,7 @@
             "name": "status",
             "in": "query",
             "required": false,
-            "description": "Filter by accountability status.",
+            "description": "Filter by status (e.g. Open question).",
             "schema": {
               "type": "string"
             }
@@ -1564,7 +2743,7 @@
             "name": "area",
             "in": "query",
             "required": false,
-            "description": "Filter by police force or area.",
+            "description": "Filter by the entry's full area label (e.g. Cheshire, England and Wales · 43 forces).",
             "schema": {
               "type": "string"
             }
@@ -1602,7 +2781,58 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "register_version",
+                    "register_root_sha256",
+                    "count",
+                    "chain_integrity",
+                    "served_from",
+                    "predictions"
+                  ],
+                  "properties": {
+                    "register_version": {
+                      "type": "string"
+                    },
+                    "register_root_sha256": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "chain_integrity": {
+                      "type": "object"
+                    },
+                    "served_from": {
+                      "type": "string"
+                    },
+                    "predictions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "status",
+                          "chain_hash",
+                          "prediction_spec"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "status": {
+                            "type": "string"
+                          },
+                          "chain_hash": {
+                            "type": "string"
+                          },
+                          "prediction_spec": {
+                            "type": "object"
+                          }
+                        }
+                      }
+                    }
+                  }
                 },
                 "example": {
                   "register_version": "v2",
@@ -1620,6 +2850,9 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         },
         "parameters": [
@@ -1670,7 +2903,42 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "count",
+                    "interventions",
+                    "lineage"
+                  ],
+                  "properties": {
+                    "count": {
+                      "type": "integer"
+                    },
+                    "interventions": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "id",
+                          "domain",
+                          "public_data_eligible"
+                        ],
+                        "properties": {
+                          "id": {
+                            "type": "string"
+                          },
+                          "domain": {
+                            "type": "string"
+                          },
+                          "public_data_eligible": {
+                            "type": "boolean"
+                          }
+                        }
+                      }
+                    },
+                    "lineage": {
+                      "$ref": "#/components/schemas/Lineage"
+                    }
+                  }
                 },
                 "example": {
                   "count": 10,
@@ -1692,6 +2960,9 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         },
         "parameters": [
@@ -1717,7 +2988,7 @@
             "name": "public_only",
             "in": "query",
             "required": false,
-            "description": "Filter by public aggregate data eligibility.",
+            "description": "Filter by public aggregate data eligibility. true returns eligible entries, false returns only ineligible entries.",
             "schema": {
               "type": "string",
               "enum": [
@@ -1738,7 +3009,7 @@
           "National & Historical Panels"
         ],
         "summary": "9-to-18 year official historical crime panels",
-        "description": "Serves 14-year Home Office PFA quarterly series (57 quarters 2012-06..2026-06), 18.25-year knife crime quarterly series (73 quarters 2008-06..2026-06), and 9-year Police.uk monthly series (108 months 2017-11..2026-10) with missing uploads strictly represented as null.",
+        "description": "Serves 14-year Home Office PFA quarterly series (57 quarters 2012-06..2026-06), 18.25-year knife crime quarterly series (73 quarters 2008-06..2026-06), and 9-year Police.uk monthly series (108 months 2017-11..2026-10) with missing uploads strictly represented as null. With series=all, a force or offence filter selects the pfa series.",
         "responses": {
           "200": {
             "description": "9-to-18 year official historical crime panels",
@@ -1759,7 +3030,44 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "downloads",
+                    "series",
+                    "lineage"
+                  ],
+                  "properties": {
+                    "downloads": {
+                      "type": "object"
+                    },
+                    "quarters": {
+                      "type": "array"
+                    },
+                    "months": {
+                      "type": "array"
+                    },
+                    "force": {
+                      "type": "string"
+                    },
+                    "offence": {
+                      "type": "string"
+                    },
+                    "category": {
+                      "type": "string"
+                    },
+                    "series": {
+                      "type": "string",
+                      "enum": [
+                        "all",
+                        "pfa",
+                        "knife",
+                        "police_uk_monthly"
+                      ]
+                    },
+                    "lineage": {
+                      "$ref": "#/components/schemas/Lineage"
+                    }
+                  }
                 },
                 "example": {
                   "series": "pfa",
@@ -1783,6 +3091,9 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         },
         "parameters": [
@@ -1806,7 +3117,7 @@
             "name": "force",
             "in": "query",
             "required": false,
-            "description": "Optional force name or Police.uk ID.",
+            "description": "Optional force name, Police.uk ID or WhatDoTheyKnow slug (e.g. dorset, metropolitan, the_met).",
             "schema": {
               "type": "string"
             }
@@ -1853,7 +3164,22 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "schema_version",
+                    "lineage"
+                  ],
+                  "properties": {
+                    "schema_version": {
+                      "type": "string"
+                    },
+                    "section": {
+                      "type": "string"
+                    },
+                    "lineage": {
+                      "$ref": "#/components/schemas/Lineage"
+                    }
+                  }
                 },
                 "example": {
                   "schema_version": "1.0.0",
@@ -1870,6 +3196,9 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         },
         "parameters": [
@@ -1894,7 +3223,7 @@
           "Justice Pipeline & Harm"
         ],
         "summary": "Whole-system UK justice bottlenecks and econometric results (v0.9)",
-        "description": "Serves strictly unit-separated multi-agency justice pipeline metrics (ONS Crime Severity Score, MoJ Crown Court backlog & timeliness, CPS charging/convictions, HMPPS/OMSQ prison remand & capacity, POCA non-additive asset recovery funnel, and FNO 67-quarter structural audit) with Newey-West HAC econometric verdicts.",
+        "description": "Serves strictly unit-separated multi-agency justice pipeline metrics (ONS Crime Severity Score, MoJ Crown Court backlog & timeliness, CPS charging/convictions, HMPPS/OMSQ prison remand & capacity, POCA non-additive asset recovery funnel, and FNO 67-quarter structural audit) with Newey-West HAC econometric verdicts. observatory_version identifies the model release; lineage.release identifies the API release.",
         "responses": {
           "200": {
             "description": "Whole-system UK justice bottlenecks and econometric results (v0.9)",
@@ -1915,7 +3244,38 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "schema_version",
+                    "observatory_version",
+                    "section",
+                    "unit_separation_charter",
+                    "downloads",
+                    "lineage"
+                  ],
+                  "properties": {
+                    "schema_version": {
+                      "type": "string"
+                    },
+                    "observatory_version": {
+                      "type": "string"
+                    },
+                    "section": {
+                      "type": "string"
+                    },
+                    "unit_separation_charter": {
+                      "type": [
+                        "string",
+                        "null"
+                      ]
+                    },
+                    "downloads": {
+                      "type": "object"
+                    },
+                    "lineage": {
+                      "$ref": "#/components/schemas/Lineage"
+                    }
+                  }
                 },
                 "example": {
                   "observatory_version": "v0.9.0",
@@ -1936,6 +3296,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         },
         "parameters": [
@@ -1992,11 +3355,54 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "period",
+                    "ons_css_reference_fy",
+                    "count",
+                    "scorecards",
+                    "lineage"
+                  ],
+                  "properties": {
+                    "period": {
+                      "type": "string"
+                    },
+                    "ons_css_reference_fy": {
+                      "type": "string"
+                    },
+                    "count": {
+                      "type": "integer"
+                    },
+                    "scorecards": {
+                      "type": "array",
+                      "items": {
+                        "type": "object",
+                        "required": [
+                          "slug",
+                          "force",
+                          "quadrant"
+                        ],
+                        "properties": {
+                          "slug": {
+                            "type": "string"
+                          },
+                          "force": {
+                            "type": "string"
+                          },
+                          "quadrant": {
+                            "type": "string"
+                          }
+                        }
+                      }
+                    },
+                    "lineage": {
+                      "$ref": "#/components/schemas/Lineage"
+                    }
+                  }
                 },
                 "example": {
-                  "period": "June 2026",
-                  "ons_css_reference_fy": "2024-25",
+                  "period": "Year ending June 2026 (with June 2025 YoY comparator)",
+                  "ons_css_reference_fy": "2024-25 (Year ending March 2025)",
                   "count": 43,
                   "scorecards": [
                     {
@@ -2018,6 +3424,9 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         },
         "parameters": [
@@ -2072,7 +3481,109 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "oneOf": [
+                    {
+                      "title": "Directory",
+                      "type": "object",
+                      "required": [
+                        "count",
+                        "forces",
+                        "lineage"
+                      ],
+                      "properties": {
+                        "count": {
+                          "type": "integer"
+                        },
+                        "forces": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "slug",
+                              "force_name",
+                              "jurisdiction"
+                            ],
+                            "properties": {
+                              "slug": {
+                                "type": "string"
+                              },
+                              "force_name": {
+                                "type": "string"
+                              },
+                              "jurisdiction": {
+                                "type": "string"
+                              }
+                            }
+                          }
+                        },
+                        "lineage": {
+                          "$ref": "#/components/schemas/Lineage"
+                        }
+                      }
+                    },
+                    {
+                      "title": "Force dossier",
+                      "type": "object",
+                      "required": [
+                        "slug",
+                        "force_name",
+                        "jurisdiction",
+                        "recommended_foi_campaigns",
+                        "active_appeals",
+                        "lineage"
+                      ],
+                      "properties": {
+                        "slug": {
+                          "type": "string"
+                        },
+                        "force_name": {
+                          "type": "string"
+                        },
+                        "jurisdiction": {
+                          "type": "string"
+                        },
+                        "recommended_foi_campaigns": {
+                          "type": "array"
+                        },
+                        "active_appeals": {
+                          "type": "object",
+                          "required": [
+                            "count",
+                            "checked",
+                            "categories",
+                            "source"
+                          ],
+                          "properties": {
+                            "count": {
+                              "type": [
+                                "integer",
+                                "null"
+                              ]
+                            },
+                            "checked": {
+                              "type": [
+                                "string",
+                                "null"
+                              ]
+                            },
+                            "categories": {
+                              "type": "array"
+                            },
+                            "source": {
+                              "type": "string",
+                              "enum": [
+                                "d1_active_register",
+                                "unavailable"
+                              ]
+                            }
+                          }
+                        },
+                        "lineage": {
+                          "$ref": "#/components/schemas/Lineage"
+                        }
+                      }
+                    }
+                  ]
                 },
                 "example": {
                   "slug": "dorset",
@@ -2082,8 +3593,12 @@
                     "grade": "A"
                   },
                   "active_appeals": {
-                    "count": 12,
-                    "source": "static_assets"
+                    "count": 11,
+                    "source": "d1_active_register",
+                    "checked": "2026-12-28",
+                    "categories": [
+                      "burglary"
+                    ]
                   },
                   "recommended_foi_campaigns": [
                     "CAMP-01",
@@ -2102,6 +3617,9 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         },
         "parameters": [
@@ -2147,7 +3665,103 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object"
+                  "oneOf": [
+                    {
+                      "title": "Full gazetteer",
+                      "type": "object",
+                      "required": [
+                        "precision",
+                        "sources",
+                        "towns_count",
+                        "corridor_definitions",
+                        "aliases",
+                        "towns",
+                        "lineage"
+                      ],
+                      "properties": {
+                        "precision": {
+                          "type": "string"
+                        },
+                        "sources": {
+                          "type": "array"
+                        },
+                        "towns_count": {
+                          "type": "integer"
+                        },
+                        "corridor_definitions": {
+                          "type": "array"
+                        },
+                        "aliases": {
+                          "type": "object"
+                        },
+                        "towns": {
+                          "type": "object"
+                        },
+                        "lineage": {
+                          "$ref": "#/components/schemas/Lineage"
+                        }
+                      }
+                    },
+                    {
+                      "title": "Filtered matches",
+                      "type": "object",
+                      "required": [
+                        "precision",
+                        "sources",
+                        "query",
+                        "count",
+                        "matches",
+                        "lineage"
+                      ],
+                      "properties": {
+                        "precision": {
+                          "type": "string"
+                        },
+                        "sources": {
+                          "type": "array"
+                        },
+                        "query": {
+                          "type": "object"
+                        },
+                        "count": {
+                          "type": "integer"
+                        },
+                        "matches": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "required": [
+                              "key",
+                              "name",
+                              "lat",
+                              "lng",
+                              "corridors"
+                            ],
+                            "properties": {
+                              "key": {
+                                "type": "string"
+                              },
+                              "name": {
+                                "type": "string"
+                              },
+                              "lat": {
+                                "type": "number"
+                              },
+                              "lng": {
+                                "type": "number"
+                              },
+                              "corridors": {
+                                "type": "array"
+                              }
+                            }
+                          }
+                        },
+                        "lineage": {
+                          "$ref": "#/components/schemas/Lineage"
+                        }
+                      }
+                    }
+                  ]
                 },
                 "example": {
                   "precision": "coarse_2dp_approx_1km_town_centre_only",
@@ -2173,6 +3787,9 @@
           },
           "404": {
             "$ref": "#/components/responses/NotFound"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         },
         "parameters": [
@@ -2180,18 +3797,22 @@
             "name": "town",
             "in": "query",
             "required": false,
-            "description": "Case-insensitive UK town name or alias lookup (e.g. wareham, leeds, edinburgh).",
+            "description": "Case-insensitive UK town name or alias lookup (e.g. wareham, leeds, Cwmbrân, Bangor (NI), derry/londonderry).",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "minLength": 2,
+              "maxLength": 80
             }
           },
           {
             "name": "corridor",
             "in": "query",
             "required": false,
-            "description": "Arterial corridor code filter (e.g. M1, M4, A303).",
+            "description": "Arterial corridor code filter (e.g. M1, M4, A303, M1 (NI)).",
             "schema": {
-              "type": "string"
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 20
             }
           },
           {
@@ -2227,13 +3848,29 @@
             "content": {
               "application/openapi+json": {
                 "schema": {
-                  "type": "object"
+                  "type": "object",
+                  "required": [
+                    "openapi",
+                    "info",
+                    "paths"
+                  ],
+                  "properties": {
+                    "openapi": {
+                      "type": "string"
+                    },
+                    "info": {
+                      "type": "object"
+                    },
+                    "paths": {
+                      "type": "object"
+                    }
+                  }
                 },
                 "example": {
                   "openapi": "3.1.0",
                   "info": {
                     "title": "UK Crime & Justice Open Observatory API",
-                    "version": "0.9.0"
+                    "version": "0.10.0"
                   }
                 }
               }
@@ -2244,6 +3881,9 @@
           },
           "400": {
             "$ref": "#/components/responses/BadRequest"
+          },
+          "503": {
+            "$ref": "#/components/responses/ServiceUnavailable"
           }
         },
         "parameters": [
@@ -2260,7 +3900,7 @@
         "name": "If-None-Match",
         "in": "header",
         "required": false,
-        "description": "Weak ETag returned by a prior GET request for conditional 304 Not Modified revalidation.",
+        "description": "Weak ETag, or a comma-separated list of ETags, returned by prior GET requests for conditional 304 Not Modified revalidation.",
         "schema": {
           "type": "string"
         }
@@ -2285,7 +3925,7 @@
         }
       },
       "CacheControl": {
-        "description": "HTTP cache directive (public max-age for static aggregate assets; no-store for live D1 reservations).",
+        "description": "HTTP cache directive (public max-age for static aggregate assets; no-store for live D1 reservations, appeals and force dossiers).",
         "schema": {
           "type": "string",
           "example": "public, max-age=3600, stale-while-revalidate=86400"
@@ -2338,9 +3978,36 @@
           }
         }
       },
+      "SlotTakenResponse": {
+        "type": "object",
+        "required": [
+          "error",
+          "data_plane"
+        ],
+        "properties": {
+          "error": {
+            "$ref": "#/components/schemas/ErrorResponse/properties/error"
+          },
+          "existing_claim": {
+            "type": "object",
+            "description": "The active claim holding this slot."
+          },
+          "data_plane": {
+            "type": "string",
+            "const": "open_public_aggregate_only"
+          }
+        }
+      },
       "Lineage": {
         "type": "object",
+        "required": [
+          "object_key",
+          "sha256_digest"
+        ],
         "properties": {
+          "version": {
+            "type": "string"
+          },
           "object_key": {
             "type": "string"
           },
@@ -2400,6 +4067,26 @@
       },
       "IncompatibleComparison": {
         "description": "Rejected cross-jurisdiction comparison (England & Wales, Scotland, and Northern Ireland use distinct statutory definitions).",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "UnsupportedMediaType": {
+        "description": "Request body must be application/json.",
+        "content": {
+          "application/json": {
+            "schema": {
+              "$ref": "#/components/schemas/ErrorResponse"
+            }
+          }
+        }
+      },
+      "ServiceUnavailable": {
+        "description": "Temporary service failure. Retry later.",
         "content": {
           "application/json": {
             "schema": {

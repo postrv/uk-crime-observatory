@@ -27,7 +27,34 @@ env:
   OMP_NUM_THREADS: '1'
 
 jobs:
+  # Decide which optional jobs this change needs. Anything uncertain runs in full.
+  plan:
+    name: Choose checks for this change
+    if: github.event_name != 'schedule'
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    permissions:
+      contents: read
+      actions: read
+    outputs:
+      replay: ${{ steps.scope.outputs.replay }}
+      browser: ${{ steps.scope.outputs.browser }}
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+          sparse-checkout: pipeline
+      - id: scope
+        env:
+          GH_TOKEN: ${{ github.token }}
+          EVENT: ${{ github.event_name }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha || github.sha }}
+        run: python3 pipeline/ci_scope.py
+
+  # Every commit is validated when pushed, so the daily run only refreshes feeds.
   validate:
+    if: github.event_name != 'schedule'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     steps:
@@ -44,18 +71,12 @@ jobs:
           node-version: '24'
           package-manager-cache: false
       - run: python -m pip install -r requirements.txt
-      - name: Replay fixture and source-failure tests
+      # The audit at the end runs the full Python and Node suites, the data
+      # verifiers, the OpenAPI check and JavaScript syntax checks.
+      - name: Quick integrity and frozen-snapshot checks
         run: |
-          python -m unittest discover -s pipeline -p 'test_*.py'
-          python data/all_crime_outcomes/verify_all_crime.py
-          python data/historical/verify_historical.py
-          python data/justice/verify_justice.py
-          python pipeline/build_openapi.py --check
+          python pipeline/test_release_integrity.py
           python foi/wdtk_engine.py self-test
-      - name: Verify pinned release and reproduce all scorecards in isolation
-        run: python pipeline/release.py --model
-      - name: Validate application, worker, map interrogation, causal & validation engines
-        run: |
           python pipeline/public_context.py
           python pipeline/appeals.py --check
           node pipeline/appeals_benchmark.cjs --check
@@ -63,29 +84,53 @@ jobs:
           node --test pipeline/test_evaluation7.cjs pipeline/test_assist7.cjs pipeline/test_prospective8.cjs
           python pipeline/discovery8.py --check
           node pipeline/evaluate_finder8.cjs --check
-          node --check site/evidence/finder.js
-          node --check site/find/related.js
           python pipeline/nations_v6.py --check
-          node --check site/reading.js
-          node --check site/find/workspace.js
-          node --check site/nations.js
-          node --check site/research6.js
-          node --check site/app.js
-          node --check site/experiments.js
-          node --check site/causal_validation_ui.js
-          node --check site/interrogate_engine.js
-          node --check site/synthetic_control.js
-          node --check site/investigative_value.js
-          node --check site/pattern_review.js
-          node --check site/event_study.js
-          node --check site/recurrence.js
-          node --check site/area_coverage.js
-          bash -c 'shopt -s nullglob; for f in site/*.js site/find/*.js site/recover/*.js site/evidence/*.js site/dossier/*.js; do node --check "$f"; done'
-          node --test site/test/*.test.mjs
-          node --check infra/worker/src/index.js
-          node --test infra/worker/test/*.mjs
+      - name: Verify pinned release and reproduce all scorecards in isolation
+        run: |
+          python pipeline/release.py --model
+          python pipeline/test_release_integrity.py --replay-justice
+          python -B -m stats.accommodation --check
+      - name: Confirm the rebuilt data match the commit
+        run: python pipeline/test_release_integrity.py --check-drift
+      - name: Build the analyst kit and audit the release
+        run: |
           python pipeline/build_analyst_kit.py
           python audit_observatory.py
+      - name: Show full test output after a failure
+        if: failure()
+        run: |
+          python -m unittest discover -s pipeline -p 'test_*.py' || true
+          node --test site/test/*.test.mjs infra/worker/test/*.mjs || true
+
+  browser:
+    name: Browser checks on the static preview
+    needs: plan
+    if: ${{ !cancelled() && github.event_name != 'schedule' && needs.plan.outputs.browser != 'false' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@v6
+        with:
+          node-version: '24'
+          package-manager-cache: false
+      - name: Install Playwright for the runner's Chrome
+        run: npm install --prefix "$RUNNER_TEMP/browser" --no-save --no-audit --no-fund playwright@1.62.1
+      - name: Exercise the explorer and the source directory
+        shell: bash
+        env:
+          OBS_URL: http://127.0.0.1:8787/
+          NODE_PATH: ${{ runner.temp }}/browser/node_modules
+        run: |
+          python3 -m http.server 8787 --bind 127.0.0.1 -d site > "$RUNNER_TEMP/preview.log" 2>&1 &
+          server=$!
+          trap 'kill "$server"' EXIT
+          curl --silent --fail --output /dev/null --retry 10 --retry-connrefused --retry-delay 1 "$OBS_URL"
+          OBS_WIDTHS=1440,390 node pipeline/browser-check.cjs
+          node pipeline/browser_discovery8.cjs --fixture
+          OBS_ONLY=study node pipeline/browser_v10.cjs
 
   appeals_watch:
     name: Check public appeal coverage
@@ -102,9 +147,9 @@ jobs:
   publish:
     needs: validate
     if: >-
-      github.ref == 'refs/heads/main' &&
-      (github.event_name == 'push' || github.event_name == 'schedule' ||
-      (github.event_name == 'workflow_dispatch' && inputs.publish))
+      !cancelled() && github.ref == 'refs/heads/main' &&
+      (github.event_name == 'schedule' || (needs.validate.result == 'success' &&
+      (github.event_name == 'push' || (github.event_name == 'workflow_dispatch' && inputs.publish))))
     permissions:
       contents: write
     runs-on: ubuntu-latest
@@ -150,7 +195,8 @@ jobs:
 
   replay:
     name: Replay ${{ matrix.model }}
-    if: github.event_name != 'schedule'
+    needs: plan
+    if: ${{ !cancelled() && github.event_name != 'schedule' && needs.plan.outputs.replay != 'false' }}
     strategy:
       fail-fast: false
       matrix:
@@ -172,7 +218,7 @@ jobs:
           package-manager-cache: false
       - run: python -m pip install -r requirements.txt
       - if: matrix.model != 'evaluation'
-        run: python pipeline/replay_models.py ${{ matrix.model }} --workers 2
+        run: python pipeline/replay_models.py ${{ matrix.model }} --workers 4
       - if: matrix.model == 'evaluation'
         run: |
           python stats/seasonal_benchmark.py --check

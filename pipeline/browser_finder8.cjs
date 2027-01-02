@@ -83,7 +83,7 @@ async function check(browser,width){
   await fit();
   for(const [method,url] of requests){
     assert.equal(method,"GET");assert.equal(url.origin,origin);assert.equal(url.search,"");
-    assert.match(url.pathname,/^\/(?:find\/(?:index\.html|workspace\.(?:css|js)|detect\.js|background\.js|related\.js|compare\.js)?|appeals\.js|data\/(?:find-borders\.json|appeal-sources\.json|context\/(?:index\.json|(?:dorset|kent|surrey)\.bin))|v1\/appeals|favicon\.ico)$/);
+    assert.match(url.pathname,/^\/(?:find\/(?:index\.html|workspace\.(?:css|js)|detect\.js|background\.js|related\.js|compare\.js)?|appeals\.js|nav\.css|data\/(?:find-borders\.json|appeal-sources\.json|context\/(?:index\.json|(?:dorset|kent|surrey)\.bin))|v1\/appeals|favicon\.ico)$/);
   }
   assert.deepEqual(errors,[]);console.log(width,"passed",requests.length,"requests");
   await p.close();

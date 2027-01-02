@@ -1311,7 +1311,7 @@
           knownIssues.push(
             typeof issue === "string"
               ? issue
-              : issue.summary || issue.description || issue.detail || JSON.stringify(issue)
+              : issue.summary || issue.description || issue.detail || issue.notice || JSON.stringify(issue)
           );
         }
       } else if (row.has_caveat) {

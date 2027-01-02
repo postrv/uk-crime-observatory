@@ -145,7 +145,7 @@ async function verifyViewport(browser, width) {
       const span = CorridorEngine.analyzeMultiIncidentSpan(rows, CorridorEngine.buildCentroidIndex(towns));
       return {n: rows.length, km: span.ok && span.unique_places_count >= 2 ? span.bounding_diameter_km.toFixed(1) : null};
     });
-    assert.ok(dorsetTxt.includes(`Active Public Appeals (${current.n})`));
+    assert.ok(dorsetTxt.includes(`Active public appeals (${current.n})`));
     if (current.km) assert.ok(dorsetTxt.includes(`${current.km} km`));
 
     // A4 with 12 mm margins gives a printable width of about 703 CSS pixels.

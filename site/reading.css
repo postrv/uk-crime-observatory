@@ -3,7 +3,7 @@
 .masthead-inner .primary-nav{order:3;flex:0 0 100%;min-width:0}
 .primary-nav .nav-tabs{display:flex;gap:19px;justify-content:space-between;overflow-x:auto;flex-wrap:nowrap;scrollbar-width:thin;scrollbar-color:#56727c transparent}
 .primary-nav .nav-tab,.primary-nav .nav-tab.is-active{flex:none;padding:13px 1px 11px}
-.masthead .header-links{gap:17px;align-items:center;margin-left:auto}
+.masthead .header-links{gap:8px 17px;align-items:center;margin-left:auto}
 .header-links .find-link{background:#96ebd4;color:#102d3c;padding:7px 13px;border-radius:7px;font-weight:700}
 .header-links .find-link span{color:#102d3c}
 .reading{background:#e7f4f1;border:1px solid #c4e1dc;border-radius:10px;padding:12px 16px;color:#163e46;margin:0 0 16px;font-size:14px;line-height:1.55}
@@ -22,7 +22,7 @@
 .pick-list{margin:12px 0}.pick-list summary{cursor:pointer;font-weight:650}
 .pick-list select,.pick-list input{display:block;width:100%;max-width:100%;margin:8px 0;min-height:32px}
 @media(max-width:740px){
- .masthead .header-links a:not(.find-link){display:none}
+ .masthead .header-links{margin-left:0;gap:8px 14px}
  .masthead .header-links .find-link{display:block;font-size:12px;padding:7px 9px}
  .masthead .header-links .find-link span{display:none}
  .masthead .brand h1{font-size:16px}

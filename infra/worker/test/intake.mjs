@@ -212,3 +212,32 @@ test('A monthly archive can be staged after clearance. Any failed page prevents 
   assert.equal(ok.successful,1);
   assert.equal(clean.db.prepare('SELECT COUNT(*) AS n FROM intake_candidates').get().n,2);
 });
+
+test('A page approved before discovery is tracked and later edits hold it',async t=>{
+  const approve=(db,key)=>db.prepare("INSERT INTO appeals_public(source_key,slug,checked,expires,state,document) VALUES(?,?,'2026-12-27','2027-01-05','active','[{\"id\":\"A111\"}]')").run(key,west.slug);
+  const state=db=>db.prepare('SELECT state FROM appeals_public').get().state;
+  const decision=(db,key)=>db.prepare('SELECT decision FROM intake_candidates WHERE key=?').get(key)?.decision;
+  const key=await digest(article), other=item(article+'-other','Ordinary notice');
+  for (const title of ['Burglary appeal','Ordinary appeal notice']) {
+    const ctx=dbFor(t);
+    approve(ctx.db,key);
+    await once(ctx,()=>response(rss(item(article,title)+other)));
+    assert.equal(decision(ctx.db,key),'accepted');
+    assert.equal(state(ctx.db),'active');
+    await once(ctx,()=>response(rss(item(article,'Two charged')+other)),now+6*hour);
+    assert.equal(decision(ctx.db,key),'pending');
+    assert.equal(state(ctx.db),'hold');
+  }
+  // A withdrawal seen on first discovery still holds the page.
+  const gone=dbFor(t);
+  approve(gone.db,key);
+  await once(gone,()=>response(rss(item(article,'Appeal withdrawn'))));
+  assert.equal(state(gone.db),'hold');
+  // Rows left pending by the earlier behaviour are repaired.
+  const legacy=dbFor(t);
+  await once(legacy,()=>response(rss()));
+  approve(legacy.db,key);
+  legacy.db.exec("UPDATE intake_candidates SET decision='pending'");
+  await once(legacy,()=>response(rss()),now+6*hour);
+  assert.equal(decision(legacy.db,key),'accepted');
+});

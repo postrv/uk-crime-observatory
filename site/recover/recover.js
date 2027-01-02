@@ -106,7 +106,13 @@
 
   function renderProfilePills() {
     const wrap = $("profile-pills");
-    clearChildren(wrap);
+    if (wrap.firstChild) {
+      // Update in place so keyboard focus stays on the chosen profile.
+      for (const btn of wrap.children) {
+        btn.setAttribute("aria-pressed", btn.dataset.profile === state.profileId ? "true" : "false");
+      }
+      return;
+    }
     for (const p of Engine.PROFILES) {
       const btn = el(
         "button",

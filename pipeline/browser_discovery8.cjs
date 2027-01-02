@@ -21,7 +21,7 @@ async function check(browser,width){
       if(url.origin!==origin)return r.abort();
       if(url.pathname==="/v1/appeal-sources")
         return r.fulfill({json:{forces,as_of:register.checked}});
-      if(!/^\/(?:sources\/(?:status\.(?:js|css))?|data\/discovery8\.json)$/.test(url.pathname))
+      if(!/^\/(?:sources\/(?:status\.(?:js|css))?|data\/discovery8\.json|nav\.css)$/.test(url.pathname))
         return r.abort();
       return r.fulfill({path:path.join(site,url.pathname==="/sources/"?"sources/index.html":url.pathname)});
     });
@@ -57,7 +57,7 @@ async function check(browser,width){
     assert.equal(request.method(),"GET");
     const u=new URL(request.url());
     assert.equal(u.origin,origin);assert.equal(u.search,"");
-    assert.match(u.pathname,/^\/(?:sources\/(?:status\.(?:js|css))?|v1\/appeal-sources|data\/discovery8\.json|favicon\.ico)$/);
+    assert.match(u.pathname,/^\/(?:sources\/(?:status\.(?:js|css))?|v1\/appeal-sources|data\/discovery8\.json|nav\.css|favicon\.ico)$/);
   }
   assert.deepEqual(errors,[]);
   await p.close();

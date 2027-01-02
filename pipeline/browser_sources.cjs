@@ -20,8 +20,12 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    await p.click("summary");await fit();
    assert.match(await p.innerText("#rows"),/West Yorkshire/);
    if(process.env.OBS_SCREEN_DIR)await p.screenshot({path:path.join(process.env.OBS_SCREEN_DIR,"coverage"+width+".png")});
+   const csp=[];
+   p.on('console',m=>{if(m.type()==='error'&&/Content Security Policy/i.test(m.text()))csp.push(m.text())});
    await p.goto(origin+"/evidence/");
    await p.waitForSelector("#panels");
+   const bars=await p.locator("#graph .bar").evaluateAll(list=>list.map(b=>Math.round(b.getBoundingClientRect().width)));
+   assert(bars.length>1&&bars.every(w=>w>0)&&new Set(bars).size>1,"Chart bars should have differing widths: "+bars);
    assert.match(await p.innerText("#dates"),/33/);await p.selectOption("#offset","7");
    await p.selectOption("#margin","7");assert.match(await p.innerText("#dates"),/45/);
    await p.selectOption("#days","31");await p.selectOption("#area","place");
@@ -30,6 +34,7 @@ const {chromium}=require('playwright'),assert=require('node:assert/strict'),path
    await p.selectOption("#scenario","missing");await p.selectOption("#measure","cost");
    await p.click('#auditTitle');
    assert(await p.evaluate(()=>document.documentElement.scrollWidth<=window.innerWidth+1));
+   assert.deepEqual(csp,[]);
    assert.deepEqual(errors,[]);console.log("Passed",width);
    await p.close();
   }

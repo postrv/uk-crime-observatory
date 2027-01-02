@@ -1,5 +1,5 @@
 // Only the explicitly reviewed projection can reach visitors. No stale fallback.
-export const SITE_RELEASE = "v0.9.0";
+export const SITE_RELEASE = "v0.10.0";
 const publicKeys = "id force nation place category start end published ref refType url tags summary checked expires".split(" ");
 
 export async function activeRegister(db, day = new Date().toISOString().slice(0,10)) {

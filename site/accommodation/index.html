@@ -1,0 +1,119 @@
+<!doctype html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Accommodation and recorded crime · UK Crime Observatory</title>
+<meta name="description" content="An exploratory study of whether recorded crime across local areas is associated with asylum accommodation or houses in multiple occupation.">
+<link rel="canonical" href="https://uk-crime-observatory.laurence-avent.workers.dev/accommodation/">
+<meta name="theme-color" content="#102d3c">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Accommodation and recorded crime · UK Crime Observatory">
+<meta property="og:description" content="An exploratory study of whether recorded crime across local areas is associated with asylum accommodation or houses in multiple occupation.">
+<meta property="og:url" content="https://uk-crime-observatory.laurence-avent.workers.dev/accommodation/">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%3E%3Crect%20width='40'%20height='40'%20rx='8'%20fill='%23102d3c'/%3E%3Cg%20transform='translate%284%204%29%20scale%28.89%29'%3E%3Cpath%20d='M3%208%2013%204v24L3%2032Z'%20fill='%2385e6ce'/%3E%3Cpath%20d='M15%204%2024%208v24l-9-4Z'%20fill='%2342b3b2'/%3E%3Cpath%20d='M26%208%2034%204v24l-8%204Z'%20fill='%23d4f7eb'/%3E%3Cpath%20d='M2%2024%2012%2014l9%205L35%209'%20fill='none'%20stroke='%23102d3c'%20stroke-width='2.4'/%3E%3C/g%3E%3C/svg%3E">
+<link rel="stylesheet" href="/nav.css">
+<link rel="stylesheet" href="/command_palette.css">
+<link rel="stylesheet" href="/accommodation/accommodation.css">
+<script src="/command_palette.js" defer></script>
+<script src="/accommodation/accommodation.js" defer></script>
+</head>
+<body>
+<a class="obs-skip" href="#main-content">Skip to main content</a>
+<header class="obs-header"><div class="obs-bar"><a class="obs-brand" href="/"><svg viewBox="0 0 36 36" width="32" height="32" aria-hidden="true"><path d="M3 8 13 4v24L3 32Z" fill="#85e6ce"/><path d="M15 4 24 8v24l-9-4Z" fill="#42b3b2"/><path d="M26 8 34 4v24l-8 4Z" fill="#d4f7eb"/><path d="M2 24 12 14l9 5L35 9" fill="none" stroke="#102d3c" stroke-width="2.4"/></svg>UK Crime Observatory</a><nav class="obs-nav" aria-label="Observatory"><a href="/">Map</a><a href="/dossier/">Force dossiers</a><a href="/find/">Find similar reports</a><a href="/recover/">Recovery kit</a><a href="/sources/">Appeals index</a><a href="/evidence/">Matching tests</a><a href="/about/">Methods</a></nav><button type="button" class="cmd-trigger-btn" id="cmd-palette-trigger" aria-label="Search the observatory" aria-haspopup="dialog">Search <kbd>⌘K</kbd></button></div></header>
+<main id="main-content" tabindex="-1">
+<div class="kicker">Exploratory study · January 2027</div>
+<h1>Is recorded crime linked to asylum accommodation or shared housing?</h1>
+<p class="sub">We compared official figures for local areas in England and Wales. Every result below pools hundreds of areas.</p>
+
+<aside class="purpose" aria-labelledby="purpose-title">
+<h2 id="purpose-title">What this study is for</h2>
+<p>This study looks for statistical patterns to inform public policy. It must not be used to identify, target or harass any person, household or premises.</p>
+<ul>
+<li><b>No locations.</b> We hold no addresses and show no map points, individual areas or rankings.</li>
+<li><b>No blame.</b> Area totals cannot show who committed a crime or who was harmed. They can include crimes against the people who live in this accommodation, as well as the effects of protests and changes in policing.</li>
+<li><b>No proof of cause.</b> Accommodation is not spread at random, so other features of an area can explain a pattern.</li>
+</ul>
+</aside>
+
+<nav class="jump" aria-label="On this page"><a href="#asylum">Asylum accommodation</a><a href="#between">Why raw comparisons mislead</a><a href="#hmo">Shared housing (HMOs)</a><a href="#context">National and regional totals</a><a href="#method">Method and data</a></nav>
+
+<div id="status" role="status">Loading results…</div>
+<noscript><p>Turn on JavaScript to see the charts, or read the <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/ACCOMMODATION_STUDY.md">full write-up</a>.</p></noscript>
+
+<div id="results" hidden>
+<section id="asylum">
+<h2>Asylum accommodation: changes within the same area</h2>
+<p class="finding" id="asylum-finding"></p>
+<p id="asylum-intro"></p>
+<div class="card">
+<div class="legend"><span class="k1">Hotels</span><span class="k2">Dispersal housing</span></div>
+<div id="within-chart" class="forest"></div>
+<p class="axis-note">Difference in recorded offences for one more accommodated person per 1,000 residents. Lines show 95% intervals.</p>
+</div>
+<p class="note" id="asylum-scale"></p>
+<details><summary>See every estimate and check</summary><div class="scroll" tabindex="0" role="region" aria-label="Estimates and checks for asylum accommodation"><table id="within-table"></table></div>
+<p class="note">The lead check asks whether accommodation a year later is associated with crime today. A clear result there would suggest areas were already on different paths. The corrected p-value allows for running 12 tests.</p></details>
+</section>
+
+<section id="between">
+<h2>Why raw comparisons between areas mislead</h2>
+<p class="finding" id="between-finding"></p>
+<p>Areas with more asylum accommodation tend to be denser and to have higher unemployment, and those places also record more crime. This chart compares different areas in the year to June 2026, before and after allowing for population density, unemployment, the share of students and region.</p>
+<div class="card">
+<div class="controls" role="group" aria-label="Type of accommodation"><button type="button" data-exposure="dispersal" aria-pressed="true">Dispersal housing</button><button type="button" data-exposure="hotel" aria-pressed="false">Hotels</button></div>
+<div class="legend"><span class="k0">Unadjusted</span><span class="k1">Adjusted</span></div>
+<div id="between-chart" class="forest"></div>
+<p class="axis-note">Difference in recorded offences per resident for one more accommodated person per 1,000 residents. Lines show 95% intervals.</p>
+</div>
+</section>
+
+<section id="hmo">
+<h2>Shared housing: differences between areas in England</h2>
+<p>A house in multiple occupation (HMO) is a rented home shared by at least three tenants from more than one household. HMOs are part of the ordinary private rented sector. We analyse them separately, and they are not a measure of asylum accommodation.</p>
+<p class="finding" id="hmo-finding"></p>
+<div class="card">
+<div class="legend"><span class="k0">Unadjusted</span><span class="k1">Adjusted</span></div>
+<div id="hmo-chart" class="forest"></div>
+<p class="axis-note" id="hmo-axis"></p>
+</div>
+<div class="caution"><b>Read this with care.</b> This comparison is weaker than the one above because it sets different areas side by side. Council estimates of HMOs are too inconsistent from year to year to follow changes within an area. The adjustment leaves out things that often go with shared housing, such as the amount of private renting, how often residents move and busy town centres. The figures also cannot show whether HMO residents were involved in any offence, as victims or otherwise.</div>
+<details><summary>See every estimate and check</summary><div class="scroll" tabindex="0" role="region" aria-label="Estimates and checks for shared housing"><table id="hmo-table"></table></div></details>
+</section>
+
+<section id="context">
+<h2>National and regional totals</h2>
+<p>These totals describe where accommodation is. They say nothing about crime.</p>
+<div class="grid">
+<div class="card"><h3>People in asylum accommodation, UK</h3><div class="legend"><span class="k1">Hotels</span><span class="k2">Dispersal housing</span><span class="k3">Other</span></div><div id="trend"></div><p class="note" id="trend-note"></p></div>
+<div class="card"><h3 id="region-title"></h3><div class="scroll" tabindex="0" role="region" aria-label="Asylum accommodation by region"><table id="region-table"></table></div><p class="axis-note">The rate includes all types of accommodation.</p></div>
+</div>
+<div class="card"><h3 id="hmo-region-title"></h3><div class="scroll" tabindex="0" role="region" aria-label="HMOs by region"><table id="hmo-region-table"></table></div></div>
+</section>
+</div>
+
+<section id="method">
+<h2>Method and data</h2>
+<p>For asylum accommodation we follow each area over 14 quarters, from January 2023 to June 2026, the period for which hotel figures exist by area. The model compares each area with itself and removes changes shared across the same police force, such as a new recording system. For HMOs we compare English areas in the year to March 2025. Larger areas carry more weight. We chose six outcomes used in our earlier <a href="/#interventions">district comparisons</a> and adjusted for the number of tests.</p>
+<p id="coverage"></p>
+<p>The analysis plan was written before the figures were joined, but the plan and results were published together, so treat the study as exploratory. Three and a half years is a short window, and a pattern confined to a few streets would be hard to see in totals for a whole area. An <a href="https://doi.org/10.1162/REST_a_00337">earlier study</a> of asylum dispersal in the late 1990s and early 2000s found a modest rise in property crime and no effect on violent crime.</p>
+<p>Our earlier comparisons of three large accommodation sites are in the <a href="/?intervention=INT-COHORT-LARGE-SITES#interventions">Interventions tab</a>. None found a clear change.</p>
+<ul class="links">
+<li><a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/ACCOMMODATION_STUDY.md">Full write-up</a></li>
+<li><a href="https://github.com/postrv/uk-crime-observatory/blob/main/data/accommodation/PROTOCOL.md">Analysis plan</a></li>
+<li><a href="/data/accommodation.json" download>Results (JSON)</a></li>
+<li><a href="https://github.com/postrv/uk-crime-observatory/blob/main/figures/fig11_asylum_accommodation_and_crime.png">Figure: asylum accommodation</a></li>
+<li><a href="https://github.com/postrv/uk-crime-observatory/blob/main/figures/fig12_shared_housing_and_crime.png">Figure: shared housing</a></li>
+</ul>
+<h3>Sources</h3>
+<ul class="sources">
+<li>Home Office, <a href="https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables">asylum seekers in receipt of support by local authority</a> (Asy_D11), 26 November 2026</li>
+<li>Home Office, <a href="https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables">police recorded crime by community safety partnership</a>, 22 October 2026</li>
+<li>Ministry of Housing, Communities and Local Government, <a href="https://www.gov.uk/government/statistical-data-sets/local-authority-housing-statistics-open-data">Local Authority Housing Statistics</a>, 2024 to 2025</li>
+<li>Office for National Statistics, <a href="https://www.nomisweb.co.uk/datasets/pestsyoala">mid-2024 population estimates</a> and <a href="https://www.nomisweb.co.uk/sources/census_2021">Census 2021</a></li>
+</ul>
+</section>
+<footer>Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>. Source organisations do not endorse this analysis. <a href="/about/#freshness">Report an error</a> · <a href="/#interventions">Back to Interventions</a></footer>
+</main>
+</body>
+</html>

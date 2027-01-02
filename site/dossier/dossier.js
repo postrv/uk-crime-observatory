@@ -1,4 +1,4 @@
-/* Force 360° Accountability Dossier Controller (v0.9.0)
+/* Force 360° Accountability Dossier Controller
  * Renders /dossier/ (46-force searchable directory) and /dossier/?force=<slug> (printable 360° brief).
  * Strictly enforces unit-separation across Home Office, ONS CSS, CPS, HMCTS, POCA ARIS & active appeals.
  */
@@ -46,27 +46,48 @@
     return "grade-na";
   }
 
-  function quadCls(q) {
-    if (q === "High-Volume / High-Harm") return "pill-emerald";
-    if (q === "High-Volume / Low-Harm") return "pill-amber";
-    if (q === "Low-Volume / High-Harm") return "pill-navy";
-    return "pill-crimson";
-  }
+  const QUADRANTS = {
+    "High-Volume / High-Harm": ["Both rates above median", "pill-emerald"],
+    "High-Volume / Low-Harm": ["Only unweighted rate above median", "pill-amber"],
+    "Low-Volume / High-Harm": ["Only weighted rate above median", "pill-navy"],
+    "Low-Volume / Low-Harm": ["Both rates below median", "pill-crimson"],
+  };
+  const quadPill = (q) => {
+    if (!q) return "";
+    const [label, cls] = QUADRANTS[q] || [String(q).startsWith("Non-Territorial") ? "Outside the 42-force comparison" : q, "pill-slate"];
+    return `<span class="pill ${cls}">${esc(label)}</span>`;
+  };
+  const ALIASES = {
+    metropolitan: "met london", "city-of-london": "city of london", "greater-manchester": "gmp",
+    "northern-ireland": "psni belfast", scotland: "scottish", btp: "rail",
+    "west-midlands": "birmingham", "west-yorkshire": "leeds", merseyside: "liverpool",
+    "avon-and-somerset": "bristol", northumbria: "newcastle", "south-wales": "cardiff",
+  };
+  const TRENDS = { scotland: ["annual", ""], "northern-ireland": ["psni", ""], "greater-manchester": ["gmp", ""], btp: ["providers", "British Transport Police"] };
+  const trendLink = (slug, name) => {
+    const [source, area] = TRENDS[slug] || ["providers", name];
+    return "/?" + new URLSearchParams(area ? { source, area } : { source }) + "#nations";
+  };
+  const shorten = (text, max) => {
+    if (text.length <= max) return text;
+    const cut = text.slice(0, max);
+    return cut.slice(0, cut.lastIndexOf(" ") > 0 ? cut.lastIndexOf(" ") : max).replace(/[,;:.\s]+$/, "") + "…";
+  };
 
-  async function fetchJson(url) {
-    const res = await fetch(url, { cache: "no-store" });
+  async function fetchJson(url, live = false) {
+    const res = await fetch(url, { cache: live ? "no-store" : "no-cache", signal: AbortSignal.timeout?.(live ? 8000 : 20000) });
     if (!res.ok) throw new Error(`HTTP ${res.status} loading ${url}`);
     return res.json();
   }
 
   async function loadAppeals() {
     try {
-      const data = await fetchJson("/v1/appeals");
+      const data = await fetchJson("/v1/appeals", true);
       if (data?.lineage?.object_key === "d1/appeals_public" && Array.isArray(data.items)) {
-        return { source: "live /v1/appeals", items: data.items };
+        return { source: "Live reviewed register", items: data.items, live: true };
       }
     } catch { /* The other sections remain usable when the live register is offline. */ }
-    return { source: "unavailable", items: [] };
+    return { source: "Unavailable", items: [], live: false };
   }
 
   const APP = {
@@ -93,6 +114,7 @@
   }
 
   function render14YrSparkline(forceName, historical) {
+    if (!historical) return `<p class="muted">The long-run series could not be loaded. Reload the page to try again.</p>`;
     const pq = historical?.pfa_quarterly;
     const seriesMap = pq?.forces?.[forceName];
     if (!pq || !seriesMap) return `<p class="muted">14-year Home Office PFA quarterly series covers the 43 England &amp; Wales territorial forces only.</p>`;
@@ -143,7 +165,7 @@
           <text x="${W - pad.r}" y="${H - 7}" text-anchor="end" font-size="9.5" fill="#0f766e">${esc(quarters[quarters.length - 1])}</text>
         </svg>
       </div>
-      <p class="muted" style="margin-top:6px"><strong>${esc(key)}</strong> (${quarters.length} quarters): YE Jun 2013 <strong>${fmtInt(first4)}</strong> → YE Jun 2026 <strong>${fmtInt(last4)}</strong> (${pctChange != null ? `${pctChange > 0 ? "+" : ""}${pctChange.toFixed(1)}%` : "—"}). Home Office recording-rule changes affect long-run counts. <a href="/downloads/pfa_quarterly_2012_2026.parquet">Parquet ↓</a></p>`;
+      <p class="muted" style="margin-top:6px"><strong>${esc(key)}</strong> (${quarters.length} quarters): YE Jun 2013 <strong>${fmtInt(first4)}</strong> → YE Jun 2026 <strong>${fmtInt(last4)}</strong> (${pctChange != null ? `${pctChange > 0 ? "+" : ""}${pctChange.toFixed(1)}%` : "—"}). Home Office recording-rule changes affect long-run counts. <span class="no-print"><a href="/downloads/pfa_quarterly_2012_2026.csv">CSV ↓</a> · <a href="/downloads/pfa_quarterly_2012_2026.parquet">Parquet ↓</a></span></p>`;
   }
 
   function extractForceOffenceExtremes(forceName, allCrime) {
@@ -179,106 +201,98 @@
     };
   }
 
+  function matches(d, f) {
+    if (f.nation === "ew" && d.jurisdiction !== "England & Wales") return false;
+    if (f.nation === "devolved" && d.jurisdiction === "England & Wales") return false;
+    if (f.grade === "DF" ? !["D", "F"].includes(d.transparency_grade) : f.grade !== "all" && d.transparency_grade !== f.grade) return false;
+    if (f.quadrant !== "all" && d.quadrant !== f.quadrant) return false;
+    const hay = [d.force_name, d.slug, d.jurisdiction, d.wdtk_slug, ALIASES[d.slug], "police constabulary service"].join(" ").toLowerCase().replace(/&/g, "and");
+    return f.q.toLowerCase().replace(/&/g, "and").split(/[\s,]+/).filter(Boolean).every((t) => hay.includes(t));
+  }
+
+  function drawDirectoryResults() {
+    const dir = APP.dossiersBundle?.directory || [];
+    const filtered = dir.filter((d) => matches(d, APP.dirFilter));
+    $("#dir-count").innerHTML = `Showing <strong>${filtered.length}</strong> of <strong>${dir.length}</strong> UK police forces.`;
+    $("#dir-grid").innerHTML = filtered.map((d) => {
+      const n = (d.recommended_foi_campaigns || []).length;
+      const href = `/dossier/?force=${encodeURIComponent(d.slug)}`;
+      return `
+            <article class="dir-card">
+              <div class="dir-card-top">
+                <div>
+                  <h2>${esc(d.force_name)}</h2>
+                  <span class="muted" style="font-size:12px">${esc(d.jurisdiction)}</span>
+                </div>
+                <span class="grade-badge ${gradeCls(d.transparency_grade)}" title="Data coverage grade">${d.transparency_grade ? `Grade ${esc(d.transparency_grade)}` : "Separate"}</span>
+              </div>
+              ${d.quadrant ? `<div>${quadPill(d.quadrant)}</div>` : ""}
+              ${d.volume_charge_pct != null ? `<div class="dir-stats">
+                <div><span>Charged</span><strong>${fmtPct(d.volume_charge_pct, 1)}</strong></div>
+                <div><span>Weighted</span><strong>${fmtPct(d.harm_weighted_charge_pct, 1)}</strong></div>
+                <div><span>ONS severity</span><strong>${fmtNum(d.css_fy2024_25, 1)}</strong></div>
+              </div>` : `<p class="muted dir-note">Separate statistics. Open the dossier for this force’s own series.</p>`}
+              <div class="dir-card-foot">
+                <span class="muted" style="font-size:12px">${n} FOI ${n === 1 ? "topic" : "topics"}</span>
+                <a class="btn btn-primary" href="${href}" aria-label="Open ${esc(d.force_name)} dossier">Open dossier →</a>
+              </div>
+            </article>`;
+    }).join("") || '<p class="dir-empty">No force matches these filters. <button type="button" class="btn btn-outline" id="dir-reset">Clear filters</button></p>';
+    $("#dir-reset")?.addEventListener("click", () => {
+      APP.dirFilter = { q: "", nation: "all", grade: "all", quadrant: "all" };
+      renderDirectory();
+      $("#dir-search").focus();
+    });
+  }
+
   function renderDirectory() {
     const root = $("#dossier-root");
-    const db = APP.dossiersBundle;
-    const dir = db?.directory || [];
     const f = APP.dirFilter;
-    const qLower = f.q.trim().toLowerCase();
-
-    const filtered = dir.filter((d) => {
-      if (f.nation === "ew" && d.jurisdiction !== "England & Wales") return false;
-      if (f.nation === "devolved" && d.jurisdiction === "England & Wales") return false;
-      if (f.grade === "A" && d.transparency_grade !== "A") return false;
-      if (f.grade === "B" && d.transparency_grade !== "B") return false;
-      if (f.grade === "C" && d.transparency_grade !== "C") return false;
-      if (f.grade === "DF" && !["D", "F"].includes(d.transparency_grade)) return false;
-      if (f.quadrant !== "all" && d.quadrant !== f.quadrant) return false;
-      if (qLower && !d.force_name.toLowerCase().includes(qLower) && !d.slug.toLowerCase().includes(qLower) && !d.jurisdiction.toLowerCase().includes(qLower)) return false;
-      return true;
-    });
-
+    const opt = (key, value, label) => `<option value="${esc(value)}" ${f[key] === value ? "selected" : ""}>${esc(label)}</option>`;
     root.innerHTML = `
       <div class="dir-intro">
         <div>
-          <span class="kicker">Multi-Agency Force Accountability · v0.9.0 · 46 UK Forces</span>
-          <h1>Force 360° Accountability Dossiers</h1>
-          <p class="muted">Select any of the 43 England &amp; Wales territorial forces, British Transport Police, Police Scotland, or PSNI for a printable multi-agency brief uniting available charge rates, court statistics, public appeals and information requests. England and Wales measures have separate coverage. Grades describe data availability using the Observatory’s own criteria.</p>
+          <span class="kicker">46 UK police forces</span>
+          <h1>Force dossiers</h1>
+          <p class="muted">Printable briefs for the 43 territorial forces in England and Wales, British Transport Police, Police Scotland and the Police Service of Northern Ireland. Each brings together the charge rates, court statistics, public appeals and information requests available for that force. Grades describe data availability using the Observatory’s own criteria.</p>
         </div>
       </div>
 
       <div class="charter-box">
-        <strong>Reading the figures</strong> · Police count offences, the CPS counts decisions and prosecutions, and courts count cases. The figures cannot track a case from report to conviction. <a href="/about/#justice">Methods and sources</a>
+        <strong>Reading the figures</strong> · <em>Charged</em> is the share of recorded offences with a charge or summons. <em>Weighted</em> gives more weight to more severe offences. Police count offences, the CPS counts decisions and prosecutions, and courts count cases, so the figures cannot track a case from report to conviction. <a href="/about/#justice">Methods and sources</a>
       </div>
 
       <section class="paper">
         <div class="dir-controls">
           <label>Search force or nation
-            <input type="search" id="dir-search" value="${esc(f.q)}" placeholder="e.g. Dorset, Merseyside, Scotland…">
+            <input type="search" id="dir-search" value="${esc(f.q)}" placeholder="e.g. Dorset, Merseyside, Scotland…" autocomplete="off">
           </label>
           <label>Jurisdiction
-            <select id="dir-nation">
-              <option value="all" ${f.nation === "all" ? "selected" : ""}>All 46 UK forces</option>
-              <option value="ew" ${f.nation === "ew" ? "selected" : ""}>England &amp; Wales territorial (43)</option>
-              <option value="devolved" ${f.nation === "devolved" ? "selected" : ""}>Devolved &amp; Specialist (3)</option>
+            <select id="dir-nation" data-filter="nation">
+              ${opt("nation", "all", "All 46 UK forces")}${opt("nation", "ew", "England & Wales territorial (43)")}${opt("nation", "devolved", "Devolved and specialist (3)")}
             </select>
           </label>
           <label>Data coverage grade
-            <select id="dir-grade">
-              <option value="all" ${f.grade === "all" ? "selected" : ""}>All grades</option>
-              <option value="A" ${f.grade === "A" ? "selected" : ""}>Grade A (90–100)</option>
-              <option value="B" ${f.grade === "B" ? "selected" : ""}>Grade B (80–89)</option>
-              <option value="C" ${f.grade === "C" ? "selected" : ""}>Grade C (70–79)</option>
-              <option value="DF" ${f.grade === "DF" ? "selected" : ""}>Grade D–F (&lt;70)</option>
+            <select id="dir-grade" data-filter="grade">
+              ${opt("grade", "all", "All grades")}${opt("grade", "A", "Grade A (90–100)")}${opt("grade", "B", "Grade B (80–89)")}${opt("grade", "C", "Grade C (70–79)")}${opt("grade", "DF", "Grade D–F (below 70)")}
             </select>
           </label>
-          <label>Harm vs. Volume Quadrant
-            <select id="dir-quadrant">
-              <option value="all" ${f.quadrant === "all" ? "selected" : ""}>All quadrants</option>
-              <option value="High-Volume / High-Harm" ${f.quadrant === "High-Volume / High-Harm" ? "selected" : ""}>High-Volume / High-Harm</option>
-              <option value="High-Volume / Low-Harm" ${f.quadrant === "High-Volume / Low-Harm" ? "selected" : ""}>High-Volume / Low-Harm</option>
-              <option value="Low-Volume / High-Harm" ${f.quadrant === "Low-Volume / High-Harm" ? "selected" : ""}>Low-Volume / High-Harm</option>
-              <option value="Low-Volume / Low-Harm" ${f.quadrant === "Low-Volume / Low-Harm" ? "selected" : ""}>Low-Volume / Low-Harm</option>
+          <label>Charge rates against the median
+            <select id="dir-quadrant" data-filter="quadrant">
+              ${opt("quadrant", "all", "All groups")}${Object.entries(QUADRANTS).map(([q, [label]]) => opt("quadrant", q, label)).join("")}
             </select>
           </label>
         </div>
-        <p class="muted" style="margin-bottom:14px">Showing <strong>${filtered.length}</strong> of <strong>${dir.length}</strong> UK police forces.</p>
-        <div class="dir-grid">
-          ${filtered.map((d) => `
-            <article class="dir-card">
-              <div class="dir-card-top">
-                <div>
-                  <h3>${esc(d.force_name)}</h3>
-                  <span class="muted" style="font-size:12px">${esc(d.jurisdiction)}</span>
-                </div>
-                <span class="grade-badge ${gradeCls(d.transparency_grade)}">${d.transparency_grade ? `Grade ${esc(d.transparency_grade)}` : "Separate"}</span>
-              </div>
-              ${d.quadrant ? `<div><span class="pill ${quadCls(d.quadrant)}">${esc(d.quadrant)}</span></div>` : ""}
-              <div class="dir-stats">
-                <div><span>Vol Chg</span><strong>${d.volume_charge_pct != null ? fmtPct(d.volume_charge_pct, 1) : "—"}</strong></div>
-                <div><span>Harm Chg</span><strong>${d.harm_weighted_charge_pct != null ? fmtPct(d.harm_weighted_charge_pct, 1) : "—"}</strong></div>
-                <div><span>ONS CSS</span><strong>${d.css_fy2024_25 != null ? fmtNum(d.css_fy2024_25, 1) : "—"}</strong></div>
-              </div>
-              <div class="dir-card-foot">
-                <span class="muted" style="font-size:12px">${(d.recommended_foi_campaigns || []).length} FOI routes</span>
-                <a class="btn btn-primary" href="/dossier/?force=${encodeURIComponent(d.slug)}">Open 360° Dossier →</a>
-              </div>
-            </article>`).join("")}
-        </div>
+        <p class="muted" id="dir-count" role="status" style="margin-bottom:14px"></p>
+        <div class="dir-grid" id="dir-grid"></div>
       </section>
     `;
-
-    const sEl = $("#dir-search");
-    sEl?.addEventListener("input", (e) => {
-      APP.dirFilter.q = e.target.value;
-      const pos = e.target.selectionStart;
-      renderDirectory();
-      const n = $("#dir-search");
-      if (n) { n.focus(); if (pos != null) n.setSelectionRange(pos, pos); }
-    });
-    $("#dir-nation")?.addEventListener("change", (e) => { APP.dirFilter.nation = e.target.value; renderDirectory(); });
-    $("#dir-grade")?.addEventListener("change", (e) => { APP.dirFilter.grade = e.target.value; renderDirectory(); });
-    $("#dir-quadrant")?.addEventListener("change", (e) => { APP.dirFilter.quadrant = e.target.value; renderDirectory(); });
+    drawDirectoryResults();
+    $("#dir-search").addEventListener("input", (e) => { APP.dirFilter.q = e.target.value; drawDirectoryResults(); });
+    root.querySelectorAll("[data-filter]").forEach((el) => el.addEventListener("change", () => {
+      APP.dirFilter[el.dataset.filter] = el.value;
+      drawDirectoryResults();
+    }));
   }
 
   function renderSingleForce(slug) {
@@ -286,11 +300,12 @@
     const db = APP.dossiersBundle;
     const dos = Object.hasOwn(db.dossiers, slug) ? db.dossiers[slug] : null;
     if (!dos) {
-      root.innerHTML = `<div class="warning">Force <code>${esc(slug)}</code> was not found in the 46-force register. <a href="/dossier/">Browse all 46 forces →</a></div>`;
+      document.title = "Force not found · UK Crime Observatory";
+      root.innerHTML = `<h1>Force not found</h1><div class="warning">There is no dossier for <code>${esc(slug)}</code>. <a href="/dossier/">Browse all 46 forces →</a></div>`;
       return;
     }
 
-    document.title = `${dos.force_name} · Force 360° Accountability Dossier · UK Crime Observatory`;
+    document.title = `${dos.force_name} force dossier · UK Crime Observatory`;
 
     const po = dos.police_outcomes_ye_jun2026 || {};
     const css = dos.ons_crime_severity;
@@ -305,7 +320,7 @@
     const extremes = isEW ? extractForceOffenceExtremes(dos.force_name, APP.allCrime) : null;
 
     // Stage 4 active appeals + CorridorEngine
-    const live = APP.appeals?.source === "live /v1/appeals";
+    const live = Boolean(APP.appeals?.live);
     const day = new Date().toISOString().slice(0, 10);
     const allAppeals = (APP.appeals?.items || []).filter(a => a.checked <= day && day <= a.expires);
     const forceAppeals = allAppeals.filter((a) => String(a.force || "").toLowerCase() === slug);
@@ -328,12 +343,11 @@
       }
     }
 
-    // Stage 5 FOI queue enriched from foi_bundle.json
     const campById = new Map((APP.foi?.campaigns || []).map((c) => [c.id, c]));
-    const linksByCampAndAuth = new Map();
-    for (const ln of APP.foi?.links || []) {
-      linksByCampAndAuth.set(`${ln.campaign_id}::${ln.authority_slug}`, ln);
-    }
+    const regime = APP.foi?.regimes?.[dos.wdtk_slug];
+    const foiLink = (cid) => "/?" + esc(new URLSearchParams(cid ? { campaign: cid, authority: dos.wdtk_slug } : { authority: dos.wdtk_slug }).toString()) + "#foi";
+    const outcomesLink = (id) => "/?" + esc(new URLSearchParams({ force: dos.force_name, offence: id }).toString()) + "#outcomes";
+    const offenceRows = (rows) => rows.map((x) => `<tr><td><a href="${outcomesLink(x.id)}">${esc(x.name)}</a></td><td class="num">${fmtInt(x.recorded)}</td><td class="num"><strong>${fmtPct(x.charge_pct, 1)}</strong></td><td class="num muted">${x.bench_pct != null ? fmtPct(x.bench_pct, 1) : "—"}</td></tr>`).join("");
     const recCamps = dos.recommended_foi_campaigns || [];
 
     const switcherOpts = (db.directory || [])
@@ -362,12 +376,12 @@
     root.innerHTML = `
       <div class="exec-bar">
         <div>
-          <span class="kicker"><a href="/dossier/" class="no-print">← All 46 Forces</a> · Force 360° Accountability Dossier · v0.9.0</span>
+          <span class="kicker"><a href="/dossier/" class="no-print">← All 46 forces</a><span class="no-print"> · </span>Force dossier</span>
           <h1>${esc(dos.force_name)}</h1>
           <p class="muted">
             ${esc(dos.jurisdiction)}
-            ${dos.pfa_code ? ` · ONS Code <code>${esc(dos.pfa_code)}</code>` : ""}
-            ${dos.population_mid2025 ? ` · Mid-2025 pop. <strong>${fmtInt(dos.population_mid2025)}</strong>${dos.suppress_per_capita_default ? " (resident per-capita suppressed)" : ""}` : ""}
+            ${dos.pfa_code ? ` · ONS code <code>${esc(dos.pfa_code)}</code>` : ""}
+            ${dos.population_mid2025 ? ` · Mid-2025 population <strong>${fmtInt(dos.population_mid2025)}</strong>${dos.suppress_per_capita_default ? " (rates per resident withheld)" : ""}` : ""}
           </p>
         </div>
         <div class="exec-actions no-print">
@@ -381,64 +395,67 @@
         <strong>Reading the figures</strong> · Police count offences, the CPS counts decisions and prosecutions, and courts count cases. The figures cannot track a case from report to conviction. <a href="/about/#justice">Methods and sources</a>
       </div>
 
-      ${caveats.length ? `<div class="warning"><strong>Statutory &amp; Data Quality Caveats:</strong><ul style="margin:6px 0 0;padding-left:18px">${caveats.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>` : ""}
+      ${caveats.length ? `<div class="warning"><strong>Before you compare:</strong><ul style="margin:6px 0 0;padding-left:18px">${caveats.map((c) => `<li>${esc(c)}</li>`).join("")}</ul></div>` : ""}
 
       <!-- STAGE 1: CRIME & HARM OUTCOMES -->
       <section class="paper">
         <div class="paper-head">
           <div>
-            <span class="kicker">Stage 1 · Recorded Crime &amp; ONS Crime Severity Harm Outcomes</span>
+            <span class="kicker">1 · Recorded crime and severity</span>
             <h2>Charge or summons rates by count and severity</h2>
             <span class="unit-tag">Unit: ${esc(po.unit || "Police-recorded offences")}</span>
           </div>
           <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap">
-            ${po.quadrant ? `<span class="pill ${quadCls(po.quadrant)}">${esc(po.quadrant)}</span>` : ""}
-            <span class="grade-badge ${gradeCls(tr?.grade)}">${tr ? `Coverage ${esc(tr.grade)} · ${fmtNum(tr.score_0_100, 1)}/100` : "Separate Statutory System"}</span>
+            ${quadPill(po.quadrant)}
+            <span class="grade-badge ${gradeCls(tr?.grade)}">${tr ? `Coverage ${esc(tr.grade)} · ${fmtNum(tr.score_0_100, 1)}/100` : "Separate system"}</span>
           </div>
         </div>
 
         <div class="kpi-grid-4">
           <div class="kpi-box">
-            <span class="lbl">Recorded Offences (${esc(po.period || "YE Jun 2026")})</span>
+            <span class="lbl">Recorded offences (${esc(po.period || "YE Jun 2026")})</span>
             <span class="val">${fmtInt(po.recorded)}</span>
-            <span class="det">${po.qa_status ? "Data check · " + esc(po.qa_status) : "Outside this series"}${po.mean_severity_per_offence != null ? ` · Mean CSS wt ${fmtNum(po.mean_severity_per_offence, 1)}` : ""}</span>
+            <span class="det">${po.qa_status ? "Data check · " + esc(po.qa_status) : "Outside this series"}${po.mean_severity_per_offence != null ? ` · Mean severity ${fmtNum(po.mean_severity_per_offence, 1)}` : ""}</span>
           </div>
           <div class="kpi-box">
-            <span class="lbl">Volume vs ONS Harm Charge</span>
+            <span class="lbl">Unweighted → weighted</span>
             <span class="val">${po.volume_charge_pct != null ? `${fmtPct(po.volume_charge_pct, 2)} → ${fmtPct(po.harm_weighted_charge_pct, 2)}` : "Separate series"}</span>
-            <span class="det">${po.volume_minus_harm_gap_pp != null ? `Gap ${fmtSignedPP(po.volume_minus_harm_gap_pp)} · Weighted rate 95% CI [${fmtNum(po.harm_charge_ci95?.[0], 2)}, ${fmtNum(po.harm_charge_ci95?.[1], 2)}%]` : "Do not pool across statutory systems"}</span>
+            <span class="det">${po.volume_minus_harm_gap_pp != null ? `Gap ${fmtSignedPP(po.volume_minus_harm_gap_pp)} · Weighted rate 95% CI [${fmtNum(po.harm_charge_ci95?.[0], 2)}, ${fmtNum(po.harm_charge_ci95?.[1], 2)}%]` : "Counted under separate rules"}</span>
           </div>
           <div class="kpi-box">
             <span class="lbl">Weighted outcomes</span>
             <span class="val">${po.harm_weighted_victim_attrition_pct != null ? `${fmtPct(po.harm_weighted_victim_attrition_pct, 1)} without victim support` : "—"}</span>
-            <span class="det">${po.harm_weighted_no_suspect_pct != null ? `No suspect ${fmtPct(po.harm_weighted_no_suspect_pct, 1)}` : "See devolved statutory release"}</span>
+            <span class="det">${po.harm_weighted_no_suspect_pct != null ? `No suspect ${fmtPct(po.harm_weighted_no_suspect_pct, 1)}` : "See this nation’s own series"}</span>
           </div>
           <div class="kpi-box">
-            <span class="lbl">ONS Crime Severity (FY 24–25)</span>
+            <span class="lbl">ONS crime severity (2024–25)</span>
             <span class="val">${css?.css_fy2024_25 != null ? fmtNum(css.css_fy2024_25, 2) : "—"}</span>
-            <span class="det">${css?.css_national_rank != null ? `Rank #${fmtInt(css.css_national_rank)}/43 · 5-yr Δ ${css.css_5yr_change_pct > 0 ? "+" : ""}${fmtNum(css.css_5yr_change_pct, 1)}%` : "Suppressed or outside this series"}</span>
+            <span class="det">${css?.css_national_rank != null ? `Rank ${fmtInt(css.css_national_rank)} of 43 · ${css.css_5yr_change_pct > 0 ? "+" : ""}${fmtNum(css.css_5yr_change_pct, 1)}% over five years` : "Not published for this force"}</span>
           </div>
         </div>
 
         ${extremes ? `
-          <p class="muted">High and low refer to charge rates relative to force medians. The tables use estimates adjusted for small counts. Force % is the modelled local rate and Bench % is the expected rate for the local offence mix.</p>
+          <p class="muted">The tables use estimates adjusted for small counts. Force % is the modelled local rate and Bench % is the expected rate for the local offence mix.</p>
           <div class="grid-2" style="margin-top:16px">
             <div>
-              <h3>Highest Charge-Rate Offence Groups (n ≥ 30)</h3>
-              <div class="table-scroll"><table class="data-table"><thead><tr><th>Offence Group</th><th class="num">Recorded</th><th class="num">Force %</th><th class="num">Bench %</th></tr></thead>
-              <tbody>${extremes.top.map((x) => `<tr><td>${esc(x.name)}</td><td class="num">${fmtInt(x.recorded)}</td><td class="num"><strong>${fmtPct(x.charge_pct, 1)}</strong></td><td class="num muted">${x.bench_pct != null ? fmtPct(x.bench_pct, 1) : "—"}</td></tr>`).join("")}</tbody></table></div>
+              <h3>Highest charge rates (30+ offences)</h3>
+              <div class="table-scroll"><table class="data-table"><thead><tr><th>Offence group</th><th class="num">Recorded</th><th class="num">Force %</th><th class="num">Bench %</th></tr></thead>
+              <tbody>${offenceRows(extremes.top)}</tbody></table></div>
             </div>
             <div>
-              <h3>Lowest Charge-Rate Offence Groups (n ≥ 30)</h3>
-              <div class="table-scroll"><table class="data-table"><thead><tr><th>Offence Group</th><th class="num">Recorded</th><th class="num">Force %</th><th class="num">Bench %</th></tr></thead>
-              <tbody>${extremes.bottom.map((x) => `<tr><td>${esc(x.name)}</td><td class="num">${fmtInt(x.recorded)}</td><td class="num"><strong>${fmtPct(x.charge_pct, 1)}</strong></td><td class="num muted">${x.bench_pct != null ? fmtPct(x.bench_pct, 1) : "—"}</td></tr>`).join("")}</tbody></table></div>
+              <h3>Lowest charge rates (30+ offences)</h3>
+              <div class="table-scroll"><table class="data-table"><thead><tr><th>Offence group</th><th class="num">Recorded</th><th class="num">Force %</th><th class="num">Bench %</th></tr></thead>
+              <tbody>${offenceRows(extremes.bottom)}</tbody></table></div>
             </div>
-          </div>` : ""}
+          </div>` : isEW && !APP.allCrime ? `<p class="muted" style="margin-top:14px">Offence breakdowns could not be loaded. Reload the page to try again.</p>` : ""}
 
         <div style="display:flex;gap:10px;flex-wrap:wrap;margin-top:14px" class="no-print">
-          ${isEW ? `<a class="btn btn-outline" href="/?force=${encodeURIComponent(dos.force_name)}#map">Inspect on National Map →</a>
-          <a class="btn btn-outline" href="/?force=${encodeURIComponent(dos.force_name)}#outcomes">Compare 28 Offences →</a>` : ""}
-          <a class="btn btn-outline" href="/#justice">National Justice &amp; Harm Lab →</a>
+          ${isEW ? `<a class="btn btn-outline" href="/?force=${encodeURIComponent(dos.force_name)}#map">Show on map</a>
+          <a class="btn btn-outline" href="/?force=${encodeURIComponent(dos.force_name)}#outcomes">Compare 28 offence groups</a>
+          <a class="btn btn-outline" href="/?force=${encodeURIComponent(slug)}#justice">Compare severity and justice</a>
+          <a class="btn btn-outline" href="${esc(trendLink(slug, dos.force_name))}">Monthly trend</a>`
+          : `<a class="btn btn-primary" href="${esc(trendLink(slug, dos.force_name))}">Explore this series in UK trends →</a>
+          ${slug === "btp" ? '<a class="btn btn-outline" href="/downloads/btp_outcomes.csv">Download BTP outcomes</a>' : `<a class="btn btn-outline" href="/?force=${encodeURIComponent(dos.force_name)}#map">Show on map</a>`}`}
         </div>
       </section>
 
@@ -446,8 +463,8 @@
       <section class="paper">
         <div class="paper-head">
           <div>
-            <span class="kicker">Stage 2 · Separate agency statistics</span>
-            <h2>CPS Prosecution, HMCTS Crown Court &amp; POCA Asset Recovery</h2>
+            <span class="kicker">2 · Separate agency statistics</span>
+            <h2>Prosecutions, Crown Court cases and asset recovery</h2>
           </div>
         </div>
         <div class="grid-3">
@@ -492,13 +509,13 @@
       <section class="paper">
         <div class="paper-head">
           <div>
-            <span class="kicker">Stage 3 · Long-Run Context &amp; Transparency Audit</span>
+            <span class="kicker">3 · Long-run context and transparency</span>
             <h2>Recorded crime since 2012 and data coverage</h2>
           </div>
         </div>
         <div class="grid-2">
           <div>
-            <h3>Quarterly Recorded Crime Trajectory</h3>
+            <h3>Recorded crime by quarter</h3>
             ${render14YrSparkline(dos.force_name, APP.historical)}
           </div>
           <div>
@@ -518,21 +535,21 @@
       <section class="paper">
         <div class="paper-head">
           <div>
-            <span class="kicker">Stage 4 · Reviewed Public Appeals, Coarse Town Corridors &amp; Property Watch</span>
-            <h2>Active Public Appeals (${live ? forceAppeals.length : "unavailable"}) &amp; Recovery Tools</h2>
-            <p class="muted">Register source: ${esc(APP.appeals?.source || "static")} · Reviewed property appeals only; a gap here says nothing about total crime.</p>
+            <span class="kicker">4 · Public appeals and property recovery</span>
+            <h2>Active public appeals (${live ? forceAppeals.length : "unavailable"})</h2>
+            <p class="muted">${esc(APP.appeals?.source || "Unavailable")} · Reviewed property appeals only. A gap here says nothing about total crime.</p>
           </div>
           <div style="display:flex;gap:8px;flex-wrap:wrap" class="no-print">
-            <a class="btn btn-primary" href="/find/">Compare Appeals (/find/) →</a>
-            <a class="btn btn-outline" href="/recover/">Stolen Property Watch Kit →</a>
-            <a class="btn btn-outline" href="/sources/">All 48 Force Routes →</a>
+            <a class="btn btn-primary" href="/find/#force=${encodeURIComponent(slug)}">Find similar reports →</a>
+            <a class="btn btn-outline" href="/recover/">Recovery kit</a>
+            <a class="btn btn-outline" href="/sources/#${encodeURIComponent(slug)}">Appeal sources</a>
           </div>
         </div>
         ${corridorHtml}
         ${forceAppeals.length ? `
           <div class="table-scroll">
-            <table class="data-table">
-              <thead><tr><th>Ref / ID</th><th>Published Place</th><th>Category</th><th>Dates</th><th>Summary &amp; Source</th></tr></thead>
+            <table class="data-table appeals-table">
+              <thead><tr><th>Reference</th><th>Place</th><th>Category</th><th>Dates</th><th>Summary and source</th></tr></thead>
               <tbody>
                 ${forceAppeals.map((a) => `<tr>
                   <td><strong>${esc(a.ref || a.id)}</strong></td>
@@ -543,34 +560,30 @@
                 </tr>`).join("")}
               </tbody>
             </table>
-          </div>` : `<p class="muted">${live ? "No reviewed property appeals are listed for this force." : "The live appeal register could not be reached."} Check <a href="/sources/">force appeal routes</a> or use the local <a href="/recover/">Stolen Property Watch Kit</a>.</p>`}
+          </div>` : `<p class="muted">${live ? "No reviewed property appeals are listed for this force." : "The live appeal register could not be reached."} Check <a href="/sources/#${encodeURIComponent(slug)}">where this force publishes appeals</a> or use the <a href="/recover/">recovery kit</a>.</p>`}
       </section>
 
       <!-- STAGE 5: FORCE-TAILORED CITIZEN FOI QUEUE -->
       <section class="paper">
         <div class="paper-head">
           <div>
-            <span class="kicker">Stage 5 · Freedom of information requests</span>
-            <h2>Force-Tailored Citizen FOI Queue (${recCamps.length} Campaigns)</h2>
-            <p class="muted">Authority slug: <code>${esc(dos.wdtk_slug || "—")}</code> · Check existing disclosures on WhatDoTheyKnow before filing; reserve a slot in the <a href="/#foi">FOI tab</a> to avoid duplicate requests.</p>
+            <span class="kicker">5 · Freedom of information</span>
+            <h2>Draft requests for this force (${recCamps.length})</h2>
+            <p class="muted">Each draft opens in FOI requests, where you can check earlier disclosures and reserve the topic to avoid duplicates.</p>
           </div>
-          <a class="btn btn-outline no-print" href="/#foi">Open Full FOI Launcher →</a>
+          ${recCamps.length ? `<a class="btn btn-outline no-print" href="${foiLink("")}">Open FOI requests →</a>` : ""}
         </div>
         <div class="foi-grid">
           ${recCamps.map((cid) => {
             const c = campById.get(cid);
-            const ln = linksByCampAndAuth.get(`${cid}::${dos.wdtk_slug}`);
             return `
               <article class="foi-tile">
-                <div><span class="pill pill-navy">${esc(cid)}</span> ${ln?.statutory_regime ? `<span class="pill pill-slate">${esc(ln.statutory_regime)}</span>` : ""}</div>
-                <h4>${esc(c?.title || cid)}</h4>
-                <p class="muted" style="font-size:12.5px">${esc((c?.why_it_matters || "").slice(0, 175))}${(c?.why_it_matters || "").length > 175 ? "…" : ""}</p>
-                <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:auto;padding-top:4px" class="no-print">
-                  ${ln?.wdtk_url ? `<a class="btn btn-primary" href="${esc(ln.wdtk_url)}" target="_blank" rel="noopener noreferrer">Draft on WhatDoTheyKnow ↗</a>` : ""}
-                  ${ln?.precheck_url ? `<a class="btn btn-outline" href="${esc(ln.precheck_url)}" target="_blank" rel="noopener noreferrer">Pre-check existing ↗</a>` : ""}
-                </div>
+                <div><span class="pill pill-navy">${esc(cid)}</span> ${regime ? `<span class="pill pill-slate">${esc(regime)}</span>` : ""}</div>
+                <h3>${esc(c?.title || "FOI topic " + cid)}</h3>
+                ${c ? `<p class="muted" style="font-size:12.5px">${esc(shorten(c.why_it_matters || "", 175))}</p>` : ""}
+                <div class="no-print foi-tile-action"><a class="btn btn-outline" href="${foiLink(cid)}">Review draft →</a></div>
               </article>`;
-          }).join("")}
+          }).join("") || '<p class="muted">No draft topics cover this force.</p>'}
         </div>
       </section>
     `;
@@ -581,7 +594,7 @@
       u.searchParams.set("force", next);
       history.pushState(null, "", u.toString());
       renderSingleForce(next);
-      window.scrollTo(0, 0);
+      $("#dos-force-switch")?.focus({ preventScroll: true });
     });
     $("#btn-dos-print")?.addEventListener("click", () => window.print());
     $("#btn-dos-export-json")?.addEventListener("click", () => {
@@ -597,47 +610,73 @@
     });
   }
 
-  async function init() {
-    const status = $("#dossier-status");
-    try {
-      const [dossiersBundle, historical, centroids, allCrime, foi, appeals] = await Promise.all([
-        fetchJson("/data/dossiers_bundle.json"),
-        fetchJson("/data/historical_summary.json").catch(() => null),
-        fetchJson("/data/uk_town_centroids.json").catch(() => null),
-        fetchJson("/data/all_crime_bundle.json").catch(() => null),
-        fetchJson("/data/foi_bundle.json").catch(() => null),
-        loadAppeals(),
-      ]);
-      APP.dossiersBundle = dossiersBundle;
-      APP.historical = historical;
+  // The directory needs one file. A single dossier adds its context on demand.
+  let contextLoading = null;
+  function loadContext() {
+    return contextLoading ??= Promise.all([
+      fetchJson("/data/dossier_context.json").catch(() => null),
+      fetchJson("/data/uk_town_centroids.json").catch(() => null),
+      loadAppeals(),
+    ]).then(([context, centroids, appeals]) => {
+      APP.historical = context?.history || null;
+      APP.allCrime = context?.outcomes || null;
+      APP.foi = context?.foi || null;
       APP.centroids = centroids;
-      APP.allCrime = allCrime;
-      APP.foi = foi;
       APP.appeals = appeals;
-
-      if (status) status.hidden = true;
-
-      const route = () => {
-        const q = new URLSearchParams(window.location.search);
-        const rawForce = q.get("force");
-        if (rawForce) {
-          const slug = resolveForceSlug(rawForce, dossiersBundle);
-          renderSingleForce(slug || rawForce);
-        } else {
-          document.title = "Force 360° Accountability Dossiers · UK Crime & Justice Open Observatory";
-          renderDirectory();
-        }
-      };
-      route();
-      window.addEventListener("popstate", route);
-    } catch (err) {
-      if (status) {
-        status.hidden = false;
-        status.className = "warning";
-        status.textContent = `Could not load Force 360° Dossier data: ${err.message}`;
-      }
-    }
+      if (!context) contextLoading = null;
+    });
   }
 
-  document.addEventListener("DOMContentLoaded", init);
+  let routeSeq = 0;
+  async function route() {
+    const seq = ++routeSeq;
+    const status = $("#dossier-status");
+    const rawForce = new URLSearchParams(window.location.search).get("force");
+    if (!rawForce) {
+      status.hidden = true;
+      document.title = "Force dossiers · UK Crime Observatory";
+      renderDirectory();
+      return;
+    }
+    const slug = resolveForceSlug(rawForce, APP.dossiersBundle);
+    if (slug) {
+      status.hidden = false;
+      status.className = "status-note";
+      status.textContent = "Loading force dossier…";
+      await loadContext();
+      if (seq !== routeSeq) return;
+    }
+    status.hidden = true;
+    renderSingleForce(slug || rawForce);
+  }
+
+  async function init() {
+    const status = $("#dossier-status");
+    status.hidden = false;
+    status.className = "status-note";
+    if (new URLSearchParams(window.location.search).get("force")) loadContext();
+    try {
+      APP.dossiersBundle = await fetchJson("/data/dossiers_bundle.json");
+    } catch (err) {
+      console.warn(err);
+      status.className = "warning";
+      status.innerHTML = 'Force dossiers could not be loaded. <button type="button" class="btn btn-outline">Try again</button>';
+      status.querySelector("button").onclick = init;
+      return;
+    }
+    route();
+    window.addEventListener("popstate", route);
+    window.CommandPalette?.init({
+      onNavigate(href) {
+        const url = new URL(href, location.href);
+        if (url.pathname !== "/dossier/") return false;
+        history.pushState(null, "", url.pathname + url.search);
+        route();
+        window.scrollTo(0, 0);
+        return true;
+      },
+    });
+  }
+
+  init();
 })();

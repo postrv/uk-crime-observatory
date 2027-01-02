@@ -2,7 +2,7 @@
 
 [Open UK trends](https://uk-crime-observatory.laurence-avent.workers.dev/#nations) · [Source and checksum register](../site/data/nations.json) · [Build and verification](../pipeline/nations_v6.py)
 
-Choose a source, place, offence, measure and period. Select a bar to move the end of the chart. The date menu also moves forward. **Keep this view to compare** holds the current explanation beside a second selection. **Download selected series** exports the time series up to the selected period with quality flags and a publisher link. Choices stay in the page. The browser requests one public dataset per source.
+Choose a source, place, offence, measure and period. Select a bar to move the end of the chart. The date menu also moves forward. **Keep this view to compare** holds the current explanation beside a second selection. **Download selected series** exports the time series up to the selected period with quality flags and a publisher link. The chosen source and area appear in the page URL, for example `/?source=psni&area=...#nations`, so you can share that view. The area is left out when it is the source's default, and an unrecognised value opens the default. Offence, measure and period choices stay in the page. The browser requests one public dataset per source.
 
 This is a release snapshot captured on 27 December 2026. Different rows have different end dates. Only compare figures with compatible reporting rules, geography and time basis. No source here establishes a link between individual incidents.
 

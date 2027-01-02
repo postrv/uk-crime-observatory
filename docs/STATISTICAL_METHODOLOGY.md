@@ -164,15 +164,18 @@ Use the repository's [pinned dependencies](../requirements.txt) and run the foll
 
 ```sh
 python pipeline/release.py --model
-node --test site/test/*.mjs infra/worker/test/*.mjs
+node --test site/test/*.test.mjs infra/worker/test/*.mjs
+python pipeline/build_analyst_kit.py
 python audit_observatory.py
 ```
+
+The audit inspects the analyst kit, so build the kit first. The [build guide](../pipeline/README.md) lists the remaining checks.
 
 The [original pilot](../data/astra_pilot_ref/README.md) covered seven groups, with a 42-force comparison pool and separate Humberside quality flags. Its [model](../stats/national_observatory_model.py), [results](../results/national_observatory_results.json) and [scorecards](../results/force_scorecards_ye_jun2026.csv) remain available for replication. Its direct standardisation applies a common burglary composition to each force. The newer comparison above applies other forces' rates to each selected force's own mix. These answer different questions.
 
 Use [revised results](../results/all_crime_revised.json) for current comparisons. The [earlier national snapshot](../results/all_crime_observatory_results.json) remains only to reproduce the input digest of the [second forecast register](../data/prospective_predictions_v2.json). The [first register](../data/prospective_predictions.json) is also preserved.
 
-Each register links ten specifications in order using SHA-256. Verification checks the contents against the published commitment. Independent publication history is needed to establish when a forecast was public. Score only against the stated release and denominator. Leave ambiguous thresholds inconclusive, document revisions separately and keep pilot prediction 05 on hold pending clarification of its conflicting date labels.
+Each register links ten specifications in order using SHA-256. Verification checks the contents against the published commitment, and the generators refuse to overwrite an existing register. Independent publication history is needed to establish when a forecast was public. Score only against the stated release and denominator. Leave ambiguous thresholds inconclusive, document revisions separately and keep pilot prediction 05 on hold pending clarification of its conflicting date labels.
 
 ## 10. Quasi-experimental policy evaluation and retrospective validation
 
@@ -213,15 +216,19 @@ The model fits log quarterly counts or log daily counts by month with trend, sea
 
 ### Retrospective validation and decision-curve net benefit
 
-To test whether the open-data local recurrence screen ([recurrence.js](../site/recurrence.js)) adds genuine investigative value over simple hotspot triage, the [validation benchmark](../stats/retrospective_validation.py) runs deterministically (`seed = 20261227`, $B = 999$ permutations) across **37,311 real Police.uk records** from 4 held-out forces with 36 complete months (`2023-11` to `2026-10`, 8 force $\times$ category panels) and **192 whole-series injection trials** keeping each linked series intact inside disjoint 12-month holdout blocks (zero train/test leakage):
+The [validation benchmark](../stats/retrospective_validation.py) compares the [recurrence screen](../site/recurrence.js) with ranking by busiest location and with random selection. It uses 37,311 Police.uk reports from November 2023 to October 2026 in four city centres, covering eight force and category panels. The run is deterministic (`seed = 20261227`, 999 permutations). Each of 192 trials adds one synthetic series inside a 12-month block. The trials reuse 24 backgrounds, so they are neither independent investigations nor a test on unseen forces. Anchors exclude the busiest 15% of locations, which can favour recurrence over the busy-location baseline. See the [full account](RETROSPECTIVE_VALIDATION.md).
 
-- **Null calibration vs real urban overdispersion.** Under exact exchangeable month-label shuffles, the Holm-adjusted $\alpha = 0.05$ permutation screen flags 3.8% of 6-month windows ($n = 240$) and 2.5% of 12-month windows ($n = 120$), verifying mathematical calibration. On real un-injected urban Police.uk windows, however, 89.6% (6m) and 100.0% (12m) flag (and 93.8%–100.0% under 2-month block permutations), showing genuine real-world departure from month exchangeability (repeat venues, seasonal surges, recording batches).
-- **Whole-series recall, AUPRC and analyst workload.** Across 192 trials, the recurrence screen achieves 17.7% / 28.6% / 36.5% confirmed-series recall at Top-1 / Top-3 / Top-5 budgets ($1.89\times$–$3.89\times$ the busy-location baseline's 9.4%; $18\times$–$43\times$ workload-matched random sampling at 0.4%–2.0%) and mean AUPRC $0.134$ vs $0.064$ ($2.08\times$). At 45 minutes per reviewed window, analyst time per corroborated discovery drops 47%–67% (Top-1: 254 vs 480 min; Top-3: 471 vs 1,440 min; random: 10,899 min). However, snap-point dilution lowers Top-5 recall from 54.2% (single snapped site) to 18.8% (2–3 snapped streets), precision remains 11.4%–17.7%, and dense high-volume centres (Leeds 0%) resist coarse open-data triage.
-- **Vickers–Elkin operational decision-curve net benefit.** Treating false-lead review harm relative to corroborated-series benefit via threshold probability $p_t$ ([investigative value framework](INVESTIGATIVE_VALUE.md)), net benefit per 100 analyst-hours is:
+- **Flag rates.** When month labels are shuffled, the Holm-adjusted screen at $\alpha = 0.05$ flags 9 of 240 six-month windows (3.8%) and 3 of 120 twelve-month windows (2.5%). On observed windows without injected cases it flags 43 of 48 and 24 of 24. Shuffling two-month blocks leaves 93.8% and 100% flagged. Repeat venues, seasonal surges and recording batches can all produce this. The true links are unknown, so these are flag rates and cannot be read as false-positive rates.
+- **Recovery of simulated series.** Reviewing the top one, three and five windows recovers 17.7%, 28.6% and 36.5% of injected series. The busy-location baseline recovers 9.4% at each budget and random selection 0.4% to 2.0%. Between 11.4% and 17.7% of reviewed windows are positive. Top-five recovery falls from 54.2% when a series sits on one point to 18.8% when it is spread over two or three points with some reports missing. It is 0% in central Leeds.
+- **Average precision proxy.** The legacy `mean_auprc` field holds a proxy that gives tied positions fractional credit. Its mean is 0.134 for recurrence and 0.064 for busy locations across the 191 trials with a positive window. Read the recovery counts first.
+- **Assumed review time.** At an assumed 45 minutes per window, the simulated time per recovered series is 254, 471 and 617 minutes, against 480, 1,440 and 2,400 for busy locations. These figures restate the recovery counts. No police time was measured.
+- **Decision-curve net benefit.** The [investigative value framework](INVESTIGATIVE_VALUE.md) weighs $FP$ false leads against $TP$ positive windows at a threshold probability $p_t$. The denominator $N$ is every candidate window, including those never reviewed (300,370 here). Multiplying by $6000/m$, the number of $m$-minute windows in 100 hours, scales the result to 100 hours of candidate capacity:
 
-$$\mathrm{NB}(p_t) = \frac{\mathrm{TP}}{H_{100}} - \frac{\mathrm{FP}}{H_{100}} \cdot \frac{p_t}{1 - p_t}.$$
+$$\mathrm{NB}_{100\mathrm{h}}(p_t) = \frac{6000}{m}\left(\frac{\mathrm{TP}}{N} - \frac{\mathrm{FP}}{N}\cdot\frac{p_t}{1-p_t}\right).$$
 
-The recurrence screen delivers positive net benefit across $p_t \in [0.02, 0.16]$ (at $p_t = 0.10$, 9:1 false-lead tolerance: $+0.0073$ Top-1, $+0.0130$ Top-3, $+0.0064$ Top-5 per 100h), beating both busy-location triage ($-0.0006$ to $-0.0064$) and Review-All ($-14.37$). Even so, open Police.uk feeds cannot replace police-held records: in the parent Phase 4 audit of 19 convicted residential burglary series, only 2 (10.5%) had a pre-subsequent public appeal, confirming that authoritative operational linkage requires exact timestamps, MO, property and forensic fields inside an authorised offline environment.
+This scale preserves the ordering of strategies on one cohort. It does not measure output per 100 hours actually spent. At $p_t = 0.10$, which accepts nine false leads per positive window, the scaled net benefit is +0.0073, +0.0130 and +0.0064 for the top one, three and five windows. Busy locations range from −0.0006 to −0.0064 and reviewing everything gives −14.37. Among the thresholds tested from 0.02 upwards, the recurrence values stay positive up to 0.16, 0.14 and 0.10 respectively.
+
+Public data rarely reveal linked offending. In a selected sample of 19 convicted residential burglary series from the parent project's Phase 4 audit, two had a public appeal before a later offence. Testing linkage properly requires police-held records inside an authorised offline environment.
 
 ## 11. ONS harm-weighted clearance and whole-system justice bottlenecks
 
@@ -242,3 +249,7 @@ With recorded counts fixed, 2,000 binomial simulations per code and force feed b
 The [justice analysis](JUSTICE_OBSERVATORY.md) gives sources, model specifications, alternative windows and raw and adjusted results. The post-hoc Holm check covers seven comparisons. The change in receipts less disposals has adjusted p = 0.0796. Quarterly changes in remand and open Crown Court cases are associated (adjusted p = 0.0354). Neither model identifies a causal direction.
 
 CPS percentages use legal charging decisions and completed prosecutions as their respective denominators. Same-year confiscation receipts and orders can concern different cohorts. The returns data count completed events and lack a matching eligible population. Court areas can span more than one police force. Repeated court totals in force dossiers must be counted only once.
+
+## 12. Accommodation and recorded crime
+
+The [accommodation study](ACCOMMODATION_STUDY.md) estimates pooled associations across local areas. For asylum accommodation it fits log quarterly offences on people accommodated per 1,000 residents with area and force-by-quarter fixed effects, population weights and area-clustered standard errors. For houses in multiple occupation it compares areas in one year with covariate adjustment and HC3 standard errors. Each family of tests has its own Holm adjustment. The [analysis plan](../data/accommodation/PROTOCOL.md) fixes the outcomes, exclusions and checks.

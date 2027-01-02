@@ -1,0 +1,94 @@
+{
+  "licence": "Open Government Licence v3.0",
+  "attribution": "Contains public sector information licensed under the Open Government Licence v3.0. Source: Office for National Statistics licensed under the Open Government Licence v.3.0.",
+  "crime": {
+    "path": "data/historical/csp_quarterly_2015_2026.csv",
+    "sha256": "80e9eda22c2a179366da22a00f5a2d41695926edbbaea46b3897a3b71d6e2fe2"
+  },
+  "sources": {
+    "asylum": {
+      "file": "support-local-authority-datasets-sep-2026.xlsx",
+      "title": "Home Office, Asylum seekers in receipt of Home Office support by local authority (Asy_D11), year ending September 2026",
+      "published": "2026-11-26",
+      "page": "https://www.gov.uk/government/statistical-data-sets/immigration-system-statistics-data-tables",
+      "url": "https://assets.publishing.service.gov.uk/media/6afd7fa1de9fa70eb8b5700d/support-local-authority-datasets-sep-2026.xlsx",
+      "bytes": 1450919,
+      "sha256": "be97f2b745168774b605a441123e0025f080fa1b58fee0af593ba84f1e0a316c",
+      "http_status": 200,
+      "retrieved": "2027-01-02"
+    },
+    "hmo": {
+      "file": "LAHS_open_data_1978-79_to_2024-25.csv",
+      "title": "MHCLG, Local Authority Housing Statistics open data, 1978-79 to 2024-25",
+      "published": "2026-06-25",
+      "page": "https://www.gov.uk/government/statistical-data-sets/local-authority-housing-statistics-open-data",
+      "url": "https://assets.publishing.service.gov.uk/media/6a2bf079c39255c595b507d2/LAHS_open_data_1978-79_to_2024-25.csv",
+      "bytes": 39133636,
+      "sha256": "6b5f0105d34488c96a8b0669113da2507f3c34b1e52afdbde276c2357da57fe4",
+      "http_status": 200,
+      "retrieved": "2027-01-02"
+    },
+    "population": {
+      "file": "population.csv",
+      "title": "ONS mid-year population estimates, 2024 (Nomis NM_2002_1)",
+      "page": "https://www.nomisweb.co.uk/datasets/pestsyoala",
+      "url": "https://www.nomisweb.co.uk/api/v01/dataset/NM_2002_1.data.csv?geography=TYPE424,TYPE480,TYPE499&date=2024&gender=0&c_age=200&measures=20100&select=date_name,geography_name,geography_code,obs_value",
+      "bytes": 15402,
+      "sha256": "cb0f13fc070f6835bd5afbe1eddf1fd495c6ad528276b374a76e37f055df7017",
+      "http_status": 200,
+      "retrieved": "2027-01-02"
+    },
+    "density": {
+      "file": "density.csv",
+      "title": "ONS Census 2021 TS006 population density (Nomis NM_2026_1)",
+      "page": "https://www.nomisweb.co.uk/sources/census_2021",
+      "url": "https://www.nomisweb.co.uk/api/v01/dataset/NM_2026_1.data.csv?geography=TYPE154&measures=20100&select=date_name,geography_name,geography_code,obs_value",
+      "bytes": 13078,
+      "sha256": "fec60665e531b2ad3bbea8ec7264ab7a4a9b9c06e93f462c28ee69ace96fd9ec",
+      "http_status": 200,
+      "retrieved": "2027-01-02"
+    },
+    "residents": {
+      "file": "residents.csv",
+      "title": "ONS Census 2021 TS001 usual residents (Nomis NM_2021_1)",
+      "page": "https://www.nomisweb.co.uk/sources/census_2021",
+      "url": "https://www.nomisweb.co.uk/api/v01/dataset/NM_2021_1.data.csv?geography=TYPE154&c2021_restype_3=0&measures=20100&select=date_name,geography_name,geography_code,obs_value",
+      "bytes": 13213,
+      "sha256": "642244c0d1cacb8df1d00a3c22f419e165bcd1290a23d83f7832ec6078c7babb",
+      "http_status": 200,
+      "retrieved": "2027-01-02"
+    },
+    "activity": {
+      "file": "activity.csv",
+      "title": "ONS Census 2021 TS066 economic activity status (Nomis NM_2083_1)",
+      "page": "https://www.nomisweb.co.uk/sources/census_2021",
+      "url": "https://www.nomisweb.co.uk/api/v01/dataset/NM_2083_1.data.csv?geography=TYPE154&c2021_eastat_20=0,7,1006,16&measures=20100&select=date_name,geography_name,geography_code,c2021_eastat_20,obs_value",
+      "bytes": 57572,
+      "sha256": "93469fc102ae02d98e9c4b896247eda8cfd46c3a6b306e7f7fb6d759b0955fe3",
+      "http_status": 200,
+      "retrieved": "2027-01-02"
+    }
+  },
+  "extracts": {
+    "areas.csv": {
+      "rows": 298,
+      "sha256": "25860ce346066ad48a4fd9714694c83976ecccbd58964b4d528a047e97dee1e3"
+    },
+    "asylum_support.csv": {
+      "rows": 4147,
+      "sha256": "db1bba687d73f87093eb579b461b4d84a7c340f93b0c946b0df4b4618a3555f4"
+    },
+    "asylum_totals.csv": {
+      "rows": 217,
+      "sha256": "903bde3bed2f764b32c5f019274e6bfc35cfa9398a3844ba9183fc95a3c558f2"
+    },
+    "hmo.csv": {
+      "rows": 277,
+      "sha256": "c43e0734f31b578ebea32b17ef63af8fcf4b99b0ce7340415a4e45389f062a93"
+    },
+    "hmo_totals.csv": {
+      "rows": 100,
+      "sha256": "806881e4386ae5f03deda04b44497c51730d56ad302855a49aad99c96e71952b"
+    }
+  }
+}

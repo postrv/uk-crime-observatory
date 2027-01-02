@@ -1,4 +1,4 @@
-/* UK Crime & Justice Open Observatory (v0.9.0) — Justice & Harm Workspace
+/* UK Crime & Justice Open Observatory — Justice & Harm Workspace
  * Renders Tab #panel-justice ("Justice & harm") with 4 interactive sub-views:
  *   1. Harm vs. Volume (43-force interactive SVG quadrant scatter + inspector + sortable table)
  *   2. Courts & Prisons (Crown Court backlog/timeliness/offence-share + Remand/93w HMPPS + TEST-01/02/03)
@@ -103,12 +103,28 @@
     }
   }
 
+  // Quadrants compare each force's two charge rates with the force medians.
+  const QUADRANTS = {
+    "High-Volume / High-Harm": "Both rates above median",
+    "High-Volume / Low-Harm": "Only unweighted rate above median",
+    "Low-Volume / High-Harm": "Only weighted rate above median",
+    "Low-Volume / Low-Harm": "Both rates below median",
+  };
+  const quadrantLabel = (q) => QUADRANTS[q] || q || "";
+  const VIEWS = ["harm", "courts", "poca", "fno"];
+  // Round an axis maximum up so no value is clipped.
+  function niceMax(values, floor, step) {
+    const top = Math.max(0, ...values.filter(Number.isFinite));
+    return top <= floor ? floor : Math.ceil(top / step) * step;
+  }
+
   function quadrantBadgeCls(q) {
     switch (q) {
       case "High-Volume / High-Harm": return "pill-emerald";
       case "High-Volume / Low-Harm": return "pill-amber";
       case "Low-Volume / High-Harm": return "pill-navy";
-      default: return "pill-crimson";
+      case "Low-Volume / Low-Harm": return "pill-crimson";
+      default: return "pill-slate";
     }
   }
 
@@ -132,11 +148,12 @@
     sortKey: "harm_weighted_charge_pct",
     sortDir: "desc",
     onJumpFoi: null,
+    onChange: null,
     bound: false,
   };
 
   async function fetchJson(path) {
-    const res = await fetch(path, { cache: "no-store" });
+    const res = await fetch(path, { cache: "no-cache" });
     if (!res.ok) throw new Error(`HTTP ${res.status} loading ${path}`);
     return res.json();
   }
@@ -159,7 +176,7 @@
   async function ensureFno67Loaded() {
     if (STATE.fnoRows67) return STATE.fnoRows67;
     try {
-      const res = await fetch("./downloads/fno_returns_quarterly.csv", { cache: "no-store" });
+      const res = await fetch("./downloads/fno_returns_quarterly.csv", { cache: "no-cache" });
       if (!res.ok) return null;
       const rows = parseCsv(await res.text())
         .filter((r) => r.table_section === "quarterly_aggregate" && r.period && r.fno_returns_count !== "")
@@ -180,7 +197,7 @@
   async function ensureHmppsWeeklyLoaded() {
     if (STATE.hmppsWeekly) return STATE.hmppsWeekly;
     try {
-      const res = await fetch("./downloads/hmpps_prison_capacity.csv", { cache: "no-store" });
+      const res = await fetch("./downloads/hmpps_prison_capacity.csv", { cache: "no-cache" });
       if (!res.ok) return null;
       const rows = parseCsv(await res.text())
         .filter((r) => r.series_granularity === "weekly_hmpps_estate" && r.snapshot_date && r.headroom_places !== "")
@@ -209,8 +226,10 @@
     const ph = H - pad.t - pad.b;
 
     const valid = scorecards.filter((r) => r.volume_charge_pct != null && r.harm_weighted_charge_pct != null);
-    const xMin = 4.5, xMax = 15.0;
-    const yMin = 3.5, yMax = 13.0;
+    const xs = valid.map((r) => r.volume_charge_pct), ys = valid.map((r) => r.harm_weighted_charge_pct);
+    const xMin = Math.min(4.5, Math.floor(Math.min(...xs) - 0.5)), xMax = Math.max(15.0, Math.ceil(Math.max(...xs) + 0.5));
+    const yMin = Math.min(3.5, Math.floor(Math.min(...ys) - 0.5)), yMax = Math.max(13.0, Math.ceil(Math.max(...ys) + 0.5));
+    const ticks = (lo, hi) => { const out = []; for (let v = Math.ceil(lo / 2) * 2; v <= hi; v += 2) out.push(v); return out; };
     const xOf = (v) => pad.l + ((Math.max(xMin, Math.min(xMax, v)) - xMin) / (xMax - xMin)) * pw;
     const yOf = (v) => pad.t + ph - ((Math.max(yMin, Math.min(yMax, v)) - yMin) / (yMax - yMin)) * ph;
 
@@ -221,13 +240,13 @@
     const pLo = Math.max(xMin, yMin);
     const pHi = Math.min(xMax, yMax);
 
-    const gridX = [6, 8, 10, 12, 14].map((v) => {
+    const gridX = ticks(xMin, xMax).map((v) => {
       const x = xOf(v);
       return `<line x1="${x.toFixed(1)}" y1="${pad.t}" x2="${x.toFixed(1)}" y2="${pad.t + ph}" stroke="#e2e8f0"/>
               <text x="${x.toFixed(1)}" y="${H - 22}" text-anchor="middle" font-size="10.5" fill="#475569">${v}%</text>`;
     }).join("");
 
-    const gridY = [4, 6, 8, 10, 12].map((v) => {
+    const gridY = ticks(yMin, yMax).map((v) => {
       const y = yOf(v);
       return `<line x1="${pad.l}" y1="${y.toFixed(1)}" x2="${W - pad.r}" y2="${y.toFixed(1)}" stroke="#e2e8f0"/>
               <text x="${pad.l - 8}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#475569">${v}%</text>`;
@@ -266,7 +285,7 @@
       const css = Number(r.css_fy2024_25 || 15);
       const rad = Math.max(5.2, Math.min(11.5, 4.2 + Math.sqrt(Math.max(4, css)) * 1.35));
       const fill = quadrantColor(r.quadrant, isQa);
-      const title = `${r.force}: Volume ${fmtPct(r.volume_charge_pct, 2)} · Harm ${fmtPct(r.harm_weighted_charge_pct, 2)} (${fmtSignedPP(r.volume_minus_harm_gap_pp)}) · ONS CSS ${fmtNum(r.css_fy2024_25, 1)}`;
+      const title = `${r.force}: unweighted ${fmtPct(r.volume_charge_pct, 2)} · weighted ${fmtPct(r.harm_weighted_charge_pct, 2)} (${fmtSignedPP(r.volume_minus_harm_gap_pp)})${r.css_fy2024_25 != null ? ` · ONS severity ${fmtNum(r.css_fy2024_25, 1)}` : ""}`;
 
       let shape = "";
       if (isQa) {
@@ -302,33 +321,32 @@
     const mx = xOf(medVol);
     const my = yOf(medHarm);
 
+    const count = (q) => scorecards.filter((r) => r.quadrant === q).length;
+    const swatch = ["emerald", "amber", "blue", "crimson"];
     return `
       <div class="causal-legend" style="margin-bottom:8px">
-        <span><i class="lg-bar-emerald"></i> Hi-Vol / Hi-Harm (19)</span>
-        <span><i class="lg-bar-amber"></i> Hi-Vol / Lo-Harm (2)</span>
-        <span><i class="lg-bar-blue"></i> Lo-Vol / Hi-Harm (2)</span>
-        <span><i class="lg-bar-crimson"></i> Lo-Vol / Lo-Harm (19)</span>
-        <span><i class="lg-dash-slate"></i> Parity line (Vol = Harm)</span>
+        ${Object.entries(QUADRANTS).map(([q, label], i) => `<span><i class="lg-bar-${swatch[i]}"></i> ${label} (${count(q)})</span>`).join("")}
+        <span><i class="lg-dash-slate"></i> Equal rates</span>
         <span class="muted-note" style="display:inline">Bubble size reflects ONS severity FY24–25 · ▲ QA-flagged · ◆ City of London</span>
       </div>
-      <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="43-force Volume Charge Rate versus ONS Harm-Weighted Charge Rate scatter plot" id="jh-scatter-svg">
+      <svg viewBox="0 0 ${W} ${H}" role="group" aria-label="Unweighted and severity-weighted charge rates for 43 forces" id="jh-scatter-svg">
         <rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="#fbfcfd" stroke="#cbd5e1" pointer-events="none"/>
         <g pointer-events="none">
           ${gridX}
           ${gridY}
           <line x1="${xOf(pLo).toFixed(1)}" y1="${yOf(pLo).toFixed(1)}" x2="${xOf(pHi).toFixed(1)}" y2="${yOf(pHi).toFixed(1)}" stroke="#64748b" stroke-width="1.3" stroke-dasharray="5 4"/>
-          <text x="${(xOf(pHi) - 6).toFixed(1)}" y="${(yOf(pHi) + 14).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#475569">Parity (Vol = Harm)</text>
+          <text x="${(xOf(pHi) - 6).toFixed(1)}" y="${(yOf(pHi) + 14).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#475569">Equal rates</text>
           <line x1="${mx.toFixed(1)}" y1="${pad.t}" x2="${mx.toFixed(1)}" y2="${pad.t + ph}" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.75"/>
           <line x1="${pad.l}" y1="${my.toFixed(1)}" x2="${W - pad.r}" y2="${my.toFixed(1)}" stroke="#0f766e" stroke-width="1.2" stroke-dasharray="3 3" opacity="0.75"/>
-          <text x="${(W - pad.r - 6).toFixed(1)}" y="${pad.t + 14}" text-anchor="end" font-size="9.5" font-weight="700" fill="#047857">High-Vol / High-Harm</text>
-          <text x="${(pad.l + 6).toFixed(1)}" y="${pad.t + 14}" font-size="9.5" font-weight="700" fill="#1d4ed8">Low-Vol / High-Harm</text>
-          <text x="${(W - pad.r - 6).toFixed(1)}" y="${pad.t + ph - 8}" text-anchor="end" font-size="9.5" font-weight="700" fill="#b45309">High-Vol / Low-Harm</text>
-          <text x="${(pad.l + 6).toFixed(1)}" y="${pad.t + ph - 8}" font-size="9.5" font-weight="700" fill="#b91c1c">Low-Vol / Low-Harm</text>
+          <text x="${(W - pad.r - 6).toFixed(1)}" y="${pad.t + 14}" text-anchor="end" font-size="9.5" font-weight="700" fill="#047857">Both above</text>
+          <text x="${(pad.l + 6).toFixed(1)}" y="${pad.t + 14}" font-size="9.5" font-weight="700" fill="#1d4ed8">Weighted only</text>
+          <text x="${(W - pad.r - 6).toFixed(1)}" y="${pad.t + ph - 8}" text-anchor="end" font-size="9.5" font-weight="700" fill="#b45309">Unweighted only</text>
+          <text x="${(pad.l + 6).toFixed(1)}" y="${pad.t + ph - 8}" font-size="9.5" font-weight="700" fill="#b91c1c">Both below</text>
         </g>
         ${points}
         <g pointer-events="none">${labelLayer.join("")}</g>
-        <text x="${pad.l + pw / 2}" y="${H - 4}" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Unweighted Volume Charge Rate (O1 %, YE Jun 2026) · Clean-42 Median ${medVol.toFixed(2)}%</text>
-        <text transform="translate(15,${(pad.t + ph / 2).toFixed(1)}) rotate(-90)" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">ONS Harm-Weighted Charge Rate (%)</text>
+        <text x="${pad.l + pw / 2}" y="${H - 4}" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Unweighted charge rate (year to June 2026) · Median ${medVol.toFixed(2)}%</text>
+        <text transform="translate(15,${(pad.t + ph / 2).toFixed(1)}) rotate(-90)" text-anchor="middle" font-size="11" font-weight="600" fill="#1e293b">Severity-weighted charge rate</text>
       </svg>`;
   }
 
@@ -338,25 +356,25 @@
       ? `<div class="banner-warning" style="margin:8px 0;padding:8px 10px;font-size:12px"><strong>QA Flagged:</strong> ${esc(row.qa_status)} (${fmtInt(row.neg_pending_codes_excluded)} negative-pending codes excluded).</div>`
       : "";
     const colWarn = row.suppress_per_capita_default === 1
-      ? `<div class="guardrail-strip" style="margin:8px 0"><strong>Denominator Note:</strong> City of London (~10k residents) has unsuitable resident per-capita denominators; raw counts retained.</div>`
+      ? `<div class="guardrail-strip" style="margin:8px 0"><strong>Denominator Note:</strong> City of London has about ${fmtInt(row.population_mid2025 || 15600)} residents and far more daytime visitors, so rates per resident are unsuitable. Counts are retained.</div>`
       : "";
 
     return `
       <div class="jh-inspector-head">
         <div>
-          <p class="section-kicker">Selected Police Force · Click any bubble to switch</p>
+          <p class="section-kicker">Selected police force</p>
           <h3>${esc(row.force)}</h3>
         </div>
         <span class="grade-pill ${gradeCls(row.transparency_grade)}" title="Observatory data coverage score">Coverage ${esc(row.transparency_grade)} · ${fmtNum(row.transparency_score, 0)}/100</span>
       </div>
       <div style="display:flex;gap:6px;flex-wrap:wrap;margin:6px 0 10px">
-        <span class="pill ${quadrantBadgeCls(row.quadrant)}">${esc(row.quadrant)}</span>
-        <span class="pill pill-slate">ONS CSS: ${fmtNum(row.css_fy2024_25, 1)} (#${fmtInt(row.css_national_rank)}/43)</span>
+        <span class="pill ${quadrantBadgeCls(row.quadrant)}">${esc(quadrantLabel(row.quadrant))}</span>
+        <span class="pill pill-slate">${row.css_fy2024_25 != null ? `ONS severity ${fmtNum(row.css_fy2024_25, 1)} · rank ${fmtInt(row.css_national_rank)} of 43` : "ONS severity not published"}</span>
       </div>
       ${qaWarn}${colWarn}
       <div class="causal-kpi-grid">
         <div class="mini-kpi">
-          <span class="lbl">Volume vs Harm Charge</span>
+          <span class="lbl">Unweighted → weighted</span>
           <span class="val">${fmtPct(row.volume_charge_pct, 2)} → ${fmtPct(row.harm_weighted_charge_pct, 2)}</span>
           <span class="det">Gap: ${fmtSignedPP(row.volume_minus_harm_gap_pp)} · Weighted rate 95% CI [${fmtNum(row.harm_charge_ci95_lo, 2)}, ${fmtNum(row.harm_charge_ci95_hi, 2)}%]</span>
         </div>
@@ -377,8 +395,8 @@
         </div>
       </div>
       <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:12px">
-        <a class="btn btn-primary" href="/dossier/?force=${encodeURIComponent(row.slug)}">Open 360° Force Dossier →</a>
-        <a class="btn btn-outline" href="/?force=${encodeURIComponent(row.force)}#outcomes">Compare Outcomes</a>
+        <a class="btn btn-primary" href="/dossier/?force=${encodeURIComponent(row.slug)}">Open force dossier →</a>
+        <a class="btn btn-outline" href="/?force=${encodeURIComponent(row.force)}#outcomes">Compare outcomes</a>
       </div>
     `;
   }
@@ -404,14 +422,16 @@
     const dir = STATE.sortDir === "asc" ? 1 : -1;
     rows = [...rows].sort((a, b) => {
       const av = a[k], bv = b[k];
-      if (typeof av === "string" || typeof bv === "string") return dir * String(av || "").localeCompare(String(bv || ""));
-      return dir * ((Number(av ?? -1e9)) - (Number(bv ?? -1e9)));
+      if (av == null || bv == null) return Number(av == null) - Number(bv == null);
+      if (typeof av === "string" || typeof bv === "string") return dir * String(av).localeCompare(String(bv));
+      return dir * (Number(av) - Number(bv));
     });
 
     const thBtn = (key, label, num = true) => {
       const active = STATE.sortKey === key;
-      const arrow = active ? (STATE.sortDir === "asc" ? " ▲" : " ▼") : "";
-      return `<th class="${num ? "num" : ""}"><button type="button" class="jh-sort-btn${active ? " is-active" : ""}" data-sort-key="${esc(key)}">${esc(label)}${arrow}</button></th>`;
+      const arrow = active ? `<span aria-hidden="true">${STATE.sortDir === "asc" ? " ▲" : " ▼"}</span>` : "";
+      const sort = active ? (STATE.sortDir === "asc" ? "ascending" : "descending") : "none";
+      return `<th class="${num ? "num" : ""}" aria-sort="${sort}"><button type="button" class="jh-sort-btn${active ? " is-active" : ""}" data-sort-key="${esc(key)}">${esc(label)}${arrow}</button></th>`;
     };
 
     return `
@@ -436,18 +456,15 @@
       <article class="card">
         <div class="card-head">
           <div>
-            <p class="section-kicker">Sortable 43-Force Multi-Agency Scorecard · Strictly Separate Statistical Units</p>
+            <p class="section-kicker">43 forces · each source counts a different population</p>
             <h3>Charge rates, crime severity, prosecutions and open court cases</h3>
           </div>
           <div class="jh-table-filters">
             <input type="search" id="jh-force-search" value="${esc(STATE.search)}" placeholder="Filter force or CPS area…" aria-label="Filter force or CPS area">
-            <select id="jh-quadrant-filter" aria-label="Filter by quadrant">
+            <select id="jh-quadrant-filter" aria-label="Filter by charge rate group">
               <option value="all" ${STATE.quadrantFilter === "all" ? "selected" : ""}>All 43 forces</option>
-              <option value="High-Volume / High-Harm" ${STATE.quadrantFilter === "High-Volume / High-Harm" ? "selected" : ""}>High-Volume / High-Harm</option>
-              <option value="High-Volume / Low-Harm" ${STATE.quadrantFilter === "High-Volume / Low-Harm" ? "selected" : ""}>High-Volume / Low-Harm</option>
-              <option value="Low-Volume / High-Harm" ${STATE.quadrantFilter === "Low-Volume / High-Harm" ? "selected" : ""}>Low-Volume / High-Harm</option>
-              <option value="Low-Volume / Low-Harm" ${STATE.quadrantFilter === "Low-Volume / Low-Harm" ? "selected" : ""}>Low-Volume / Low-Harm</option>
-              <option value="qa_flagged" ${STATE.quadrantFilter === "qa_flagged" ? "selected" : ""}>QA Flagged</option>
+              ${Object.entries(QUADRANTS).map(([q, label]) => `<option value="${esc(q)}" ${STATE.quadrantFilter === q ? "selected" : ""}>${esc(label)}</option>`).join("")}
+              <option value="qa_flagged" ${STATE.quadrantFilter === "qa_flagged" ? "selected" : ""}>Data quality flag</option>
             </select>
           </div>
         </div>
@@ -455,15 +472,15 @@
           <table class="data-table jh-table">
             <thead>
               <tr>
-                ${thBtn("force", "Police Force", false)}
-                ${thBtn("volume_charge_pct", "Vol Charge %")}
-                ${thBtn("harm_weighted_charge_pct", "Harm Charge %")}
-                ${thBtn("volume_minus_harm_gap_pp", "Vol − Harm (pp)")}
-                ${thBtn("harm_weighted_victim_attrition_pct", "Harm O14/16 %")}
-                ${thBtn("css_fy2024_25", "ONS CSS")}
-                ${thBtn("cps_pfa_charge_rate_pct", "CPS Chg %")}
-                ${thBtn("lcjb_open_cases_2026q3", "Crown Open")}
-                ${thBtn("transparency_score", "Data Grade")}
+                ${thBtn("force", "Police force", false)}
+                ${thBtn("volume_charge_pct", "Unweighted")}
+                ${thBtn("harm_weighted_charge_pct", "Weighted")}
+                ${thBtn("volume_minus_harm_gap_pp", "Difference")}
+                ${thBtn("harm_weighted_victim_attrition_pct", "No victim support")}
+                ${thBtn("css_fy2024_25", "ONS severity")}
+                ${thBtn("cps_pfa_charge_rate_pct", "CPS charged")}
+                ${thBtn("lcjb_open_cases_2026q3", "Crown Court open")}
+                ${thBtn("transparency_score", "Coverage")}
                 <th>Dossier</th>
               </tr>
             </thead>
@@ -479,8 +496,8 @@
                   <td class="num">${fmtPct(r.cps_pfa_charge_rate_pct, 1)}</td>
                   <td class="num">${fmtInt(r.lcjb_open_cases_2026q3)}</td>
                   <td class="num"><span class="grade-pill ${gradeCls(r.transparency_grade)}">${esc(r.transparency_grade)} · ${fmtNum(r.transparency_score, 0)}</span></td>
-                  <td><a class="jh-dossier-link" href="/dossier/?force=${encodeURIComponent(r.slug)}">360° →</a></td>
-                </tr>`).join("")}
+                  <td><a class="jh-dossier-link" href="/dossier/?force=${encodeURIComponent(r.slug)}" aria-label="${esc(r.force)} dossier">Open →</a></td>
+                </tr>`).join("") || '<tr><td colspan="10">No force matches this filter.</td></tr>'}
             </tbody>
           </table>
         </div>
@@ -500,12 +517,15 @@
     const n = valid.length;
     const xOf = (i) => pad.l + (n > 1 ? (i / (n - 1)) * pw : pw / 2);
 
-    const maxCases = 90000;
-    const minCases = 30000;
+    const caseVals = valid.map((r) => r.moj_cc_open_cases);
+    const maxCases = niceMax(caseVals, 90000, 15000);
+    const minCases = Math.min(30000, Math.floor(Math.min(...caseVals) / 15000) * 15000);
+    const caseTicks = Array.from({ length: 5 }, (_, i) => minCases + ((maxCases - minCases) * i) / 4);
     const yCases = (v) => pad.t + ph - ((v - minCases) / (maxCases - minCases)) * ph;
 
-    const maxDays = 420;
-    const minDays = 180;
+    const dayVals = valid.map((r) => r.moj_cc_median_days_offence_to_completion).filter(Number.isFinite);
+    const maxDays = niceMax(dayVals, 420, 60);
+    const minDays = Math.min(180, Math.floor(Math.min(...dayVals, 180) / 60) * 60);
     const yDays = (v) => pad.t + ph - ((v - minDays) / (maxDays - minDays)) * ph;
 
     const covidStart = valid.findIndex((r) => r.period >= "2020-Q2");
@@ -521,7 +541,7 @@
       pathDays += `${prev ? "L" : "M"}${xOf(i).toFixed(1)},${yDays(r.moj_cc_median_days_offence_to_completion).toFixed(1)} `;
     });
 
-    const yGridL = [30000, 45000, 60000, 75000, 90000].map((v) => {
+    const yGridL = caseTicks.map((v) => {
       const y = yCases(v);
       return `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#e2e8f0"/>
               <text x="${pad.l - 7}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#0f4c81">${(v / 1000).toFixed(0)}k</text>`;
@@ -557,8 +577,10 @@
       </svg>`;
   }
 
-  function renderRemandAndHeadroomSvg(records, weeklyRows) {
+  function renderRemandAndHeadroomSvg(records, weeklyRows, t1 = {}) {
     const valid = (records || []).filter((r) => r.omsq_remand_pop_stock != null);
+    const rem = t1.remand_surge_summary || {}, wk = t1.weekly_hmpps_estate_2025_2026 || {};
+    const remMax = niceMax(valid.map((r) => r.omsq_remand_pop_stock), 18000, 3000);
     const W = 640, H = 268, pad = { l: 56, r: 52, t: 24, b: 36 };
     const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
 
@@ -567,13 +589,14 @@
       const topH = 104, botY0 = pad.t + topH + 34, botH = 82;
       const n1 = valid.length;
       const x1 = (i) => pad.l + (n1 > 1 ? (i / (n1 - 1)) * pw : pw / 2);
-      const y1 = (v) => pad.t + topH - ((v - 8000) / (18000 - 8000)) * topH;
+      const y1 = (v) => pad.t + topH - ((v - 8000) / (remMax - 8000)) * topH;
       const pRem = valid.map((r, i) => `${i === 0 ? "M" : "L"}${x1(i).toFixed(1)},${y1(r.omsq_remand_pop_stock).toFixed(1)}`).join(" ");
 
       const n2 = weeklyRows.length;
       const days = weeklyRows.map(r => Date.parse(r.date) / 86400000);
       const x2 = i => pad.l + pw * (days[i] - days[0]) / (days.at(-1) - days[0]);
-      const y2 = (v) => botY0 + botH - (Math.max(0, Math.min(4500, v)) / 4500) * botH;
+      const headMax = niceMax(weeklyRows.map((r) => r.headroom), 4500, 1500);
+      const y2 = (v) => botY0 + botH - (Math.max(0, Math.min(headMax, v)) / headMax) * botH;
       const pHead = weeklyRows.map((r, i) => `${i === 0 || days[i] - days[i-1] > 7 ? "M" : "L"}${x2(i).toFixed(1)},${y2(r.headroom).toFixed(1)}`).join(" ");
       const minW = weeklyRows.reduce((a, b) => (b.headroom < a.headroom ? b : a), weeklyRows[0]);
       const minIdx = weeklyRows.indexOf(minW);
@@ -581,11 +604,11 @@
 
       return `
         <div class="causal-legend" style="margin-bottom:6px">
-          <span><i class="lg-bar-crimson"></i> Prison Remand Population Stock (2016–2026 · +64.0%)</span>
-          <span><i class="lg-bar-teal"></i> HMPPS spare places · 93 of 103 weeks observed, gaps left blank</span>
+          <span><i class="lg-bar-crimson"></i> People on remand (+${fmtNum(rem.remand_growth_pct, 1)}% since December 2019)</span>
+          <span><i class="lg-bar-teal"></i> HMPPS spare places · ${fmtInt(wk.n_weeks)} of ${fmtInt(wk.calendar_weeks_inclusive)} weeks observed, gaps left blank</span>
         </div>
         <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Prison remand surge and weekly HMPPS usable capacity headroom">
-          <text x="${pad.l}" y="15" font-size="10" font-weight="700" fill="#991b1b">OMSQ Remand Population Stock (2016-Q1 → 2026-Q3: 9,708 in Dec 2019 → 15,921 in Sep 2026)</text>
+          <text x="${pad.l}" y="15" font-size="10" font-weight="700" fill="#991b1b">Remand population, ${esc(valid[0]?.period)} → ${esc(valid[n1 - 1]?.period)} (${fmtInt(rem.remand_dec2019)} in Dec 2019 → ${fmtInt(rem.remand_sep2026)} in Sep 2026)</text>
           <rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${topH}" fill="#fbfcfd" stroke="#cbd5e1"/>
           ${[9000, 12000, 15000, 18000].map((v) => `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y1(v).toFixed(1)}" y2="${y1(v).toFixed(1)}" stroke="#e2e8f0"/><text x="${pad.l - 6}" y="${(y1(v) + 3.5).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#475569">${(v / 1000).toFixed(0)}k</text>`).join("")}
           <path d="${pRem}" fill="none" stroke="#b91c1c" stroke-width="2.4"/>
@@ -595,7 +618,7 @@
           <text x="${pad.l}" y="${botY0 - 8}" font-size="10" font-weight="700" fill="#0f766e">HMPPS Weekly Usable Headroom (${esc(weeklyRows[0].date)} → ${esc(lastW.date)} · Latest ${fmtInt(lastW.headroom)} places / ${fmtNum(lastW.occ, 2)}% full)</text>
           <rect x="${pad.l}" y="${botY0}" width="${pw}" height="${botH}" fill="#fbfcfd" stroke="#cbd5e1"/>
           <rect x="${pad.l}" y="${y2(1500).toFixed(1)}" width="${pw}" height="${(botY0 + botH - y2(1500)).toFixed(1)}" fill="#fee2e2" opacity="0.5"/>
-          ${[0, 1500, 3000, 4500].map((v) => `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y2(v).toFixed(1)}" y2="${y2(v).toFixed(1)}" stroke="#e2e8f0"/><text x="${pad.l - 6}" y="${(y2(v) + 3.5).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#475569">${fmtInt(v)}</text>`).join("")}
+          ${[0, 1, 2, 3].map((i) => (headMax * i) / 3).map((v) => `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y2(v).toFixed(1)}" y2="${y2(v).toFixed(1)}" stroke="#e2e8f0"/><text x="${pad.l - 6}" y="${(y2(v) + 3.5).toFixed(1)}" text-anchor="end" font-size="9.5" fill="#475569">${fmtInt(v)}</text>`).join("")}
           <path d="${pHead}" fill="none" stroke="#0f766e" stroke-width="2.2"/>
           <circle cx="${x2(minIdx).toFixed(1)}" cy="${y2(minW.headroom).toFixed(1)}" r="4" fill="#b91c1c" stroke="#fff" stroke-width="1.2"/>
           <text x="${(x2(minIdx) + 6).toFixed(1)}" y="${(y2(minW.headroom) + 3).toFixed(1)}" font-size="9.5" font-weight="700" fill="#991b1b">Min ${fmtInt(minW.headroom)} (${esc(minW.date)})</text>
@@ -608,7 +631,7 @@
     // Fallback using quarterly system preview alone
     const n = valid.length;
     const xOf = (i) => pad.l + (n > 1 ? (i / (n - 1)) * pw : pw / 2);
-    const yOf = (v) => pad.t + ph - ((v - 8000) / (18000 - 8000)) * ph;
+    const yOf = (v) => pad.t + ph - ((v - 8000) / (remMax - 8000)) * ph;
     const path = valid.map((r, i) => `${i === 0 ? "M" : "L"}${xOf(i).toFixed(1)},${yOf(r.omsq_remand_pop_stock).toFixed(1)}`).join(" ");
     return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="OMSQ prison remand population 2016 to 2026">
       <rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="#fbfcfd" stroke="#cbd5e1"/>
@@ -621,7 +644,8 @@
     const W = 540, rowH = 26, pad = { l: 190, r: 92, t: 8, b: 10 };
     const H = pad.t + pad.b + items.length * rowH;
     const pw = W - pad.l - pad.r;
-    const mx = maxVal || Math.max(1, ...items.map((x) => Number(x[valueKey] || 0))) * 1.1;
+    const peak = Math.max(0, ...items.map((x) => Number(x[valueKey] || 0)));
+    const mx = maxVal && peak <= maxVal ? maxVal : (peak || 1) * 1.1;
 
     const bars = items.map((item, i) => {
       const y = pad.t + i * rowH;
@@ -630,13 +654,24 @@
       const rawLabel = String(item[labelKey] || "").replace(/^\d+:\s*/, "");
       const trunc = rawLabel.length > 30 ? rawLabel.slice(0, 29) + "…" : rawLabel;
       const txt = extraFmt ? extraFmt(item) : `${val.toFixed(1)}${unit}`;
-      return `
+      return `<g><title>${esc(rawLabel)}: ${esc(txt)}</title>
         <text x="${pad.l - 8}" y="${(y + rowH * 0.66).toFixed(1)}" text-anchor="end" font-size="10.5" fill="#1e293b">${esc(trunc)}</text>
         <rect x="${pad.l}" y="${(y + 5).toFixed(1)}" width="${bw.toFixed(1)}" height="${(rowH - 10).toFixed(1)}" rx="3" fill="${color}" opacity="0.86"/>
-        <text x="${(pad.l + bw + 6).toFixed(1)}" y="${(y + rowH * 0.66).toFixed(1)}" font-size="10" font-weight="700" fill="#0f172a">${esc(txt)}</text>
+        <text x="${(pad.l + bw + 6).toFixed(1)}" y="${(y + rowH * 0.66).toFixed(1)}" font-size="10" font-weight="700" fill="#0f172a">${esc(txt)}</text></g>
       `;
     }).join("");
     return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Horizontal comparison bar chart">${bars}</svg>`;
+  }
+
+  // Show the largest groups and keep the rest one click away, on the same scale.
+  function renderRankedBars(items, shown, options) {
+    const rows = [...(items || [])].sort((a, b) => Number(b[options.valueKey] || 0) - Number(a[options.valueKey] || 0));
+    const peak = Math.max(0, ...rows.map((x) => Number(x[options.valueKey] || 0)));
+    const shared = { ...options, maxVal: peak <= options.maxVal ? options.maxVal : peak * 1.1 };
+    const chart = (part) => `<div class="svg-wrap">${renderHorizontalBarsSvg(part, shared)}</div>`;
+    if (rows.length <= shown) return chart(rows);
+    return chart(rows.slice(0, shown)) +
+      `<details class="jh-more"><summary>The other ${rows.length - shown} of ${rows.length} groups</summary>${chart(rows.slice(shown))}</details>`;
   }
 
   function renderCourtsPrisonsView(bundle) {
@@ -646,8 +681,8 @@
     const t3 = be.test_3_cross_force_variance_decomposition || {};
     const recs = bundle.system_timeseries_preview?.records || [];
 
-    const topGroups = (t2.offence_group_concentration_2026q3 || []).slice(0, 7);
-    const dispRows = (t3.ranked_by_relative_dispersion_cv || []).slice(0, 8);
+    const cc = t2.backlog_milestones || {}, rem = t1.remand_surge_summary || {}, wk = t1.weekly_hmpps_estate_2025_2026 || {};
+    const dispRows = t3.ranked_by_relative_dispersion_cv || [];
     const t1Coef = t1.contemporaneous_first_diff_models?.full_2016q2_2026q3?.coefficients?.d_remand || {};
     const t1R2 = t1.contemporaneous_first_diff_models?.full_2016q2_2026q3?.r_squared;
 
@@ -657,8 +692,8 @@
           <div class="card-head">
             <div>
               <p class="section-kicker">MoJ CCSQ (Q3 2026) · Unit: Crown Court Cases</p>
-              <h3>Crown Court Backlog (+116.5%) &amp; Timeliness</h3>
-              <p class="card-sub">38,362 (2019-Q4) → <strong>83,055</strong> (2026-Q3). Effective trials fell to <strong>44.66%</strong>; open caseload median age doubled (91 → 195 d).</p>
+              <h3>Crown Court backlog (+${fmtNum(cc.backlog_growth_2019q4_to_2026q3_pct, 1)}%) and waiting times</h3>
+              <p class="card-sub">${fmtInt(cc.open_cases_2019_q4)} (2019-Q4) → <strong>${fmtInt(cc.open_cases_2026_q3)}</strong> (2026-Q3). Effective trials fell to <strong>44.66%</strong>. The median age of open cases rose from ${fmtInt(cc.open_caseload_median_age_2019q4_days)} to ${fmtInt(cc.open_caseload_median_age_2026q3_days)} days.</p>
             </div>
             <span class="pill pill-crimson">TEST-02 · ${esc(t2.verdict || "Exploratory")}</span>
           </div>
@@ -669,12 +704,12 @@
           <div class="card-head">
             <div>
               <p class="section-kicker">MoJ OMSQ &amp; HMPPS Weekly · Unit: Point-in-Time Prison Stock</p>
-              <h3>Remand Surge (+64.0%) &amp; 2025–26 Weekly Headroom</h3>
-              <p class="card-sub">Remand: 9,708 → <strong>15,921</strong> (18.1% share). HMPPS occupancy <strong>96.72%</strong> (2,926 places headroom, 21 Dec 2026).</p>
+              <h3>Remand (+${fmtNum(rem.remand_growth_pct, 1)}%) and spare prison places</h3>
+              <p class="card-sub">Remand: ${fmtInt(rem.remand_dec2019)} → <strong>${fmtInt(rem.remand_sep2026)}</strong> (${fmtNum(rem.remand_share_sep2026_pct, 1)}% of prisoners). Prisons were <strong>${fmtNum(wk.latest_occupancy_pct, 2)}%</strong> full with ${fmtInt(wk.latest_headroom_places)} spare places on ${esc(wk.end_date)}.</p>
             </div>
             <span class="pill pill-crimson">TEST-01 · ${esc(t1.verdict || "Exploratory")}</span>
           </div>
-          <div class="svg-wrap">${renderRemandAndHeadroomSvg(recs, STATE.hmppsWeekly)}</div>
+          <div class="svg-wrap">${renderRemandAndHeadroomSvg(recs, STATE.hmppsWeekly, t1)}</div>
         </article>
       </div>
 
@@ -687,15 +722,13 @@
               <p class="card-sub">Adult Rape (5,677) + Child Rape (2,208) account for 9.5% of the entire open Crown Court backlog; Sexual offences added +865 net cases in 2026-Q3 alone.</p>
             </div>
           </div>
-          <div class="svg-wrap">
-            ${renderHorizontalBarsSvg(topGroups, {
+          ${renderRankedBars(t2.offence_group_concentration_2026q3, 7, {
               valueKey: "share_of_total_pct",
               labelKey: "offence_group",
               maxVal: 35,
               color: "#0f4c81",
               extraFmt: (x) => `${Number(x.share_of_total_pct).toFixed(1)}% (${fmtInt(x.open_cases)})`,
             })}
-          </div>
         </article>
 
         <article class="card">
@@ -754,8 +787,6 @@
     if (!pipeline || !pipeline.length) return `<p class="muted-note">No POCA data available.</p>`;
     const W = 680, H = 290, pad = { l: 58, r: 22, t: 22, b: 40 };
     const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
-    const maxV = 1200;
-    const yOf = (v) => pad.t + ph - (Math.min(maxV, v) / maxV) * ph;
 
     const series = [
       { key: "assets_denied_frozen_gbp_m", label: "Denied / Frozen", color: "#64748b" },
@@ -765,10 +796,12 @@
       { key: "victim_compensation_paid_gbp_m", label: "Victim Comp (subset)", color: "#d97706" },
     ];
 
-    const yGrid = [0, 300, 600, 900, 1200].map((v) => {
+    const maxV = niceMax(pipeline.flatMap((yr) => series.map((s) => Number(yr[s.key] || 0))), 1200, 400);
+    const yOf = (v) => pad.t + ph - (Math.max(0, v) / maxV) * ph;
+    const yGrid = [0, 1, 2, 3, 4].map((i) => (maxV * i) / 4).map((v) => {
       const y = yOf(v);
       return `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#e2e8f0"/>
-              <text x="${pad.l - 7}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#475569">£${v}m</text>`;
+              <text x="${pad.l - 7}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#475569">£${fmtInt(v)}m</text>`;
     }).join("");
 
     const groupW = pw / pipeline.length;
@@ -838,7 +871,7 @@
             <div class="mini-kpi">
               <span class="lbl">Bank AFO Share of Cash</span>
               <span class="val">${fmtNum(latest.bank_afo_share_of_total_cash_pct, 1)}%</span>
-              <span class="det">Surged £33.2m → £${fmtNum(latest.bank_afo_receipts_gbp_m, 1)}m (${fmtNum(latest.bank_afo_share_of_forfeiture_pct, 1)}% of forfeiture)</span>
+              <span class="det">Up from £${fmtNum(pipe[0]?.bank_afo_receipts_gbp_m, 1)}m to £${fmtNum(latest.bank_afo_receipts_gbp_m, 1)}m (${fmtNum(latest.bank_afo_share_of_forfeiture_pct, 1)}% of forfeiture)</span>
             </div>
             <div class="mini-kpi">
               <span class="lbl">Victim Comp Share</span>
@@ -862,14 +895,14 @@
           <div class="card-head"><div><p class="section-kicker">FY 2025–26 Force ARIS Allocations</p><h3>Highest ARIS Receipts per 100k Residents</h3></div></div>
           <div class="table-scroll"><table class="data-table">
             <thead><tr><th>Force</th><th class="num">ARIS (£m)</th><th class="num">£ / 100k</th><th>Dossier</th></tr></thead>
-            <tbody>${(t4.top_5_aris_forces_per_100k || []).map((f) => `<tr><td><strong>${esc(f.force)}</strong></td><td class="num">£${fmtNum(f.aris_fy2526_gbp_m, 2)}m</td><td class="num">£${fmtInt(f.aris_gbp_per_100k)}</td><td><a href="/dossier/?force=${encodeURIComponent(f.slug)}">360° →</a></td></tr>`).join("")}</tbody>
+            <tbody>${(t4.top_5_aris_forces_per_100k || []).map((f) => `<tr><td><strong>${esc(f.force)}</strong></td><td class="num">£${fmtNum(f.aris_fy2526_gbp_m, 2)}m</td><td class="num">£${fmtInt(f.aris_gbp_per_100k)}</td><td><a href="/dossier/?force=${encodeURIComponent(f.slug)}" aria-label="${esc(f.force)} dossier">Open →</a></td></tr>`).join("")}</tbody>
           </table></div>
         </article>
         <article class="card">
           <div class="card-head"><div><p class="section-kicker">FY 2025–26 Force ARIS Allocations</p><h3>Lowest ARIS Receipts per 100k Residents</h3></div></div>
           <div class="table-scroll"><table class="data-table">
             <thead><tr><th>Force</th><th class="num">ARIS (£m)</th><th class="num">£ / 100k</th><th>Dossier</th></tr></thead>
-            <tbody>${(t4.bottom_5_aris_forces_per_100k || []).map((f) => `<tr><td><strong>${esc(f.force)}</strong></td><td class="num">£${fmtNum(f.aris_fy2526_gbp_m, 2)}m</td><td class="num">£${fmtInt(f.aris_gbp_per_100k)}</td><td><a href="/dossier/?force=${encodeURIComponent(f.slug)}">360° →</a></td></tr>`).join("")}</tbody>
+            <tbody>${(t4.bottom_5_aris_forces_per_100k || []).map((f) => `<tr><td><strong>${esc(f.force)}</strong></td><td class="num">£${fmtNum(f.aris_fy2526_gbp_m, 2)}m</td><td class="num">£${fmtInt(f.aris_gbp_per_100k)}</td><td><a href="/dossier/?force=${encodeURIComponent(f.slug)}" aria-label="${esc(f.force)} dossier">Open →</a></td></tr>`).join("")}</tbody>
           </table></div>
           <p class="card-sub" style="margin-top:8px">${esc(t4.city_of_london_aris_note || "")}</p>
         </article>
@@ -880,19 +913,19 @@
   /* ===================================================================== */
   /* SUB-VIEW 4: IMMIGRATION (FNO 67-QUARTER AUDIT + MISSING DENOMINATOR)  */
   /* ===================================================================== */
-  function renderFno67Svg(rows) {
+  function renderFno67Svg(rows, era = {}) {
     if (!rows || !rows.length) return `<p class="muted-note">No FNO quarterly series available.</p>`;
     const W = 680, H = 265, pad = { l: 54, r: 22, t: 24, b: 36 };
     const pw = W - pad.l - pad.r, ph = H - pad.t - pad.b;
     const n = rows.length;
     const xOf = (i) => pad.l + (n > 1 ? (i / (n - 1)) * pw : pw / 2);
-    const maxV = 2000;
+    const maxV = niceMax(rows.map((r) => r.fno), 2000, 500);
     const yOf = (v) => pad.t + ph - (Math.min(maxV, v) / maxV) * ph;
 
     const troughStart = rows.findIndex((r) => r.period >= "2020-Q1");
     const recovStart = rows.findIndex((r) => r.period >= "2023-Q1");
 
-    const yGrid = [0, 500, 1000, 1500, 2000].map((v) => {
+    const yGrid = [0, 1, 2, 3, 4].map((i) => (maxV * i) / 4).map((v) => {
       const y = yOf(v);
       return `<line x1="${pad.l}" x2="${W - pad.r}" y1="${y.toFixed(1)}" y2="${y.toFixed(1)}" stroke="#e2e8f0"/>
               <text x="${pad.l - 7}" y="${(y + 3.5).toFixed(1)}" text-anchor="end" font-size="10" fill="#475569">${fmtInt(v)}</text>`;
@@ -901,19 +934,19 @@
     const path = rows.map((r, i) => `${i === 0 ? "M" : "L"}${xOf(i).toFixed(1)},${yOf(r.fno).toFixed(1)}`).join(" ");
     const step = Math.max(1, Math.floor(n / 7));
     const xTicks = rows
-      .map((r, i) => (i === 0 || i === n - 1 || i % step === 0 ? `<text x="${xOf(i).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#475569">${esc(r.period)}</text>` : ""))
+      .map((r, i) => (i === 0 || i === n - 1 || (i % step === 0 && n - 1 - i >= step / 2) ? `<text x="${xOf(i).toFixed(1)}" y="${H - 12}" text-anchor="middle" font-size="10" fill="#475569">${esc(r.period)}</text>` : ""))
       .join("");
 
-    const preLineY = yOf(1370.9);
+    const preLineY = yOf(era.pre_2020_mean_per_q ?? 1370.9);
 
     return `
       <div class="causal-legend" style="margin-bottom:6px">
         <span><i class="lg-solid-navy"></i> Quarterly Completed FNO Returns (${n} quarters · Unit: completed return events)</span>
-        <span><i class="lg-dash-teal"></i> Pre-2020 quarterly mean (1,371/q)</span>
+        <span><i class="lg-dash-teal"></i> Pre-2020 quarterly mean (${fmtNum(era.pre_2020_mean_per_q, 0)}/q)</span>
       </div>
       <svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Quarterly Foreign National Offender returns from 2010 to 2026">
         <rect x="${pad.l}" y="${pad.t}" width="${pw}" height="${ph}" fill="#fbfcfd" stroke="#cbd5e1"/>
-        ${troughStart >= 0 && recovStart > troughStart ? `<rect x="${xOf(troughStart).toFixed(1)}" y="${pad.t}" width="${(xOf(recovStart) - xOf(troughStart)).toFixed(1)}" height="${ph}" fill="#f59e0b" opacity="0.13"/><text x="${((xOf(troughStart) + xOf(recovStart)) / 2).toFixed(1)}" y="${pad.t + 13}" text-anchor="middle" font-size="9.5" fill="#92400e">2020–22 Trough (726/q)</text>` : ""}
+        ${troughStart >= 0 && recovStart > troughStart ? `<rect x="${xOf(troughStart).toFixed(1)}" y="${pad.t}" width="${(xOf(recovStart) - xOf(troughStart)).toFixed(1)}" height="${ph}" fill="#f59e0b" opacity="0.13"/><text x="${((xOf(troughStart) + xOf(recovStart)) / 2).toFixed(1)}" y="${pad.t + 13}" text-anchor="middle" font-size="9.5" fill="#92400e">2020–22 low (${fmtNum(era.trough_2020_2022_mean_per_q, 0)}/q)</text>` : ""}
         ${recovStart >= 0 ? `<rect x="${xOf(recovStart).toFixed(1)}" y="${pad.t}" width="${(W - pad.r - xOf(recovStart)).toFixed(1)}" height="${ph}" fill="#0f766e" opacity="0.08"/><text x="${((xOf(recovStart) + W - pad.r) / 2).toFixed(1)}" y="${pad.t + 13}" text-anchor="middle" font-size="9.5" fill="#0f766e">2023–26 Recovery (+41/q)</text>` : ""}
         ${yGrid}
         <line x1="${pad.l}" x2="${W - pad.r}" y1="${preLineY.toFixed(1)}" y2="${preLineY.toFixed(1)}" stroke="#0f766e" stroke-width="1.4" stroke-dasharray="5 4"/>
@@ -939,7 +972,7 @@
           ${esc(gap.missing_denominator_note || "")}
         </div>
         <div class="jh-fno-foi-actions">
-          <button type="button" class="btn btn-primary jh-foi-jump" data-camp="CAMP-05">Draft FOI CAMP-05 (FNO Funnel) →</button>
+          <button type="button" class="btn btn-primary jh-foi-jump" data-camp="CAMP-05">Draft a related FOI request →</button>
 
         </div>
       </div>
@@ -953,7 +986,7 @@
           </div>
           <span class="pill pill-navy">TEST-05 · ${esc(t5.verdict || "Exploratory")}</span>
         </div>
-        <div class="svg-wrap">${renderFno67Svg(series67)}</div>
+        <div class="svg-wrap">${renderFno67Svg(series67, era)}</div>
       </article>
 
       <div class="viz-grid-2">
@@ -964,15 +997,13 @@
               <h3>FNO Returns by Aggregate Offence Group</h3>
             </div>
           </div>
-          <div class="svg-wrap">
-            ${renderHorizontalBarsSvg((comp.by_offence_group || []).slice(0, 8), {
+          ${renderRankedBars(comp.by_offence_group, 8, {
               valueKey: "share_pct",
               labelKey: "offence_group",
               maxVal: 42,
               color: "#16465b",
               extraFmt: (x) => `${Number(x.share_pct).toFixed(1)}% (${fmtInt(x.count)})`,
             })}
-          </div>
         </article>
 
         <article class="card">
@@ -1005,13 +1036,29 @@
   /* MAIN RENDER & INTERACTION BINDING                                     */
   /* ===================================================================== */
   function renderViewStage() {
+    const el = document.activeElement;
+    let keep = null;
+    if (el?.closest?.("#justice-view-stage")) {
+      if (el.dataset.sortKey) keep = `[data-sort-key="${CSS.escape(el.dataset.sortKey)}"]`;
+      else if (el.dataset.forceSlug) keep = `${el.classList.contains("jh-pt") ? ".jh-pt" : ".jh-row-pick"}[data-force-slug="${CSS.escape(el.dataset.forceSlug)}"]`;
+      else if (el.id === "jh-quadrant-filter") keep = "#jh-quadrant-filter";
+    }
+    drawViewStage();
+    if (keep) document.querySelector(keep)?.focus({ preventScroll: true });
+  }
+
+  function drawViewStage() {
     const stage = $("#justice-view-stage");
     if (!stage || !STATE.bundle) return;
+    stage.setAttribute("role", "tabpanel");
+    stage.setAttribute("aria-labelledby", "jh-subtab-" + STATE.view);
 
     document.querySelectorAll("#justice-subtabs .jh-subtab").forEach((btn) => {
       const active = btn.dataset.jview === STATE.view;
       btn.classList.toggle("is-active", active);
       btn.setAttribute("aria-selected", String(active));
+      btn.setAttribute("aria-controls", "justice-view-stage");
+      btn.tabIndex = active ? 0 : -1;
     });
 
     if (STATE.view === "harm") {
@@ -1047,6 +1094,7 @@
       if (!slug) return;
       STATE.selectedForceSlug = slug;
       renderViewStage();
+      STATE.onChange?.();
     };
     document.querySelectorAll("#jh-scatter-svg .jh-pt").forEach((g) => {
       g.addEventListener("click", () => selectForce(g.dataset.forceSlug));
@@ -1100,10 +1148,19 @@
   function bindSubtabsOnce() {
     if (STATE.bound) return;
     STATE.bound = true;
-    document.querySelectorAll("#justice-subtabs .jh-subtab").forEach((btn) => {
+    const tabs = [...document.querySelectorAll("#justice-subtabs .jh-subtab")];
+    tabs.forEach((btn, i) => {
       btn.addEventListener("click", () => {
         STATE.view = btn.dataset.jview || "harm";
         renderViewStage();
+        STATE.onChange?.();
+      });
+      btn.addEventListener("keydown", (e) => {
+        const next = { ArrowLeft: (i + tabs.length - 1) % tabs.length, ArrowRight: (i + 1) % tabs.length, Home: 0, End: tabs.length - 1 }[e.key];
+        if (next == null) return;
+        e.preventDefault();
+        tabs[next].focus();
+        tabs[next].click();
       });
     });
   }
@@ -1145,7 +1202,7 @@
         <div class="summary-tile">
           <span class="lbl">POCA Cash Collected (FY25–26)</span>
           <strong>£${fmtNum(latestPoca.cash_recovered_nominal_gbp_m, 1)}m</strong>
-          <small>Includes £100.4m from bank account forfeitures</small>
+          <small>Includes £${fmtNum(latestPoca.bank_afo_receipts_gbp_m, 1)}m from bank account forfeitures</small>
         </div>
         <div class="summary-tile">
           <span class="lbl">FNO returns · year to Sep 2026</span>
@@ -1156,30 +1213,49 @@
     }
   }
 
-  async function render({ onJumpFoi, view } = {}) {
+  async function render({ onJumpFoi, onChange, view, force } = {}) {
     if (typeof onJumpFoi === "function") STATE.onJumpFoi = onJumpFoi;
-    if (view && ["harm", "courts", "poca", "fno"].includes(view)) STATE.view = view;
+    if (typeof onChange === "function") STATE.onChange = onChange;
+    if (VIEWS.includes(view)) STATE.view = view;
+    else if (force) STATE.view = "harm";
     const status = $("#justice-load-status");
+    const stage = $("#justice-view-stage");
     try {
-      const bundle = await ensureLoaded();
+      if (!STATE.loaded && stage) stage.innerHTML = '<p class="muted-note" role="status">Loading justice and harm data…</p>';
       if (status) status.hidden = true;
+      const bundle = await ensureLoaded();
+      if (force) {
+        const want = String(force).toLowerCase();
+        const hit = (bundle.harm_vs_volume?.force_scorecards || []).find((r) => r.slug === want || r.force.toLowerCase() === want);
+        if (hit) STATE.selectedForceSlug = hit.slug;
+      }
       bindSubtabsOnce();
       renderCharterAndKpis(bundle);
       renderViewStage();
     } catch (err) {
+      console.warn(err);
+      if (stage && !STATE.loaded) stage.replaceChildren();
+      const charter = $("#justice-charter-text");
+      if (charter && !STATE.loaded) charter.textContent = "Each source counts a different population.";
       if (status) {
         status.hidden = false;
-        status.textContent = `Could not load Justice & Harm datasets: ${err.message}`;
+        status.innerHTML = 'The justice and harm data could not be loaded. <button type="button" class="btn btn-outline">Try again</button>';
+        status.querySelector("button").onclick = () => render({ view, force }).then(() => STATE.onChange?.());
       }
     }
   }
 
   function setView(viewName) {
-    if (["harm", "courts", "poca", "fno"].includes(viewName)) {
+    if (VIEWS.includes(viewName)) {
       STATE.view = viewName;
       if (STATE.loaded) renderViewStage();
     }
   }
 
-  root.JusticeUI = { render, setView, ensureLoaded };
+  function params() {
+    if (!STATE.loaded) return null;
+    return STATE.view === "harm" ? { view: "harm", force: STATE.selectedForceSlug } : { view: STATE.view };
+  }
+
+  root.JusticeUI = { render, setView, ensureLoaded, params };
 })(globalThis);

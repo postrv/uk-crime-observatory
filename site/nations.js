@@ -14,7 +14,7 @@
   const statusNames = {available:"Available",archive:"Archive only",available_with_caveat:"Provider caveat",backfilled_late:"Backfilled",
     partial:"Partial upload",missing:"Missing provider",conflict:"Sources disagree",absent:"No published cell",present:"Published",rate:"Rate caveat",reconcile:"Total caveat"};
   const files = new Map();
-  let sequence=0, index, active, pinned=null;
+  let sequence=0, index, active, pinned=null, wanted="gmp", wantedArea=null, started=null, notify=()=>{};
   async function request(name) {
     if(files.has(name)) return files.get(name);
     const response = await fetch('/data/nations'+(name?'-'+name:'')+'.json');
@@ -137,27 +137,29 @@
     });
   }
 
-  async function select(name){
+  async function select(name,area){
     const token=++sequence;
+    wanted=name;wantedArea=area||null;
     $("controls").replaceChildren();$("result").textContent="Loading public figures…";
     root.querySelectorAll("[data-source]").forEach(b=>b.setAttribute("aria-pressed",String(b.dataset.source===name)));
     try{
       const p=await request(name);
       if(token!==sequence)return;
       active=p;
-      $("controls").innerHTML=filter("area",p.geography,choices(p.areas,p.first))+
+      $("controls").innerHTML=filter("area",p.geography,choices(p.areas,p.areas.includes(area)?area:p.first))+
         filter("offence","Offence definition",choices(p.categories,p.quality?"burglary":p.categories[0],k=>catName(p,k)))+
         filter("measure","Measure",choices(p.metrics,p.metrics[0]))+
         filter("date",p.id==="annual"?"Financial year":"Period ending",choices([...p.dates].reverse(),p.dates.at(-1),period));
       $("measure").disabled=p.metrics.length===1;
       $("controls").querySelectorAll("select").forEach(el=>el.onchange=paint);
+      $("area").addEventListener("change",()=>{wantedArea=$("area").value;notify();});
       paint();
     }catch{
       if(token===sequence)$("result").textContent="The selected release is unavailable. Select a source to try again.";
     }
   }
   async function init(){
-    root.innerHTML='<p>Loading coverage register…</p>';
+    root.innerHTML='<p role="status">Loading coverage register…</p>';
     try{
       index=await request("");
       root.innerHTML=`<div class="nat-eyebrow">UK source register · ${index.vintage.slice(0,10)}</div>
@@ -171,15 +173,27 @@
       <small>¹ Includes any aggregate and unknown labels. Categories can overlap. The Scotland ward files cover 357 named council and ward combinations over time, 32 unassigned groups and 32 council aggregates. Values count populated source cells before quality flags.</small>
       <p>The October 2026 archive lacks the South Wales file, although the availability check marked it available. Four other provider months in the 24-month overlap also disagree. Those cells are withheld. The Greater Manchester workbook supplies separate district totals.</p>
       <div class="nat-scroll"><table><thead><tr><th>Provider</th><th>Month</th><th>Archive rows</th><th>Availability check</th></tr></thead><tbody>${index.conflicts.map(c=>`<tr><td>${esc(c.area)}</td><td>${period(c.month)}</td><td>${c.archive==null?"File missing":num(c.archive)}</td><td>${statusNames[c.api]}</td></tr>`).join("")}</tbody></table></div></details>`;
-      root.querySelectorAll("[data-source]").forEach(b=>b.onclick=()=>select(b.dataset.source));
-      await select("gmp");
+      root.querySelectorAll("[data-source]").forEach(b=>b.onclick=()=>{select(b.dataset.source);notify();});
+      await select(index.panels.some(m=>m.id===wanted)?wanted:"gmp",wantedArea);
     }catch{
       root.innerHTML='<p>Coverage register unavailable. <button type="button" id="nat-retry">Try again</button></p>';
-      $("retry").onclick=init;
+      started=null;
+      $("retry").onclick=()=>{started=init();};
     }
   }
-  if("IntersectionObserver" in window){
-    const observer=new IntersectionObserver(list=>{if(list.some(e=>e.isIntersecting)){observer.disconnect();init()}});
-    observer.observe(root);
-  }else init();
+  window.ObservatoryNations={
+    open({source,area,onChange}={}){
+      if(onChange)notify=onChange;
+      if(!started){if(source){wanted=source;wantedArea=area||null;}started=init();return started;}
+      return started.then(()=>{
+        if(source&&index?.panels.some(m=>m.id===source)&&(source!==wanted||(area&&area!==wantedArea)))return select(source,area);
+      });
+    },
+    params(){
+      if(!started)return null;
+      const out={source:wanted};
+      if(wantedArea&&wantedArea!==active?.first)out.area=wantedArea;
+      return out;
+    }
+  };
 })();

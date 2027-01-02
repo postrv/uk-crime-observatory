@@ -1,6 +1,6 @@
 /* UK Crime & Justice Open Observatory — Zero-Network Stolen Property Recovery & Watch Engine
  * Pure zero-dependency UMD module (Browser window.RecoveryEngine + Node CJS/ESM)
- * Version: 0.9.0 · 100% client-side · Zero outbound API calls · Zero PII stored
+ * Version: 0.10.0 · 100% client-side · Zero outbound API calls · Zero PII stored
  */
 (function (root, factory) {
   "use strict";
@@ -20,7 +20,7 @@
   function () {
     "use strict";
 
-    const VERSION = "0.9.0";
+    const VERSION = "0.10.0";
     const MAX_QUERY_LEN = 160;
 
     const SAFETY_NOTICE =
@@ -473,20 +473,88 @@
      * Local privacy hygiene detector: gently warns if a user accidentally enters
      * a UK postcode, email address, or UK phone number into public search boxes.
      */
+    // Inward codes never use C, I, K, M, O or V.
+    const POSTCODE_RE = /\b(?:GIR\s?0AA|([A-PR-UWYZ][A-HK-Y]?)\d[A-Z\d]?(\s*)\d([ABD-HJLNP-UW-Z]{2}))\b/gi;
+    // These valid endings are also battery and storage sizes. They pass only after a
+    // model-like code: one letter ("M18 5Ah", "M2 8GB") or no real postcode area ("PS5 1TB").
+    const SPEC_UNITS = new Set(["ah", "wh", "gb", "tb"]);
+    const POSTCODE_AREAS = new Set(("AB AL BA BB BD BF BH BL BN BR BS BT CA CB CF CH CM CO CR CT CV CW DA DD DE DG DH DL DN DT DY " +
+      "EC EH EN EX FK FY GL GU GY HA HD HG HP HR HS HU HX IG IM IP IV JE KA KT KW KY LA LD LE LL LN LS LU ME MK ML NE NG NN NP NR NW " +
+      "OL OX PA PE PH PL PO PR RG RH RM SA SE SG SK SL SM SN SO SP SR SS ST SW SY TA TD TF TN TQ TR TS TW UB WA WC WD WF WN WR WS WV YO ZE").split(" "));
+
+    const DAY = "(?:0?[1-9]|[12]\\d|3[01])";
+    const NUMERIC_DATE = `${DAY}\\/(?:0?[1-9]|1[0-2])\\/(?:20)?\\d{2}`;
+    const WEEKDAY = "(?:(?:mon|tues?|wed(?:nes)?|thu(?:rs?)?|fri|sat(?:ur)?|sun)(?:day)?,?\\s+)?";
+    const MONTH = "(?:jan(?:uary)?|feb(?:ruary)?|mar(?:ch)?|apr(?:il)?|may|june?|july?|aug(?:ust)?|sept?(?:ember)?|oct(?:ober)?|nov(?:ember)?|dec(?:ember)?)";
+    const CRIME_REF_RES = [
+      // Force/serial/year, e.g. 20/443858/26, and year*serial, e.g. 26*672972.
+      /\b\d{2}\s?\/\s?\d{3,8}\s?\/\s?(?:20)?\d{2}\b/,
+      /\b\d{2}\*\d{4,8}\b/,
+      // Incident number with its date, e.g. "480 07/12/26", "123 of 10/12/26", "830 of 21 November".
+      new RegExp(`\\b\\d{3,5}\\s+${NUMERIC_DATE}\\b`),
+      new RegExp(`\\b\\d{1,5}\\s+of\\s+${WEEKDAY}${NUMERIC_DATE}\\b`, "i"),
+      new RegExp(`\\b\\d{2,5}\\s+of\\s+${WEEKDAY}${DAY}(?:st|nd|rd|th)?\\s+(?:of\\s+)?${MONTH}\\b`, "i"),
+      // Explicitly labelled references. A bare "ref" is left alone for watch and model references.
+      /\b(?:(?:crime|incident|occurrence|police|cad)\s+(?:ref(?:erence)?|no|num(?:ber)?)|crn)\b\.?\s*[:#]?\s*[a-z]{0,3}\d[\d/*-]{2,}/i,
+    ];
+
+    function hasPostcode(s) {
+      for (const m of s.matchAll(POSTCODE_RE)) {
+        const spec = m[3] && m[2] && SPEC_UNITS.has(m[3].toLowerCase()) && !POSTCODE_AREAS.has(m[1].toUpperCase());
+        if (!spec) return true;
+      }
+      return false;
+    }
+
+    // 17 characters without I, O or Q, mixing letters and digits.
+    function hasVin(s) {
+      return (s.match(/\b[A-HJ-NPR-Z0-9]{17}\b/gi) || []).some(
+        (v) => (v.match(/\d/g) || []).length >= 4 && (v.match(/[a-z]/gi) || []).length >= 2
+      );
+    }
+
+    // 15 digits split by one kind of separator, e.g. 35-209900-176148-1.
+    function hasSeparatedImei(s) {
+      for (const sep of ["-", "/", ".", " "]) {
+        const run = new RegExp(`(?<![\\d.])\\d+(?:\\${sep}\\d+)+(?!\\d)`, "g");
+        for (const [seq] of s.matchAll(run)) {
+          const groups = seq.split(sep);
+          for (let i = 0; i < groups.length; i++) {
+            let digits = 0;
+            let longest = 0;
+            for (let j = i; j < groups.length && j < i + 5; j++) {
+              digits += groups[j].length;
+              longest = Math.max(longest, groups[j].length);
+              if (digits >= 15) {
+                // Space-separated runs may sit beside other numbers, so ask for a long group.
+                const whole = i === 0 && j === groups.length - 1;
+                if (digits === 15 && j > i && (sep === " " ? longest >= 5 : whole || longest >= 5)) return true;
+                break;
+              }
+            }
+          }
+        }
+      }
+      return false;
+    }
+
     function detectPrivacyRisk(text) {
       const s = String(text || "");
       const flags = [];
       if (/\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b/.test(s)) {
         flags.push("Possible email address detected — remove personal contact details before searching or sharing.");
       }
-      if (/\b(?:GIR\s?0AA|[A-PR-UWYZ][A-HK-Y]?\d[A-Z\d]?\s*\d[ABD-HJLNP-UW-Z]{2})\b/i.test(s)) {
+      if (hasPostcode(s)) {
         flags.push("Possible UK postcode detected — omit home addresses from marketplace searches and public sheets.");
       }
       if (/(?:\+44[\s.-]?(?:\(0\))?|\b0)[127](?:[\s.-]?\d){9}\b/.test(s)) {
         flags.push("Possible UK phone number detected — remove personal contact numbers.");
       }
-      if (/\b\d{10,17}\b/.test(s)) {
+      if (/\b\d{10,17}\b/.test(s) || hasSeparatedImei(s) || hasVin(s)) {
         flags.push("Possible private reference or device number. Keep the full number out of searches.");
+      }
+      if (CRIME_REF_RES.some((re) => re.test(s))) {
+        flags.push("Possible crime or incident reference detected — keep it for your private sheet and out of searches.");
       }
       return {
         hasRisk: flags.length > 0,

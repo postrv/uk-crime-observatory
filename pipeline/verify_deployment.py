@@ -18,7 +18,9 @@ import urllib.request
 
 ROOT = Path(__file__).resolve().parents[1]
 SITE = ROOT / "site"
-VERSION = "0.9.0"
+VERSION = "0.10.0"
+# The justice model keeps the version in which it was fitted.
+JUSTICE_MODEL = "v0.9.0"
 DOWNLOAD_COUNT = 54
 MANIFEST = "/downloads/manifest.json"
 ENDPOINTS = {
@@ -66,7 +68,10 @@ def public_route(path):
             or path.name.endswith((".py", ".pyc", ".test.mjs", ".test.js"))):
         return None
     route = "/" + path.as_posix()
-    return route.removesuffix("index.html") if path.name == "index.html" else route
+    if path.name == "index.html":
+        return route.removesuffix("index.html")
+    # Workers static assets redirect other .html files to their extensionless path.
+    return route.removesuffix(".html") if path.suffix == ".html" else route
 
 
 def snapshot(files):
@@ -85,7 +90,7 @@ def snapshot(files):
         if route == MANIFEST or route in ENDPOINTS.values() or route in JUSTICE_ASSETS.values():
             data[route] = json.loads(body)
 
-    for route in ("/", "/about/", MANIFEST, *ENDPOINTS.values(), *JUSTICE_ASSETS.values(), "/dossier/", "/recover/"):
+    for route in ("/", "/about/", MANIFEST, *ENDPOINTS.values(), *JUSTICE_ASSETS.values(), "/dossier/", "/recover/", "/find/", "/sources/", "/evidence/", "/accommodation/", "/404"):
         require(route in assets, f"Missing release asset {route}")
     manifest = data[MANIFEST]
     require(manifest["observatory_version"] == VERSION, f"Expected release v{VERSION}")
@@ -209,8 +214,8 @@ def check_appeals(origin):
 def check_justice(origin, assets, data):
     justice = data[JUSTICE_ASSETS["/v1/justice"]]
     dossiers = data[JUSTICE_ASSETS["/v1/dossier"]]
-    require(justice["observatory_version"] == dossiers["observatory_version"] == "v" + VERSION,
-            "Stale justice release")
+    require(justice["observatory_version"] == dossiers["observatory_version"] == JUSTICE_MODEL,
+            "Unexpected justice model version")
     charter = justice["metadata"]["unit_separation_charter"]
     directory = {k: v for k, v in dossiers.items() if k not in ("directory", "dossiers")}
     directory["forces"] = dossiers["directory"]

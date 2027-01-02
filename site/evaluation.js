@@ -10,7 +10,7 @@
   const pp = n => n == null ? "—" : (n > 0 ? "+" : "")+(100*n).toFixed(2)+" pp";
   const words = s => s.replace(/[-_]/g, " ").replace(/^./, c => c.toUpperCase());
   const repo = "https://github.com/postrv/uk-crime-observatory";
-  const docs = repo+"/blob/v0.8.0/docs/";
+  const docs = repo+"/blob/main/docs/";
   const methods = {
     count: ["Window count","Most reports in the candidate period. This is the reference method."],
     recurrence: ["Recurrence","More pairs than expected after allowing for busy locations and busy months."],
@@ -21,7 +21,7 @@
   const groups = {
     benchmark:"Review benchmark", future:"Future tests", pilot:"Police pilot", sources:"Data checks"
   };
-  let data, loading;
+  let data, loading, current="benchmark", notify=()=>{};
   function label(text, target) {
     return `<label for="${target}">${text}</label>`;
   }
@@ -35,6 +35,7 @@
   const intro = (kicker, title, description) => `<div class="ev-intro"><span class="section-kicker">${kicker}</span><h3>${title}</h3><p>${description}</p></div>`;
   const link = (url, title) => `<a href="${html(url)}">${html(title)} <span aria-hidden="true">↗</span></a>`;
   function switchView(key) {
+    current=key;
     for (const k of Object.keys(groups)) {
       $("ev-page-"+k).hidden = key !== k;
       $("ev-btn-"+k).setAttribute("aria-pressed",String(key === k));
@@ -45,7 +46,7 @@
     const host=$("panel-evaluation");
     host.innerHTML=`
       <div class="ev-head">
-        <div><p class="section-kicker">Analyst workspace · v0.8.0</p>
+        <div><p class="section-kicker">Evaluation · analyst workspace</p>
         <h2>Evaluating case review</h2></div>
         <button type="button" class="btn btn-outline" id="ev-print"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H3V8h18v9h-3M6 13h12v8H6zM17 10h1"/></svg>Print brief</button>
       </div>
@@ -53,14 +54,14 @@
         `<button id="ev-btn-${k}" type="button" aria-controls="ev-page-${k}">${v}</button>`).join("")}</div>
       <h3 id="ev-print-title" class="ev-print-only"></h3>
       ${Object.keys(groups).map(k=>`<div hidden id="ev-page-${k}"></div>`).join("")}
-      <p class="ev-print-only">UK Crime Observatory · v0.8.0 · Aggregate public data and simulated series · github.com/postrv/uk-crime-observatory</p>`;
-    for(const key of Object.keys(groups)) $("ev-btn-"+key).onclick=()=>switchView(key);
+      <p class="ev-print-only">UK Crime Observatory · Evaluation · Aggregate public data and simulated series · github.com/postrv/uk-crime-observatory</p>`;
+    for(const key of Object.keys(groups)) $("ev-btn-"+key).onclick=()=>{switchView(key);notify();};
     $("ev-print").onclick=()=>window.print();
     benchmark(data[0]);
     prospective(data[1]);
     pilot();
     coverage(data[2]);
-    switchView("benchmark");
+    switchView(Object.hasOwn(groups,current)?current:"benchmark");
   }
   function benchmark(d) {
     const labels = {
@@ -149,7 +150,7 @@
       <article class="ev-sheet ev-pilot">
       <span class="section-kicker">Fictional rehearsal</span><h4>Why a result can be withheld</h4>
       <p>The example has 24 reviews. After combining linked groups, only three independent blocks remain. That is insufficient for a decision. Reviewers need an approved environment and independent adjudication before using real records.</p>
-      <div class="ev-links">${link(repo+"/releases/download/v0.8.0/observatory-analyst-kit.zip","Download analyst kit")}${link(docs+"BLIND_PILOT.md","Pilot protocol")}</div>
+      <div class="ev-links">${link(repo+"/releases/latest/download/observatory-analyst-kit.zip","Download analyst kit")}${link(docs+"BLIND_PILOT.md","Pilot protocol")}</div>
       <p>Keep operational records and all identifying information inside the partner’s approved system. This site has no case upload.</p></article>`;
   }
   function coverage(d) {
@@ -219,22 +220,28 @@
     $("ev-study").onchange=update;
     update();
   }
-  async function render(){
-    if (data || loading) return;
-    loading=true;
-    try{
-      data=await Promise.all(["seasonal_benchmark","prospective_events_v4","coverage_audit"].map(async name=>{
-        const r=await fetch("./data/"+name+".json",{cache:"no-store"});
-        if (!r.ok) throw new Error("Data unavailable");
-        return r.json();
-      }));
-      mount();
-    }catch(error){
-      data=null;
-      $("panel-evaluation").innerHTML='<div role="alert">Unable to load the evaluation. <button class="btn btn-outline" id="ev-retry">Retry</button></div>';
-      $("ev-retry").onclick=render;
-      console.error(error);
-    }finally{loading=false;}
+  function render({view,onChange}={}){
+    if(onChange)notify=onChange;
+    if(view&&Object.hasOwn(groups,view)){
+      if(data&&!loading)switchView(view);else current=view;
+    }
+    if(data&&!loading)return Promise.resolve();
+    return loading??=(async()=>{
+      $("panel-evaluation").innerHTML='<p role="status">Loading evaluation results…</p>';
+      try{
+        data=await Promise.all(["seasonal_benchmark","prospective_events_v4","coverage_audit"].map(async name=>{
+          const r=await fetch("./data/"+name+".json",{cache:"no-cache"});
+          if (!r.ok) throw new Error("Data unavailable");
+          return r.json();
+        }));
+        mount();
+      }catch(error){
+        data=null;
+        $("panel-evaluation").innerHTML='<div role="alert">Unable to load the evaluation. <button class="btn btn-outline" id="ev-retry">Try again</button></div>';
+        $("ev-retry").onclick=()=>render();
+        console.warn(error);
+      }finally{loading=null;}
+    })();
   }
-  window.ObservatoryEvaluation={render};
+  window.ObservatoryEvaluation={render,params:()=>data||loading?{view:current}:null};
 })();

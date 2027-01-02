@@ -21,16 +21,17 @@ A solo engineer running a national UK crime and justice observatory does **not**
 
 ## 2. The Four-Nation Architecture & Multi-Module Source Map
 
-The machine-readable registry in [`sources_catalog.json`](../data/sources_catalog.json) catalogs **28 live-verified sources** across all 6 observatory modules (`£0/mo` acquisition cost):
+The machine-readable registry in [`sources_catalog.json`](../data/sources_catalog.json) catalogues **42 sources** across seven modules (`£0/mo` acquisition cost). Fourteen were added in v0.10.0 from facts already recorded in the repository's manifests. Where no HTTP status, cadence or lag was recorded, the field is `null`.
 
 | Jurisdiction | Primary Crime & Outcomes Sources | Comparability vs E&W | Cadence & Typical Lag |
 | :--- | :--- | :--- | :--- |
-| **England & Wales (43 territorial forces + BTP)** | Home Office PRC & Outcomes Open Data Tables (pinned XLSX); ONS CSEW + Appendix & PFA Tables; Home Office MSF July 2026 Annexes | `exact` (within E&W HO/ONS PRC) · `partial` (CSEW vs PRC) | Quarterly (~114 days lag) |
+| **England & Wales (43 territorial forces + BTP)** | Home Office PRC & Outcomes Open Data Tables (pinned XLSX); ONS CSEW + Appendix & PFA Tables; Home Office MSF July 2026 Annexes; ONS Crime Severity Score; Greater Manchester Police neighbourhood crime | `exact` (within E&W HO/ONS PRC) · `partial` (CSEW vs PRC) | Quarterly (~114 days lag) |
 | **England, Wales & NI (Street-Level)** | Police.uk REST API (`/crimes-street-dates`, `/forces`, `/crime-last-updated`) + `/changelog/` + Bulk CSVs | `partial` (anonymised map points; excludes Scotland; includes PSNI) | Monthly (~57 days lag; Oct 2026 latest on 27 Dec 2026) |
-| **Scotland (Police Scotland / 32 LAs)** | Scottish Government Recorded Crime (Rolling Quarterly + Annual June Clear-Up Rates) | **`incompatible`** (SCRS counting rules; crimes vs offences; period-flow clear-up rates) | Quarterly (~55d lag) / Annual clear-ups (June) |
+| **Scotland (Police Scotland / 32 LAs)** | Scottish Government Recorded Crime (Rolling Quarterly + Annual June Clear-Up Rates + open data); Police Scotland ward management data | **`incompatible`** (SCRS counting rules; crimes vs offences; period-flow clear-up rates) | Quarterly (~55d lag) / Annual clear-ups (June) |
 | **Northern Ireland (PSNI)** | PSNI Monthly Recorded Crime Tables & Annual Outcomes Bulletin (`psni.police.uk`) | `partial` (HOCR framework, separate NI law & PPS; **anti-double-count warning with Police.uk**) | Monthly (~17d lag — fastest in UK!) / Annual outcomes (Nov) |
-| **England & Wales Justice / Custody** | MoJ CJS Quarterly; MoJ CJS Delivery Dashboard; CPS Quarterly Data Summaries; HMPPS Weekly Prison Estate ODS (`11 KB`) | **`incompatible`** across police→court units (`exact` for HMPPS custody stock) | Weekly (HMPPS, ~6d lag) / Quarterly (MoJ & CPS) |
+| **England & Wales Justice / Custody** | MoJ CJS Quarterly; MoJ CJS Delivery Dashboard; CPS Quarterly Data Summaries; HMPPS Weekly Prison Estate ODS (`11 KB`); MoJ Crown Court and offender management statistics | **`incompatible`** across police→court units (`exact` for HMPPS custody stock) | Weekly (HMPPS, ~6d lag) / Quarterly (MoJ & CPS) |
 | **UK-wide / E&W+NI Economic & Immigration** | Home Office POCA Asset Recovery (E&W+NI); NCA Operation Machinize & NSA 2026; Companies House `BasicCompanyData` Bulk ZIP (`469 MB`) + REST API; Home Office Immigration Returns (`Ret_D03`) | `exact` (POCA cash vs denial kept separate; CH register) · **`incompatible`** (FNO returns; NCA raids) | Monthly (CH bulk) / Quarterly (HO Returns) / Annual (POCA, NSA) |
+| **Geography** | ONS police force boundaries and built-up areas; OS Open Names via Postcodes.io; GeoNames for Northern Ireland | `exact` (boundaries) · `partial` (approximate places) | Fixed editions or unrecorded |
 
 ---
 
@@ -124,9 +125,10 @@ Home Office, ONS, MoJ, HMPPS, CPS, Scottish Government, PSNI, NCA statistical/pu
 
 ### 5.2 Police Press/Appeals RSS Feeds — Live Access & Terms Reality Check
 Live HTTP verification on 27 December 2026 confirmed a sharp split across UK police digital platforms:
-- **Open XML RSS (Verified `HTTP 200`):** Metropolitan Police Service via Mynewsdesk (`https://news.met.police.uk/rss/source/60923/news` and `/pressreleases`, `application/xml`). Safe for polite 15–30 minute polling with strict link-back and withdrawal propagation.
+- **Open XML RSS (Verified `HTTP 200`):** Metropolitan Police Service via Mynewsdesk (`https://news.met.police.uk/rss/source/60923/news` and `/pressreleases`, `application/xml`). The observatory does not poll this feed. The [appeal source registry](../site/data/appeal-sources.json) treats the Metropolitan Police as manual only because the newsroom is intended for press and media.
 - **Open HTML Newsrooms (Verified `HTTP 200`, no standard RSS):** Police Scotland (`scotland.police.uk/what-s-happening/news/`), PSNI (`psni.police.uk/latest-news`), and NPCC (`news.npcc.police.uk`).
 - **Single Online Home (SOH) Forces (`HTTP 403` WAF on automated clients + variable Terms):** West Yorkshire (`westyorkshire.police.uk/rss-feeds`), Dorset (`dorset.police.uk/hyg/terms-conditions/`), Cumbria, GMP, and City of London return `HTTP 403 Forbidden` to automated Python HTTP clients. Furthermore, **Dorset Police's Terms & Conditions restrict content reuse** (not blanket OGL v3.0).
+- **Feeds in use:** The Worker checks three advertised feeds about every six hours: West Yorkshire's appeal RSS, Cumbria's news RSS and the Civil Nuclear Constabulary's GOV.UK Atom feed. It queues link hashes for private review. Every published entry needs human approval. See the [intake policy](INTAKE7.md).
 - **Rule:** Never bypass WAF `403` controls or republish force appeal images without permission. Link out to official pages and obtain written feed consent during any force pilot.
 
 ### 5.3 Stolen Property Registers & Marketplace APIs (UK GDPR Art. 10 Boundary)
@@ -138,15 +140,18 @@ Live HTTP verification on 27 December 2026 confirmed a sharp split across UK pol
 
 ## 6. Reproducing Verification Locally
 
+Run these commands from the repository root with the dependencies in `requirements.txt` installed.
+
 ```bash
-# 1. Refresh live Police.uk 44-force (+BTP) x 24-month gap matrix (~2s, 4 polite GET calls)
-/opt/homebrew/Caskroom/miniforge/base/bin/python3 uk_crime_observatory/pipeline/check_police_uk_gaps.py
+# 1. Refresh live Police.uk 44-force (+BTP) x 24-month gap matrix (4 spaced GET calls)
+python pipeline/check_police_uk_gaps.py
 
 # 2. Refresh multi-nation macro benchmarks (HMPPS live ODS, PSNI live XLSX, CH bulk, E&W outcomes)
-/opt/homebrew/Caskroom/miniforge/base/bin/python3 uk_crime_observatory/pipeline/ingest_uk_macro.py
+python pipeline/ingest_uk_macro.py
 ```
 
-Outputs generated:
-- [`uk_crime_observatory/data/police_uk_health.json`](../data/police_uk_health.json)
-- [`uk_crime_observatory/data/uk_macro_context.json`](../data/uk_macro_context.json)
-- [`uk_crime_observatory/data/sources_catalog.json`](../data/sources_catalog.json)
+The scripts write `build/police_uk_health.json` and `build/uk_macro_context.json`. The reviewed snapshots stay unchanged until a maintainer replaces them:
+
+- [`data/police_uk_health.json`](../data/police_uk_health.json)
+- [`data/uk_macro_context.json`](../data/uk_macro_context.json)
+- [`data/sources_catalog.json`](../data/sources_catalog.json), which is maintained by hand

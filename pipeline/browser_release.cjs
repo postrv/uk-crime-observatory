@@ -103,7 +103,7 @@ const run=async(browser,width)=>{
     for(const [method,url] of requests){
       const parsed=new URL(url);assert.equal(method,"GET");
       assert.equal(parsed.origin,base.origin);assert.equal(parsed.search,"");
-      assert.ok(/^\/(find\/(index\.html|detect\.js|background\.js|related\.js|compare\.js|workspace\.(js|css))?|appeals\.js|v1\/appeals|data\/(find-borders\.json|appeal-sources\.json|context\/(dorset\.bin|index\.json))|favicon.ico)$/.test(parsed.pathname),parsed.pathname);
+      assert.ok(/^\/(find\/(index\.html|detect\.js|background\.js|related\.js|compare\.js|workspace\.(js|css))?|appeals\.js|nav\.css|v1\/appeals|data\/(find-borders\.json|appeal-sources\.json|context\/(dorset\.bin|index\.json))|favicon.ico)$/.test(parsed.pathname),parsed.pathname);
     }
     if(process.argv.includes("--find-only")){assert.deepEqual(errors,[]);console.log(width,"find passed");return}
     await p.unroute("**/v1/appeals");

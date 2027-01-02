@@ -4,8 +4,19 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>UK Crime &amp; Justice Open Observatory</title>
-  <meta name="description" content="Explore police outcomes in England and Wales by offence, force or Home Office code. Search local records, check missing data and draft FOI requests.">
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%230d2238'/%3E%3Ctext x='16' y='21' text-anchor='middle' font-family='sans-serif' font-size='13' font-weight='800' fill='%23ffffff'%3EUK%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="Explore police outcomes, crime severity and local trends across the UK. Compare forces, check missing data, find similar public appeals and draft FOI requests.">
+  <link rel="canonical" href="https://uk-crime-observatory.laurence-avent.workers.dev/">
+  <meta name="theme-color" content="#102d3c">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" content="UK Crime &amp; Justice Open Observatory">
+  <meta property="og:title" content="UK Crime &amp; Justice Open Observatory">
+  <meta property="og:description" content="Explore police outcomes, crime severity and local trends across the UK. Compare forces, check missing data, find similar public appeals and draft FOI requests.">
+  <meta property="og:url" content="https://uk-crime-observatory.laurence-avent.workers.dev/">
+  <link rel="preload" href="./data/all_crime_bundle.json" as="fetch" crossorigin>
+  <link rel="preload" href="./data/all_crime_outcomes.json" as="fetch" crossorigin>
+  <link rel="preload" href="./data/uk_pfa_boundaries.geojson" as="fetch" crossorigin>
+  <link rel="preload" href="./data/health_bundle.json" as="fetch" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg%20xmlns='http://www.w3.org/2000/svg'%20viewBox='0%200%2040%2040'%3E%3Crect%20width='40'%20height='40'%20rx='8'%20fill='%23102d3c'/%3E%3Cg%20transform='translate%284%204%29%20scale%28.89%29'%3E%3Cpath%20d='M3%208%2013%204v24L3%2032Z'%20fill='%2385e6ce'/%3E%3Cpath%20d='M15%204%2024%208v24l-9-4Z'%20fill='%2342b3b2'/%3E%3Cpath%20d='M26%208%2034%204v24l-8%204Z'%20fill='%23d4f7eb'/%3E%3Cpath%20d='M2%2024%2012%2014l9%205L35%209'%20fill='none'%20stroke='%23102d3c'%20stroke-width='2.4'/%3E%3C/g%3E%3C/svg%3E">
   <link rel="stylesheet" href="./vendor/leaflet/leaflet.css">
   <link rel="stylesheet" href="./styles.css">
   <link rel="stylesheet" href="./atlas.css">
@@ -32,51 +43,35 @@
         <h1>UK Crime Observatory</h1>
       </a>
     <nav class="primary-nav" aria-label="Observatory modules">
-      <div class="container nav-tabs" role="tablist">
-        <button class="nav-tab is-active" role="tab" aria-selected="true" data-tab="map" id="tab-btn-map">
-          Map
-        </button>
-        <button class="nav-tab" role="tab" aria-selected="false" data-tab="outcomes" id="tab-btn-outcomes">
-          Outcomes
-        </button>
-        <button class="nav-tab" role="tab" aria-selected="false" data-tab="justice" id="tab-btn-justice">
-          Justice &amp; harm
-        </button>
-        <button class="nav-tab" role="tab" aria-selected="false" data-tab="nations" id="tab-btn-nations">UK trends</button>
-        <button class="nav-tab" role="tab" aria-selected="false" data-tab="research" id="tab-btn-research">Research</button>
-        <button class="nav-tab" role="tab" aria-selected="false" data-tab="evaluation" id="tab-btn-evaluation">Evaluation</button>
-        <button class="nav-tab" role="tab" aria-selected="false" data-tab="experiments" id="tab-btn-experiments">Experiments</button>
-        <button class="nav-tab" role="tab" aria-selected="false" data-tab="health" id="tab-btn-health">
-          Data quality
-        </button>
-        <button class="nav-tab" role="tab" aria-selected="false" data-tab="foi" id="tab-btn-foi">
-          FOI requests
-        </button>
-        <button class="nav-tab" role="tab" aria-selected="false" data-tab="accountability" id="tab-btn-accountability">
-          Research register
-        </button>
-        <button class="nav-tab" role="tab" aria-selected="false" data-tab="interventions" id="tab-btn-interventions">
-          Interventions
-        </button>
-        <button class="nav-tab" role="tab" aria-selected="false" data-tab="architecture" id="tab-btn-architecture">
-          Running costs
-        </button>
+      <div class="container nav-tabs" role="tablist" aria-label="Observatory sections">
+        <button type="button" class="nav-tab is-active" role="tab" aria-selected="true" aria-controls="panel-map" data-tab="map" id="tab-btn-map">Map</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-outcomes" data-tab="outcomes" id="tab-btn-outcomes">Outcomes</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-justice" data-tab="justice" id="tab-btn-justice">Justice &amp; harm</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-nations" data-tab="nations" id="tab-btn-nations">UK trends</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-interventions" data-tab="interventions" id="tab-btn-interventions">Interventions</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-research" data-tab="research" id="tab-btn-research">Research</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-evaluation" data-tab="evaluation" id="tab-btn-evaluation">Evaluation</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-experiments" data-tab="experiments" id="tab-btn-experiments">Experiments</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-accountability" data-tab="accountability" id="tab-btn-accountability">Research register</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-health" data-tab="health" id="tab-btn-health">Data quality</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-foi" data-tab="foi" id="tab-btn-foi">FOI requests</button>
+        <button type="button" class="nav-tab" role="tab" aria-selected="false" aria-controls="panel-architecture" data-tab="architecture" id="tab-btn-architecture">Running costs</button>
       </div>
     </nav>
       <div class="header-links">
         <a class="find-link" href="/find/">Find similar reports <span aria-hidden="true">→</span></a>
-        <a href="/dossier/">360° Dossiers</a>
+        <a href="/dossier/">Force dossiers</a>
         <a href="/recover/">Recovery kit</a>
         <a href="/sources/">Appeals index</a>
-        <a href="/about/">Methods <span aria-hidden="true">↗</span></a>
-        <a href="https://github.com/postrv/uk-crime-observatory" aria-label="GitHub repository">GitHub <span aria-hidden="true">↗</span></a>
-        <button type="button" class="cmd-trigger-btn" id="cmd-palette-trigger" aria-label="Open quick jump search (Command K or slash)">Search <kbd>⌘K</kbd></button>
+        <a href="/evidence/">Matching tests</a>
+        <a href="/about/">Methods</a>
+        <button type="button" class="cmd-trigger-btn" id="cmd-palette-trigger" aria-label="Search the observatory" aria-haspopup="dialog">Search <kbd>⌘K</kbd></button>
       </div>
     </div>
   </header>
 
   <noscript>Enable JavaScript to use the interactive UK map and outcomes explorer, or <a href="/downloads/all_crime_outcomes.csv">download the all-crime outcomes CSV</a>.</noscript>
-  <main id="main-content" class="container main-shell">
+  <main id="main-content" class="container main-shell" tabindex="-1" aria-busy="true">
     <div id="load-status" class="status-banner" role="alert" hidden></div>
 
     <!-- ================================================================ -->
@@ -180,11 +175,11 @@
             </select>
           </div>
           <div class="control-group">
-            <label>&nbsp;</label>
+            <label aria-hidden="true">&nbsp;</label>
             <button type="button" class="btn btn-secondary" id="btn-int-run">Search area</button>
           </div>
         </div>
-        <p class="local-consent">Postcodes go to Postcodes.io. Coordinates go to Police.uk and OpenStreetMap supplies the local map. Locations are approximate. <a href="/about/">Data and privacy</a></p>
+        <p class="local-consent">Postcodes go to Postcodes.io. Coordinates go to Police.uk and OpenStreetMap supplies the local map. Locations are approximate. <a href="/about/#privacy">Data and privacy</a></p>
         <details class="accordion compact-acc">
           <summary>Optional time window for estimating overlap with shifts</summary>
           <div class="accordion-body aoristic-inputs">
@@ -223,12 +218,12 @@
         </div>
 
         <aside class="card map-drawer" id="map-force-drawer" aria-live="polite">
-          <!-- Populated in Mode A with Force Scorecard, or in Mode B with Anchor Summary -->
+          <p class="muted-note" role="status">Loading crime statistics…</p>
         </aside>
       </div>
 
       <section id="map-notes" aria-label="Map notes">
-        <p>Choose a force on the map to inspect its outcomes. Grey areas use separate statistics or have a data quality warning. <a href="/about/">How comparisons work</a></p>
+        <p>Choose a force on the map to inspect its outcomes. Grey areas use separate statistics or have a data quality warning. <a href="/about/#figures">How comparisons work</a></p>
         <a href="/downloads/all_crime_outcomes.csv" download>Download group totals ↓</a>
       </section>
       <article id="quarters" class="card" hidden></article>
@@ -247,9 +242,9 @@
           <p class="section-desc">Select a force and offence group to compare reported rates, similar forces and the possible effect of unresolved cases.</p>
         </div>
         <div class="download-links">
-          <a class="btn btn-outline" href="/downloads/all_crime_outcomes.csv" download>↓ All-Crime CSV</a>
-          <a class="btn btn-outline" href="/downloads/all_crime_scorecards.csv" download>↓ Scorecards CSV</a>
-          <a class="btn btn-outline" href="/downloads/all_crime_outcomes.parquet" download>↓ Parquet</a>
+          <button type="button" class="btn btn-outline" id="btn-outcomes-export">↓ This comparison</button>
+          <a class="btn btn-outline" href="/downloads/all_crime_outcomes.csv" download>↓ All outcomes CSV</a>
+          <a class="btn btn-outline" href="/about/#downloads">All downloads</a>
         </div>
       </div>
 
@@ -265,10 +260,10 @@
         <div class="control-group">
           <label for="sel-metric">Outcome</label>
           <select id="sel-metric">
-            <option value="charge">Charge / Summons (O1)</option>
-            <option value="no_suspect">No Suspect Identified (O18)</option>
+            <option value="charge">Charge or summons (1)</option>
+            <option value="no_suspect">No suspect identified (18)</option>
             <option value="victim_attrition">No victim support (14 + 16)</option>
-            <option value="evidential_suspect_id">Evidential Suspect-ID (O15)</option>
+            <option value="evidential_suspect_id">Evidence difficulties (15)</option>
           </select>
         </div>
         <div class="control-group">
@@ -276,7 +271,7 @@
           <select id="sel-period">
             <option value="June 2026">June 2026</option>
             <option value="March 2026">March 2026</option>
-            <option value="June 2025">June 2025 (Disjoint)</option>
+            <option value="June 2025">June 2025</option>
           </select>
         </div>
         <div class="control-group">
@@ -285,7 +280,7 @@
             <option value="shrunken">Smoothed estimates</option>
             <option value="raw">Recorded rates</option>
             <option value="casemix">Case-mix gap</option>
-            <option value="msf">Similar forces (MSF)</option>
+            <option value="msf">Similar forces</option>
             <option value="pending">Pending bounds</option>
           </select>
         </div>
@@ -302,11 +297,11 @@
             <p class="card-sub">Select a bar to explore the offence group. The bars include pending investigations. Some groups overlap.</p>
           </div>
           <div class="legend-inline">
-            <span><i class="swatch" style="background:#087c77"></i>Charge</span>
-            <span><i class="swatch" style="background:#4fa6ac"></i>OOCD</span>
-            <span><i class="swatch" style="background:#9972b2"></i>O14+16 Victim</span>
-            <span><i class="swatch" style="background:#cd9354"></i>O15 Evid.</span>
-            <span><i class="swatch" style="background:#395b89"></i>O18 No Suspect</span>
+            <span><i class="swatch" style="background:#087c77"></i>Charge or summons</span>
+            <span><i class="swatch" style="background:#4fa6ac"></i>Out-of-court</span>
+            <span><i class="swatch" style="background:#9972b2"></i>No victim support</span>
+            <span><i class="swatch" style="background:#cd9354"></i>Evidence difficulties</span>
+            <span><i class="swatch" style="background:#395b89"></i>No suspect</span>
             <span><i class="swatch" style="background:#abb4c6"></i>Other</span>
             <span><i class="swatch" style="background:#9fc6d5"></i>Pending</span>
           </div>
@@ -318,7 +313,7 @@
         <article class="card">
           <div class="card-head">
             <div>
-              <h3 id="funnel-title">Hierarchical Shrinkage Funnel Plot</h3>
+              <h3 id="funnel-title">Rates by volume</h3>
               <p class="card-sub" id="funnel-sub">Select a force to inspect the counts and rates.</p>
             </div>
             <div class="legend-inline">
@@ -334,8 +329,8 @@
         <article class="card">
           <div class="card-head">
             <div>
-              <h3 id="bar-title">Top Persistent Anomalies &amp; Positive Deviants</h3>
-              <p class="card-sub" id="bar-sub">Comparing forces with widest gap against benchmark (with uncertainty / pending bounds)</p>
+              <h3 id="bar-title">Widest gaps</h3>
+              <p class="card-sub" id="bar-sub">Forces furthest from their comparison group</p>
             </div>
           </div>
           <div class="svg-wrap" id="bar-svg-wrap" aria-live="polite"></div>
@@ -349,7 +344,7 @@
           <p><strong>Rates per 100,000</strong> · Computed from ONS mid-2025 resident PFA estimates (62.01m total). <strong>London, City of</strong> is suppressed by default per ONS guidance (<code>[u1]</code>) because ~15,600 residents vs &gt;500,000 daily commuters makes resident per-capita rates misleading.</p>
           <p><strong>Adjusted q</strong> accounts for the many comparisons within each period. A dash means the comparison was too sparse or excluded. The coloured flags also require that pending cases cannot reverse the direction of the gap. The reference bands show sampling variation only.</p>
           <p><strong>Quality flags</strong> · Humberside has 25 negative pending cells across 9 Home Office codes (including <code>28K</code> burglary, <code>8R</code> stalking, <code>5E</code> violence, <code>88C/E</code> sexual, <code>62A</code> public order). Raw signed counts are retained transparently while affected pooled comparisons are withheld.</p>
-          <a href="https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables">Home Office tables</a> · <a href="https://www.gov.uk/government/publications/most-similar-forces">Similar forces</a> · <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/STATISTICAL_METHODOLOGY.md">Model details (v0.2.0)</a>
+          <a href="https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables">Home Office tables</a> · <a href="https://www.gov.uk/government/publications/most-similar-forces">Similar forces</a> · <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/STATISTICAL_METHODOLOGY.md">Model details</a>
         </div>
       </details>
 
@@ -357,7 +352,7 @@
         <div class="card-head">
           <div>
             <h3>All 43 territorial forces</h3>
-            <p class="card-sub">Click any force row to inspect above, or click column headers to sort.</p>
+            <p class="card-sub">Select a force to inspect it above, or a column heading to sort.</p>
           </div>
           <div class="control-group"><label for="inp-force-search">Filter table</label><input type="search" id="inp-force-search" placeholder="Search forces"></div>
           <div class="table-meta" id="table-summary-meta" aria-live="polite"></div>
@@ -370,13 +365,13 @@
                 <th class="num" data-sort="recorded">Recorded</th>
                 <th class="num" data-sort="rate_per_100k">Per 100k</th>
                 <th class="num" data-sort="pending_pct">Pending %</th>
-                <th class="num" data-sort="raw_pct">Raw %</th>
-                <th class="num" data-sort="shrunken_pct">Shrunken % (95% CrI)</th>
-                <th class="num" data-sort="expected_pct">Case-Mix Exp %</th>
-                <th class="num" data-sort="msf_gap_pp">MSF Gap</th>
-                <th class="num" data-sort="pending_min_pp">Pending Bounds</th>
+                <th class="num" data-sort="raw_pct">Recorded %</th>
+                <th class="num" data-sort="shrunken_pct">Smoothed % (95% interval)</th>
+                <th class="num" data-sort="expected_pct">Expected %</th>
+                <th class="num" data-sort="msf_gap_pp">Similar-force gap</th>
+                <th class="num" data-sort="pending_min_pp">Pending bounds</th>
                 <th class="num" data-sort="family_q">Adjusted q</th>
-                <th data-sort="status">Flag / QA</th>
+                <th data-sort="status">Flag</th>
               </tr>
             </thead>
             <tbody id="outcomes-tbody"></tbody>
@@ -386,20 +381,17 @@
     </section>
 
     <!-- ================================================================ -->
-    <!-- TAB 3: DATA QUALITY & MISSING-UPLOADS MONITOR                    -->
-    <!-- ================================================================ -->
-    <!-- ================================================================ -->
     <!-- TAB: JUSTICE & HARM (v0.9.0 WHOLE-SYSTEM PIPELINE & ONS CSS)     -->
     <!-- ================================================================ -->
     <section class="tab-panel" id="panel-justice" role="tabpanel" aria-labelledby="tab-btn-justice">
       <div class="section-header">
         <div>
-          <p class="section-kicker">Crime severity and justice outcomes · v0.9.0</p>
+          <p class="section-kicker">Crime severity and justice outcomes</p>
           <h2>Justice &amp; harm observatory</h2>
           <p class="section-desc">Compare charge rates across England and Wales with and without severity weights. Explore court delays, prison capacity, asset recovery and immigration returns separately.</p>
         </div>
         <div class="caveat-box">
-          <a href="/dossier/"><strong>Browse printable briefs for 46 forces →</strong></a> Search with <code>⌘K</code>, <code>Ctrl+K</code> or <code>/</code>.
+          <a href="/dossier/"><strong>Browse printable briefs for 46 forces →</strong></a><span class="key-hint"> Press <code>/</code> anywhere to search.</span>
         </div>
       </div>
 
@@ -419,11 +411,11 @@
       </div>
 
       <div id="justice-view-stage">
-        <p class="muted-note">Loading v0.9.0 Justice &amp; Harm datasets…</p>
+        <p class="muted-note"></p>
       </div>
 
       <div class="causal-downloads-bar" style="margin-top:16px">
-        <strong>v0.9.0 Multi-Agency Downloads (OGL v3.0 · CSV &amp; ZSTD Parquet):</strong>
+        <strong>Download these tables (CSV):</strong>
         <a href="/downloads/force_harm_scorecards.csv">Force Harm Scorecards</a> ·
         <a href="/downloads/justice_system_timeseries.csv">Justice Timeseries</a> ·
         <a href="/downloads/ons_css_pfa.csv">ONS CSS PFA</a> ·
@@ -432,7 +424,8 @@
         <a href="/downloads/poca_asset_recovery.csv">POCA Asset Recovery</a> ·
         <a href="/downloads/fno_returns_quarterly.csv">FNO 67q Returns</a> ·
         <a href="/downloads/hmpps_prison_capacity.csv">HMPPS Weekly Capacity</a> ·
-        <a href="/v1/openapi.json">OpenAPI 3.1 JSON</a>
+        <a href="/about/#downloads">Parquet and other files</a> ·
+        <a href="/about/#justice">Methods</a>
       </div>
     </section>
 
@@ -449,7 +442,7 @@
       </div>
       <div id="service-health" class="alert-strip" role="status">Checking feed status…</div>
       <div class="banner-warning" id="blackout-banner">
-        <strong>Court outcomes.</strong> <a href="https://data.police.uk/changelog/">Police.uk’s changelog</a> reports that court results from June 2019 onwards are unavailable (89 months). These street-level data cannot supply conviction rates.
+        <strong>Court outcomes.</strong> <a href="https://data.police.uk/changelog/">Police.uk’s changelog</a> reports that court results from June 2019 onwards are unavailable. These street-level data cannot supply conviction rates.
       </div>
 
       <div class="control-inline" style="margin:18px 0;flex-wrap:wrap">
@@ -505,11 +498,11 @@
       <article class="card">
         <div class="card-head">
           <div>
-            <h3>UK source catalogue (<span id="sources-count">—</span> Sources)</h3>
-            <p class="card-sub">HTTP status at the last catalogue review. A successful connection cannot guarantee complete records.</p>
+            <h3>UK source catalogue (<span id="sources-count">—</span> sources)</h3>
+            <p class="card-sub">HTTP status from the last recorded check. A successful connection cannot guarantee complete records, and “Not recorded” means the catalogue holds no value.</p>
           </div>
           <div class="control-group compact">
-            <select id="sel-source-module" aria-label="Filter sources by module">
+            <select id="sel-source-module" aria-label="Filter sources by topic">
               <option value="all">All topics</option>
             </select>
           </div>
@@ -519,12 +512,12 @@
             <thead>
               <tr>
                 <th>Source</th>
-                <th>Module</th>
+                <th>Topic</th>
                 <th>Jurisdiction</th>
                 <th>Comparability</th>
-                <th>Cadence / Lag</th>
+                <th>Cadence and lag</th>
                 <th>Status</th>
-                <th>Known Blind Spots</th>
+                <th>Known blind spots</th>
               </tr>
             </thead>
             <tbody id="sources-tbody"></tbody>
@@ -539,7 +532,7 @@
     <section class="tab-panel" id="panel-foi" role="tabpanel" aria-labelledby="tab-btn-foi">
       <div class="section-header">
         <div>
-          <p class="section-kicker">Freedom of Information · 10 National Campaigns · 375 Verified Links</p>
+          <p class="section-kicker">Freedom of information · 10 topics · 375 draft requests</p>
           <h2>Prepare a public information request</h2>
           <p class="section-desc">Check prior disclosures first. Choose any of the <strong>10 national research topics</strong> and target authority (FOIA 2000 or FOISA 2002 Scotland) to review a draft designed to limit the workload on WhatDoTheyKnow. Shared reservations help avoid Section 14 duplicate requests.</p>
         </div>
@@ -619,9 +612,9 @@
                 Review draft on WhatDoTheyKnow ↗
               </a>
               <a class="btn btn-outline" id="btn-wdtk-precheck" href="#" target="_blank" rel="noopener noreferrer">
-                Check Existing Disclosures ↗
+                Check existing disclosures ↗
               </a>
-              <button type="button" class="btn btn-outline" id="btn-copy-letter">Copy Letter</button>
+              <button type="button" class="btn btn-outline" id="btn-copy-letter">Copy letter</button>
               <p id="foi-actions-note" class="card-sub">If the draft does not open or fill in, copy the letter into a new WhatDoTheyKnow request and review it before sending.</p>
               <textarea id="manual-letter" readonly aria-label="Copy subject and message manually" rows="7" hidden></textarea>
             </div>
@@ -651,7 +644,7 @@
           <p class="section-desc">The questions below use the reviewed Home Office release. Alternative explanations, missing data and pending investigations matter when interpreting differences.</p>
         </div>
       </div>
-      <div class="viz-grid-2">
+      <div class="viz-grid-2 findings-grid">
         <article class="card">
           <p class="section-kicker">Evidence quality · year to June 2026</p>
           <h3>What did the comparison find?</h3>
@@ -677,7 +670,8 @@
           <h3>Where could the result change?</h3>
           <p>A recent report can still be under investigation. A burglary of a home differs from a burglary of a shed. A phone theft may be recorded under theft, robbery or burglary.</p>
           <p>The comparison uses the same offence mix where possible. It cannot adjust for every difference in reporting, evidence quality or the time taken to assign outcomes. Charges and summonses are distinct from convictions.</p>
-          <a href="/about/">Read the definitions and limits →</a>
+          <a href="/about/#figures">Read the definitions and limits →</a>
+          <p><a href="/?view=future#evaluation">See the three district studies registered for 2027 →</a></p>
         </article>
       </div>
 
@@ -776,10 +770,8 @@
     <!-- TAB 7: CAUSAL INTERVENTIONS & RETROSPECTIVE VALIDATION LAB       -->
     <!-- ================================================================ -->
     <section class="tab-panel" id="panel-experiments" role="tabpanel" aria-labelledby="tab-btn-experiments">
-      <p role="status">Loading experiments…</p>
     </section>
     <section class="tab-panel" id="panel-evaluation" role="tabpanel" aria-labelledby="tab-btn-evaluation">
-      <p role="status">Loading evaluation results…</p>
     </section>
     <section class="tab-panel" id="panel-interventions" role="tabpanel" aria-labelledby="tab-btn-interventions">
       <div class="section-header">
@@ -792,6 +784,8 @@
           <strong>How to read these findings</strong> · The register and results were published together. Placebo checks can reveal misleading changes, but other events and reporting practices can still explain the differences.
         </div>
       </div>
+
+      <p class="study-link"><a href="/accommodation/"><strong>New study: accommodation and recorded crime →</strong></a> Is recorded crime across local areas linked to asylum accommodation or shared housing?</p>
 
       <div id="causal-load-status" class="status-banner" role="alert" hidden></div>
 
@@ -840,7 +834,7 @@
       </div>
 
       <div id="causal-lab-stage">
-        <p class="muted-note">Loading causal intervention datasets…</p>
+
       </div>
 
       <details class="accordion notes" style="margin-bottom:22px">
@@ -912,7 +906,7 @@
 
         <div class="sim-controls-grid" role="region" aria-label="Investigative value simulator controls">
           <div class="control-group">
-            <label for="val-sim-budget">Fixed Review Capacity Budget</label>
+            <label for="val-sim-budget">Reviews per trial</label>
             <select id="val-sim-budget">
               <option value="top_1">Top-1 window / trial (192 reviews)</option>
               <option value="top_3" selected>Top-3 windows / trial (576 reviews)</option>
@@ -920,11 +914,11 @@
             </select>
           </div>
           <div class="control-group">
-            <label for="val-sim-threshold">Decision Threshold p<sub>t</sub>: <span id="val-sim-threshold-val">p_t = 0.10</span></label>
+            <label for="val-sim-threshold">Decision threshold: <span id="val-sim-threshold-val">p_t = 0.10</span></label>
             <input type="range" id="val-sim-threshold" min="0.02" max="0.30" step="0.01" value="0.10">
           </div>
           <div class="control-group">
-            <label for="val-sim-minutes">Analyst Minutes / Review: <span id="val-sim-minutes-val">45 min / review</span></label>
+            <label for="val-sim-minutes">Minutes per review: <span id="val-sim-minutes-val">45 min / review</span></label>
             <input type="range" id="val-sim-minutes" min="15" max="120" step="5" value="45">
           </div>
         </div>
@@ -938,7 +932,7 @@
           <div>
             <p class="section-kicker">Offline tools for authorised analysts</p>
             <h3>Review cases in an approved environment</h3>
-            <p class="card-sub"><a href="https://github.com/postrv/uk-crime-observatory/releases/download/v0.9.0/observatory-analyst-kit.zip">Download the offline analyst kit</a> to try these commands on synthetic examples. Keep case material inside authorised systems.</p>
+            <p class="card-sub"><a href="https://github.com/postrv/uk-crime-observatory/releases/latest/download/observatory-analyst-kit.zip">Download the offline analyst kit</a> to try these commands on synthetic examples. Keep case material inside authorised systems.</p>
           </div>
         </div>
 
@@ -985,7 +979,7 @@
         </details>
 
         <p class="card-sub" style="margin-top:12px">
-          <a href="https://github.com/postrv/uk-crime-observatory/releases/download/v0.9.0/observatory-analyst-kit.zip">Offline analyst kit</a> · Documentation:
+          <a href="https://github.com/postrv/uk-crime-observatory/releases/latest/download/observatory-analyst-kit.zip">Offline analyst kit</a> · Documentation:
           <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/INTERVENTION_REGISTER.md" target="_blank" rel="noopener">Intervention Register ↗</a> ·
           <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/RETROSPECTIVE_VALIDATION.md" target="_blank" rel="noopener">Retrospective Validation ↗</a> ·
           <a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/INVESTIGATIVE_VALUE.md" target="_blank" rel="noopener">Investigative Value ↗</a> ·
@@ -1055,8 +1049,8 @@
       <article class="card">
         <div class="card-head">
           <div>
-            <h3>6-Layer Hard Billing Circuit Breakers (&lt;£100/mo Ceiling)</h3>
-            <p class="card-sub">Automated spend caps and graceful degradation prevent unexpected cloud bills</p>
+            <h3>How costs are kept down</h3>
+            <p class="card-sub">Design choices in this deployment and what happens when a service is unavailable</p>
           </div>
         </div>
         <div class="table-scroll" tabindex="0">
@@ -1064,10 +1058,10 @@
             <thead>
               <tr>
                 <th>Layer</th>
-                <th>Enforcement Mechanism</th>
-                <th>Tier 1 Cap</th>
-                <th>Tier 2 Cap</th>
-                <th>Graceful Degradation</th>
+                <th>Approach</th>
+                <th>Launch</th>
+                <th>Optional hosting</th>
+                <th>If unavailable</th>
               </tr>
             </thead>
             <tbody id="circuit-breakers-tbody"></tbody>
@@ -1082,28 +1076,15 @@
       <div>
         <strong>UK Crime &amp; Justice Open Observatory</strong> · Contains public sector information licensed under the <a href="https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/">Open Government Licence v3.0</a>.
         <p class="footer-note">
-          Source organisations (Home Office, ONS, Police.uk, Scottish Government, PSNI, MoJ, CPS, NCA) do not endorse these derived calculations. <a href="/dossier/">360° Dossiers</a> · <a href="/recover/">Recovery kit</a> · <a href="/sources/">Appeals index</a> · <a href="/about/">Methods, privacy and corrections</a> · <a href="/v1/openapi.json">OpenAPI 3.1</a> · <a href="/downloads/manifest.json">Data manifest</a>
+          Source organisations (Home Office, ONS, Police.uk, Scottish Government, PSNI, MoJ, CPS, NCA) do not endorse these derived calculations. <a href="/dossier/">Force dossiers</a> · <a href="/find/">Find similar reports</a> · <a href="/recover/">Recovery kit</a> · <a href="/sources/">Appeals index</a> · <a href="/evidence/">Matching tests</a> · <a href="/accommodation/">Accommodation study</a> · <a href="/about/">Methods, privacy and corrections</a> · <a href="/about/#downloads">Downloads</a> · <a href="/v1/openapi.json">OpenAPI</a> · <a href="https://github.com/postrv/uk-crime-observatory">Source code</a>
         </p>
       </div>
-      <div class="footer-meta" id="footer-build-meta"></div>
+      <div class="footer-meta" id="footer-build-meta">v0.10.0</div>
     </div>
   </footer>
 
   <script src="./vendor/leaflet/leaflet.js" defer></script>
-  <script src="./interrogate_engine.js" defer></script>
-  <script src="./area_coverage.js" defer></script>
-  <script src="./recurrence.js" defer></script>
-  <script src="./event_study.js" defer></script>
-  <script src="./pattern_review.js" defer></script>
-  <script src="./synthetic_control.js" defer></script>
-  <script src="./investigative_value.js" defer></script>
-  <script src="./causal_validation_ui.js" defer></script>
-  <script src="./evaluation.js" defer></script>
-  <script src="./experiments.js" defer></script>
-  <script src="./nations.js" defer></script>
-  <script src="./research6.js" defer></script>
   <script src="./reading.js" defer></script>
-  <script src="./justice_ui.js" defer></script>
   <script src="./command_palette.js" defer></script>
   <script src="./app.js" defer></script>
 </body>

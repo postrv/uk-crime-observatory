@@ -32,6 +32,15 @@ For each outcome, multiply the number of offences with that outcome in each code
 
 The charge shares differ by 1.05 percentage points. The two measures ask different questions. Across the 42 included forces, Pearson correlation is 0.783 and Spearman rank correlation is 0.789. Lincolnshire and West Mercia lie above the force median by volume (9.26%) and below it by severity weight (7.57%). Bedfordshire and South Yorkshire show the reverse. Recording practice, offence mix and time available for investigations can all change the comparison. A high or low position cannot establish the quality of policing.
 
+Each force is grouped by comparing its two unadjusted charge rates with the force medians. A rate equal to the median counts as above. The site shows these groups in plain words. The downloads and API keep the original `quadrant` values.
+
+| Value in the data | Label on the site |
+|---|---|
+| `High-Volume / High-Harm` | Both rates above median |
+| `High-Volume / Low-Harm` | Only unweighted rate above median |
+| `Low-Volume / High-Harm` | Only weighted rate above median |
+| `Low-Volume / Low-Harm` | Both rates below median |
+
 ### Uncertainty and pending cases
 
 - The 95% simulation intervals use 2,000 independent binomial draws per code and territorial force with observed charge proportions and fixed recorded counts. The same draws feed both rates and their difference. Cells with zero or all charges are fixed in this simulation. The separate delta-method check uses a half-count correction.
@@ -100,6 +109,27 @@ Grades start at 90 for A, 80 for B, 70 for C and 60 for D. Lower scores receive 
 
 The 46 dossiers include 43 territorial forces in England and Wales plus British Transport Police, Police Scotland and the Police Service of Northern Ireland. The latter three remain outside the benchmark. The City of London uses within-offence rates only because daytime activity makes resident comparisons unreliable.
 
+## Recovery kit and approximate distances
+
+### Stolen property recovery kit
+
+The [recovery kit](https://uk-crime-observatory.laurence-avent.workers.dev/recover/) helps someone look for stolen property and prepare a summary for the police or an insurer. It offers seven profiles: watches, medals and militaria, jewellery, bicycles, electronics, tools and rural equipment, and vehicles and parts. Each profile lists identifiers to record, preservation steps, suitable marketplaces and property registers.
+
+- **Local only.** The [engine](../site/recover/recovery_engine.js) runs in the browser and stores nothing. The page's content security policy sets `connect-src 'none'`. Opening a search link sends its keywords to that website.
+- **Search links.** The kit builds a query of up to 160 characters from the brand, model and distinctive features. Every link must use HTTPS and a host on a fixed allowlist.
+- **Privacy screen.** Search links are withheld if the terms appear to contain an email address, UK postcode, UK phone number, long identifier such as an IMEI or VIN, or a crime reference. The screen can miss sensitive details.
+- **Evidence sheet.** The date, force, crime reference and notes go only into the plain-text sheet, which the user can download, print or copy.
+
+The kit does not monitor listings or send alerts. Its follow-up routine is a suggestion. The Observatory has no evidence about when or where a stolen item will be listed, and a similar listing does not establish ownership or wrongdoing.
+
+### Place distances and road corridors
+
+The [place list](../site/data/uk_town_centroids.json) holds 391 approximate places with coordinates rounded to 0.01°, roughly 1 km. Of these, 283 come from ONS built-up areas, 82 from OS Open Names and 26 in Northern Ireland from [GeoNames](https://www.geonames.org/export/) under CC BY 4.0. The [builder](../pipeline/build_uk_town_centroids.py) assigns each place to a police force.
+
+The [distance engine](../site/corridor.js) measures straight-line (haversine) distance between place centres. Forty hand-drawn road lines, each with a buffer of 12 to 16 km, give nearby places a shared label. A force dossier uses the engine to show the spread of places named in that force's current appeals. A road label appears only when at least two distinct places fall within its buffer. Broad areas represented by a single town, such as London, are left out, as are places that share a name with one in another force. The same data are available from `/v1/corridors` and in the offline analyst kit.
+
+These distances cannot locate an incident, show a travel route or indicate a common offender.
+
 ## Reproduction
 
 Run from the repository root with the pinned Python dependencies. The simulation seed is 20261227. The results reuse the release manifest timestamp for reproducible offline builds.
@@ -110,3 +140,5 @@ python stats/justice_pipeline_model.py
 python stats/generate_v9_figures.py
 python -m unittest pipeline/test_justice_data.py pipeline/test_justice_pipeline.py
 ```
+
+To check the committed results without overwriting them, run `python pipeline/test_release_integrity.py --replay-justice`. It verifies the CSV checksums and compares a fresh run with the published values, allowing for small rounding differences between platforms.

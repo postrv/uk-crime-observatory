@@ -72,6 +72,21 @@ function setup(t) {
 }
 const claim = "foi/claims";
 const slot = { campaign_id: "CAMP-01", authority_slug: "dorset_police" };
+const asset = (name) => JSON.parse(readFileSync(new URL("../../../site/data/" + name + ".json", import.meta.url), "utf8"));
+
+// Mirrors Alaveteli's track/atom_feed.atom.erb and _request_listing_via_event.html.erb.
+const WDTK = "https://www.whatdotheyknow.com";
+const SUBJECT = "Burglary reporting lag, scene attendance & outcomes by premises type";
+const esc = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+function wdtkEntry({ id = 21101700, title = SUBJECT, body = "dorset_police", kind = "sent", status = "waiting_response", desc = "Please provide figures." } = {}) {
+  const b = `<a href="${WDTK}/body/${body}">Some Police</a>`;
+  const u = `<a href="${WDTK}/user/private_name">private_name</a>`;
+  const line = kind === "response" ? `Response by ${b} to ${u} on 1 May.` : `Request sent to ${b} by ${u} on 1 May.`;
+  const html = `<div class="request_listing">\n  <div class="request_left">\n    \n\n    <div class="requester">\n      ${line}\n    </div>\n\n    <p>\n      <i class="icon-standalone icon_${status}"></i>\n      <strong>\n        Status\n      </strong>\n    </p>\n    </span>\n  </div>\n  <div class="request_right">\n    <span class="desc" data-nosnippet>\n      ${esc(desc)}\n    </span>\n  </div>\n</div>`;
+  return `<entry>\n<id>tag:www.whatdotheyknow.com,2005:InfoRequestEvent/${id}</id>\n<published>2026-12-24T17:07:38+00:00</published>\n<link type="text/html" rel="alternate" href="${WDTK}/request_event/${id}"/>\n<title type="html">${esc(esc(title))}</title>\n<content type="html">${esc(html)}</content>\n</entry>`;
+}
+const wdtkFeed = (path, ...entries) =>
+  new Response(`<?xml version="1.0" encoding="UTF-8"?>\n<feed xml:lang="en-US" xmlns="http://www.w3.org/2005/Atom">\n<id>tag:www.whatdotheyknow.com,2005:${path}</id>\n<link type="text/html" rel="alternate" href="${WDTK}"/>\n<link type="application/atom+xml" rel="self" href="${WDTK}${path}"/>\n<title>Feed</title>\n${entries.join("\n")}\n</feed>`, { headers: { "Content-Type": "application/atom+xml" } });
 
 test("static outcomes, exact denominator, exclusions, release and jurisdictions", async (t) => {
   const { api } = setup(t);
@@ -215,18 +230,10 @@ test("public Atom fallback validates a submission and a later response updates t
   const { api, env, db } = setup(t);
   const { claim_id, claim_token } = await (await api(claim, "POST", slot)).json();
   const url = "https://www.whatdotheyknow.com/request/test_req";
+  let entries = [wdtkEntry()];
   t.mock.method(globalThis, "fetch", async (input) => {
     if (input === url + ".json") return new Response("blocked", { status: 403 });
-    if (input.endsWith("/feed/body/dorset_police"))
-      return new Response(
-        '<feed><entry><title>Burglary reporting lag, scene attendance &amp; outcomes by premises type</title><link rel="alternate" href="' +
-          url +
-          '"/></entry></feed>',
-      );
-    if (input.endsWith("/feed/request/test_req"))
-      return new Response(
-        "<feed><entry><content>&lt;div class=&quot;requester&quot;&gt;Response by authority&lt;/div&gt;</content></entry></feed>",
-      );
+    if (input === url + "/feed") return wdtkFeed("/request/test_req/feed", ...entries);
     if (input.includes("/api/crime-last-updated")) return Response.json({ date: "2026-10-01" });
     return new Response("unavailable", { status: 503 });
   });
@@ -234,6 +241,7 @@ test("public Atom fallback validates a submission and a later response updates t
     (await api(claim, "PATCH", { claim_id, wdtk_request_url: url }, claim_token)).status,
     200,
   );
+  entries = [wdtkEntry({ id: 21101701, kind: "response", status: "waiting_classification", desc: "Please find attached our response." }), ...entries];
   await worker.scheduled({ scheduledTime: Date.UTC(2026, 11, 25, 0, 13) }, env);
   assert.equal((await (await api(claim)).json()).claims[0].status, "responded");
   const state = await (await api("health")).json();
@@ -568,7 +576,7 @@ test("v0.6 evaluation routes expose aggregate results, exact source digests and 
     const {lineage,...values}=await reply.json();
     const raw=readFileSync(new URL("../../../site/data/"+name+".json",import.meta.url));
     assert.deepEqual(values,JSON.parse(raw));
-    assert.equal(lineage.release,"v0.9.0");
+    assert.equal(lineage.release,"v0.10.0");
     assert.equal(lineage.sha256_digest,Buffer.from(await crypto.subtle.digest("SHA-256",raw)).toString("hex"));
     verify(values);
     const etag=reply.headers.get("etag");
@@ -585,6 +593,7 @@ test("v0.9.0 /v1/justice serves unit-separated whole-system econometrics, sectio
   assert.equal(res.status, 200);
   const body = await res.json();
   assert.equal(body.observatory_version, "v0.9.0");
+  assert.equal(body.lineage.release, "v0.10.0");
   assert.equal(body.section, "all");
   assert.ok(body.unit_separation_charter.includes("STRICT UNIT-SEPARATION CHARTER"));
   assert.equal(body.harm_vs_volume.force_scorecards.length, 43);
@@ -710,7 +719,7 @@ test("v0.9.0 /v1/openapi.json serves valid OpenAPI 3.1.0 spec with ETag covering
   assert.ok((res.headers.get("Content-Type") || "").startsWith("application/openapi+json"));
   const spec = await res.json();
   assert.equal(spec.openapi, "3.1.0");
-  assert.equal(spec.info.version, "0.9.0");
+  assert.equal(spec.info.version, "0.10.0");
   assert.ok(Object.keys(spec.paths).length >= 30);
   for (const route of [
     "/v1/health",
@@ -733,4 +742,340 @@ test("v0.9.0 /v1/openapi.json serves valid OpenAPI 3.1.0 spec with ETag covering
     304,
   );
   assert.equal((await api("openapi.json?foo=bar")).status, 400);
+});
+
+const probeRow = (db, id, state, detail = {}) =>
+  db.prepare("INSERT INTO source_health(source_id,source_name,module,jurisdiction,state,detail_json) VALUES(?,?,'foi_flywheel','uk_wide',?,?)")
+    .run(id, id, state, JSON.stringify(detail));
+
+test("confirmation separates an unavailable upstream from a genuine mismatch", async (t) => {
+  const { api } = setup(t);
+  const { claim_id, claim_token } = await (await api(claim, "POST", slot)).json();
+  const url = WDTK + "/request/test_req";
+  let json, feed;
+  t.mock.method(globalThis, "fetch", async (input) => (input === url + ".json" ? json() : input === url + "/feed" ? feed() : new Response("", { status: 500 })));
+  const confirm = async () => {
+    const r = await api(claim, "PATCH", { claim_id, wdtk_request_url: url }, claim_token);
+    return [r.status, await r.json()];
+  };
+  const blocked = () => new Response("blocked", { status: 403 });
+  const good = (over) => () => wdtkFeed("/request/test_req/feed", wdtkEntry(over));
+
+  json = blocked;
+  for (const failure of [blocked, () => new Response("", { status: 502 }), () => { throw new Error("offline"); }, () => new Response("<html>challenge</html>")]) {
+    feed = failure;
+    const [status, body] = await confirm();
+    assert.equal(status, 503);
+    assert.equal(body.error.code, "verification_unavailable");
+    assert.match(body.error.message, /WhatDoTheyKnow is currently blocking automated checks/);
+    assert.match(body.error.message, /Do not send a second request/);
+  }
+  for (const answer of [
+    good({ body: "kent_police" }),
+    good({ title: "Something else" }),
+    good({ body: "kent_police", desc: `<a href="${WDTK}/body/dorset_police">Dorset</a>` }),
+    () => wdtkFeed("/request/other_req/feed", wdtkEntry()),
+    () => new Response("", { status: 404 }),
+  ]) {
+    feed = answer;
+    const [status, body] = await confirm();
+    assert.equal(status, 422);
+    assert.equal(body.error.code, "unverified_request");
+  }
+  json = () => Response.json({ title: SUBJECT, url_title: "test_req", public_body: { url_name: "kent_police" } });
+  feed = blocked;
+  assert.equal((await confirm())[0], 422);
+});
+
+test("an Atom entry without authority evidence cannot confirm a claim", async (t) => {
+  const { api } = setup(t);
+  const { claim_id, claim_token } = await (await api(claim, "POST", slot)).json();
+  const url = WDTK + "/request/test_req";
+  const bare = wdtkEntry().replace(/&lt;a href=&quot;[^&]*\/body\/[^]*?&lt;\/a&gt;/, "Dorset Police");
+  assert.ok(!bare.includes("/body/"));
+  t.mock.method(globalThis, "fetch", async (input) =>
+    input === url + "/feed" ? wdtkFeed("/request/test_req/feed", bare) : new Response("", { status: 403 }));
+  assert.equal((await api(claim, "PATCH", { claim_id, wdtk_request_url: url }, claim_token)).status, 422);
+});
+
+test("claims listing reports whether confirmation is available", async (t) => {
+  const { api, db, env } = setup(t);
+  const available = async () => (await (await api(claim)).json()).confirmation_available;
+  assert.equal(await available(), true);
+  probeRow(db, "wdtk_public_feed", "blocked");
+  probeRow(db, "police_uk_street_dates", "ok");
+  assert.equal(await available(), false);
+  db.exec("UPDATE source_health SET checked_at='2020-01-01T00:00:00Z'");
+  assert.equal(await available(), false);
+  probeRow(db, "wdtk_public_feed", "missing");
+  assert.equal(await available(), true);
+  probeRow(db, "wdtk_public_feed", "blocked");
+  const prepare = env.DB.prepare;
+  env.DB.prepare = (sql) => {
+    if (sql.includes("source_health")) throw new Error("lookup failed");
+    return prepare(sql);
+  };
+  assert.equal(await available(), true);
+});
+
+test("acknowledgements do not mark a claim as responded", async (t) => {
+  const { api, env } = setup(t);
+  const { claim_id, claim_token } = await (await api(claim, "POST", slot)).json();
+  const url = WDTK + "/request/test_req";
+  let entries = [wdtkEntry()];
+  t.mock.method(globalThis, "fetch", async (input) =>
+    input === url + "/feed" ? wdtkFeed("/request/test_req/feed", ...entries) : new Response("", { status: 403 }));
+  assert.equal((await api(claim, "PATCH", { claim_id, wdtk_request_url: url }, claim_token)).status, 200);
+  const poll = async (over) => {
+    entries = [wdtkEntry({ id: 2, kind: "response", ...over }), wdtkEntry()];
+    await worker.scheduled({ scheduledTime: Date.now() }, env);
+    return (await (await api(claim)).json()).claims[0].status;
+  };
+  for (const over of [
+    { status: "waiting_response", desc: "Dear requester, regarding your request." },
+    { status: "waiting_response_overdue", desc: "Dear requester, regarding your request." },
+    { status: "waiting_classification", desc: "Thank you for your email. This mailbox is for Freedom of Information (FOI) requests only." },
+    { status: "waiting_classification", desc: "Thank you for contacting the Home Office with your request. This has been assigned to a caseworker." },
+    { status: "waiting_classification", desc: "Reference No: 751-2026 We have received your FOI request dated 3rd August." },
+    { status: "waiting_classification", desc: "Please DO NOT reply to this email address." },
+  ]) assert.equal(await poll(over), "submitted", over.desc);
+  assert.equal(await poll({ status: "waiting_classification", desc: "Thank you for your email - please see attached a refined version of the data." }), "responded");
+});
+
+test("health is degraded when a daily component is unavailable", async (t) => {
+  const { api, db } = setup(t);
+  probeRow(db, "police_uk_street_dates", "ok");
+  probeRow(db, "wdtk_public_feed", "ok");
+  const status = async (police, home, wdtk = "ok") => {
+    probeRow(db, "daily_release_check", "ok", { summary: { police_uk: { status: police }, home_office: { status: home }, wdtk: { status: wdtk } } });
+    return (await (await api("health")).json()).status;
+  };
+  assert.equal(await status("ok", "ok"), "ok");
+  assert.equal(await status("ok", "ok", "unavailable"), "ok");
+  assert.equal(await status("unavailable", "ok"), "degraded");
+  assert.equal(await status("ok", "unavailable"), "degraded");
+});
+
+test("every published corridor, town and alias is accepted", async (t) => {
+  const { api } = setup(t);
+  const data = asset("uk_town_centroids");
+  const get = async (q) => {
+    const r = await api("corridors?" + q);
+    assert.equal(r.status, 200, q);
+    return r.json();
+  };
+  const codes = new Set([...data.corridor_definitions, ...Object.values(data.towns).flatMap((v) => v.corridors)]);
+  for (const code of codes) {
+    const out = await get("corridor=" + encodeURIComponent(code));
+    assert.ok(out.matches.every((m) => m.corridors.includes(code)), code);
+  }
+  for (const [key, town] of Object.entries(data.towns)) {
+    for (const q of key === town.name.toLowerCase() ? [town.name] : [key, town.name]) {
+      const out = await get("town=" + encodeURIComponent(q));
+      assert.ok(out.matches.some((m) => m.key === key), q);
+    }
+  }
+  for (const [name, key] of Object.entries(data.aliases)) {
+    assert.equal((await get("town=" + encodeURIComponent(name))).matches[0].key, key, name);
+  }
+  assert.equal((await get("town=" + encodeURIComponent("King’s Lynn"))).matches[0].key, "king's lynn");
+  assert.equal((await get("town=" + encodeURIComponent("Derry / Londonderry"))).matches[0].key, "londonderry");
+  for (const q of ["town=" + "a".repeat(81), "town=a", "town=%3Cscript%3E", "town=--", "corridor=" + "M".repeat(21), "corridor=%3C"]) {
+    assert.equal((await api("corridors?" + q)).status, 400, q);
+  }
+});
+
+test("outcomes and historical accept Police.uk IDs and WhatDoTheyKnow slugs", async (t) => {
+  const { api } = setup(t);
+  const e = encodeURIComponent;
+  const history = asset("historical_summary");
+  const sig = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, " ").trim();
+  let n = 0;
+  for (const f of asset("forces_directory").forces) {
+    // Identifiers that already equal the name take the unchanged name path.
+    for (const id of new Set([f.police_uk_id, f.wdtk_slug].filter((s) => s && sig(s) !== sig(f.force_name)))) {
+      if (f.jurisdiction === "England & Wales") {
+        for (const q of [n++ % 2 ? "offence=shoplifting" : "scope=all_crime&offence=shoplifting"]) {
+          const out = await (await api(`outcomes?${q}&area=${e(id)}`)).json();
+          assert.equal(out.records?.[0].force, f.force_name, id);
+        }
+      }
+      for (const [series, panel] of [["pfa", history.pfa_quarterly.forces], ["knife", history.knife_quarterly.forces], ["police_uk_monthly", history.police_uk_monthly.forces_all_crime]]) {
+        const r = await api(`historical?series=${series}&force=${e(id)}` + (series === "pfa" ? "&offence=shoplifting" : ""));
+        if (!Object.hasOwn(panel, f.force_name)) {
+          assert.equal(r.status, 404, id);
+          continue;
+        }
+        assert.equal((await r.json()).force, f.force_name, id);
+      }
+    }
+  }
+  for (const [q, echoed] of [["dorset", "dorset"], ["Metropolitan%20Police", "metropolitan police"], ["London,%20City%20of", "london city of"], ["all", "all"]]) {
+    assert.equal((await (await api("outcomes?offence=shoplifting&area=" + q)).json()).query.area, echoed);
+  }
+});
+
+test("older routes reject unknown, repeated and empty-normalising parameters", async (t) => {
+  const { api } = setup(t);
+  for (const q of [
+    "outcomes?county=dorset", "outcomes?area=dorset&area=kent", "outcomes?area=!!!", "outcomes?force=%25", "outcomes?offence=--",
+    "outcomes?area=dorset&force=kent", "health?x=1", "gaps?x=1", "taxonomy?x=1", "boundaries?x=1", "foi/campaigns?x=1",
+    "foi/claims?campaign=CAMP-01", "foi/claims?campaign_id=CAMP-01&campaign_id=CAMP-02",
+    "forces?area=dorset", "forces?force=dorset&force=kent", "forces?force=!!", "forces?jurisdiction=?",
+    "predictions?v=2", "predictions?version=v1&version=v2",
+    "accountability?force=dorset", "accountability?area=a&area=b", "accountability?status=!!",
+  ]) {
+    const r = await api(q);
+    assert.equal(r.status, 400, q);
+    assert.equal((await r.json()).error.code, "invalid_parameter", q);
+  }
+  for (const q of ["outcomes?area=dorset&offence=home_burglary", "outcomes?scope=all_crime&offence=shoplifting&area=cheshire", "predictions?version=v2", "outcomes?area=", "accountability?area=cheshire"]) {
+    assert.equal((await api(q)).status, 200, q);
+  }
+  const byArea = await (await api("outcomes?area=dorset&offence=shoplifting")).text();
+  assert.equal(await (await api("outcomes?force=dorset&offence=shoplifting")).text(), byArea);
+  assert.equal(await (await api("outcomes?force=dorset&area=Dorset&offence=shoplifting")).text(), byArea);
+});
+
+test("reservation limit groups IPv6 clients by /64", async (t) => {
+  const { api, env } = setup(t);
+  env.RATE_LIMIT_CLAIMS_PER_HOUR = "1";
+  const links = asset("foi_bundle").links;
+  let n = 0;
+  const take = async (ip) => {
+    const { campaign_id, authority_slug } = links[n++];
+    return (await api(claim, "POST", { campaign_id, authority_slug }, null, { "CF-Connecting-IP": ip })).status;
+  };
+  assert.equal(await take("2001:db8:1:2::1"), 201);
+  assert.equal(await take("2001:0DB8:0001:0002:ffff:eeee:dddd:cccc"), 429);
+  assert.equal(await take("2001:db8:1:3::1"), 201);
+  assert.equal(await take("2001:db8::5"), 201);
+  assert.equal(await take("2001:db8:0:0:1::"), 429);
+  assert.equal(await take("192.0.2.1"), 201);
+  assert.equal(await take("192.0.2.2"), 201);
+  assert.equal(await take("::ffff:192.0.2.1"), 429);
+});
+
+test("static responses are cached per asset binding and D1 routes never are", async (t) => {
+  const { api, env, db } = setup(t);
+  const inner = env.ASSETS;
+  const reads = [];
+  env.ASSETS = { fetch(r) { reads.push(new URL(r.url).pathname); return inner.fetch(r); } };
+  const first = await api("outcomes?scope=all_crime&area=dorset");
+  const body = await first.text();
+  const cold = reads.length;
+  assert.ok(cold > 0);
+  assert.equal(await (await api("outcomes?scope=all_crime&area=dorset")).text(), body);
+  assert.equal((await api("outcomes?scope=all_crime&area=dorset", "GET", null, null, { "If-None-Match": first.headers.get("etag") })).status, 304);
+  assert.equal((await (await api("outcomes?scope=all_crime&area=kent")).json()).records[0].force, "Kent");
+  assert.equal(reads.length, cold);
+
+  const other = { ...env, ASSETS: { fetch: () => new Response(JSON.stringify({ register: [{ area: "Elsewhere" }] })) } };
+  await api("accountability");
+  const isolated = await (await worker.fetch(new Request("https://test.local/v1/accountability"), other)).json();
+  assert.deepEqual(isolated.entries, [{ area: "Elsewhere" }]);
+
+  for (const f of ["intake", "appeals"]) db.exec(readFileSync(new URL(`../../${f}.sql`, import.meta.url), "utf8"));
+  const live = ["health", "gaps", "foi/campaigns", "foi/claims", "dossier?force=dorset", "appeals", "appeal-sources"];
+  const before = await Promise.all(live.map(async (p) => (await api(p)).text()));
+  await api(claim, "POST", slot);
+  probeRow(db, "police_uk_street_dates", "ok");
+  const day = new Date().toISOString().slice(0, 10);
+  const item = { ...asset("appeals").items[0], force: "dorset", checked: day, expires: day };
+  db.prepare("INSERT INTO appeals_public(source_key,slug,checked,expires,state,document) VALUES(?,'dorset',?,?,'active',?)").run("a".repeat(64), day, day, JSON.stringify([item]));
+  for (const [i, p] of live.entries()) assert.notEqual(await (await api(p)).text(), before[i], p);
+});
+
+test("HEAD, Allow, exposed ETag and If-None-Match lists", async (t) => {
+  const { api } = setup(t);
+  for (const p of ["taxonomy", "boundaries", "health", "foi/claims", "outcomes?basis=nope", "missing"]) {
+    const get = await api(p);
+    const head = await api(p, "HEAD");
+    assert.equal(head.status, get.status, p);
+    assert.deepEqual([...head.headers], [...get.headers], p);
+    assert.equal(await head.text(), "");
+  }
+  const etag = (await api("taxonomy")).headers.get("etag");
+  const listed = await api("taxonomy", "GET", null, null, { "If-None-Match": `W/"other", ${etag}` });
+  assert.equal(listed.status, 304);
+  assert.equal(listed.headers.get("access-control-expose-headers"), "ETag");
+  assert.equal((await api("taxonomy", "HEAD", null, null, { "If-None-Match": etag })).status, 304);
+  assert.equal((await api("taxonomy", "GET", null, null, { "If-None-Match": 'W/"a", W/"b"' })).status, 200);
+  assert.equal((await api("taxonomy", "POST", {})).headers.get("allow"), "GET, HEAD, OPTIONS");
+  assert.match((await api(claim, "PUT", {})).headers.get("allow"), /PATCH/);
+});
+
+function conforms(spec, schema, value, at = "$") {
+  if (schema.$ref) return conforms(spec, schema.$ref.slice(2).split("/").reduce((o, k) => o[k], spec), value, at);
+  if (schema.oneOf) {
+    const passed = schema.oneOf.filter((s) => { try { conforms(spec, s, value, at); return true; } catch { return false; } });
+    assert.equal(passed.length, 1, `${at} must match exactly one schema`);
+    return;
+  }
+  if ("const" in schema) assert.equal(value, schema.const, at);
+  if (schema.enum) assert.ok(schema.enum.includes(value), `${at}: ${value}`);
+  if (schema.type) {
+    const actual = value === null ? "null" : Array.isArray(value) ? "array" : typeof value;
+    const types = [schema.type].flat();
+    assert.ok(types.includes(actual) || (types.includes("integer") && Number.isInteger(value)), `${at}: ${actual} is not ${types}`);
+  }
+  if (value && typeof value === "object" && !Array.isArray(value)) {
+    for (const k of schema.required || []) assert.ok(Object.hasOwn(value, k), `${at}.${k} missing`);
+    for (const [k, s] of Object.entries(schema.properties || {})) if (Object.hasOwn(value, k)) conforms(spec, s, value[k], `${at}.${k}`);
+  }
+  if (Array.isArray(value) && schema.items) value.forEach((v, i) => conforms(spec, schema.items, v, `${at}[${i}]`));
+}
+
+test("OpenAPI routes exist and responses satisfy their documented schemas", async (t) => {
+  const { api, db } = setup(t);
+  for (const f of ["intake", "appeals"]) db.exec(readFileSync(new URL(`../../${f}.sql`, import.meta.url), "utf8"));
+  const spec = asset("openapi");
+  assert.equal(Object.keys(spec.paths).length, 31);
+  const check = async (method, path, res) => {
+    const [route] = ("/v1/" + path).split("?");
+    let doc = spec.paths[route][method].responses[res.status];
+    assert.ok(doc, `${method} ${path} returned undocumented ${res.status}`);
+    if (doc.$ref) doc = spec.components.responses[doc.$ref.split("/").pop()];
+    const [type, media] = Object.entries(doc.content)[0];
+    assert.ok(res.headers.get("content-type").startsWith(type), path);
+    const body = await res.json();
+    conforms(spec, media.schema, body, path);
+    return body;
+  };
+
+  const day = new Date().toISOString().slice(0, 10);
+  const item = { ...asset("appeals").items[0], checked: day, expires: day };
+  db.prepare("INSERT INTO appeals_public(source_key,slug,checked,expires,state,document) VALUES(?,?,?,?,'active',?)").run("b".repeat(64), item.force, day, day, JSON.stringify([item]));
+  probeRow(db, "police_uk_street_dates", "ok", { missing_forces: ["btp"] });
+  const created = await check("post", claim, await api(claim, "POST", slot));
+  assert.equal((await check("post", claim, await api(claim, "POST", slot))).error.code, "slot_taken");
+
+  for (const [route, { get }] of Object.entries(spec.paths)) {
+    const path = route.slice(4);
+    const res = await api(path);
+    if (!get.responses["200"]) {
+      assert.equal((await check("get", path, res)).error.code, "vintage_pair_not_found");
+      continue;
+    }
+    assert.equal(res.status, 200, route);
+    assert.ok(get.responses["304"] && res.headers.get("etag"), route);
+    await check("get", path, res);
+    assert.equal((await check("get", path, await api(path + "?undocumented=1"))).error.code, "invalid_parameter", route);
+  }
+  for (const path of [
+    "outcomes?scope=all_crime&area=dorset", "historical?force=dorset", "historical?series=knife&offence=robbery",
+    "historical?series=police_uk_monthly&force=dorset", "validation?section=source", "justice?section=courts",
+    "dossier?force=dorset", "dossier?force=scotland", "corridors?town=leeds", "predictions?version=v2",
+  ]) await check("get", path, await api(path));
+
+  const link = { claim_id: created.claim_id, wdtk_request_url: WDTK + "/request/test_req" };
+  let up = false;
+  t.mock.method(globalThis, "fetch", async () => up
+    ? Response.json({ title: SUBJECT, url_title: "test_req", public_body: { url_name: "dorset_police" } })
+    : new Response("", { status: 403 }));
+  await check("patch", claim, await api(claim, "PATCH", link, created.claim_token));
+  up = true;
+  await check("patch", claim, await api(claim, "PATCH", link, created.claim_token));
+  const second = await (await api(claim, "POST", { ...slot, campaign_id: "CAMP-02" })).json();
+  await check("delete", claim, await api(claim, "DELETE", { claim_id: second.claim_id }, second.claim_token));
 });

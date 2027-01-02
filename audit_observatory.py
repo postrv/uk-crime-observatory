@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Independent End-to-End Verification Auditor for the UK Crime & Justice Open Observatory (v0.9.0).
+"""Independent End-to-End Verification Auditor for the UK Crime & Justice Open Observatory (v0.10.0).
 
-Runs 30 independent checks covering v0.1–v0.8 frozen invariants + v0.9.0 Multi-Agency Justice Observatory, Harm-Weighted Clearance, Force 360° Dossiers, Zero-Network Recovery Kit, Corridors & OpenAPI 3.1.0:
+Runs 31 independent checks covering v0.1–v0.8 frozen invariants + v0.9.0 Multi-Agency Justice Observatory, Harm-Weighted Clearance, Force 360° Dossiers, Zero-Network Recovery Kit, Corridors & OpenAPI 3.1.0:
   1. Parent Carns SHA256SUMS integrity (79/79 OK — zero Carns drift)
   2. 100% parity with astra_pilot_ref/verify.py & home_office_outcomes/verify.py
   3. All Observatory JSON & GeoJSON files valid & non-empty
@@ -9,7 +9,7 @@ Runs 30 independent checks covering v0.1–v0.8 frozen invariants + v0.9.0 Multi
   5. infra/d1_schema.sql loads cleanly in sqlite3 + enforces Section 14 unique index
   6. JavaScript syntax checks for the application, causal/validation/justice/dossier/recover modules, statistics and Worker
   7. GitHub Actions workflow YAML valid (`.github/workflows/refresh_and_verify.yml`)
-  8. All 10 publication PNG figures (`fig1`–`fig10`) valid non-corrupt 300-DPI images
+  8. All 12 publication PNG figures (`fig1`–`fig12`) valid non-corrupt 300-DPI images
   9. infra/cost_model.json item sums accurate & every tier strictly < £100/mo
  10. data/foi_campaign_links.json (375 links / 10 campaigns), 57 authorities HTTP-200, NCA exempt (CAMP-06 & CAMP-10)
  11. Frozen v0.1.0 results/national_observatory_results.json mathematical identities & Dorset parity
@@ -32,6 +32,7 @@ Runs 30 independent checks covering v0.1–v0.8 frozen invariants + v0.9.0 Multi
  28. v0.9.0 Harm-Weighted Clearance & Justice Bottleneck Model (`129/129` active codes, `TEST-01..TEST-05`, 46 Force Dossiers, zero NaN/Inf, `dossier.js` `cell[0]` vs `cell[3]` check)
  29. v0.9.0 Zero-Network `/recover/` CSP (`connect-src 'none'`), Corridor Engine, OpenAPI 3.1.0 (`31` paths) & Node/Worker test suites
  30. v0.9.0 Unified UI (`site/dossier/`, `site/justice_ui.js`, `site/command_palette.js`), site bundles & Offline Analyst Kit v0.9.0 contents parity
+ 31. v0.10.0 Release coherence: one version across code and pages, shared navigation, working internal links, compact bundles in step with their sources
 
 Writes structured audit ledger to `uk_crime_observatory/verification_log.json`.
 """
@@ -42,11 +43,13 @@ import csv
 import gzip
 import hashlib
 import json
+import os
 import re
 import sqlite3
 import subprocess
 import sys
 import zipfile
+from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timezone
 from pathlib import Path
 from typing import Any
@@ -58,8 +61,26 @@ from PIL import Image
 OBS_ROOT = Path(__file__).resolve().parent
 PARENT_ROOT = OBS_ROOT.parent
 LOG_PATH = OBS_ROOT / "verification_log.json"
+RELEASE = "0.10.0"
+# Published forecast registers. A regenerated chain must never replace them.
+FROZEN_ROOTS = {
+    "data/prospective_predictions.json": "7df9bcb1a3fc3d9581d42259376e56fa69ea9061fc2b3af0dca8fe00a46f55ea",
+    "data/prospective_predictions_v2.json": "1e529a26db5cdd1fbadb2b0b53b5ed725aaa6bf3280a216cb192f84fcbf19b75",
+}
+# Standalone studies are reached from related workspaces and stay out of the main navigation.
+STUDY_PAGES = {"/accommodation/"}
+IGNORED_DIRS = {".git", ".venv", "venv", ".wrangler", ".cache", "__pycache__", "node_modules", "cache"}
 
 CHECKS: list[dict[str, Any]] = []
+NODE_RESULTS: dict[str, subprocess.CompletedProcess] = {}
+
+
+def repo_files():
+    """Walk the checkout without descending into environments or caches."""
+    for folder, dirs, names in os.walk(OBS_ROOT):
+        dirs[:] = sorted(d for d in dirs if d not in IGNORED_DIRS)
+        for name in sorted(names):
+            yield Path(folder) / name
 
 
 def record(check_id: str, name: str, passed: bool, details: Any) -> None:
@@ -151,15 +172,10 @@ def check_02_astra_parity() -> None:
 
 
 def check_03_json_files() -> None:
-    json_files = sorted(
-        p for p in OBS_ROOT.rglob("*")
-        if p.is_file()
-        and p.suffix.lower() in (".json", ".geojson")
-        and p.name != "verification_log.json"
-        and "__pycache__" not in p.parts
-        and "node_modules" not in p.parts
-        and "cache" not in p.parts
-    )
+    json_files = [
+        p for p in repo_files()
+        if p.suffix.lower() in (".json", ".geojson") and p.name != "verification_log.json"
+    ]
     bad = []
     for p in json_files:
         try:
@@ -270,40 +286,30 @@ def check_05_d1_schema() -> None:
 
 
 def check_06_js_syntax() -> None:
-    targets = [
-        "site/app.js",
-        "site/interrogate_engine.js",
-        "site/area_coverage.js",
-        "site/event_study.js",
-        "site/pattern_review.js",
-        "site/recurrence.js",
-        "site/synthetic_control.js",
-        "site/investigative_value.js",
-        "site/causal_validation_ui.js",
-        "site/evaluation.js",
-        "site/justice_ui.js",
-        "site/command_palette.js",
-        "site/corridor.js",
-        "site/dossier/dossier.js",
-        "site/recover/recovery_engine.js",
-        "site/recover/recover.js",
-        "stats/compare_areas.cjs",
-        "infra/worker/src/index.js",
-    ]
+    site = OBS_ROOT / "site"
+    found = [*site.glob("*.js"), *(p for p in site.glob("*/*.js") if p.parent.name != "vendor"),
+             *(OBS_ROOT / "stats").glob("*.cjs"), *(OBS_ROOT / "infra/worker/src").glob("*.js")]
+    targets = sorted(p.relative_to(OBS_ROOT).as_posix() for p in found)
     res = {}
-    all_ok = True
-    for rel in targets:
-        p = OBS_ROOT / rel
-        proc = subprocess.run(["node", "--check", str(p)], capture_output=True, text=True)
-        ok = proc.returncode == 0
-        all_ok = all_ok and ok
-        res[rel] = {"returncode": proc.returncode, "stderr": proc.stderr.strip()}
+    all_ok = len(targets) >= 30
+
+    def syntax(rel):
+        return rel, subprocess.run(["node", "--check", str(OBS_ROOT / rel)], capture_output=True, text=True)
+
+    with ThreadPoolExecutor(max_workers=4) as pool:
+        for rel, proc in pool.map(syntax, targets):
+            all_ok = all_ok and proc.returncode == 0
+            res[rel] = {"returncode": proc.returncode, "stderr": proc.stderr.strip()}
     record("CHK-06", f"JavaScript syntax checks ({len(targets)} modules across site, stats & Worker)", all_ok, res)
 
 
 def check_07_workflow_yaml() -> None:
     wf = OBS_ROOT / ".github/workflows/refresh_and_verify.yml"
     try:
+        for other in sorted(wf.parent.glob("*.yml")):
+            parsed = yaml.safe_load(other.read_text(encoding="utf-8"))
+            if not parsed.get("jobs") or "on" not in parsed:
+                raise ValueError(f"{other.name} lacks triggers or jobs")
         doc = yaml.safe_load(wf.read_text(encoding="utf-8"))
         jobs = list((doc.get("jobs") or {}).keys())
         events = doc["on"]
@@ -334,6 +340,8 @@ def check_08_png_figures() -> None:
         "figures/fig8_validation_and_investigative_value.png",
         "figures/fig9_harm_vs_volume_clearance.png",
         "figures/fig10_whole_system_justice_bottlenecks.png",
+        "figures/fig11_asylum_accommodation_and_crime.png",
+        "figures/fig12_shared_housing_and_crime.png",
     ]
     info = {}
     errors = []
@@ -354,7 +362,7 @@ def check_08_png_figures() -> None:
                     errors.append(f"{rel} low resolution {im.size}")
         except Exception as exc:
             errors.append(f"{rel}: {exc}")
-    record("CHK-08", "All 10 publication figures (fig1–fig10) valid non-corrupt 300-DPI PNGs", not errors, {"figures": info, "errors": errors})
+    record("CHK-08", "All 12 publication figures (fig1–fig12) valid non-corrupt 300-DPI PNGs", not errors, {"figures": info, "errors": errors})
 
 
 def check_09_cost_model() -> None:
@@ -509,6 +517,8 @@ def _verify_prediction_chain(rel_path: str, anchor_map: dict[str, str]) -> tuple
         prev = c_hash
     if prev != ci["root_hash"]:
         errors.append("root_hash mismatch")
+    if ci["root_hash"] != FROZEN_ROOTS.get(rel_path):
+        errors.append("root_hash differs from the published register")
     n = len(pr.get("predictions", []))
     return (not errors and n == 10), {"n_predictions": n, "root_hash": ci["root_hash"], "errors": errors}
 
@@ -557,7 +567,7 @@ def check_13_data_sources_invariants() -> None:
 
     record(
         "CHK-13",
-        "Police.uk health (45×24), sources catalog (28) & UK macro arithmetic invariants",
+        f"Police.uk health (45×24), sources catalog ({len(sc.get('sources', []))}) & UK macro arithmetic invariants",
         not errors,
         {"police_uk_providers": len(ph.get("forces", [])), "sources_count": len(sc.get("sources", [])), "errors": errors},
     )
@@ -571,12 +581,12 @@ def check_14_pii_opsec_hygiene() -> None:
         ("private_email_leak", re.compile(r"\b[A-Za-z0-9._%+-]+@(?:gmail|hotmail|outlook|yahoo|icloud|protonmail)\.[A-Za-z]{2,}\b", re.IGNORECASE)),
         ("bh_residential_postcode", re.compile(r"\bBH1[0-9]\s+[0-9][A-Z]{2}\b")),
     ]
-    text_exts = {".md", ".py", ".js", ".mjs", ".html", ".css", ".json", ".geojson", ".sql", ".toml", ".yml", ".yaml", ".csv", ".txt"}
+    text_exts = {".md", ".py", ".js", ".mjs", ".cjs", ".html", ".css", ".json", ".geojson", ".sql", ".toml", ".yml", ".yaml", ".csv", ".txt"}
     skip_dirs = {".git", ".venv", "venv", ".wrangler", "__pycache__", "vendor", "cache", "node_modules"}
     hits = []
     scanned = 0
-    for p in sorted(OBS_ROOT.rglob("*")):
-        if not p.is_file() or p.suffix.lower() not in text_exts:
+    for p in repo_files():
+        if p.suffix.lower() not in text_exts:
             continue
         rel_parts = p.relative_to(OBS_ROOT).parts
         if any(part in skip_dirs for part in rel_parts):
@@ -599,7 +609,7 @@ def check_14_pii_opsec_hygiene() -> None:
 
 
 def check_15_markdown_links_and_v1_bundles() -> None:
-    md_files = [OBS_ROOT / "README.md"] + sorted((OBS_ROOT / "docs").glob("*.md"))
+    md_files = [OBS_ROOT / "README.md", OBS_ROOT / "pipeline/README.md"] + sorted((OBS_ROOT / "docs").glob("*.md"))
     link_rx = re.compile(r"\[[^\]]+\]\(([^)]+)\)")
     broken = []
     checked_links = 0
@@ -735,12 +745,13 @@ def check_18_all_crime_model_and_v2_predictions() -> None:
 def check_19_node_test_suites() -> None:
     suites = {
         "local_analysis": ["node", "--test", *map(str, sorted((OBS_ROOT / "site/test").glob("*.test.mjs")))],
-        "worker_api": ["node", "--test", str(OBS_ROOT / "infra/worker/test/api.mjs")],
+        "worker_api": ["node", "--test", *map(str, sorted((OBS_ROOT / "infra/worker/test").glob("*.mjs")))],
     }
     res = {}
     all_ok = True
     for name, cmd in suites.items():
         proc = subprocess.run(cmd, cwd=OBS_ROOT, capture_output=True, text=True)
+        NODE_RESULTS[name] = proc
         ok = proc.returncode == 0
         all_ok = all_ok and ok
         tail = [ln for ln in (proc.stdout + "\n" + proc.stderr).splitlines() if "pass" in ln.lower() or "fail" in ln.lower() or "tests" in ln.lower()][-4:]
@@ -1022,7 +1033,7 @@ def check_24_cloudflare_assets_manifest_v3_and_analyst_kit() -> None:
 
     record(
         "CHK-24",
-        f"v0.9.0 Cloudflare <24 MiB cap (max {largest_file[1]/1048576:.2f} MiB), manifest v3 ({len(files)} files) & Analyst Kit ZIP ({kit_count} files)",
+        f"Cloudflare <24 MiB cap (max {largest_file[1]/1048576:.2f} MiB), manifest v3 ({len(files)} files) & Analyst Kit ZIP ({kit_count} files)",
         not errors,
         {
             "largest_site_asset": {"path": largest_file[0], "mib": round(largest_file[1] / 1048576, 2)},
@@ -1229,19 +1240,13 @@ def check_29_recover_corridor_openapi_and_api_tests() -> None:
     if oa_doc.get("openapi") != "3.1.0" or n_paths < 31:
         errors.append(f"expected OpenAPI 3.1.0 with >=31 paths, got {oa_doc.get('openapi')} with {n_paths}")
 
-    node_proc = subprocess.run(
-        [
-            "node", "--test",
-            str(OBS_ROOT / "site/test/recovery_engine.test.mjs"),
-            str(OBS_ROOT / "site/test/corridor.test.mjs"),
-            str(OBS_ROOT / "infra/worker/test/api.mjs"),
-        ],
-        cwd=OBS_ROOT,
-        capture_output=True,
-        text=True,
-    )
-    if node_proc.returncode != 0:
-        errors.append(f"v0.9.0 Node/Worker tests failed: {(node_proc.stdout + node_proc.stderr)[-400:]}")
+    # CHK-19 already ran these suites.
+    failed = [proc for proc in NODE_RESULTS.values() if proc.returncode != 0]
+    if len(NODE_RESULTS) != 2:
+        errors.append("Node/Worker suites did not run")
+    for proc in failed:
+        errors.append(f"Node/Worker tests failed: {(proc.stdout + proc.stderr)[-400:]}")
+    node_rc = 1 if failed or len(NODE_RESULTS) != 2 else 0
 
     record(
         "CHK-29",
@@ -1251,7 +1256,7 @@ def check_29_recover_corridor_openapi_and_api_tests() -> None:
             "recover_csp_connect_none": "connect-src 'none'" in rec_html,
             "openapi_version": oa_doc.get("openapi"),
             "openapi_paths": n_paths,
-            "node_suites_rc": node_proc.returncode,
+            "node_suites_rc": node_rc,
             "errors": errors,
         },
     )
@@ -1306,7 +1311,7 @@ def check_30_unified_ui_dossiers_and_analyst_kit_v9() -> None:
 
     record(
         "CHK-30",
-        f"v0.9.0 Unified UI, 46-Force Dossiers & Offline Analyst Kit v0.9.0 ({kit_total} entries, 7/7 v0.9 members byte-verified)",
+        f"v0.9.0 Unified UI, 46-Force Dossiers & Offline Analyst Kit ({kit_total} entries, 7/7 v0.9 members byte-verified)",
         not errors,
         {
             "ui_and_bundles_checked": len(required_files),
@@ -1317,8 +1322,101 @@ def check_30_unified_ui_dossiers_and_analyst_kit_v9() -> None:
     )
 
 
+def check_31_release_coherence() -> None:
+    errors = []
+    site = OBS_ROOT / "site"
+    read = lambda rel: (OBS_ROOT / rel).read_text(encoding="utf-8")
+    data = lambda name: json.loads((site / "data" / name).read_bytes())
+
+    # One release number everywhere it is declared.
+    declared = {
+        "site/downloads/manifest.json": json.loads(read("site/downloads/manifest.json"))["observatory_version"],
+        "site/data/openapi.json": data("openapi.json")["info"]["version"],
+    }
+    for rel, rx in (("pipeline/release.py", r'^RELEASE = "(.+)"'), ("pipeline/verify_deployment.py", r'^VERSION = "(.+)"'),
+                    ("pipeline/build_openapi.py", r'^VERSION = "(.+)"'), ("infra/worker/src/active.js", r'SITE_RELEASE = "v(.+)"'),
+                    ("site/app.js", r'const RELEASE = "v(.+)"')):
+        hit = re.search(rx, read(rel), re.M)
+        declared[rel] = hit.group(1) if hit else None
+    errors += [f"{rel} declares {v}, expected {RELEASE}" for rel, v in declared.items() if v != RELEASE]
+
+    pages = {"/": site / "index.html", **{f"/{p.parent.name}/": p for p in sorted(site.glob("*/index.html"))}}
+    html = {route: p.read_text(encoding="utf-8") for route, p in pages.items()}
+    scripts = {p.relative_to(OBS_ROOT).as_posix(): p.read_text(encoding="utf-8")
+               for p in [*site.glob("*.js"), *site.glob("*/*.js")]}
+    for name, text in {**html, **scripts}.items():
+        for tag in re.findall(r"releases/download/(v[\d.]+)/", text):
+            if tag != "v" + RELEASE:
+                errors.append(f"{name} links a {tag} release asset")
+        for tag in re.findall(r"uk-crime-observatory/blob/(v[\d.]+)/", text):
+            if tag != "v" + RELEASE:
+                errors.append(f"{name} pins documentation at {tag}")
+    for route in ("/", "/about/", "/dossier/", "/sources/"):
+        if "v" + RELEASE not in html[route]:
+            errors.append(f"{route} does not show v{RELEASE}")
+
+    # Shared navigation, metadata and internal links.
+    navs = {route: re.findall(r'<nav class="obs-nav"[^>]*>(.*?)</nav>', text) for route, text in html.items() if route != "/"}
+    shapes = {re.sub(r' aria-current="page"', "", n[0]) if n else "" for n in navs.values()}
+    if len(shapes) != 1 or "" in shapes:
+        errors.append("secondary pages do not share one navigation")
+    elif set(re.findall(r'href="([^"]+)"', shapes.pop())) != set(pages) - STUDY_PAGES:
+        errors.append("shared navigation does not cover every page")
+    for route, text in html.items():
+        if route != "/" and route not in STUDY_PAGES and f'href="{route}" aria-current="page"' not in text:
+            errors.append(f"{route} does not mark itself current")
+        if 'name="description"' not in text or 'rel="icon"' not in text:
+            errors.append(f"{route} lacks a description or icon")
+    tabs = set(re.findall(r'data-tab="([a-z]+)"', html["/"]))
+    anchors = {route: set(re.findall(r'id="([^"]+)"', text)) for route, text in html.items()}
+    anchors["/"] = tabs
+    checked = 0
+    for name, text in {**html, **scripts}.items():
+        for href in re.findall(r'''href=["'](/[^"'#?$]*)(?:\?[^"'#]*)?(?:#([^"'$]*))?["']''', text):
+            path, frag = href
+            if path.startswith(("/v1/", "//")) or path == "/":
+                if path == "/" and frag and frag not in tabs:
+                    errors.append(f"{name} links unknown tab #{frag}")
+                continue
+            checked += 1
+            if path in pages:
+                if frag and path == "/about/" and frag not in anchors[path]:
+                    errors.append(f"{name} links missing anchor {path}#{frag}")
+            elif not (site / path.lstrip("/")).is_file():
+                errors.append(f"{name} links missing file {path}")
+    for src in re.findall(r'"([a-z_0-9]+\.js)"', scripts["site/app.js"]):
+        if not (site / src).is_file():
+            errors.append(f"app.js loads missing module {src}")
+    for entry in json.loads(read("site/downloads/manifest.json"))["files"]:
+        if entry["url"] not in html["/about/"]:
+            errors.append(f"Methods page omits {entry['url']}")
+    palette = scripts["site/command_palette.js"]
+    errors += [f"quick jump omits tab {t}" for t in sorted(tabs) if f'tab("{t}"' not in palette]
+
+    # Compact bundles must match their sources.
+    index, context = data("search_index.json"), data("dossier_context.json")
+    dossiers, crime = data("dossiers_bundle.json"), data("all_crime_bundle.json")
+    codes, history = data("code_index.json"), data("historical_summary.json")["pfa_quarterly"]
+    if [f[0] for f in index["forces"]] != [d["slug"] for d in dossiers["directory"]]:
+        errors.append("search index forces differ from the dossier directory")
+    if [o[0] for o in index["offences"]] != [t["id"] for t in crime["taxonomy"]]:
+        errors.append("search index offences differ from the taxonomy")
+    if [c[0] for c in index["codes"]] != [c["code"] for c in codes["codes"] if not c["expired"]]:
+        errors.append("search index codes differ from the code index")
+    full = crime["periods"]["June 2026"]
+    for oid, block in context["outcomes"]["periods"]["June 2026"].items():
+        if block["b"] != [[c[0]] for c in full[oid]["b"]] or block["charge"] != [c[:4] if c else c for c in full[oid]["charge"]]:
+            errors.append(f"dossier context differs for {oid}")
+    for force, series in context["history"]["pfa_quarterly"]["forces"].items():
+        if any(history["forces"][force][k] != v for k, v in series.items()):
+            errors.append(f"dossier trend differs for {force}")
+
+    record("CHK-31", f"v{RELEASE} release coherence ({len(pages)} pages, {len(tabs)} tabs, {checked} internal links)",
+           not errors, {"declared": declared, "errors": errors[:20]})
+
+
 def main() -> int:
-    print("Running Independent End-to-End Observatory Audit (v0.9.0 · 30 Checks)...\n")
+    print(f"Running Independent End-to-End Observatory Audit (v{RELEASE} · 31 Checks)...\n")
     check_01_parent_sha256()
     check_02_astra_parity()
     check_03_json_files()
@@ -1349,13 +1447,14 @@ def main() -> int:
     check_28_harm_clearance_and_bottleneck_model()
     check_29_recover_corridor_openapi_and_api_tests()
     check_30_unified_ui_dossiers_and_analyst_kit_v9()
+    check_31_release_coherence()
 
     passed_n = sum(1 for c in CHECKS if c["status"] == "PASS")
     total_n = len(CHECKS)
     failed_n = total_n - passed_n
 
     report = {
-        "audit_title": "UK Crime & Justice Open Observatory (v0.9.0) — Independent Verification Ledger",
+        "audit_title": f"UK Crime & Justice Open Observatory (v{RELEASE}) — Independent Verification Ledger",
         "audited_at_utc": datetime.now(timezone.utc).strftime("%Y-%m-%dT%H:%M:%SZ"),
         "scorecard": f"{passed_n}/{total_n} PASS",
         "passed": passed_n,

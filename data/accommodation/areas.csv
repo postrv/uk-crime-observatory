@@ -1,0 +1,299 @@
+area,force,region,lad_codes,csps,population,density,unemployed_pct,students_pct
+Adur,Sussex,South East,E07000223,Adur,64736,1534.4,2.362,4.995
+Amber Valley,Derbyshire,East Midlands,E07000032,Amber Valley,130238,475.6,2.042,4.439
+Arun,Sussex,South East,E07000224,Arun,170692,746.1,2.208,4.814
+Ashfield,Nottinghamshire,East Midlands,E07000170,Ashfield,129210,1152.8,2.660,4.642
+Ashford,Kent,South East,E07000105,Ashford,140812,228.6,2.429,5.412
+Barking and Dagenham,Metropolitan Police,London,E09000002,Barking and Dagenham,234866,6065.8,4.724,11.448
+Barnet,Metropolitan Police,London,E09000003,Barnet,406198,4488.7,3.773,9.421
+Barnsley,South Yorkshire,Yorkshire and The Humber,E08000016,Barnsley,251325,743.3,2.531,4.807
+Basildon,Essex,East of England,E07000066,Basildon,192810,1705.1,2.944,5.330
+Bassetlaw,Nottinghamshire,East Midlands,E07000171,Bassetlaw,124742,184.7,2.099,4.461
+Bath and North East Somerset,Avon and Somerset,South West,E06000022,Bath and North East Somerset,200539,559.2,1.935,14.879
+Bedford,Bedfordshire,East of England,E06000055,Bedford,194881,388.8,2.814,6.453
+Bexley,Metropolitan Police,London,E09000004,Bexley,256288,4070.7,3.206,7.235
+Birmingham,West Midlands,West Midlands,E08000025,Birmingham,1182920,4275.4,4.710,13.548
+Blaby,Leicestershire,East Midlands,E07000129,Blaby,107845,788.9,1.994,5.114
+Blackburn with Darwen,Lancashire,North West,E06000008,Blackburn with Darwen,161618,1129.4,3.204,8.822
+Blackpool,Lancashire,North West,E06000009,Blackpool,143353,4041.1,3.806,5.612
+Blaenau Gwent,Gwent,Wales,W06000019,Blaenau Gwent,67712,615.1,2.905,5.183
+Bolsover,Derbyshire,East Midlands,E07000033,Bolsover,83679,500.7,2.025,4.410
+Bolton,Greater Manchester,North West,E08000001,Bolton,308904,2117.0,3.324,7.693
+Boston,Lincolnshire,East Midlands,E07000136,Boston,72288,193.7,2.450,4.946
+Bracknell Forest,Thames Valley,South East,E06000036,Bracknell Forest,130502,1139.2,2.604,5.563
+Bradford,West Yorkshire,Yorkshire and The Humber,E08000032,Bradford,559818,1491.2,3.624,8.847
+Braintree,Essex,East of England,E07000067,Braintree,163745,253.8,2.392,4.722
+Breckland,Norfolk,East of England,E07000143,Breckland,146784,108.4,2.090,4.019
+Brent,Metropolitan Police,London,E09000005,Brent,355398,7859.6,4.539,11.254
+Brentwood,Essex,East of England,E07000068,Brentwood,78959,503.2,2.260,5.047
+Bridgend,South Wales,Wales,W06000013,Bridgend,147088,580.1,2.522,5.511
+Brighton and Hove,Sussex,South East,E06000043,Brighton and Hove,285063,3345.3,3.122,14.285
+"Bristol, City of",Avon and Somerset,South West,E06000023,"Bristol, City of",494225,4308.1,2.514,13.707
+Broadland,Norfolk,East of England,E07000144,Broadland,137892,238.6,1.701,4.358
+Bromley,Metropolitan Police,London,E09000006,Bromley,334641,2197.7,3.009,6.063
+Broxbourne,Hertfordshire,East of England,E07000095,Broxbourne,101886,1924.9,2.904,5.875
+Buckinghamshire,Thames Valley,South East,E06000060,Aylesbury Vale|Chiltern|South Bucks|Wycombe,578432,353.4,2.378,6.068
+Burnley,Lancashire,North West,E07000117,Burnley,99195,855.0,3.168,6.531
+Bury,Greater Manchester,North West,E08000002,Bury,198136,1948.6,2.747,6.684
+Caerphilly,Gwent,Wales,W06000018,Caerphilly,176232,634.2,2.581,5.697
+Calderdale,West Yorkshire,Yorkshire and The Humber,E08000033,Calderdale,209828,567.8,2.830,5.919
+Cambridge,Cambridgeshire,East of England,E07000008,Cambridge,151666,3579.2,1.944,25.751
+Camden,Metropolitan Police,London,E09000007,Camden,220558,9640.9,3.984,15.761
+Cannock Chase,Staffordshire,West Midlands,E07000192,Cannock Chase,103955,1274.3,2.599,4.625
+Canterbury,Kent,South East,E07000106,Canterbury,162372,509.9,2.314,16.076
+Cardiff,South Wales,Wales,W06000015,Cardiff,382028,2571.3,2.786,16.523
+Carmarthenshire,Dyfed-Powys,Wales,W06000010,Carmarthenshire,190346,79.3,2.145,5.810
+Castle Point,Essex,East of England,E07000069,Castle Point,90121,2005.4,2.199,4.407
+Central Bedfordshire,Bedfordshire,East of England,E06000056,Central Bedfordshire,316062,411.2,2.173,5.353
+Ceredigion,Dyfed-Powys,Wales,W06000008,Ceredigion,72726,40.0,1.836,13.469
+Charnwood,Leicestershire,East Midlands,E07000130,Charnwood,188310,659.2,1.957,13.896
+Chelmsford,Essex,East of England,E07000070,Chelmsford,188328,535.9,2.249,5.902
+Cheltenham,Gloucestershire,South West,E07000078,Cheltenham,121461,2549.3,2.181,7.893
+Cherwell,Thames Valley,South East,E07000177,Cherwell,170734,273.5,2.173,4.941
+Cheshire East,Cheshire,North West,E06000049,Cheshire East,420472,341.9,2.072,5.016
+Cheshire West and Chester,Cheshire,North West,E06000050,Cheshire West and Chester,370951,388.2,2.259,6.485
+Chesterfield,Derbyshire,East Midlands,E07000034,Chesterfield,105807,1568.4,2.345,4.622
+Chichester,Sussex,South East,E07000225,Chichester,129206,157.8,1.995,6.696
+Chorley,Lancashire,North West,E07000118,Chorley,120579,580.6,1.961,4.942
+Colchester,Essex,East of England,E07000071,Colchester,199730,587.2,2.449,9.795
+Conwy,North Wales,Wales,W06000003,Conwy,114435,101.9,2.642,5.296
+Cornwall,Devon and Cornwall,South West,E06000052,Cornwall,582205,160.9,2.153,5.939
+Cotswold,Gloucestershire,South West,E07000079,Cotswold,91728,78.0,1.786,5.051
+County Durham,Durham,North East,E06000047,County Durham,536793,234.5,2.545,8.392
+Coventry,West Midlands,West Midlands,E08000026,Coventry,368707,3500.7,3.422,15.158
+Crawley,Sussex,South East,E07000226,Crawley,123758,2634.9,4.408,6.136
+Croydon,Metropolitan Police,London,E09000008,Croydon,408636,4516.0,4.129,8.253
+Cumberland,Cumbria,North West,E06000063,Allerdale|Carlisle|Copeland,280014,90.7,2.064,4.518
+Cwm Taf,South Wales,Wales,W06000016|W06000024,Cwm Taf,300515,553.6,2.681,6.826
+Dacorum,Hertfordshire,East of England,E07000096,Dacorum,161139,729.8,2.521,5.555
+Darlington,Durham,North East,E06000005,Darlington,112150,545.9,3.025,5.437
+Dartford and Gravesham,Kent,South East,E07000107|E07000109,Dartford and Gravesham,235309,1302.4,3.093,5.973
+Denbighshire,North Wales,Wales,W06000004,Denbighshire,97868,114.5,2.423,5.623
+Derby,Derbyshire,East Midlands,E06000015,Derby,273656,3349.5,3.119,9.293
+Derbyshire Dales,Derbyshire,East Midlands,E07000035,Derbyshire Dales,71762,90.3,1.682,4.402
+Doncaster,South Yorkshire,Yorkshire and The Humber,E08000017,Doncaster,320248,542.4,2.990,4.980
+"Dorset and Bournemouth, Christchurch and Poole",Dorset,South West,E06000058|E06000059,Dorset|Bournemouth|Poole,797350,293.9,2.193,6.681
+Dover,Kent,South East,E07000108,Dover,119805,369.2,2.789,4.980
+Dudley,West Midlands,West Midlands,E08000027,Dudley,331239,3302.4,3.264,5.867
+Ealing,Metropolitan Police,London,E09000009,Ealing,387680,6611.6,4.394,10.017
+East Cambridgeshire,Cambridgeshire,East of England,E07000009,East Cambridgeshire,93197,134.8,1.833,4.690
+East Hampshire,Hampshire,South East,E07000085,East Hampshire,129865,244.4,1.940,5.141
+East Hertfordshire,Hertfordshire,East of England,E07000242,East Hertfordshire,156766,315.7,2.204,5.476
+East Lindsey,Lincolnshire,East Midlands,E07000137,East Lindsey,145345,80.5,2.669,3.869
+East Riding of Yorkshire,Humberside,Yorkshire and The Humber,E06000011,East Riding of Yorkshire,355378,142.4,2.000,4.750
+East Staffordshire,Staffordshire,West Midlands,E07000193,East Staffordshire,130069,320.5,2.403,5.660
+East Suffolk,Suffolk,East of England,E07000244,Suffolk Coastal|Waveney,249581,195.1,2.261,4.512
+East and Mid Devon,Devon and Cornwall,South West,E07000040|E07000042,East and Mid Devon,243088,135.3,1.728,4.345
+Eastbourne,Sussex,South East,E07000061,Eastbourne,104271,2302.6,2.909,6.268
+Eastleigh,Hampshire,South East,E07000086,Eastleigh,142678,1712.1,1.995,4.859
+Elmbridge,Surrey,South East,E07000207,Elmbridge,141985,1459.6,2.466,6.132
+Enfield,Metropolitan Police,London,E09000010,Enfield,331421,4082.5,4.089,9.468
+Epping Forest,Essex,East of England,E07000072,Epping Forest,137184,398.2,2.789,5.770
+Epsom and Ewell,Surrey,South East,E07000208,Epsom and Ewell,83179,2375.4,2.311,7.015
+Erewash,Derbyshire,East Midlands,E07000036,Erewash,113816,1029.9,2.368,4.612
+Exeter,Devon and Cornwall,South West,E07000041,Exeter,139007,2780.0,1.912,20.290
+Fareham,Hampshire,South East,E07000087,Fareham,115208,1542.1,1.764,4.603
+Fenland,Cambridgeshire,East of England,E07000010,Fenland,105442,187.5,2.389,4.132
+Flintshire,North Wales,Wales,W06000005,Flintshire,155898,352.3,2.328,5.323
+Folkestone and Hythe,Kent,South East,E07000112,Folkestone and Hythe,111908,307.5,2.826,4.765
+Forest of Dean,Gloucestershire,South West,E07000080,Forest of Dean,89848,165.4,2.119,5.576
+Fylde,Lancashire,North West,E07000119,Fylde,85453,491.2,2.023,4.783
+Gateshead,Northumbria,North East,E08000037,Gateshead,201422,1378.0,3.145,6.266
+Gloucester,Gloucestershire,South West,E07000081,Gloucester,137857,3266.6,2.457,6.891
+Gosport,Hampshire,South East,E07000088,Gosport,82727,3229.8,2.647,4.846
+Great Yarmouth,Norfolk,East of England,E07000145,Great Yarmouth,100666,572.2,3.580,5.000
+Greenwich,Metropolitan Police,London,E09000011,Greenwich,301259,6108.6,4.518,9.563
+Guildford,Surrey,South East,E07000209,Guildford,151682,530.2,2.057,14.189
+Gwynedd,North Wales,Wales,W06000002,Gwynedd,120713,46.3,2.491,10.340
+Hackney,Metropolitan Police,London,E09000012,Hackney,268651,13593.3,4.748,10.156
+Halton,Cheshire,North West,E06000006,Halton,131247,1624.3,2.727,5.623
+Hammersmith and Fulham,Metropolitan Police,London,E09000013,Hammersmith and Fulham,190803,11161.1,4.264,11.218
+Harborough,Leicestershire,East Midlands,E07000131,Harborough,104619,165.0,1.645,5.477
+Haringey,Metropolitan Police,London,E09000014,Haringey,268524,8930.2,4.859,9.578
+Harlow,Essex,East of England,E07000073,Harlow,98130,3056.1,3.353,5.789
+Harrow,Metropolitan Police,London,E09000015,Harrow,270987,5175.4,3.519,9.318
+Hartlepool,Cleveland,North East,E06000001,Hartlepool,97868,985.5,3.536,6.329
+Hastings,Sussex,South East,E07000062,Hastings,91017,3053.9,3.419,5.332
+Havant,Hampshire,South East,E07000090,Havant,126794,2228.4,2.489,4.556
+Havering,Metropolitan Police,London,E09000016,Havering,277042,2332.3,3.188,6.480
+"Herefordshire, County of",West Mercia,West Midlands,E06000019,"Herefordshire, County of",192067,85.8,2.037,4.586
+Hertsmere,Hertfordshire,East of England,E07000098,Hertsmere,109993,1065.9,2.811,7.349
+High Peak,Derbyshire,East Midlands,E07000037,High Peak,91892,168.7,2.209,4.894
+Hillingdon,Metropolitan Police,London,E09000017,Hillingdon,327886,2644.0,3.928,9.943
+Hinckley and Bosworth,Leicestershire,East Midlands,E07000132,Hinckley and Bosworth,116612,382.2,1.878,4.662
+Horsham,Sussex,South East,E07000227,Horsham,151071,276.8,2.079,5.002
+Hounslow,Metropolitan Police,London,E09000018,Hounslow,300047,5148.0,4.456,8.882
+Huntingdonshire,Cambridgeshire,East of England,E07000011,Huntingdonshire,190370,199.6,2.004,4.593
+Hyndburn,Lancashire,North West,E07000120,Hyndburn,85895,1126.6,2.900,6.601
+Ipswich,Suffolk,East of England,E07000202,Ipswich,140042,3534.3,3.070,6.340
+Isle of Anglesey,North Wales,Wales,W06000001,Isle of Anglesey,68873,96.7,2.595,5.461
+Isle of Wight,Hampshire,South East,E06000046,Isle of Wight,141356,370.0,2.638,4.285
+Islington,Metropolitan Police,London,E09000019,Islington,226183,14574.9,4.507,11.621
+Kensington and Chelsea,Metropolitan Police,London,E09000020,Kensington and Chelsea,147255,11816.5,3.983,12.223
+King's Lynn and West Norfolk,Norfolk,East of England,E07000146,Kings Lynn and West Norfolk,156192,107.2,2.149,3.898
+"Kingston upon Hull, City of",Humberside,Yorkshire and The Humber,E06000010,"Kingston upon Hull, City of",274727,3730.1,4.106,8.456
+Kingston upon Thames,Metropolitan Police,London,E09000021,Kingston upon Thames,172964,4512.1,3.017,10.370
+Kirklees,West Yorkshire,Yorkshire and The Humber,E08000034,Kirklees,445780,1060.3,2.826,8.154
+Knowsley,Merseyside,North West,E08000011,Knowsley,161714,1787.0,3.099,5.897
+Lambeth,Metropolitan Police,London,E09000022,Lambeth,318864,11839.1,4.558,9.243
+Lancaster,Lancashire,North West,E07000121,Lancaster,145332,252.1,1.964,14.057
+Leeds,West Yorkshire,Yorkshire and The Humber,E08000035,Leeds,842884,1471.7,2.998,12.155
+Leicester,Leicestershire,East Midlands,E06000016,Leicester,386755,5027.2,3.570,15.291
+Lewes,Sussex,South East,E07000063,Lewes,102323,342.0,2.358,5.222
+Lewisham,Metropolitan Police,London,E09000023,Lewisham,302432,8551.5,4.905,9.477
+Lichfield,Staffordshire,West Midlands,E07000194,Lichfield,111710,321.3,2.089,4.867
+Lincoln,Lincolnshire,East Midlands,E07000138,Lincoln,104939,2908.9,2.641,18.562
+Liverpool,Merseyside,North West,E08000012,Liverpool,508202,4346.1,3.447,15.175
+Luton,Bedfordshire,East of England,E06000032,Luton,238047,5196.0,4.239,10.781
+Maidstone,Kent,South East,E07000110,Maidstone,189189,446.9,2.342,5.085
+Maldon,Essex,East of England,E07000074,Maldon,69039,185.0,2.115,4.330
+Manchester,Greater Manchester,North West,E08000003,Manchester|Manchester Airport,588597,4772.7,4.041,17.993
+Mansfield,Nottinghamshire,East Midlands,E07000174,Mansfield,113291,1440.2,2.442,4.594
+Medway,Kent,South East,E06000035,Medway,291691,1444.2,3.014,6.647
+Melton,Leicestershire,East Midlands,E07000133,Melton,53922,107.5,1.832,4.680
+Merton,Metropolitan Police,London,E09000024,Merton,220020,5721.6,3.470,7.631
+Mid Sussex,Sussex,South East,E07000228,Mid Sussex,161122,456.8,2.054,5.177
+Middlesbrough,Cleveland,North East,E06000002,Middlesbrough,154700,2671.2,3.848,10.522
+Milton Keynes,Thames Valley,South East,E06000042,Milton Keynes,305806,930.1,3.133,7.163
+Mole Valley,Surrey,South East,E07000210,Mole Valley,88541,338.3,2.046,5.253
+Monmouthshire,Gwent,Wales,W06000021,Monmouthshire,95098,109.5,1.935,4.914
+Neath Port Talbot,South Wales,Wales,W06000012,Neath Port Talbot,142627,322.5,2.305,7.150
+New Forest,Hampshire,South East,E07000091,New Forest,175845,233.7,1.795,4.191
+Newark and Sherwood,Nottinghamshire,East Midlands,E07000175,Newark and Sherwood,127863,188.8,2.074,5.229
+Newcastle upon Tyne,Northumbria,North East,E08000021,Newcastle upon Tyne,318852,2646.1,3.028,19.221
+Newcastle-under-Lyme,Staffordshire,West Midlands,E07000195,Newcastle-under-Lyme,127474,584.5,2.073,9.394
+Newham,Metropolitan Police,London,E09000025,Newham,379479,9690.1,5.031,13.148
+Newport,Gwent,Wales,W06000022,Newport,167405,838.1,2.981,6.566
+North East Derbyshire,Derbyshire,East Midlands,E07000038,North East Derbyshire,106550,370.1,1.903,4.331
+North East Lincolnshire,Humberside,Yorkshire and The Humber,E06000012,North East Lincolnshire,159738,815.0,2.792,5.455
+North Hampshire,Hampshire,South East,E07000084|E07000089|E07000092,North Hampshire,401440,432.7,2.364,4.907
+North Hertfordshire,Hertfordshire,East of England,E07000099,North Hertfordshire,136818,354.9,2.283,5.099
+North Kesteven,Lincolnshire,East Midlands,E07000139,North Kesteven,122346,128.0,1.763,4.834
+North Lincolnshire,Humberside,Yorkshire and The Humber,E06000013,North Lincolnshire,171424,200.4,2.604,5.131
+North Norfolk,Norfolk,East of England,E07000147,North Norfolk,103431,106.6,1.996,3.521
+North Northamptonshire,Northamptonshire,East Midlands,E06000061,Corby|East Northamptonshire|Kettering|Wellingborough,375336,364.4,2.263,5.299
+North Somerset,Avon and Somerset,South West,E06000024,North Somerset,224667,579.9,1.850,5.260
+North Tyneside,Northumbria,North East,E08000022,North Tyneside,214110,2538.6,2.799,5.222
+North Warwickshire,Warwickshire,West Midlands,E07000218,North Warwickshire,67045,228.8,2.366,4.646
+North West Leicestershire,Leicestershire,East Midlands,E07000134,North West Leicestershire,111876,374.8,1.998,5.640
+North Worcestershire,West Mercia,West Midlands,E07000234|E07000236|E07000239,North Worcestershire,292699,616.8,2.430,5.075
+North Yorkshire,North Yorkshire,Yorkshire and The Humber,E06000065,North Yorkshire,633692,76.6,1.798,4.744
+Northern Devon,Devon and Cornwall,South West,E07000043|E07000046,Northern Devon,170749,80.5,2.081,4.217
+Northumberland,Northumbria,North East,E06000057,Northumberland,330615,63.9,2.614,4.424
+Norwich,Norfolk,East of England,E07000148,Norwich,147119,3688.2,3.029,16.055
+Nottingham,Nottinghamshire,East Midlands,E06000018,Nottingham,330561,4337.6,3.401,23.440
+Nuneaton and Bedworth,Warwickshire,West Midlands,E07000219,Nuneaton and Bedworth,141554,1699.7,2.775,5.323
+Oadby and Wigston,Leicestershire,East Midlands,E07000135,Oadby and Wigston,61293,2454.9,2.419,8.988
+Oldham,Greater Manchester,North West,E08000004,Oldham,250725,1700.5,3.513,8.321
+Oxford,Thames Valley,South East,E07000178,Oxford,167827,3553.0,2.183,26.857
+Pembrokeshire,Dyfed-Powys,Wales,W06000009,Pembrokeshire,125670,76.2,2.423,4.774
+Pendle,Lancashire,North West,E07000122,Pendle,99643,565.4,2.768,6.962
+Peterborough,Cambridgeshire,East of England,E06000031,Peterborough,224152,628.1,3.184,6.280
+Plymouth,Devon and Cornwall,South West,E06000026,Plymouth,271904,3314.8,2.425,10.288
+Portsmouth,Hampshire,South East,E06000044,Portsmouth,212936,5149.8,2.939,13.847
+Powys,Dyfed-Powys,Wales,W06000023,Powys,134855,25.7,1.872,4.501
+Preston,Lancashire,North West,E07000123,Preston,161593,1039.0,2.528,12.576
+Reading,Thames Valley,South East,E06000038,Reading,182809,4312.6,3.228,11.614
+Redbridge,Metropolitan Police,London,E09000026,Redbridge,323006,5501.9,3.809,10.422
+Redcar and Cleveland,Cleveland,North East,E06000003,Redcar and Cleveland,138788,557.1,3.138,5.573
+Reigate and Banstead,Surrey,South East,E07000211,Reigate and Banstead,158579,1168.1,2.418,5.311
+Ribble Valley,Lancashire,North West,E07000124,Ribble Valley,65761,105.6,1.420,5.145
+Richmond upon Thames,Metropolitan Police,London,E09000027,Richmond upon Thames,196975,3401.9,2.971,7.539
+Rochdale,Greater Manchester,North West,E08000005,Rochdale,234919,1415.6,3.251,7.362
+Rochford,Essex,East of England,E07000075,Rochford,89521,512.7,2.217,4.664
+Rossendale,Lancashire,North West,E07000125,Rossendale,72841,513.4,2.396,5.647
+Rother,Sussex,South East,E07000064,Rother,95947,182.8,2.188,4.297
+Rotherham,South Yorkshire,Yorkshire and The Humber,E08000018,Rotherham,276332,927.7,2.755,5.381
+Rugby,Warwickshire,West Midlands,E07000220,Rugby,122666,325.7,2.111,5.797
+Runnymede,Surrey,South East,E07000212,Runnymede,92321,1128.6,2.533,13.574
+Rutland,Leicestershire,East Midlands,E06000017,Rutland,41382,107.5,1.653,6.062
+Salford,Greater Manchester,North West,E08000006,Salford,293508,2777.2,3.628,10.141
+Sandwell,West Midlands,West Midlands,E08000028,Sandwell,353270,3994.9,4.539,8.674
+Sefton,Merseyside,North West,E08000014,Sefton,285298,1783.4,2.643,5.660
+Sevenoaks,Kent,South East,E07000111,Sevenoaks,122650,326.4,2.143,5.192
+Sheffield,South Yorkshire,Yorkshire and The Humber,E08000019,Sheffield,580235,1512.5,2.786,13.697
+Shropshire,West Mercia,West Midlands,E06000051,Shropshire,331751,101.2,2.109,4.990
+Slough,Thames Valley,South East,E06000039,Slough,166739,4871.5,4.354,8.741
+Solihull,West Midlands,West Midlands,E08000029,Solihull,220299,1212.9,2.765,5.892
+Somerset,Avon and Somerset,South West,E06000066,Somerset,588173,165.7,1.949,4.657
+South Cambridgeshire,Cambridgeshire,East of England,E07000012,South Cambridgeshire,172543,179.8,1.817,5.745
+South Derbyshire,Derbyshire,East Midlands,E07000039,South Derbyshire,117169,317.1,1.937,5.082
+South Devon and Dartmoor,Devon and Cornwall,South West,E07000044|E07000045|E07000047,South Devon and Dartmoor,289199,103.1,1.767,4.472
+South Gloucestershire,Avon and Somerset,South West,E06000025,South Gloucestershire,305766,584.3,1.818,7.162
+South Holland,Lincolnshire,East Midlands,E07000140,South Holland,99638,126.8,2.225,3.898
+South Kesteven,Lincolnshire,East Midlands,E07000141,South Kesteven,147049,152.1,2.201,4.755
+South Norfolk,Norfolk,East of England,E07000149,South Norfolk,148384,156.4,1.693,4.733
+South Nottinghamshire,Nottinghamshire,East Midlands,E07000172|E07000173|E07000176,South Nottinghamshire,360244,570.0,2.049,6.948
+South Oxfordshire,Thames Valley,South East,E07000179,South Oxfordshire,156315,219.7,1.929,5.023
+South Ribble,Lancashire,North West,E07000126,South Ribble,115727,981.4,1.811,5.067
+South Staffordshire,Staffordshire,West Midlands,E07000196,South Staffordshire,114174,271.2,2.103,4.556
+South Tyneside,Northumbria,North East,E08000023,South Tyneside,150736,2294.2,3.837,5.824
+South Warwickshire,Warwickshire,West Midlands,E07000221|E07000222,South Warwickshire,301737,224.6,1.988,7.946
+South Worcestershire,West Mercia,West Midlands,E07000235|E07000237|E07000238,South Worcester,328015,247.9,2.215,6.087
+Southampton,Hampshire,South East,E06000045,Southampton,260604,4990.5,2.957,14.699
+Southend-on-Sea,Essex,East of England,E06000033,Southend-on-Sea,184503,4335.6,3.245,5.560
+Southwark,Metropolitan Police,London,E09000028,Southwark,317058,10659.0,4.576,11.886
+Spelthorne,Surrey,South East,E07000213,Spelthorne,106453,2293.9,3.145,5.261
+St Albans,Hertfordshire,East of England,E07000240,St Albans,150722,919.3,2.241,6.425
+St. Helens,Merseyside,North West,E08000013,St. Helens,188397,1343.6,2.707,5.208
+Stafford,Staffordshire,West Midlands,E07000197,Stafford,141610,228.8,1.966,5.047
+Staffordshire Moorlands,Staffordshire,West Midlands,E07000198,Staffordshire Moorlands,96528,166.4,1.605,4.724
+Stevenage,Hertfordshire,East of England,E07000243,Stevenage,91234,3444.8,2.816,5.692
+Stockport,Greater Manchester,North West,E08000007,Stockport,302184,2338.3,2.471,5.440
+Stockton-on-Tees,Cleveland,North East,E06000004,Stockton-on-Tees,206018,959.3,3.254,6.269
+Stoke-on-Trent,Staffordshire,West Midlands,E06000021,Stoke-on-Trent,270010,2764.8,2.896,7.993
+Stroud,Gloucestershire,South West,E07000082,Stroud,125507,263.0,1.791,4.793
+Sunderland,Northumbria,North East,E08000024,Sunderland,286696,1994.6,3.223,6.653
+Surrey Heath,Surrey,South East,E07000214,Surrey Heath,94276,951.2,2.418,5.502
+Sutton,Metropolitan Police,London,E09000029,Sutton,213672,4781.0,2.938,6.728
+Swale,Kent,South East,E07000113,Swale,158754,406.2,2.844,4.914
+Swansea,South Wales,Wales,W06000011,Swansea,250594,631.5,2.463,11.685
+Swindon,Wiltshire,South West,E06000030,Swindon,243324,1014.4,2.731,5.306
+Tameside,Greater Manchester,North West,E08000008,Tameside,238895,2239.7,2.991,5.913
+Tamworth,Staffordshire,West Midlands,E07000199,Tamworth,80877,2549.6,2.668,5.262
+Tandridge,Surrey,South East,E07000215,Tandridge,90058,354.1,2.317,5.482
+Telford and Wrekin,West Mercia,West Midlands,E06000020,Telford and Wrekin,196090,639.1,2.775,6.693
+Tendring,Essex,East of England,E07000076,Tendring,156408,440.9,2.732,4.116
+Test Valley,Hampshire,South East,E07000093,Test Valley,135169,207.9,1.819,4.600
+Tewkesbury,Gloucestershire,South West,E07000083,Tewkesbury,101708,229.0,1.902,4.567
+Thanet,Kent,South East,E07000114,Thanet,142158,1356.9,3.182,5.127
+Three Rivers,Hertfordshire,East of England,E07000102,Three Rivers,95575,1055.8,2.519,6.304
+Thurrock,Essex,East of England,E06000034,Thurrock,181287,1074.2,3.224,6.965
+Tonbridge and Malling,Kent,South East,E07000115,Tonbridge and Malling,136685,550.6,2.083,5.374
+Torbay,Devon and Cornwall,South West,E06000027,Torbay,139862,2215.6,2.581,4.736
+Torfaen,Gwent,Wales,W06000020,Torfaen,94034,734.4,2.667,5.307
+Tower Hamlets,Metropolitan Police,London,E09000030,Tower Hamlets,336153,15702.9,4.702,13.561
+Trafford,Greater Manchester,North West,E08000009,Trafford,239618,2216.7,2.555,6.714
+Tunbridge Wells,Kent,South East,E07000116,Tunbridge Wells,119435,348.0,2.271,5.586
+Uttlesford,Essex,East of England,E07000077,Uttlesford,94953,142.5,2.055,5.220
+Vale of Glamorgan,South Wales,Wales,W06000014,Vale of Glamorgan,135311,398.4,2.455,5.914
+Vale of White Horse,Thames Valley,South East,E07000180,Vale of White Horse,149421,240.5,1.863,5.500
+Wakefield,West Yorkshire,Yorkshire and The Humber,E08000036,Wakefield,366925,1043.6,2.558,4.798
+Walsall,West Midlands,West Midlands,E08000030,Walsall,294626,2733.1,3.879,7.429
+Waltham Forest,Metropolitan Police,London,E09000031,Waltham Forest,283782,7173.3,4.493,8.959
+Wandsworth,Metropolitan Police,London,E09000032,Wandsworth,339727,9560.0,3.392,8.099
+Warrington,Cheshire,North West,E06000007,Warrington,214640,1168.0,2.337,5.521
+Watford,Hertfordshire,East of England,E07000103,Watford,106799,4772.2,3.315,7.216
+Waverley,Surrey,South East,E07000216,Waverley,134737,371.5,1.908,7.286
+Wealden,Sussex,South East,E07000065,Wealden,166776,192.2,1.897,4.722
+Welwyn Hatfield,Hertfordshire,East of England,E07000241,Welwyn Hatfield,123051,925.0,2.388,14.081
+West Berkshire,Thames Valley,South East,E06000037,West Berkshire,164918,229.3,2.120,5.231
+West Lancashire,Lancashire,North West,E07000127,West Lancashire,122054,338.8,2.063,10.985
+West Lindsey,Lincolnshire,East Midlands,E07000142,West Lindsey,98928,82.3,2.217,4.747
+West Northamptonshire,Northamptonshire,East Midlands,E06000062,Daventry and South Northamptonshire|Northampton,441277,309.1,2.385,6.927
+West Oxfordshire,Thames Valley,South East,E07000181,West Oxfordshire,120826,159.9,1.754,4.558
+Western Suffolk,Suffolk,East of England,E07000200|E07000203|E07000245,Western Suffolk,395878,150.0,1.990,4.639
+Westminster,Metropolitan Police,London,E09000033,Westminster,215694,9514.2,3.970,13.643
+Westmorland and Furness,Cumbria,North West,E06000064,Barrow-in-Furness|Eden|South Lakeland,229821,60.3,1.730,4.329
+Wigan,Greater Manchester,North West,E08000010,Wigan,344245,1750.0,2.649,5.387
+Wiltshire,Wiltshire,South West,E06000054,Wiltshire,524001,156.8,1.991,4.847
+Winchester,Hampshire,South East,E07000094,Winchester,135444,192.8,1.809,10.137
+Windsor and Maidenhead,Thames Valley,South East,E06000040,Windsor and Maidenhead,158760,781.1,2.739,6.190
+Wirral,Merseyside,North West,E08000015,Wirral,328209,1989.7,2.496,5.815
+Woking,Surrey,South East,E07000217,Woking,105981,1634.4,2.604,5.790
+Wokingham,Thames Valley,South East,E06000041,Wokingham,187433,991.7,2.201,6.652
+Wolverhampton,West Midlands,West Midlands,E08000031,Wolverhampton,280541,3797.9,4.736,8.505
+Worthing,Sussex,South East,E07000229,Worthing,113515,3423.7,2.543,5.107
+Wrexham,North Wales,Wales,W06000006,Wrexham,137921,268.2,2.406,6.512
+Wyre,Lancashire,North West,E07000128,Wyre,118366,396.7,2.214,5.259
+York,North Yorkshire,Yorkshire and The Humber,E06000014,City of York,208237,745.8,1.794,15.702

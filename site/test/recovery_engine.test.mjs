@@ -29,10 +29,10 @@ const __dirname = path.dirname(fileURLToPath(import.meta.url));
 const SITE_DIR = path.resolve(__dirname, "..");
 
 test("Universal export: ESM named, default, globalThis & classic browser <script> VM attachment", () => {
-  assert.equal(VERSION, "0.9.0");
+  assert.equal(VERSION, "0.10.0");
   assert.equal(RecoveryDefault.buildWatchLinks, buildWatchLinks);
   assert.ok(globalThis.RecoveryEngine);
-  assert.equal(globalThis.RecoveryEngine.VERSION, "0.9.0");
+  assert.equal(globalThis.RecoveryEngine.VERSION, "0.10.0");
 
   const src = fs.readFileSync(path.join(SITE_DIR, "recover", "recovery_engine.js"), "utf8");
   const win = {};
@@ -249,4 +249,16 @@ test("Checked steps survive export while sheet-only notes stay out of search URL
   assert.match(text, /Private example/);
   assert.doesNotMatch(text, /https:\/\/.*Private/);
   assert.match(text, /Opening a search sends/);
+});
+
+test("Privacy detector catches crime references, VINs and split IMEIs but allows product specs", () => {
+  for (const keywords of ["20/443858/26", "26*672972", "480 07/12/26", "830 of 21 November",
+    "WVWZZZ1JZXW000001", "35-209900-176148-1", "35 209900 176148 1"]) {
+    const watch = buildWatchLinks({ brand: "Test", keywords });
+    assert.equal(watch.queries.privacy.hasRisk, true, keywords);
+    assert.ok(watch.marketplace_links.every((link) => !link.ready && !link.url));
+  }
+  for (const model of ["M18 5Ah", "PS5 1TB", "M2 8GB", "Submariner ref 16610"]) {
+    assert.equal(buildWatchLinks({ brand: "Test", model }).queries.privacy.hasRisk, false, model);
+  }
 });

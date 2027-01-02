@@ -45,6 +45,7 @@ TOWN_CENTROIDS = DATA / "uk_town_centroids.json"
 OPENAPI_SCRIPT = ROOT / "pipeline" / "build_openapi.py"
 PRED_V2 = DATA / "prospective_predictions_v2.json"
 PIN = "2026-10-22"
+RELEASE = "0.10.0"
 MAX_SITE_ASSET_BYTES = 24 * 1024 * 1024  # Strictly under Cloudflare's 25 MiB per-file static limit
 
 # Frozen v0.1.0 pilot release tables (always preserved unchanged)
@@ -606,6 +607,59 @@ def build_justice_and_dossier_bundles() -> tuple[dict, dict]:
     return justice_bundle, dossiers_bundle
 
 
+def build_search_index(dossiers: dict) -> dict:
+    """Names and identifiers for the quick-jump search, without the full bundles."""
+    crime = load(SITE / "data" / "all_crime_bundle.json")
+    codes = load(SITE / "data" / "code_index.json")
+    foi = load(SITE / "data" / "foi_bundle.json")
+    register = load(INTERVENTION_REG)
+    return {
+        "schema_version": 1,
+        "forces": [[d["slug"], d["force_name"], d["jurisdiction"], d.get("wdtk_slug") or "",
+                    d.get("transparency_grade"), d.get("volume_charge_pct"), d.get("harm_weighted_charge_pct")]
+                   for d in dossiers["directory"]],
+        "offences": [[t["id"], t["name"], t.get("group") or ""] for t in crime["taxonomy"]],
+        "campaigns": [[c["id"], c["title"], c.get("subject_template") or ""] for c in foi["campaigns"]],
+        "interventions": [[i["id"], i["title"], bool(i.get("public_data_eligible")), i.get("effective_date"),
+                           i.get("treated_units") or []] for i in register["interventions"]],
+        "codes": [[c["code"], c["title"]] for c in codes["codes"] if not c["expired"]],
+    }
+
+
+def build_dossier_context(dossiers: dict, history: dict) -> dict:
+    """Only the slices of the larger bundles that a single force dossier displays."""
+    crime = load(SITE / "data" / "all_crime_bundle.json")
+    foi = load(SITE / "data" / "foi_bundle.json")
+    period = "June 2026"
+    groups = [t for t in crime["taxonomy"] if not t.get("is_composite") and t["id"] in crime["periods"][period]]
+    block = crime["periods"][period]
+    panel = history["pfa_quarterly"]
+    total = "All recorded crime (excl. fraud)"
+    slugs = {d["wdtk_slug"] for d in dossiers["directory"] if d.get("wdtk_slug")}
+    regimes = {link["authority_slug"]: link["statutory_regime"] for link in foi["links"] if link["authority_slug"] in slugs}
+    return {
+        "schema_version": 1,
+        # Same layout as all_crime_bundle.json, limited to one period and the charge outcome.
+        "outcomes": {
+            "forces": crime["forces"],
+            "taxonomy": [{"id": t["id"], "name": t["name"]} for t in groups],
+            "periods": {period: {t["id"]: {
+                "b": [[cell[0]] for cell in block[t["id"]]["b"]],
+                "charge": [cell[:4] if cell else cell for cell in block[t["id"]]["charge"]],
+            } for t in groups}},
+        },
+        "history": {"pfa_quarterly": {
+            "quarters": panel["quarters"],
+            "forces": {f: {total: s[total]} for f, s in panel["forces"].items() if total in s},
+        }},
+        "foi": {
+            "campaigns": [{"id": c["id"], "title": c["title"], "why_it_matters": c.get("why_it_matters") or ""}
+                          for c in foi["campaigns"]],
+            "regimes": dict(sorted(regimes.items())),
+        },
+    }
+
+
 def export() -> None:
     OUT.mkdir(parents=True, exist_ok=True)
     (SITE / "data").mkdir(parents=True, exist_ok=True)
@@ -649,6 +703,14 @@ def export() -> None:
     hist_bytes = len(hist_text.encode("utf-8"))
     assert hist_bytes < 900 * 1024, f"historical_summary.json too large: {hist_bytes} bytes"
     (SITE / "data" / "historical_summary.json").write_text(hist_text, encoding="utf-8")
+
+    for fname, payload, budget in (
+        ("search_index.json", build_search_index(dossiers_bundle), 64),
+        ("dossier_context.json", build_dossier_context(dossiers_bundle, hist_summary), 160),
+    ):
+        text = json.dumps(payload, ensure_ascii=False, separators=(",", ":"))
+        assert len(text.encode("utf-8")) < budget * 1024, f"{fname} exceeds its {budget} KiB budget"
+        (SITE / "data" / fname).write_text(text, encoding="utf-8")
 
     # Publish compact validation summary from finalized retrospective_validation_results.json
     val_raw = load(RETRO_VAL)
@@ -806,18 +868,18 @@ def export() -> None:
     files.extend(experiments())
     manifest = {
         "schema_version": 3,
-        "observatory_version": "0.9.0",
+        "observatory_version": RELEASE,
         "home_office_release_date": PIN,
         "source": "https://www.gov.uk/government/statistical-data-sets/police-recorded-crime-and-outcomes-open-data-tables",
         "attribution": "Contains public sector information licensed under the Open Government Licence v3.0.",
         "licence_url": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/3/",
-        "methodology": "https://github.com/postrv/uk-crime-observatory/blob/v0.9.0/docs/STATISTICAL_METHODOLOGY.md",
+        "methodology": f"https://github.com/postrv/uk-crime-observatory/blob/v{RELEASE}/docs/STATISTICAL_METHODOLOGY.md",
         "additional_sources": {
             "police_uk": "https://data.police.uk/data/archive/",
-            "historical_provenance": "https://github.com/postrv/uk-crime-observatory/blob/v0.9.0/data/historical/historical_manifest.json",
-            "interventions": "https://github.com/postrv/uk-crime-observatory/blob/v0.9.0/docs/INTERVENTION_REGISTER.md",
-            "justice_provenance": "https://github.com/postrv/uk-crime-observatory/blob/v0.9.0/data/justice/justice_manifest.json",
-            "justice_methodology": "https://github.com/postrv/uk-crime-observatory/blob/v0.9.0/docs/JUSTICE_OBSERVATORY.md",
+            "historical_provenance": f"https://github.com/postrv/uk-crime-observatory/blob/v{RELEASE}/data/historical/historical_manifest.json",
+            "interventions": f"https://github.com/postrv/uk-crime-observatory/blob/v{RELEASE}/docs/INTERVENTION_REGISTER.md",
+            "justice_provenance": f"https://github.com/postrv/uk-crime-observatory/blob/v{RELEASE}/data/justice/justice_manifest.json",
+            "justice_methodology": f"https://github.com/postrv/uk-crime-observatory/blob/v{RELEASE}/docs/JUSTICE_OBSERVATORY.md",
         },
         "files": files,
     }

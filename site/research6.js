@@ -200,7 +200,9 @@
     }
   };
 
+  let current="query", started=null, notify=()=>{};
   function render(page) {
+    current=page;
     const view=views[page];
     for(const b of root.querySelectorAll("[data-r6-view]")) b.setAttribute("aria-pressed",String(b.dataset.r6View===page));
     $("intro").textContent=view.description;
@@ -217,29 +219,29 @@
       if (!response.ok) throw Error("Unavailable");
       data=await response.json();
       if(data.schema!=="research-6.0") throw Error("Unexpected version");
-      root.innerHTML=`<div class="r6-top"><div><span class="r6-tag">Public evidence · v0.8.0</span>
+      root.innerHTML=`<div class="r6-top"><div><span class="r6-tag">Research · public evidence</span>
         <h2>How reliable are these signals?</h2></div>
-        <div class="r6-links"><a href="/evidence/">Case matching tests</a><a href="/sources/">Appeal coverage</a><a href="https://github.com/postrv/uk-crime-observatory/blob/v0.8.0/docs/RESEARCH6.md">Methods</a>
+        <div class="r6-links"><a href="/accommodation/">Accommodation study</a><a href="/evidence/">Matching tests</a><a href="/sources/">Appeals index</a><a href="https://github.com/postrv/uk-crime-observatory/blob/main/docs/RESEARCH6.md">Methods</a>
         <a href="./data/research6.json" download>Results JSON ↓</a></div></div>
         <div class="r6-nav" role="group" aria-label="Choose a research question">${Object.entries(views).map(([key,view])=>
           `<button data-r6-view="${key}" type="button">${view.label}</button>`).join("")}</div>
         <p id="r6-intro"></p><div id="r6-controls"></div>
         <div id="r6-output" aria-live="polite" aria-atomic="true"></div>
         <p class="r6-foot">Source · Police.uk aggregate data under the Open Government Licence v3.0. These tests cannot identify an offender or establish a connection between real cases.</p>`;
-      for (const b of root.querySelectorAll("[data-r6-view]")) b.onclick=()=>render(b.dataset.r6View);
-      render("query");
+      for (const b of root.querySelectorAll("[data-r6-view]")) b.onclick=()=>{render(b.dataset.r6View);notify();};
+      render(Object.hasOwn(views,current)?current:"query");
     } catch {
       root.innerHTML='<p role="alert">Research results are unavailable. <button type="button" id="r6-retry">Try again</button></p>';
-      $("retry").onclick=load;
+      data=null;started=null;
+      $("retry").onclick=()=>{started=load();};
     }
   }
-  if ("IntersectionObserver" in window) {
-    const observer=new IntersectionObserver(entries=>{
-      if(entries.some(x=>x.isIntersecting)){
-        observer.disconnect();
-        load();
-      }
-    });
-    observer.observe(root.closest('[role="tabpanel"]')||root);
-  } else load();
+  window.ObservatoryResearch={
+    open({view,onChange}={}){
+      if(onChange)notify=onChange;
+      if(!started){if(view)current=view;started=load();return started;}
+      return started.then(()=>{if(data&&view&&Object.hasOwn(views,view)&&view!==current)render(view);});
+    },
+    params:()=>started?{view:current}:null
+  };
 })();

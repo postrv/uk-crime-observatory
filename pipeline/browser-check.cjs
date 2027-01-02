@@ -239,6 +239,6 @@ async function verify(browser,width){
 }
 (async()=>{
   const browser=await chromium.launch({channel:process.env.OBS_BROWSER||"chrome"});
-  try{for(const width of [1440,390,320])await verify(browser,width);}
+  try{for(const width of (process.env.OBS_WIDTHS||"1440,390,320").split(",").map(Number))await verify(browser,width);}
   finally{await browser.close();}
 })().catch(e=>{console.error(e);process.exitCode=1});
